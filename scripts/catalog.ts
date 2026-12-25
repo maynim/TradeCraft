@@ -9,6 +9,7 @@ import type {
   DisplayVariant,
   Modifier,
   Slot,
+  Source,
   Span,
   TradeStat,
 } from '../src/catalog/model';
@@ -77,6 +78,27 @@ function values(text: string, count: number) {
   return { rolls, number: selected[0]?.[0] };
 }
 
+// Some rolls select a named Trade option. Each choice is an alternative, not a numeric stat.
+function expandOptions(file: RawFile, src: Source): RawFile {
+  if (!src.optionMods?.length) return file;
+  const expanded = { ...file };
+  for (const key of src.optionMods) {
+    const mod = file[key];
+    if (!mod || Object.keys(mod.tradeHashes).length !== 1) throw Error('Invalid option modifier ' + key);
+    const [[hash, lines]] = Object.entries(mod.tradeHashes);
+    const [range] = values(lines.join(' '), 1).rolls;
+    if (!range?.every(Number.isInteger)) throw Error('Invalid option range ' + key);
+    delete expanded[key];
+    for (let n = range[0]; n <= range[1]; n++) {
+      const option = hash + '|' + n;
+      const name = trade.get(src.kind + '.stat_' + option);
+      if (!name || name.includes('#')) throw Error('Invalid Trade option ' + option);
+      expanded[key + '|' + n] = { ...mod, tradeHashes: { [option]: [name] } };
+    }
+  }
+  return expanded;
+}
+
 function variant({ full, ru, affix, ilvl, extra, extraRu, min, max, percent }: DisplayRow): DisplayVariant {
   return { full, ru, affix, ilvl, extra, extraRu, min, max, percent };
 }
@@ -130,17 +152,28 @@ export function compile(
   }
   for (const src of config.sources) {
     const implicit = src.kind === 'implicit';
+    const file = expandOptions(files[src.file], src);
     if (implicit) {
       for (const base of config.bases)
         for (const id of base.implicitMods ?? [])
-          if (!Object.hasOwn(files[src.file], id)) throw Error('Missing implicit ' + id);
+          if (!Object.hasOwn(file, id)) throw Error('Missing implicit ' + id);
+      for (const [id, tier] of Object.entries(src.sharedImplicits ?? {})) {
+        if (
+          !Object.hasOwn(file, id) ||
+          !Number.isInteger(tier.itemLevel) ||
+          tier.itemLevel < 1 ||
+          tier.excludeBases?.some((key) => !config.bases.some((b) => b.id === key))
+        )
+          throw Error('Invalid shared implicit ' + id);
+      }
     }
-    for (const [key, m] of Object.entries(files[src.file])) {
+    for (const [key, m] of Object.entries(file)) {
       if (src.tagContains && !m.weightKey.some((t) => t.includes(src.tagContains!))) continue;
+      const shared = src.sharedImplicits?.[key];
       const matched = new Set<string>();
       const bases = config.bases
         .filter((b) => {
-          if (implicit) return b.implicitMods?.includes(key);
+          if (implicit) return !!shared || b.implicitMods?.includes(key);
           const baseTags = b.tags ?? baseData[b.name].tags;
           const index = m.weightKey.findIndex((t) => baseTags[t]);
           if (!(m.weightVal[index] > 0)) return false;
@@ -158,7 +191,7 @@ export function compile(
         throw Error('Invalid modifier ' + key);
       const slot: Slot = implicit ? 'I' : src.kind === 'enchant' ? 'E' : m.type === 'Prefix' ? 'P' : 'S';
       const affix = m.affix.replace(/^-\s*/, '');
-      const ilvl = implicit ? 1 : Math.max(1, m.level);
+      const ilvl = implicit ? (shared?.itemLevel ?? 1) : Math.max(1, m.level);
       const sourceLabels = new Set([...matched].map((tag) => src.tagLabels?.[tag]));
       const sourceLabel = src.label ?? (sourceLabels.size === 1 ? [...sourceLabels][0] : undefined);
       const tierRows: DisplayRow[] = [];
@@ -274,7 +307,7 @@ export function compile(
       }
       if (!effects.length) continue;
       const natural = lookup(overrides.groups, key) || m.group;
-      const group = src.exclusive ?? natural;
+      const group = shared ? natural : (src.exclusive ?? natural);
       const affixGroup = config.tiered && (slot === 'P' || slot === 'S') ? natural : undefined;
       const modKey = JSON.stringify([src.file, group, affixGroup, slot, bases, effects.map((e) => e.statId)]);
       let index = mods.get(modKey);
@@ -291,7 +324,13 @@ export function compile(
           legacy: src.legacy,
         });
       }
-      modifiers[index].tiers.push({ id: key, itemLevel: ilvl, affix, effects });
+      modifiers[index].tiers.push({
+        id: key,
+        itemLevel: ilvl,
+        affix,
+        effects,
+        excludeBases: shared?.excludeBases,
+      });
       for (const r of tierRows) r.modifierIndex = index;
     }
   }

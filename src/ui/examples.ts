@@ -53,5 +53,18 @@ export function examples(catalogs: Catalog[]) {
         },
       ],
     }),
+    beltExample: () => ({
+      ...blank(category(catalogs, 'belts').config),
+      groups: [
+        {
+          ...group('and'),
+          rows: [
+            { ...row('implicit.stat_1416292992'), lo: 2 },
+            { ...stat(3299347043), lo: 100 },
+          ],
+        },
+        count(2, [3372524247, 4220027924, 1671376347], 30),
+      ],
+    }),
   };
 }

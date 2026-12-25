@@ -3,7 +3,7 @@
   "type": "module",
   "version": "2.1.0",
   "private": true,
-  "description": "Конструктор поиска колец, амулетов, самоцветов и монет Просперо в PoE 2 Trade",
+  "description": "Конструктор поиска колец, амулетов, поясов, самоцветов и монет Просперо в PoE 2 Trade",
   "license": "MIT",
   "engines": {
     "node": ">=18"

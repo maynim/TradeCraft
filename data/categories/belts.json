@@ -1,0 +1,190 @@
+{
+  "id": "belts",
+  "title": "Пояса",
+  "icon": "belt",
+  "tradeCategory": "accessory.belt",
+  "defaultBase": "",
+  "allBases": "Все пояса",
+  "defaultRarity": "rare",
+  "limits": {
+    "rare": {
+      "P": 3,
+      "S": 3
+    },
+    "magic": {
+      "P": 1,
+      "S": 1
+    }
+  },
+  "families": {
+    "regular": "Пояса"
+  },
+  "baseFile": "Bases_belt",
+  "bases": [
+    {
+      "id": "double",
+      "name": "Double Belt",
+      "ru": "Двойной ремень",
+      "family": "regular",
+      "implicitMods": ["BeltImplicitIncreasedCharmChargesGained1"]
+    },
+    {
+      "id": "fine",
+      "name": "Fine Belt",
+      "ru": "Тонкий ремень",
+      "family": "regular",
+      "implicitMods": ["BeltImplicitFlaskPassiveChargeGain1"]
+    },
+    {
+      "id": "forking",
+      "name": "Forking Belt",
+      "ru": "Разветвляющий ремень",
+      "family": "regular",
+      "implicitMods": ["BeltImplicitLightningDamage1"]
+    },
+    {
+      "id": "heavy",
+      "name": "Heavy Belt",
+      "ru": "Тяжёлый ремень",
+      "family": "regular",
+      "implicitMods": ["BeltImplicitIncreasedStunThreshold1"]
+    },
+    {
+      "id": "invoking",
+      "name": "Invoking Belt",
+      "ru": "Ремень призывателя",
+      "family": "regular",
+      "implicitMods": ["BeltImplicitCastSpeed1"]
+    },
+    {
+      "id": "linen",
+      "name": "Linen Belt",
+      "ru": "Матерчатый пояс",
+      "family": "regular",
+      "implicitMods": ["BeltImplicitFlaskManaRecovery1"]
+    },
+    {
+      "id": "long",
+      "name": "Long Belt",
+      "ru": "Длинный ремень",
+      "family": "regular",
+      "implicitMods": ["BeltImplicitIncreasedCharmDuration1"]
+    },
+    {
+      "id": "mail",
+      "name": "Mail Belt",
+      "ru": "Кольчужный ремень",
+      "family": "regular",
+      "implicitMods": ["BeltImplicitReducedFlaskChargesUsed1"]
+    },
+    {
+      "id": "ornate",
+      "name": "Ornate Belt",
+      "ru": "Декорированный ремень",
+      "family": "regular",
+      "implicitMods": ["BeltImplicitReducedCharmChargesUsed1"]
+    },
+    {
+      "id": "plate",
+      "name": "Plate Belt",
+      "ru": "Ремень из пластин",
+      "family": "regular",
+      "implicitMods": ["BeltImplicitPhysicalDamageReductionRating1"]
+    },
+    {
+      "id": "rawhide",
+      "name": "Rawhide Belt",
+      "ru": "Ремень из сыромятной кожи",
+      "family": "regular",
+      "implicitMods": ["BeltImplicitFlaskLifeRecovery1"]
+    },
+    {
+      "id": "sinew",
+      "name": "Sinew Belt",
+      "ru": "Ремень из сухожилий",
+      "family": "regular",
+      "implicitMods": ["BeltImplicitStrength1"]
+    },
+    {
+      "id": "stalking",
+      "name": "Stalking Belt",
+      "ru": "Охотничий ремень",
+      "family": "regular",
+      "implicitMods": ["BeltImplicitBootsSocket1"]
+    },
+    {
+      "id": "utility",
+      "name": "Utility Belt",
+      "ru": "Практичный ремень",
+      "family": "regular",
+      "implicitMods": ["BeltImplicitInstantFlaskRecoveryPercent1"]
+    },
+    {
+      "id": "wide",
+      "name": "Wide Belt",
+      "ru": "Широкий ремень",
+      "family": "regular",
+      "implicitMods": ["BeltImplicitIncreasedFlaskChargesGained1"]
+    }
+  ],
+  "tiered": true,
+  "averageRolls": ["explicit.stat_2881298780", "desecrated.stat_287294012", "implicit.stat_1754445556"],
+  "tabs": {
+    "all": "Все источники",
+    "base": "Базовые",
+    "D": "Desecrated",
+    "Bloodmark": "Bloodmark",
+    "Genesis Tree": "Genesis Tree",
+    "I": "Implicit",
+    "E": "Corrupted"
+  },
+  "sources": [
+    {
+      "file": "ModItem",
+      "tagLabels": {
+        "genesis_tree_caster": "Genesis Tree",
+        "genesis_tree_minion": "Genesis Tree"
+      },
+      "kind": "explicit"
+    },
+    {
+      "file": "ModBloodmarked",
+      "kind": "explicit",
+      "exclusive": "Bloodmark",
+      "label": "Bloodmark",
+      "optionMods": ["ConquerorsBeltMagebloodLegacy1"]
+    },
+    {
+      "file": "ModItemExclusive",
+      "kind": "implicit",
+      "exclusive": "BaseImplicit",
+      "sharedImplicits": {
+        "BeltImplicitCharmSlots1": {
+          "itemLevel": 1
+        },
+        "BeltImplicitCharmSlots2": {
+          "itemLevel": 30,
+          "excludeBases": ["forking", "invoking", "sinew", "stalking"]
+        }
+      }
+    },
+    {
+      "file": "ModVeiled",
+      "kind": "desecrated",
+      "exclusive": "Lightless"
+    },
+    {
+      "file": "ModCorrupted",
+      "kind": "enchant",
+      "exclusive": "Vaal",
+      "corrupted": true
+    }
+  ],
+  "properties": {
+    "itemLevel": {
+      "section": "type_filters",
+      "key": "ilvl",
+      "label": "Уровень предмета"
+    }
+  }
+}

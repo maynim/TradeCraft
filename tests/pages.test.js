@@ -199,6 +199,53 @@ it('filters granted skills by amulet base and restores their levels from a Trade
     window.close();
   }
 });
+it('shows belt bonuses and charm slots together and remembers the chosen Legacy', () => {
+  const { window, find, input, click, stored, errors } = openApp();
+  const base = (value) => {
+    const select = find('#bases select');
+    select.value = value;
+    select.dispatchEvent(new window.Event('change', { bubbles: true }));
+  };
+  const slots = '[data-add="implicit.stat_1416292992"]';
+  const legacy = '[data-add="explicit.stat_264262054|8"]';
+  try {
+    click('#belts');
+    click('[data-lang="ru"]');
+    expect(find('#bases select').options).toHaveLength(16);
+    expect(find('[data-property="quality"]')).toBeNull();
+    expect(find('[data-section="Genesis Tree-P"] .nmods').textContent).toBe('7');
+    expect(find('[data-section="Bloodmark-S"] .nmods').textContent).toBe('21');
+    expect(find('[data-section="I-I"] .nmods').textContent).toBe('16');
+    expect(find(slots).textContent).not.toContain('Двойной ремень');
+    base('plate');
+    expect(find('.baseSummary').textContent).toContain('140–180');
+    expect(find('.baseSummary').textContent).toContain('1–2');
+    expect(find('[data-section="I-I"] .nmods').textContent).toBe('2');
+    expect(find(slots).closest('.modrow').querySelector('.tierLevel').textContent).toBe('30');
+    input('[data-property="itemLevel"][data-bound="max"]', '29');
+    expect(find(slots).textContent).not.toContain('1–2');
+    expect(find('.baseSummary').textContent).not.toContain('1–2');
+    input('[data-property="itemLevel"][data-bound="max"]', '');
+    base('forking');
+    expect(find(slots).closest('.modrow').querySelector('details')).toBeNull();
+    expect(find('[data-section="I-I"] .tierAverage').textContent).toContain('10,5–15,5');
+    click(slots);
+    input('#search', 'Legacy of Quicksilver');
+    expect(find(legacy).textContent).toContain('Наследие ртути');
+    click(legacy);
+    click('#amulets');
+    expect(find(slots)).toBeNull();
+    click('#belts');
+    expect(find('#bases select').value).toBe('forking');
+    expect(stored('draft:belts').groups[0].rows.map((r) => r.id)).toEqual([
+      'implicit.stat_1416292992',
+      'explicit.stat_264262054|8',
+    ]);
+    expect(errors).toEqual([]);
+  } finally {
+    window.close();
+  }
+});
 it('keeps fold state, exposes per-row tiers, and searches all ring sources at once', () => {
   const { window, find, click, input, stored, errors } = openApp();
   const life = '[data-add="explicit.stat_3299347043"]';

@@ -20,6 +20,8 @@ export interface Source {
   kind: string;
   label?: string;
   tagLabels?: Record<string, string>;
+  sharedImplicits?: Record<string, { itemLevel: number; excludeBases?: string[] }>;
+  optionMods?: string[];
   exclusive?: string;
   tagContains?: string;
   corrupted?: boolean;
@@ -53,6 +55,7 @@ export interface Effect {
 export interface Tier {
   id: string;
   itemLevel: number;
+  excludeBases?: string[];
   affix: string;
   effects: Effect[];
 }

@@ -25,12 +25,12 @@ export function components(c: Catalog, s: Selection, base: Base, ids: Set<string
   const limits = limitsFor(c, base, s.rarity);
   const groups = new Map<string, Option[]>();
   const cap = levelCap(s);
-  // One of a base's innate variants is always present, even with a negative weight.
-  const implicit: Option[] = [];
+  // One variant per innate group is mandatory. A belt has both its base bonus and charm slots.
+  const implicit = new Map<string, Option[]>();
   for (const m of c.modifiers) {
     if (!m.bases.includes(base.id) || (m.corrupted && s.corrupt === 'false')) continue;
     for (const tier of m.tiers) {
-      if (tier.itemLevel > cap) continue;
+      if (tier.itemLevel > cap || tier.excludeBases?.includes(base.id)) continue;
       const values = new Map<string, Span>();
       for (const e of tier.effects) {
         if (!ids.has(e.statId)) continue;
@@ -42,19 +42,18 @@ export function components(c: Catalog, s: Selection, base: Base, ids: Set<string
         values.set(e.statId, span);
       }
       if (m.slot === 'I') {
-        implicit.push({ p: 0, t: 0, values });
+        if (!implicit.has(m.group)) implicit.set(m.group, []);
+        implicit.get(m.group)!.push({ p: 0, t: 0, values });
         continue;
       }
       if (!values.size) continue;
       if (!groups.has(m.group)) groups.set(m.group, []);
-      groups
-        .get(m.group)!
-        .push({
-          p: +(m.slot === 'P'),
-          t: +(m.slot === 'S'),
-          values,
-          affixGroups: m.affixGroup ? [m.affixGroup] : undefined,
-        });
+      groups.get(m.group)!.push({
+        p: +(m.slot === 'P'),
+        t: +(m.slot === 'S'),
+        values,
+        affixGroups: m.affixGroup ? [m.affixGroup] : undefined,
+      });
     }
   }
   const owners = new Map<string, string[]>();
@@ -65,7 +64,8 @@ export function components(c: Catalog, s: Selection, base: Base, ids: Set<string
         owners.get(id)!.push(key);
       }
   const blocks: { options: Option[]; required: boolean }[] = [];
-  if (implicit.some((o) => o.values.size)) blocks.push({ options: implicit, required: true });
+  for (const options of implicit.values())
+    if (options.some((o) => o.values.size)) blocks.push({ options, required: true });
   for (const root of groups.keys()) {
     const queue = new Set([root]);
     const visited = new Set<string>();

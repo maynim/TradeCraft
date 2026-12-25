@@ -41,7 +41,9 @@ export function baseSelector(c: Catalog, s: State, lang: Language) {
     '<select aria-label="База предмета">' +
     options({ '': c.config.allBases ?? 'Все базы', ...Object.fromEntries(items) }, s.base) +
     '</select>';
-  const implicit = c.rows.filter((m) => m.slot === 'I' && selected && m.baseIds.includes(selected.id));
+  const innate = c.rows.filter((m) => m.slot === 'I');
+  const common = innate.filter((m) => list.length > 1 && m.baseIds.length === c.config.bases.length);
+  const implicit = innate.filter((m) => selected && !common.includes(m) && m.baseIds.includes(selected.id));
   const caps = selected
     ? limitsFor(c, selected, s.rarity)
     : (c.config.limits[s.rarity] ?? c.config.limits.rare ?? c.config.limits.magic);
@@ -73,7 +75,7 @@ export function baseSelector(c: Catalog, s: State, lang: Language) {
     caps.S +
     '</span>' +
     '<span class="baseSummary">' +
-    summary +
+    [summary, ...common.map((m) => tierView(c, s, m, lang).line)].join(' · ') +
     '</span></div>'
   );
 }
@@ -88,13 +90,13 @@ function singleTier(level: number) {
 }
 
 export function tierView(c: Catalog, s: State, m: DisplayRow, lang: Language) {
-  const tiers = c.modifiers[m.modifierIndex!].tiers;
+  const tiers = c.modifiers[m.modifierIndex!].tiers.filter((t) => !t.excludeBases?.includes(s.base));
   const cap = levelCap(s);
   const allowed = tiers.filter((t) => t.itemLevel <= cap);
   const active = allowed.length ? allowed : tiers;
   const line = format(m[lang], ranges(active, m.id));
   const baseNames =
-    m.slot === 'I'
+    m.slot === 'I' && m.baseIds.length < c.config.bases.length
       ? c.config.bases
           .filter((b) => m.baseIds.includes(b.id))
           .map((b) => name(b, lang))
