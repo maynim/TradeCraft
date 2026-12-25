@@ -1,0 +1,291 @@
+{
+  "id": "rings",
+  "title": "Кольца",
+  "icon": "ring",
+  "tradeCategory": "accessory.ring",
+  "defaultBase": "",
+  "allBases": "Все кольца",
+  "defaultRarity": "rare",
+  "limits": {
+    "rare": {
+      "P": 3,
+      "S": 3
+    },
+    "magic": {
+      "P": 1,
+      "S": 1
+    }
+  },
+  "families": {
+    "regular": "Кольца"
+  },
+  "baseFile": "Bases_ring",
+  "bases": [
+    {
+      "id": "amethyst",
+      "name": "Amethyst Ring",
+      "ru": "Кольцо с аметистом",
+      "family": "regular",
+      "implicitMods": ["RingImplicitChaosResistance1"]
+    },
+    {
+      "id": "biostatic",
+      "name": "Biostatic Ring",
+      "ru": "Биостатическое кольцо",
+      "family": "regular",
+      "implicitMods": ["RingImplicitMaximumResistance"]
+    },
+    {
+      "id": "breach",
+      "name": "Breach Ring",
+      "ru": "Кольцо Разлома",
+      "family": "regular",
+      "implicitMods": ["RingImplicitMaximumQualityAdditional1"]
+    },
+    {
+      "id": "dusk",
+      "name": "Dusk Ring",
+      "ru": "Сумеречное кольцо",
+      "family": "regular",
+      "limits": {
+        "rare": {
+          "P": 4,
+          "S": 2
+        },
+        "magic": {
+          "P": 1,
+          "S": 1
+        }
+      }
+    },
+    {
+      "id": "emerald",
+      "name": "Emerald Ring",
+      "ru": "Кольцо с изумрудом",
+      "family": "regular",
+      "implicitMods": ["RingImplicitIncreasedAccuracy1"]
+    },
+    {
+      "id": "gloam",
+      "name": "Gloam Ring",
+      "ru": "Мглистое кольцо",
+      "family": "regular",
+      "limits": {
+        "rare": {
+          "P": 2,
+          "S": 4
+        },
+        "magic": {
+          "P": 1,
+          "S": 1
+        }
+      }
+    },
+    {
+      "id": "gold",
+      "name": "Gold Ring",
+      "ru": "Золотое кольцо",
+      "family": "regular",
+      "implicitMods": ["RingImplicitItemFoundRarityIncrease1"]
+    },
+    {
+      "id": "grasping",
+      "name": "Grasping Ring",
+      "ru": "Цепкое кольцо",
+      "family": "regular",
+      "implicitMods": ["RingImplicitGloveSocket"]
+    },
+    {
+      "id": "iron",
+      "name": "Iron Ring",
+      "ru": "Железное кольцо",
+      "family": "regular",
+      "implicitMods": ["RingImplicitPhysicalDamage1"]
+    },
+    {
+      "id": "kinetic",
+      "name": "Kinetic Ring",
+      "ru": "Кинетическое кольцо",
+      "family": "regular",
+      "implicitMods": ["RingImplicitPhysicalDamage2"]
+    },
+    {
+      "id": "lazuli",
+      "name": "Lazuli Ring",
+      "ru": "Кольцо с лазуритом",
+      "family": "regular",
+      "implicitMods": ["RingImplicitIncreasedMana1"]
+    },
+    {
+      "id": "mnemonic",
+      "name": "Mnemonic Ring",
+      "ru": "Мнемоническое кольцо",
+      "family": "regular",
+      "implicitMods": ["RingImplicitPercentMana"]
+    },
+    {
+      "id": "oneiric",
+      "name": "Oneiric Ring",
+      "ru": "Сновидческое кольцо",
+      "family": "regular",
+      "implicitMods": ["RingImplicitChaosDamage"]
+    },
+    {
+      "id": "pearl",
+      "name": "Pearl Ring",
+      "ru": "Жемчужное кольцо",
+      "family": "regular",
+      "implicitMods": ["RingImplicitIncreasedCastSpeed1"]
+    },
+    {
+      "id": "penumbra",
+      "name": "Penumbra Ring",
+      "ru": "Кольцо полутени",
+      "family": "regular",
+      "limits": {
+        "rare": {
+          "P": 5,
+          "S": 1
+        },
+        "magic": {
+          "P": 1,
+          "S": 1
+        }
+      }
+    },
+    {
+      "id": "prismatic",
+      "name": "Prismatic Ring",
+      "ru": "Радужное кольцо",
+      "family": "regular",
+      "implicitMods": ["RingImplicitAllResistances1"]
+    },
+    {
+      "id": "refined-breach",
+      "name": "Refined Breach Ring",
+      "ru": "Очищенное кольцо Разлома",
+      "family": "regular",
+      "implicitMods": ["RingImplicitMaximumQualityAdditional2"]
+    },
+    {
+      "id": "ruby",
+      "name": "Ruby Ring",
+      "ru": "Кольцо с рубином",
+      "family": "regular",
+      "implicitMods": ["RingImplicitFireResistance1"]
+    },
+    {
+      "id": "sapphire",
+      "name": "Sapphire Ring",
+      "ru": "Кольцо с сапфиром",
+      "family": "regular",
+      "implicitMods": ["RingImplicitColdResistance1"]
+    },
+    {
+      "id": "tenebrous",
+      "name": "Tenebrous Ring",
+      "ru": "Тусклое кольцо",
+      "family": "regular",
+      "limits": {
+        "rare": {
+          "P": 1,
+          "S": 5
+        },
+        "magic": {
+          "P": 1,
+          "S": 1
+        }
+      }
+    },
+    {
+      "id": "topaz",
+      "name": "Topaz Ring",
+      "ru": "Кольцо с топазом",
+      "family": "regular",
+      "implicitMods": ["RingImplicitLightningResistance1"]
+    },
+    {
+      "id": "two-stone",
+      "name": "Two-Stone Ring",
+      "ru": "Кольцо с двумя камнями",
+      "family": "regular",
+      "implicitMods": [
+        "RingImplicitFireColdResistance",
+        "RingImplicitColdLightningResistance",
+        "RingImplicitFireLightningResistance"
+      ]
+    },
+    {
+      "id": "unset",
+      "name": "Unset Ring",
+      "ru": "Кольцо без камня",
+      "family": "regular",
+      "implicitMods": ["RingImplicitAdditionalSkillSlots1"]
+    },
+    {
+      "id": "vitalic",
+      "name": "Vitalic Ring",
+      "ru": "Жизнестойкое кольцо",
+      "family": "regular",
+      "implicitMods": ["RingImplicitPercentLife"]
+    }
+  ],
+  "tiered": true,
+  "averageRolls": [
+    "explicit.stat_4067062424",
+    "explicit.stat_1573130764",
+    "explicit.stat_1754445556",
+    "explicit.stat_3032590688",
+    "implicit.stat_3032590688"
+  ],
+  "tabs": {
+    "all": "Все источники",
+    "base": "Базовые",
+    "D": "Desecrated",
+    "Bloodmark": "Bloodmark",
+    "Genesis Tree": "Genesis Tree",
+    "I": "Implicit",
+    "E": "Corrupted"
+  },
+  "sources": [
+    {
+      "file": "ModItem",
+      "tagLabels": { "genesis_tree_caster": "Genesis Tree", "genesis_tree_minion": "Genesis Tree" },
+      "kind": "explicit"
+    },
+    {
+      "file": "ModBloodmarked",
+      "kind": "explicit",
+      "exclusive": "Bloodmark",
+      "label": "Bloodmark"
+    },
+    {
+      "file": "ModItemExclusive",
+      "kind": "implicit",
+      "exclusive": "BaseImplicit"
+    },
+    {
+      "file": "ModVeiled",
+      "kind": "desecrated",
+      "exclusive": "Lightless"
+    },
+    {
+      "file": "ModCorrupted",
+      "kind": "enchant",
+      "exclusive": "Vaal",
+      "corrupted": true
+    }
+  ],
+  "properties": {
+    "itemLevel": {
+      "section": "type_filters",
+      "key": "ilvl",
+      "label": "Уровень предмета"
+    },
+    "quality": {
+      "section": "type_filters",
+      "key": "quality",
+      "label": "Качество, %"
+    }
+  }
+}

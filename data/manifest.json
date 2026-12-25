@@ -2,5 +2,16 @@
   "date": "2026-12-25",
   "patch": "1.0.1",
   "source": "https://repoe-fork.github.io/pob-data/poe2/",
-  "files": ["Bases_jewel", "ModJewel", "ModVeiled", "ModCorrupted", "ModAssassinCoin", "TradeSiteStats"]
+  "files": [
+    "Bases_jewel",
+    "Bases_ring",
+    "ModJewel",
+    "ModItem",
+    "ModItemExclusive",
+    "ModBloodmarked",
+    "ModVeiled",
+    "ModCorrupted",
+    "ModAssassinCoin",
+    "TradeSiteStats"
+  ]
 }

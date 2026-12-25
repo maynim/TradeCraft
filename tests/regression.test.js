@@ -356,7 +356,9 @@ it('retains the scalar limits and balancing of every stat', () => {
       if (m.blocked || m.min === null) continue;
       const base = c.config.bases.find((b) => b.id === m.baseIds[0]);
       const s = { ...state(c.config), family: base.family, base: base.id };
-      assert.deepEqual(rollBounds(c, s, row(m.id)), [m.min, m.max], m.id);
+      // The same implicit may have distinct fixed values on different bases.
+      const scope = m.slot === 'I' ? { ...s, base: '' } : s;
+      assert.deepEqual(rollBounds(c, scope, row(m.id)), [m.min, m.max], m.id);
       const other = Object.values(c.stats).find(
         (t) => t.id !== m.id && t.baseIds.includes(s.base) && !t.blocked && t.min > 0,
       );

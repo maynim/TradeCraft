@@ -45,6 +45,7 @@ export function renderGroups(s, stats, lang, balanceControls) {
       '<span>' +
       special(m) +
       groupName(m) +
+      (m.average ? 'Средний урон · ' : '') +
       esc(m[lang]) +
       '</span></div>' +
       (m.min === null

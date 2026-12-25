@@ -1,5 +1,7 @@
+import { renderPanel, renderSections } from './sections';
 import { icon, jewel } from '../gems';
-import { allRows } from '../engine/model';
+import { allRows, levelCap } from '../engine/model';
+import { baseSelector, tierView, variantView } from './tiers';
 import { available, range, candidates } from '../catalog/availability';
 import { standard, desecrated, groupName, special } from './labels';
 import { $, esc, options } from './dom';
@@ -89,7 +91,8 @@ const topics = {
   elemental: /elemental/i,
 };
 
-export function prepareSearch(mods) {
+export function prepareSearch(catalog) {
+  const mods = catalog.rows;
   for (const m of mods) {
     if (m.nodeType) m.modTags.push(m.nodeType === 1 ? 'small' : 'notable');
     m.text = [
@@ -97,6 +100,11 @@ export function prepareSearch(mods) {
       m.en,
       m.ru,
       m.affix,
+      m.sourceLabel,
+      ...(catalog.modifiers[m.modifierIndex]?.tiers.map((t) => t.affix) ?? []),
+      ...(m.slot === 'I'
+        ? catalog.config.bases.filter((b) => m.baseIds.includes(b.id)).flatMap((b) => [b.name, b.ru])
+        : []),
       m.group,
       special(m),
       groupName(m),
@@ -133,11 +141,13 @@ export function renderCatalog(c, s, tab, lang, preserve) {
     if (c.config.icon === 'coin') return;
     $('any').classList.toggle('on', !s.base);
     const list = candidates(c, { ...s, base: '' });
+    $('any').hidden = list.length > 6;
     if (list.length > 6) {
-      $('bases').innerHTML =
-        '<select aria-label="База предмета">' +
-        options({ '': 'Все базы', ...Object.fromEntries(list.map((b) => [b.id, b.name])) }, s.base) +
-        '</select>';
+      $('bases').innerHTML = c.config.tiered
+        ? baseSelector(c, s, lang)
+        : '<select aria-label="База предмета">' +
+          options({ '': 'Все базы', ...Object.fromEntries(list.map((b) => [b.id, b.name])) }, s.base) +
+          '</select>';
       return;
     }
     $('bases').innerHTML = list
@@ -173,36 +183,6 @@ export function renderCatalog(c, s, tab, lang, preserve) {
   function affixRow(m, chosen, tag) {
     const on = s.groups[s.active].rows.some((r) => r.id === m.id);
     const used = chosen ? s.groups.flatMap((g, i) => (g.rows.some((r) => r.id === m.id) ? [i + 1] : [])) : [];
-    if (tab === 'pair' && m.paired) m = { ...m, ...m.paired };
-    const bs = c.config.bases.filter((b) => m.baseIds.includes(b.id) && b.family === s.family);
-    const hint = [
-      used.length ? 'В группах ' + used.join(', ') : '',
-      m.tierText?.join(' / ') || m.full,
-      m.ru,
-      m.affix,
-      m.extra ? 'В паре с ' + m.extra : '',
-      m.caveat,
-      m.shared ? 'Общий фильтр Trade для нескольких аффиксов' : '',
-      bs.map((b) => b.name).join(', '),
-    ]
-      .filter(Boolean)
-      .join('\n');
-    const dots = !s.base
-      ? '<span class="dots">' +
-        bs
-          .filter((b) => b.icon !== undefined)
-          .map((b) => '<i class="g' + b.icon + '"></i>')
-          .join('') +
-        '</span>'
-      : '';
-    let line =
-      lang === 'ru'
-        ? esc(m.ru)
-        : esc(m.full.replace(/^(Small|Notable) Passive Skills in Radius also grant /, ''));
-    if (c.config.showAffix)
-      line = line.replace(/(\+?\([\d.]+[-–][\d.]+\)%?|[+-]?\d+(?:\.\d+)?%?)/, '<b>$1</b>');
-    else if (lang === 'ru' && m.min !== null) line = '<b>' + range(m) + '</b> ' + line;
-    else if (m.min !== null) line = line.replace(/(\+?(?:\([\d.]+-[\d.]+\)|\d+(?:\.\d+)?)%?)/, '<b>$1</b>');
     const tags = m.tags
       .map((t) => {
         const name = lang === 'ru' ? tagNames[t] : enTag(t);
@@ -223,60 +203,64 @@ export function renderCatalog(c, s, tab, lang, preserve) {
         );
       })
       .join(' ');
-    const caption =
-      c.config.showAffix && m.affix
-        ? '<span class="affixname">' +
-          esc(m.affix) +
-          (m.ilvl > 1 ? ' · iLvl ' + m.ilvl + '+' : '') +
-          (m.extra ? ' · Парный эффект' : '') +
+    const view =
+      m.modifierIndex === undefined ? variantView(c, m, lang, tab === 'pair') : tierView(c, s, m, lang);
+    const bs = c.config.bases.filter((b) => m.baseIds.includes(b.id) && b.family === s.family);
+    const hint = [
+      used.length ? 'В группах ' + used.join(', ') : '',
+      view.hint,
+      view.ru ?? m.ru,
+      m.affix,
+      m.tags.map((t) => (lang === 'ru' ? tagNames[t] : enTag(t))).join(' · '),
+      m.modifierIndex !== undefined && m.extra ? 'В паре с ' + m.extra : '',
+      m.caveat,
+      m.shared ? 'Общий фильтр Trade для нескольких аффиксов' : '',
+      bs.length < 10 ? bs.map((b) => b.name).join(', ') : '',
+    ]
+      .filter(Boolean)
+      .join('\n');
+    const dots =
+      !s.base && bs.some((b) => b.icon !== undefined)
+        ? '<span class="dots">' +
+          bs
+            .filter((b) => b.icon !== undefined)
+            .map((b) => '<i class="g' + b.icon + '"></i>')
+            .join('') +
           '</span>'
         : '';
-    const detail = m.legacy
-      ? '<span class="mismatch">Старый фильтр · до 1.0.1</span>'
-      : m.blocked
-        ? '<span class="mismatch">' + esc(m.caveat) + '</span>'
-        : m.caveat
-          ? '<span class="mismatch">См. описание Trade</span>'
-          : '';
-    return (
-      '<div class="modrow' +
-      (on ? ' chosen' : chosen ? ' elsewhere' : '') +
-      '" title="' +
-      esc(hint) +
-      '"><button class="hit" draggable="' +
-      !m.blocked +
-      '" ' +
-      (m.blocked ? 'disabled' : '') +
-      ' aria-pressed="' +
-      on +
-      '" data-add="' +
-      esc(m.id) +
-      '" aria-label="' +
-      esc(
-        (c.config.showAffix ? m.affix + ' ' : '') +
-          groupName(m) +
-          m[lang] +
-          (c.config.showAffix ? '' : ' ' + range(m)),
-      ) +
-      '">' +
-      caption +
-      '<span class="desc">' +
-      line +
-      '</span><span class="mark">' +
-      (m.blocked ? '!' : on ? icon('check') : chosen ? '№' + used[0] : icon('plus')) +
-      '</span></button> ' +
-      dots +
-      tags +
-      detail +
-      '</div>'
-    );
+    const status = m.legacy
+      ? '<span class="tierWarning">до 1.0.1</span> '
+      : m.caveat
+        ? '<span class="tierWarning" title="' + esc(m.caveat) + '">!</span> '
+        : '';
+    const pair = m.extra ? '<span class="paired" title="Парный эффект">' + icon('link') + '</span> ' : '';
+    const description = view.description ?? m[lang] + ' ' + range(m);
+    return `<div class="modrow${on ? ' chosen' : chosen ? ' elsewhere' : ''}" title="${esc(hint)}">
+      <div class="tierMain">
+        <button class="hit" draggable="${!m.blocked}" ${m.blocked ? 'disabled' : ''} aria-pressed="${on}"
+          data-add="${esc(m.id)}" aria-label="${esc((c.config.showAffix ? m.affix + ' ' : '') + groupName(m) + description)}">
+          ${status}${pair}${view.label}<span class="desc">${view.line}</span>${view.average ?? ''}${dots}<span class="mark">${m.blocked ? '!' : on ? icon('check') : chosen ? '№' + used[0] : icon('plus')}</span>
+        </button>
+        <span class="tierTags">${tags}</span>
+      </div>
+      ${view.details}
+    </div>`;
   }
   function catalog(preserve = false) {
     bases();
 
-    const tops = {};
-    if (preserve)
-      for (let el of $('catalog').querySelectorAll('.modlist')) tops[el.dataset.kind] = el.scrollTop;
+    const box = $('catalog');
+    const top = preserve ? box.scrollTop : 0;
+    const tops = new Map();
+    const closed = new Set();
+    const expanded = new Set();
+    if (preserve) {
+      for (const panel of box.querySelectorAll('[data-section]')) {
+        if (!panel.open) closed.add(panel.dataset.section);
+        tops.set(panel.dataset.section, panel.scrollTop);
+      }
+      for (const row of box.querySelectorAll('[data-tiers][open]')) expanded.add(row.dataset.tiers);
+    }
     let words = $('search')
         .value.toLowerCase()
         .replaceAll('ё', 'е')
@@ -307,13 +291,41 @@ export function renderCatalog(c, s, tab, lang, preserve) {
           '</button>',
       )
       .join('');
+    const cap = levelCap(s);
     const pool = c.rows.filter(
-      (m) => available(c, m, s) && (!tag || m.tags.includes(tag)) && words.every((w) => m.text.includes(w)),
+      (m) =>
+        available(c, m, s) &&
+        !(m.ilvl > cap) &&
+        (!tag || m.tags.includes(tag)) &&
+        words.every((w) => m.text.includes(w)),
     );
+    const render = (m) => affixRow(m, selected.has(m.id), tag);
+    if (c.config.tiered) {
+      const sortText = (m) => m[lang].replace(/^\+?#%? (?:increased |to |к )?/, '');
+      const collator = new Intl.Collator(lang, { ignorePunctuation: true, numeric: true });
+      pool.sort((a, b) => collator.compare(sortText(a), sortText(b)));
+      const noImplicit = tab === 'I' && !words[0] && !tag && !pool.some((m) => m.slot === 'I');
+      const empty =
+        '<div class="empty">' +
+        (noImplicit ? 'Лимиты этой базы учтены в расчёте автоматически.' : 'Нет совпадений') +
+        '<button class="bare" data-clear="1">Сбросить фильтры</button></div>';
+      renderSections(c.config, pool, tab, selected, render, closed, empty);
+    } else {
+      renderTabs(pool, selected, render, closed, !!words[0] || !!tag);
+    }
+    for (const row of box.querySelectorAll('[data-tiers]'))
+      if (expanded.has(row.dataset.tiers)) row.open = true;
+    for (const panel of box.querySelectorAll('.modlist'))
+      panel.scrollTop = tops.get(panel.dataset.section) || 0;
+    box.scrollTop = top;
+  }
+
+  function renderTabs(pool, selected, render, closed, filtered) {
     const sub = {
       all: pool.filter(standard),
       D: pool.filter(desecrated),
       E: pool.filter((m) => m.slot === 'E'),
+      I: pool.filter((m) => m.slot === 'I'),
       pair: pool.filter((m) => m.extra),
       picked: pool.filter((m) => selected.has(m.id)),
     };
@@ -334,11 +346,18 @@ export function renderCatalog(c, s, tab, lang, preserve) {
           '</small></button>',
       )
       .join('');
-    const kinds = tab === 'E' ? ['E'] : ['P', 'S'];
-    $('catalog').classList.toggle('single', tab === 'E');
+    const kinds = ['P', 'S', 'I', 'E'].filter((slot) => sub[tab].some((m) => m.slot === slot));
+    $('catalog').classList.toggle('single', kinds.length < 2);
+    if (!kinds.length) {
+      $('catalog').innerHTML =
+        '<div class="empty">' +
+        (tab === 'I' && !filtered ? 'Лимиты этой базы учтены в расчёте автоматически.' : 'Нет совпадений') +
+        (filtered ? '<button class="bare" data-clear="1">Сбросить фильтры</button>' : '') +
+        '</div>';
+      return;
+    }
     $('catalog').innerHTML = kinds
       .map((k) => {
-        const label = { P: 'Префиксы', S: 'Суффиксы', E: 'Зачарования' }[k];
         const sortText = (m) =>
           c.config.showAffix
             ? m[lang].replace(
@@ -353,35 +372,17 @@ export function renderCatalog(c, s, tab, lang, preserve) {
               (c.config.showAffix ? a.affix.localeCompare(b.affix, 'en') : 0) ||
               sortText(a).localeCompare(sortText(b), lang, { ignorePunctuation: true, numeric: true }),
           );
-        const n = rows.filter((m) => selected.has(m.id)).length;
-        const empty =
-          '<div class="empty">Нет совпадений' +
-          (words[0] || tag ? '<button class="bare" data-clear="1">Сбросить фильтры</button>' : '') +
-          '</div>';
-        return (
-          '<div class="modpanel ' +
-          k +
-          '"><div class="modhead"><span class="badge ' +
-          k +
-          '">' +
-          (k === 'E' ? '✧' : k) +
-          '</span><h2>' +
-          label +
-          '</h2><span class="nmods">' +
-          rows.length +
-          '</span>' +
-          (n ? '<span class="picked">Выбрано ' + n + '</span>' : '') +
-          '</div><div class="modlist" data-kind="' +
-          k +
-          '" role="region" aria-label="' +
-          label +
-          '">' +
-          (rows.map((m) => affixRow(m, selected.has(m.id), tag)).join('') || empty) +
-          '</div></div>'
-        );
+        return renderPanel({
+          sourceKey: tab,
+          slot: k,
+          title: c.config.showAffix ? '' : tabs[tab],
+          rows,
+          selected,
+          render,
+          closed,
+        });
       })
       .join('');
-    for (let el of $('catalog').querySelectorAll('.modlist')) el.scrollTop = tops[el.dataset.kind] || 0;
   }
 
   catalog(preserve);

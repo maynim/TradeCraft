@@ -1,12 +1,14 @@
 import type { Catalog } from '../catalog/model';
 import { available, candidates, range, supportsRarity } from '../catalog/availability';
 import { best } from './optimizer';
-import { num, round, allRows, type Input, type Mode, type State } from './model';
+import { levelCap, num, round, allRows, type Input, type Mode, type State } from './model';
+import { rollBounds } from './variants';
 export function analysis(catalog: Catalog, s: State) {
   const rows = allRows(s),
     errors: string[] = [],
     notes: string[] = [];
   const { stats, config } = catalog;
+  const cap = levelCap(s);
   const bases = candidates(catalog, s);
   if (!bases.length) errors.push('Проверьте категорию и базу предмета.');
   if (!supportsRarity(catalog, s)) errors.push('Недоступная редкость предмета.');
@@ -21,7 +23,18 @@ export function analysis(catalog: Catalog, s: State) {
     }
     const lo = num(value.min),
       hi = num(value.max);
-    if (!valid(value.min ?? '') || !valid(value.max ?? '') || (lo !== null && hi !== null && lo > hi))
+    const invalid = [lo, hi].some(
+      (v) =>
+        v !== null &&
+        ((id === 'itemLevel' && (!Number.isInteger(v) || v < 1)) ||
+          (id === 'quality' && (!Number.isInteger(v) || v < 0))),
+    );
+    if (
+      invalid ||
+      !valid(value.min ?? '') ||
+      !valid(value.max ?? '') ||
+      (lo !== null && hi !== null && lo > hi)
+    )
       errors.push(prop.label + ' — проверьте границы.');
   }
   if (!s.league.trim() || s.league.length > 100 || /[/?#\\]/.test(s.league) || /^\.+$/.test(s.league))
@@ -78,10 +91,17 @@ export function analysis(catalog: Catalog, s: State) {
         errors.push(key + m.en + ' — проверьте границы.');
       if (g.type === 'weight' && (m.min === null || !valid(r.w) || !num(r.w)))
         errors.push(key + m.en + ' — нужен числовой эффект и ненулевой вес.');
+      if (m.min === null && (r.lo !== '' || r.hi !== ''))
+        errors.push(key + m.en + ' — поддерживается только проверка наличия.');
       if (m.blocked) errors.push('Нет подтверждённого фильтра Trade для ' + m.en);
       if (m.caveat && !m.blocked) notes.push(m.caveat);
-      if (m.min !== null && ((num(r.lo) ?? -Infinity) > m.max! || (num(r.hi) ?? Infinity) < m.min))
-        notes.push(m.en + ' выходит за обычный диапазон ' + range(m) + '.');
+      if (m.ilvl > cap) notes.push(key + m.en + ' требует уровень предмета от ' + m.ilvl + '.');
+      else if (m.min !== null && (r.lo !== '' || r.hi !== '')) {
+        const bounds = config.tiered ? rollBounds(catalog, s, { ...r, lo: '', hi: '' }) : null;
+        const [min, max] = bounds ?? [m.min, m.max!];
+        if ((num(r.lo) ?? -Infinity) > max || (num(r.hi) ?? Infinity) < min)
+          notes.push(m.en + ' выходит за обычный диапазон ' + range({ ...m, min, max }) + '.');
+      }
     }
     return data;
   });
@@ -89,11 +109,13 @@ export function analysis(catalog: Catalog, s: State) {
   else if (!possible) notes.push('Нет подходящей комбинации в обычных лимитах аффиксов.');
   if (rows.some((r) => stats[r.id]?.shared))
     notes.push('У нескольких аффиксов общий фильтр Trade. Учитывается суммарное значение свойства.');
+  if (s.properties?.quality && wi)
+    notes.push('Качество передаётся в Trade. Максимум рассчитан без усиления катализаторами.');
   if (wi > 1)
     notes.push(
       'Максимум каждой суммы рассчитан отдельно. Один предмет может не достигнуть всех порогов сразу.',
     );
-  if (!s.base)
+  if (!s.base && Object.keys(config.families).length > 1)
     notes.push('Поиск по категории ' + config.title + '. В выдаче возможны другие разновидности предметов.');
   const first = (t: Mode) => info[s.groups.findIndex((g) => g.type === t && g.rows.length)];
   return {

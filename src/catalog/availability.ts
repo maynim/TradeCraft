@@ -1,12 +1,12 @@
-import type { Base, Catalog, Category, DisplayRow } from './model';
+import type { Base, Catalog, Category, DisplayRow, DisplayVariant } from './model';
 import type { Selection, State } from '../engine/model';
 import { group, leagues } from '../engine/model';
 
 export function blank(config: Category): State {
-  const base = config.bases.find((b) => b.id === config.defaultBase)!;
+  const base = config.bases.find((b) => b.id === config.defaultBase) ?? config.bases[0];
   return {
     category: config.id,
-    base: base.id,
+    base: config.defaultBase,
     family: base.family,
     rarity: config.defaultRarity,
     league: leagues[0],
@@ -46,5 +46,7 @@ export function category(catalogs: Catalog[], id: string) {
   if (!c) throw Error('Неизвестная категория предмета.');
   return c;
 }
-export const range = (m: DisplayRow) =>
+export const range = (m: Pick<DisplayRow, 'min' | 'max' | 'percent'>) =>
   m.min === null ? 'Есть' : (m.min === m.max ? String(m.min) : m.min + '–' + m.max) + (m.percent ? '%' : '');
+export const variantRu = (config: Category, m: DisplayVariant) =>
+  !config.showAffix && m.min !== null ? range(m) + ' ' + m.ru : m.ru;

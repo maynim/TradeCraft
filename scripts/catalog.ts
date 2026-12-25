@@ -5,13 +5,14 @@ import type {
   Category,
   Database,
   DisplayRow,
+  DisplayVariant,
   Modifier,
   Slot,
   Span,
   TradeStat,
 } from '../src/catalog/model';
-import { blank } from '../src/catalog/availability';
-import { rollBounds } from '../src/engine/variants';
+import { blank, variantRu } from '../src/catalog/availability';
+import { meanDamage, rollBounds } from '../src/engine/variants';
 import { row } from '../src/engine/model';
 import manifest from '../data/manifest.json';
 import overrides from '../data/overrides/filters.json';
@@ -46,14 +47,17 @@ function values(text: string, count: number) {
   return { rolls, number: selected[0]?.[0] };
 }
 
+function variant({ full, ru, affix, ilvl, extra, extraRu, min, max, percent }: DisplayRow): DisplayVariant {
+  return { full, ru, affix, ilvl, extra, extraRu, min, max, percent };
+}
+
 function combine(a: DisplayRow, b: DisplayRow) {
   const lo = a.min === null ? b.min : b.min === null ? a.min : Math.min(a.min, b.min);
   const hi = lo === null ? null : Math.max(a.max ?? 0, b.max ?? 0);
   const fmt = (s: string) => s.replace(/\([\d.]+[-–][\d.]+\)/, '(' + lo + '–' + hi + ')');
   const source = /\([\d.]+[-–][\d.]+\)/.test(a.full) ? a : b;
-  if (!a.extra && b.extra) a.paired = { en: b.en, ru: b.ru, full: b.full, ilvl: b.ilvl };
   a.extra ||= b.extra;
-  a.tierText.push(...b.tierText);
+  a.extraRu ||= b.extraRu;
   a.ilvl = Math.min(a.ilvl, b.ilvl);
   a.modTags = Array.from(new Set([...a.modTags, ...b.modTags]));
   a.baseIds = Array.from(new Set([...a.baseIds, ...b.baseIds]));
@@ -74,7 +78,8 @@ export function compile(
 ): Catalog {
   const rows = new Map<string, DisplayRow>(),
     stats: Record<string, TradeStat> = {},
-    mods = new Map<string, Modifier>();
+    mods = new Map<string, number>();
+  const modifiers: Modifier[] = [];
   const tags = config.baseFile
     ? read<Record<string, { tags: Record<string, boolean> }>>('raw/' + config.baseFile)
     : {};
@@ -82,7 +87,8 @@ export function compile(
     new Set(config.bases.map((b) => b.id)).size !== config.bases.length ||
     config.bases.some((b) => !b.id || !Object.hasOwn(config.families, b.family)) ||
     !config.tabs.all ||
-    !config.bases.some((b) => b.id === config.defaultBase)
+    !config.bases.length ||
+    (config.defaultBase !== '' && !config.bases.some((b) => b.id === config.defaultBase))
   )
     throw Error('Invalid bases ' + config.id);
   for (const rules of [config.limits, ...config.bases.map((b) => b.limits ?? config.limits)]) {
@@ -92,13 +98,24 @@ export function compile(
     )
       throw Error('Invalid affix limits ' + config.id);
   }
-  for (const src of config.sources)
+  for (const src of config.sources) {
+    const implicit = src.kind === 'implicit';
+    if (implicit) {
+      for (const base of config.bases)
+        for (const id of base.implicitMods ?? [])
+          if (!Object.hasOwn(files[src.file], id)) throw Error('Missing implicit ' + id);
+    }
     for (const [key, m] of Object.entries(files[src.file])) {
       if (src.tagContains && !m.weightKey.some((t) => t.includes(src.tagContains!))) continue;
+      const matched = new Set<string>();
       const bases = config.bases
         .filter((b) => {
+          if (implicit) return b.implicitMods?.includes(key);
           const baseTags = b.tags ?? tags[b.name].tags;
-          return m.weightVal[m.weightKey.findIndex((t) => baseTags[t])] > 0;
+          const index = m.weightKey.findIndex((t) => baseTags[t]);
+          if (!(m.weightVal[index] > 0)) return false;
+          matched.add(m.weightKey[index]);
+          return true;
         })
         .map((b) => b.id);
       if (!bases.length) continue;
@@ -106,12 +123,16 @@ export function compile(
         !m.group ||
         !Number.isFinite(m.level) ||
         m.weightKey.length !== m.weightVal.length ||
-        (src.kind !== 'enchant' && !['Prefix', 'Suffix'].includes(m.type))
+        (!implicit && src.kind !== 'enchant' && !['Prefix', 'Suffix'].includes(m.type))
       )
         throw Error('Invalid modifier ' + key);
-      const slot: Slot = src.kind === 'enchant' ? 'E' : m.type === 'Prefix' ? 'P' : 'S';
+      const slot: Slot = implicit ? 'I' : src.kind === 'enchant' ? 'E' : m.type === 'Prefix' ? 'P' : 'S';
       const affix = m.affix.replace(/^-\s*/, '');
-      const ilvl = Math.max(1, m.level);
+      const ilvl = implicit ? 1 : Math.max(1, m.level);
+      const sourceLabels = new Set([...matched].map((tag) => src.tagLabels?.[tag]));
+      const sourceLabel = src.label ?? (sourceLabels.size === 1 ? [...sourceLabels][0] : undefined);
+      const tierRows: DisplayRow[] = [];
+      const entries: { item: DisplayRow; arity: number; full: string }[] = [];
       const effects = [];
       for (const [h, strings] of Object.entries(m.tradeHashes)) {
         const binding = key + ':' + h;
@@ -121,25 +142,41 @@ export function compile(
         if (!template) throw Error('Unknown Trade filter ' + id + ' in ' + key);
         const full = strings.join(' '),
           arity = (template.match(/#/g) || []).length;
-        const { rolls, number } = values(full, arity);
+        // Negative ranges in RePoE run from e.g. -25 to -15. Show the magnitude
+        // and let the Trade codec invert both the bounds and the weight.
+        const negativeRange = config.tiered && arity === 1 && /-\([\d.]+-[\d.]+\)/.test(full);
+        const { rolls, number } = values(
+          negativeRange ? full.replace(/-\(([\d.]+)-([\d.]+)\)/, '($2-$1)') : full,
+          arity,
+        );
         if (rolls.length !== arity && !overrides.mismatch.includes(h) && !lookup(overrides.blocked, h))
           throw Error('Unexpected number of values in ' + binding);
         const scalar = arity === 1 && rolls.length === 1;
-        const [a, z] = scalar ? rolls[0] : [null, null];
+        const average = config.averageRolls?.includes(id);
+        if (average && (rolls.length !== 2 || !rolls.flat().every(Number.isInteger)))
+          throw Error('Expected two integer damage rolls ' + id);
+        const [a, z] = average ? meanDamage(rolls) : scalar ? rolls[0] : [null, null];
         const label = labels[binding] ?? labels[id];
         if (!label && strict) throw Error('Missing translation ' + binding + ' ' + id);
-        const ru = label?.replace('#', number ?? '#') ?? full;
+        if (config.tiered && label && (label.match(/#/g) ?? []).length !== arity)
+          throw Error('Unexpected translation placeholders ' + id);
+        const ru = config.tiered ? (label ?? template) : (label?.replace('#', number ?? '#') ?? full);
         const n = full.startsWith('Notable Passive') ? 2 : full.startsWith('Small Passive') ? 1 : 0;
-        const en = config.showAffix
-          ? full
-          : full
-              .replace(/^(Small|Notable) Passive Skills in Radius also grant /, '')
-              .replace(/\([\d.]+-[\d.]+\)|\d+(?:\.\d+)?/, '#')
-              .replace(/^#% increased /, '')
-              .replace(/^\+?#%? to /, '')
-              .replace(/^#% (faster |reduced |Surpassing )/, '$1')
-              .replace(/^./, (m) => m.toUpperCase());
+        const en = config.tiered
+          ? negativeRange
+            ? template.replace('#', '−#')
+            : template
+          : config.showAffix
+            ? full
+            : full
+                .replace(/^(Small|Notable) Passive Skills in Radius also grant /, '')
+                .replace(/\([\d.]+-[\d.]+\)|\d+(?:\.\d+)?/, '#')
+                .replace(/^#% increased /, '')
+                .replace(/^\+?#%? to /, '')
+                .replace(/^#% (faster |reduced |Surpassing )/, '$1')
+                .replace(/^./, (m) => m.toUpperCase());
         const inv =
+          !!negativeRange ||
           (full.includes('reduced') && template.includes('increased')) ||
           (full.includes('slower') && template.includes('faster'));
         const blocked = lookup(overrides.blocked, h);
@@ -147,13 +184,9 @@ export function compile(
           blocked,
           src.legacy ? 'Фильтр прежней версии монеты. Проверьте результаты на Trade.' : '',
           overrides.mismatch.includes(h) ? 'Название в Trade отличается: ' + template : '',
-          lookup(overrides.warnings, h),
+          lookup(overrides.warnings, binding) || lookup(overrides.warnings, h),
         ]
           .filter(Boolean)
-          .join(' ');
-        const extra = Object.entries(m.tradeHashes)
-          .filter(([hash]) => hash !== h && !overrides.ignore.includes(key + ':' + hash))
-          .map(([, s]) => s.join(' '))
           .join(' ');
         const item: DisplayRow = {
           group: m.group,
@@ -161,44 +194,87 @@ export function compile(
           baseIds: bases,
           en,
           ru,
-          full,
+          full: config.tiered ? en : full,
           nodeType: n,
           slot,
           min: a,
           max: z,
-          percent: !!number && full.includes(number + '%'),
+          percent: config.tiered ? template.includes('#%') : !!number && full.includes(number + '%'),
           inverted: inv,
           affix: affix,
           modTags: m.modTags.filter((t) => !t.endsWith('_mod')),
           ilvl,
-          tierText: [full],
+          sourceLabel,
+          ...(average && { average }),
           legacy: src.legacy,
-          ...(extra && { extra }),
           ...(caveat && { caveat }),
           ...(blocked && { blocked: true }),
         };
-        const displayKey = config.showAffix ? [id, slot, affix].join(':') : id;
+        entries.push({ item, arity, full });
+        if (!blocked) effects.push({ statId: id, rolls });
+      }
+      for (const { item, arity } of entries) {
+        const { id, inverted: inv } = item;
+        if (entries.length > 1) {
+          const others = entries.filter((entry) => entry.item !== item);
+          item.extra = others.map((entry) => entry.full).join(' ');
+          if (!config.tiered) item.extraRu = others.map((entry) => variantRu(config, entry.item)).join(' ');
+        }
+        const displayKey = config.tiered
+          ? JSON.stringify([id, slot, m.group, bases])
+          : config.showAffix
+            ? [id, slot, affix].join(':')
+            : id;
         const prev = rows.get(displayKey);
-        if (prev) combine(prev, item);
-        else rows.set(displayKey, { ...item, tierText: [full] });
+        if (prev) {
+          // A single Trade filter can represent several rolls with different paired effects.
+          if (!config.tiered) (prev.variants ??= [variant(prev)]).push(variant(item));
+          combine(prev, item);
+        } else rows.set(displayKey, { ...item });
+        if (config.tiered) tierRows.push(rows.get(displayKey)!);
         const stat = stats[id];
         if (!stat) stats[id] = { ...item, tradeId: id, arity };
         else {
           if (stat.inverted !== inv) throw Error('Conflicting Trade direction ' + id);
-          if (stat.slot !== slot || stat.affix !== affix) stat.shared = true;
+          if (stat.slot !== slot || (config.tiered ? stat.group !== m.group : stat.affix !== affix))
+            stat.shared = true;
           if (stat.slot !== slot) stat.slot = 'PS';
           combine(stat, item);
         }
-        if (!blocked) effects.push({ statId: id, rolls });
       }
       if (!effects.length) continue;
-      const group = src.exclusive ?? (lookup(overrides.groups, key) || m.group);
-      const modKey = JSON.stringify([src.file, group, slot, bases, effects.map((e) => e.statId)]);
-      if (!mods.has(modKey))
-        mods.set(modKey, { group, slot, bases, tiers: [], corrupted: src.corrupted, legacy: src.legacy });
-      mods.get(modKey)!.tiers.push({ id: key, itemLevel: ilvl, affix, effects });
+      const natural = lookup(overrides.groups, key) || m.group;
+      const group = src.exclusive ?? natural;
+      const affixGroup = config.tiered && (slot === 'P' || slot === 'S') ? natural : undefined;
+      const modKey = JSON.stringify([src.file, group, affixGroup, slot, bases, effects.map((e) => e.statId)]);
+      let index = mods.get(modKey);
+      if (index === undefined) {
+        index = modifiers.length;
+        mods.set(modKey, index);
+        modifiers.push({
+          group,
+          affixGroup,
+          slot,
+          bases,
+          tiers: [],
+          corrupted: src.corrupted,
+          legacy: src.legacy,
+        });
+      }
+      modifiers[index].tiers.push({ id: key, itemLevel: ilvl, affix, effects });
+      for (const r of tierRows) r.modifierIndex = index;
     }
-  const catalog = { config, modifiers: [...mods.values()], rows: [...rows.values()], stats };
+  }
+  const catalog = { config, modifiers, rows: [...rows.values()], stats };
+  // Keep the extra incompatibility only when two distinct sources share a natural affix group.
+  const exclusiveGroups = new Set(
+    modifiers.filter((m) => m.affixGroup && m.group !== m.affixGroup).map((m) => m.affixGroup),
+  );
+  const regularGroups = new Set(modifiers.filter((m) => m.group === m.affixGroup).map((m) => m.group));
+  for (const m of modifiers)
+    if (!m.affixGroup || !exclusiveGroups.has(m.affixGroup) || !regularGroups.has(m.affixGroup))
+      delete m.affixGroup;
+  for (const mod of catalog.modifiers) mod.tiers.sort((a, b) => a.itemLevel - b.itemLevel);
   if (!catalog.rows.length) throw Error('Empty catalog ' + config.id);
   for (const m of catalog.rows) if (stats[m.id].shared) m.shared = true;
   for (const m of Object.values(stats))

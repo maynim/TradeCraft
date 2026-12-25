@@ -1,0 +1,219 @@
+import type { Catalog, DisplayRow, Span, Tier } from '../catalog/model';
+import type { State } from '../engine/model';
+import { levelCap } from '../engine/model';
+import { meanDamage } from '../engine/variants';
+import { candidates, limitsFor, variantRu } from '../catalog/availability';
+import { esc, options } from './dom';
+import { icon } from '../gems';
+
+type Language = 'ru' | 'en';
+const name = (base: { name: string; ru?: string }, lang: Language) => (lang === 'ru' && base.ru) || base.name;
+
+function ranges(tiers: Tier[], id: string) {
+  const values = tiers.map((t) => t.effects.find((e) => e.statId === id)!.rolls);
+  return values[0].map((_, i): Span => [
+    Math.min(...values.map((v) => v[i][0])),
+    Math.max(...values.map((v) => v[i][1])),
+  ]);
+}
+
+function spanValue([lo, hi]: Span) {
+  return lo === hi ? String(lo) : lo + '–' + hi;
+}
+
+function format(template: string, rolls: Span[], bold = true) {
+  // Split before HTML escaping so the # in an encoded apostrophe isn't a roll.
+  return template
+    .split(/(#%?)/)
+    .map((text, i) => {
+      if (i % 2 === 0) return esc(text);
+      const value = spanValue(rolls[(i - 1) / 2]) + text.slice(1);
+      return bold ? '<b>' + value + '</b>' : value;
+    })
+    .join('');
+}
+
+export function baseSelector(c: Catalog, s: State, lang: Language) {
+  const list = candidates(c, { ...s, base: '' });
+  const selected = list.find((b) => b.id === s.base);
+  const items = list.map((b) => [b.id, name(b, lang)]).sort((a, b) => a[1].localeCompare(b[1], lang));
+  const select =
+    '<select aria-label="База предмета">' +
+    options({ '': c.config.allBases ?? 'Все базы', ...Object.fromEntries(items) }, s.base) +
+    '</select>';
+  const implicit = c.rows.filter((m) => m.slot === 'I' && selected && m.baseIds.includes(selected.id));
+  const caps = selected
+    ? limitsFor(c, selected, s.rarity)
+    : (c.config.limits[s.rarity] ?? c.config.limits.rare ?? c.config.limits.magic);
+  const varies =
+    !selected &&
+    list.some((b) => {
+      const v = limitsFor(c, b, s.rarity);
+      return v.P !== caps.P || v.S !== caps.S;
+    });
+  const summary = !selected
+    ? 'Поиск по всем базам · ' + list.length
+    : implicit.length === 1
+      ? tierView(c, s, implicit[0], lang).line
+      : implicit.length > 1
+        ? 'Варианты собственного свойства · ' + implicit.length
+        : 'Особые лимиты аффиксов';
+  return (
+    '<div class="baseChoice">' +
+    icon(c.config.icon) +
+    select +
+    '</div>' +
+    '<div class="baseInfo"><span class="slotLimits">' +
+    (varies ? 'Обычно ' : '') +
+    '<span class="badge P">P</span>' +
+    caps.P +
+    '<span class="badge S">S</span>' +
+    caps.S +
+    '</span>' +
+    '<span class="baseSummary">' +
+    summary +
+    '</span></div>'
+  );
+}
+
+function damageLabel(rolls: Span[], lang: Language) {
+  const value = spanValue(meanDamage(rolls));
+  return `<span class="tierAverage">Средний урон <b>${lang === 'ru' ? value.replaceAll('.', ',') : value}</b></span>`;
+}
+
+function singleTier(level: number) {
+  return `<span class="tierMetrics"><span class="tierCount">1</span><span class="tierLevel">${level}</span></span>`;
+}
+
+export function tierView(c: Catalog, s: State, m: DisplayRow, lang: Language) {
+  const tiers = c.modifiers[m.modifierIndex!].tiers;
+  const cap = levelCap(s);
+  const allowed = tiers.filter((t) => t.itemLevel <= cap);
+  const active = allowed.length ? allowed : tiers;
+  const line = format(m[lang], ranges(active, m.id));
+  const baseNames =
+    m.slot === 'I'
+      ? c.config.bases
+          .filter((b) => m.baseIds.includes(b.id))
+          .map((b) => name(b, lang))
+          .join(', ')
+      : '';
+  const label = baseNames ? '<span class="tierHint">' + esc(baseNames) + '</span> ' : '';
+  const annotations: string[] = [];
+  if (m.extra) annotations.push('Парный эффект');
+  if (m.shared) annotations.push('Общий фильтр Trade');
+  if (!m.average && c.stats[m.id].arity > 1) annotations.push('Только наличие');
+  const hint = [m.en, ...annotations].join(' · ');
+  const level = active[active.length - 1].itemLevel;
+  if (tiers.length === 1) {
+    const average = m.average
+      ? damageLabel(tiers[0].effects.find((e) => e.statId === m.id)!.rolls, lang)
+      : '';
+    return { line, label, details: singleTier(level), hint, average };
+  }
+  const count = allowed.length === tiers.length ? tiers.length : allowed.length + '/' + tiers.length;
+  const title = 'Тиры · ' + count + ' · ' + m[lang];
+  const lines = tiers
+    .slice()
+    .reverse()
+    .map((t) => {
+      const values = t.effects
+        .map(({ statId, rolls }) => {
+          const template = c.stats[statId][lang];
+          if (statId !== m.id) return '<small>' + format(template, rolls) + '</small>';
+          if (!m.average) return format(template, rolls);
+          const title = format(template, rolls, false);
+          return `<span class="tierDamage" title="${title}"><b>${rolls.map(spanValue).join(' → ')}</b>${damageLabel(rolls, lang)}</span>`;
+        })
+        .join(' ');
+      return (
+        '<div class="tierLine' +
+        (t.itemLevel > cap ? ' excluded' : '') +
+        '"><span>' +
+        esc(t.affix || baseNames || '—') +
+        '</span><span>iLvl ' +
+        t.itemLevel +
+        '</span><span>' +
+        values +
+        '</span></div>'
+      );
+    })
+    .join('');
+  const key = m.modifierIndex + '-' + m.id;
+  const details = rowDetails(key, title, count, level, [...annotations, m.caveat], lines);
+  return { line, label, details, hint };
+}
+
+function rowDetails(
+  key: string,
+  title: string,
+  count: string | number,
+  level: number,
+  notes: (string | undefined)[],
+  lines: string,
+) {
+  return `<details class="tiers" data-tiers="${esc(key)}">
+    <summary class="tierMetrics" aria-label="${esc(title)}" title="${esc(title)}">
+      <span class="tierCount">${count}${icon('down')}</span><span class="tierLevel">${level}</span>
+    </summary>
+    <div class="tierBody">
+      ${notes
+        .filter(Boolean)
+        .map((note) => '<div class="tierNote">' + esc(note) + '</div>')
+        .join('')}
+      ${lines}
+    </div>
+  </details>`;
+}
+
+function highlight(text: string) {
+  // Format the numbers before escaping so entities like &#39; stay intact.
+  return text
+    .split(/([+-]?(?:\([\d.]+[-–][\d.]+\)|\d+(?:\.\d+)?)%?)/g)
+    .map((part, i) =>
+      i % 2 ? '<b>' + part.replace(/\(([\d.]+)[-–]([\d.]+)\)/, '$1–$2') + '</b>' : esc(part),
+    )
+    .join('');
+}
+
+export function variantView(c: Catalog, m: DisplayRow, lang: Language, paired: boolean) {
+  const variants = (m.variants ?? [m]).filter((v) => !paired || v.extra);
+  const primary = variants.length === 1 ? variants[0] : m;
+  const en = primary.full.replace(/^(Small|Notable) Passive Skills in Radius also grant /, '');
+  const description = lang === 'ru' ? variantRu(c.config, primary) : en;
+  const line = highlight(description);
+  const node =
+    m.nodeType === 1 ? (lang === 'ru' ? 'Малые' : 'Small') : lang === 'ru' ? 'Значимые' : 'Notable';
+  const prefix = m.nodeType ? node : c.config.showAffix ? m.affix : '';
+  const label = prefix ? '<span class="tierHint">' + esc(prefix) + '</span> ' : '';
+  const hint = variants
+    .map((v) => {
+      const extra = lang === 'ru' ? (v.extraRu ?? v.extra) : v.extra;
+      return v.full + (extra ? ' · В паре с ' + extra : '');
+    })
+    .join('\n');
+  const view = { line, label, hint, description, ru: primary.ru };
+  if (variants.length === 1) return { ...view, details: singleTier(primary.ilvl) };
+  const notes = [
+    m.extra ? 'Парный эффект' : '',
+    m.shared ? 'Общий фильтр Trade для нескольких аффиксов' : '',
+    m.caveat,
+  ];
+  const lines = variants
+    .map((v) => {
+      const value = lang === 'ru' ? variantRu(c.config, v) : v.full;
+      const extra = lang === 'ru' ? (v.extraRu ?? v.extra) : v.extra;
+      return `<div class="tierLine"><span>${esc(v.affix || '—')}</span><span>iLvl ${v.ilvl}</span>
+      <span>${highlight(value)}${extra ? '<small>↳ ' + highlight(extra) + '</small>' : ''}</span></div>`;
+    })
+    .join('');
+  const key = [m.slot, m.id, m.affix].join('-');
+  const title =
+    'Варианты · ' +
+    variants.length +
+    ' · ' +
+    (m.affix ? m.affix + ' · ' : '') +
+    (lang === 'ru' ? primary.ru : en);
+  const details = rowDetails(key, title, variants.length, primary.ilvl, notes, lines);
+  return { ...view, details };
+}

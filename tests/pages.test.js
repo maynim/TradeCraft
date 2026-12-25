@@ -61,6 +61,241 @@ function openApp(seed = {}, source = html) {
   const stored = (key) => JSON.parse(window.localStorage.getItem('tradecraft.v2.' + key));
   return { window, find, click, input, stored, errors };
 }
+it('groups ring sources together, applies tier limits, and keeps drafts and imports independent', async () => {
+  const { window, find, input, click, stored, errors } = openApp();
+  const change = (selector, value) => {
+    const el = find(selector);
+    el.value = value;
+    el.dispatchEvent(new window.Event('change', { bubbles: true }));
+  };
+  const base = '#bases select';
+  const life = '[data-add="explicit.stat_3299347043"]';
+  const selected = () => stored('draft:rings');
+  try {
+    const coin = stored('draft:coins');
+    click('#rings');
+    expect(find(base).options).toHaveLength(25);
+    expect(find('#any').hidden).toBe(true);
+    for (const lang of ['en', 'ru']) {
+      click('[data-lang="' + lang + '"]');
+      change('#modSource', 'all');
+      expect(window.document.querySelectorAll('[data-section][open]')).toHaveLength(9);
+      expect(
+        Array.from(find('#catalog').children, (row) =>
+          Array.from(row.children, (panel) => panel.dataset.section),
+        ),
+      ).toEqual([
+        ['base-P', 'base-S'],
+        ['D-P', 'D-S'],
+        ['Bloodmark-S'],
+        ['Genesis Tree-P', 'Genesis Tree-S'],
+        ['I-I', 'E-E'],
+      ]);
+      expect(find('[data-section="base-P"] .nmods').textContent).toBe('13');
+      expect(find('[data-section="base-S"] .nmods').textContent).toBe('19');
+      expect(find('[data-section="D-P"] .nmods').textContent).toBe('7');
+      expect(find('[data-section="D-S"] .nmods').textContent).toBe('15');
+      expect(find('[data-section="Bloodmark-P"]')).toBeNull();
+      expect(find('[data-section="Bloodmark-S"] .nmods').textContent).toBe('5');
+      for (const [tab, count] of [
+        ['base', 32],
+        ['Bloodmark', 5],
+        ['Genesis Tree', 15],
+        ['D', 22],
+        ['E', 12],
+        ['I', 22],
+        ['all', 108],
+      ]) {
+        change('#modSource', tab);
+        expect(window.document.querySelectorAll('[data-add]')).toHaveLength(count);
+        expect(find('#catalog').classList.contains('single')).toBe(['Bloodmark', 'E', 'I'].includes(tab));
+        expect(find('#catalog').textContent).not.toContain('undefined');
+      }
+    }
+    change(base, 'penumbra');
+    expect(find('.slotLimits').textContent).toBe('P5S1');
+    change(base, 'two-stone');
+    input('#search', 'максимум здоровья');
+    expect(find(life).textContent).toContain('10–139');
+    find(life).closest('.modrow').querySelector('summary').click();
+    click(life);
+    input('[data-field="lo"]', '100');
+    input('[data-property="itemLevel"][data-bound="max"]', '50');
+    expect(find(life).textContent).toContain('10–119');
+    expect(find('details.tiers[open] .excluded').textContent).toContain('iLvl 54');
+    input('#search', '');
+    change('#modSource', 'I');
+    expect(window.document.querySelectorAll('[data-add]')).toHaveLength(3);
+    click('[data-add="implicit.stat_2915988346"]');
+    change(base, 'ruby');
+    click('#no');
+    expect(find(base).value).toBe('two-stone');
+    expect(selected().groups[0].rows).toHaveLength(2);
+    await find('#copy').onclick();
+    const url = find('#url').value;
+    click('#close');
+    change(base, 'ruby');
+    click('#yes');
+    expect(selected().groups[0].rows).toHaveLength(1);
+    click('#coins');
+    expect(stored('draft:coins')).toEqual(coin);
+    click('#import');
+    find('#field').value = url;
+    await find('#form').onsubmit({ preventDefault() {} });
+    expect(selected().properties.itemLevel.max).toBe(50);
+    expect(selected().base).toBe('two-stone');
+    expect(selected().groups[0].rows).toHaveLength(2);
+    click('#jewels');
+    expect(find('#any').hidden).toBe(false);
+    click('#rings');
+    expect(find(base).value).toBe('two-stone');
+    expect(errors).toEqual([]);
+  } finally {
+    window.close();
+  }
+});
+it('keeps fold state, exposes per-row tiers, and searches all ring sources at once', () => {
+  const { window, find, click, input, stored, errors } = openApp();
+  const life = '[data-add="explicit.stat_3299347043"]';
+  const lifeRow = () => find(life).closest('.modrow');
+  try {
+    click('#rings');
+    click('[data-fold-sources]');
+    expect(find('[data-section][open]')).toBeNull();
+    click('[data-section="base-P"] > summary');
+    const tag = lifeRow().querySelector('.tierMain [data-tag="life"]');
+    lifeRow().querySelector('.tiers summary').click();
+    expect(lifeRow().querySelector('.tierCount').textContent).toBe('8');
+    expect(lifeRow().querySelector('.tierLevel').textContent).toBe('54');
+    expect(lifeRow().querySelector('.tierMain [data-tag="life"]')).toBe(tag);
+    expect(lifeRow().querySelector('.tierBody [data-tag]')).toBeNull();
+    expect(stored('draft:rings').groups[0].rows).toHaveLength(0);
+    click(life);
+    expect(stored('draft:rings').groups[0].rows).toHaveLength(1);
+    expect(window.document.querySelectorAll('[data-section][open]')).toHaveLength(1);
+    expect(find('details.tiers[open]')).toBeTruthy();
+    input('[data-property="itemLevel"][data-bound="max"]', '50');
+    expect(lifeRow().querySelector('.tierCount').textContent).toBe('7/8');
+    expect(lifeRow().querySelector('.tierLevel').textContent).toBe('46');
+    input('[data-property="itemLevel"][data-bound="max"]', '');
+    input('#tag', 'attack');
+    expect(find('#clearTag').hidden).toBe(false);
+    expect(find(life)).toBeNull();
+    click('#clearTag');
+    expect(find('#clearTag').hidden).toBe(true);
+    expect(find(life)).toBeTruthy();
+    input('#search', 'chaos resistance');
+    for (const k of ['base', 'D', 'I', 'E']) expect(find('[data-source="' + k + '"][open]')).toBeTruthy();
+    input('#search', 'bloodmark');
+    expect(window.document.querySelectorAll('[data-section]')).toHaveLength(1);
+    click('[data-section="Bloodmark-S"] [data-add]');
+    expect(stored('draft:rings').groups[0].rows).toHaveLength(2);
+    expect(errors).toEqual([]);
+  } finally {
+    window.close();
+  }
+});
+it('keeps single tiers static and shows the damage range of each individual tier', () => {
+  const { window, find, click, input, errors } = openApp();
+  try {
+    click('#rings');
+    click('[data-lang="ru"]');
+    expect(find('.tierHead span').textContent).toBe('Tier');
+    const cold = () => find('[data-add="explicit.stat_4067062424"]').closest('.modrow');
+    const iron = find('[data-add="implicit.stat_3032590688"]').closest('.modrow');
+    expect(iron.querySelector('.tierCount').textContent).toBe('1');
+    expect(iron.querySelector('.tiers, .tierCount .icon')).toBeNull();
+    expect(iron.querySelector('.tierAverage').textContent).toBe('Средний урон 2,5');
+    cold().querySelector('.tiers summary').click();
+    expect(cold().querySelector('.tierMain .tierAverage, .tierNote')).toBeNull();
+    const averages = cold().querySelectorAll('.tierLine .tierAverage');
+    expect(averages).toHaveLength(9);
+    expect(averages[0].textContent).toBe('Средний урон 26,5–30,5');
+    expect(averages[8].textContent).toBe('Средний урон 1,5–2');
+    input('[data-property="itemLevel"][data-bound="max"]', '1');
+    expect(cold().querySelector('.tierCount').textContent).toBe('1/9');
+    expect(cold().querySelectorAll('.tiers[open] .excluded .tierAverage')).toHaveLength(8);
+    expect(errors).toEqual([]);
+  } finally {
+    window.close();
+  }
+});
+
+it('keeps coin variants, paired rolls and Trade warnings available in compact rows', () => {
+  const { window, find, click, stored, errors } = openApp();
+  const echo = '[data-add="explicit.stat_4015291326"]';
+  const echoRow = () => find(echo).closest('.modrow');
+  try {
+    expect(window.document.querySelectorAll('.tierMain [data-add]')).toHaveLength(265);
+    expect(find('.tierHead span').textContent).toBe('Tier');
+    expect(find('[data-add="explicit.stat_266106022"]').disabled).toBe(true);
+    expect(find('[data-add="explicit.stat_1292410993"] .tierWarning').textContent).toContain('1.0.1');
+    expect(echoRow().querySelector('.tierHint').textContent).toBe('Now and Again');
+    expect(echoRow().querySelector('.tierCount').textContent).toBe('2');
+    echoRow().querySelector('.tiers summary').click();
+    expect(stored('draft:coins').groups[0].rows).toHaveLength(0);
+    const lines = echoRow().querySelectorAll('.tierLine');
+    expect(lines).toHaveLength(2);
+    expect(lines[0].textContent).toContain('12–15%');
+    expect(lines[0].querySelector('small')).toBeNull();
+    expect(lines[1].querySelector('small').textContent).toContain('Repeatable Spells');
+    click('[data-tab="pair"]');
+    expect(find('#catalog.single .modpanel.S')).toBeTruthy();
+    expect(find('.modpanel.P')).toBeNull();
+    expect(echoRow().querySelector('.tierCount').textContent).toBe('1');
+    expect(echoRow().querySelector('.desc').textContent).toContain('8–10%');
+    expect(echoRow().querySelector('.tiers, .tierCount .icon')).toBeNull();
+    click(echo);
+    click('[data-lang="ru"]');
+    expect(echoRow().title).toContain('Повторяемые чары');
+    click('[data-tab="picked"]');
+    expect(find(echo).getAttribute('aria-pressed')).toBe('true');
+    expect(errors).toEqual([]);
+  } finally {
+    window.close();
+  }
+});
+
+it('shows compact jewel tags, all paired effects, base colours and Time-Lost labels', () => {
+  const { window, find, click, input, errors } = openApp();
+  try {
+    click('#jewels');
+    click('#reset');
+    click('#any');
+    expect(find('.tierHead span').textContent).toBe('Tier');
+    expect(find('.modrow .tiers')).toBeNull();
+    expect(find('.tierMain .dots i')).toBeTruthy();
+    click('[data-lang="ru"]');
+    click('[data-tab="D"]');
+    click('.modpanel.S > summary');
+    const attack = '[data-add="desecrated.stat_2843214518"]';
+    const attackRow = () => find(attack).closest('.modrow');
+    attackRow().querySelector('.tiers summary').click();
+    const effects = Array.from(attackRow().querySelectorAll('.tierLine small'), (node) => node.textContent);
+    expect(effects).toHaveLength(3);
+    expect(effects.join(' ')).toMatch(/Броня.*Максимум энергетического щита.*Уклонение/);
+    click(attack);
+    expect(find('.modpanel.S').open).toBe(false);
+    expect(attackRow().querySelector('.tiers[open]')).toBeTruthy();
+    attackRow().querySelector('.tierMain [data-tag="attack"]').click();
+    expect(find('#tag').value).toBe('attack');
+    click('#clearTag');
+    click('#reset');
+    click('[data-family="time-lost"]');
+    const captions = Array.from(window.document.querySelectorAll('.tierHint'), (el) => el.textContent);
+    expect(captions).toContain('Малые');
+    expect(captions).toContain('Значимые');
+    click('[data-tab="E"]');
+    expect(find('#catalog.single .modpanel.E')).toBeTruthy();
+    input('#search', 'missing-property');
+    click('[data-clear]');
+    expect(find('.modpanel.E .tierMain')).toBeTruthy();
+    expect(errors).toEqual([]);
+  } finally {
+    window.close();
+  }
+});
+
 it('renders an extra category directly from the registry and sends its separate DPS filter', async () => {
   const { catalog } = equipment('bow');
   const source = html.replace('"categories":[', () => '"categories":[' + JSON.stringify(catalog) + ',');

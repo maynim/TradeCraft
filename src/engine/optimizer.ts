@@ -52,7 +52,7 @@ export function best(catalog: Catalog, s: State, base: Base) {
     const filters = refs.get(id)!,
       results = new Map<string, Score>();
 
-    const scale = rollScale(lo, hi);
+    const scale = catalog.stats[id].average ? 2 : rollScale(lo, hi);
     const rolls = new Set([lo, hi]);
     for (const { lo: min, hi: max } of filters) {
       for (const edge of [Math.ceil(round(min * scale)), Math.floor(round(max * scale))]) {
@@ -81,7 +81,7 @@ export function best(catalog: Catalog, s: State, base: Base) {
   merge(dp, zero());
   for (const block of blocks) {
     const options = new Map<string, Score>();
-    for (const choice of block) {
+    for (const choice of block.options) {
       let partial = [{ ...zero(), p: choice.p, t: choice.t }];
       for (const [id, [lo, hi]] of choice.values) {
         const variations = effects(id, lo, hi);
@@ -91,7 +91,7 @@ export function best(catalog: Catalog, s: State, base: Base) {
       for (const v of partial) merge(options, v);
     }
     if ((budget.left -= dp.size * options.size) < 0) return null;
-    const next = new Map(dp);
+    const next = block.required ? new Map<string, Score>() : new Map(dp);
     for (const x of dp.values())
       for (const v of options.values()) {
         if (x.p + v.p <= cap.P && x.t + v.t <= cap.S) merge(next, add(x, v));

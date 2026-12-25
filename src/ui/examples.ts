@@ -6,10 +6,10 @@ export function examples(catalogs: Catalog[]) {
   const jewels = () => blank(category(catalogs, 'jewels').config);
   const coins = () => blank(category(catalogs, 'coins').config);
   const stat = (hash: number, w = 1) => row('explicit.stat_' + hash, w);
-  const count = (count: number, ids: number[]) => ({
+  const count = (count: number, ids: number[], lo: number | '' = '') => ({
     ...group('count'),
     count,
-    rows: ids.map((x) => stat(x)),
+    rows: ids.map((x) => ({ ...stat(x), lo })),
   });
   return {
     example: () => ({
@@ -32,6 +32,13 @@ export function examples(catalogs: Catalog[]) {
     coinExample: () => ({
       ...coins(),
       groups: [{ ...group('and'), rows: [{ ...stat(2843214518), lo: 20 }, stat(2280697754)] }],
+    }),
+    ringExample: () => ({
+      ...blank(category(catalogs, 'rings').config),
+      groups: [
+        { ...group('and'), rows: [{ ...stat(3299347043), lo: 100 }] },
+        count(2, [3372524247, 4220027924, 1671376347], 30),
+      ],
     }),
   };
 }

@@ -25,6 +25,7 @@ export interface Selection {
   rarity: string;
   corrupt: string;
   itemLevel?: number;
+  properties?: Record<string, { min?: Input; max?: Input }>;
 }
 export interface State extends Selection {
   league: string;
@@ -33,10 +34,11 @@ export interface State extends Selection {
   currency: string;
   groups: Group[];
   active: number;
-  properties?: Record<string, { min?: Input; max?: Input }>;
 }
 export const num = (v?: Input | null) =>
   v === '' || v == null ? null : Number(String(v).trim().replace(',', '.'));
+// A lower bound on the item level doesn't exclude low-level modifiers.
+export const levelCap = (s: Selection) => s.itemLevel ?? num(s.properties?.itemLevel?.max) ?? Infinity;
 export const round = (n: number) => Math.round(n * 1e5) / 1e5;
 export const group = (type: Mode): Group => ({
   type,

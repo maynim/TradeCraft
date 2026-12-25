@@ -1,4 +1,5 @@
 import { prepareSearch, renderCatalog, updateTags as renderTags } from './catalog';
+import { updateFoldButton } from './sections';
 import { groupLabel, renderGroups } from './editor';
 import { $, esc, options } from './dom';
 import { category, available as supports, blank } from '../catalog/availability';
@@ -13,14 +14,14 @@ import { groupControls, scoreNumber } from './groups';
 
 export function mount(db) {
   const { categories } = db;
-  const { example, doubleCount, coinExample } = examples(categories);
+  const { example, doubleCount, coinExample, ringExample } = examples(categories);
   const store = storage(() => localStorage),
     { get, put } = store;
   const currentCatalog = () => category(categories, s.category);
   const config = () => currentCatalog().config;
   const byId = { get: (id) => currentCatalog().stats[id] };
   const available = (m, state) => supports(category(categories, state.category), m, state);
-  prepareSearch(categories.flatMap((c) => c.rows));
+  categories.forEach(prepareSearch);
   function catalog(preserve = false) {
     updateToggle();
     renderCatalog(currentCatalog(), s, tab, lang, preserve);
@@ -46,11 +47,11 @@ export function mount(db) {
   });
   function baseName(state) {
     const { config: c } = category(categories, state.category);
-    return state.base
-      ? c.bases.find((b) => b.id === state.base).name
-      : state.family === 'regular'
-        ? 'Все базы'
-        : 'Все ' + c.families[state.family];
+    if (state.base) {
+      const base = c.bases.find((b) => b.id === state.base);
+      return (lang === 'ru' && base.ru) || base.name;
+    }
+    return c.allBases ?? (state.family === 'regular' ? 'Все базы' : 'Все ' + c.families[state.family]);
   }
   function notify(t) {
     $('toast').textContent = t;
@@ -75,7 +76,7 @@ export function mount(db) {
         '<button id="' +
         esc(c.id) +
         '">' +
-        (c.icon === 'gem' ? icon('gem') : '') +
+        (c.icon && c.icon !== 'coin' ? icon(c.icon) : '') +
         esc(c.title) +
         '</button>',
     )
@@ -104,7 +105,7 @@ export function mount(db) {
   function categoryUI() {
     const c = config();
     document.body.classList.toggle('coin', c.icon === 'coin');
-    document.body.classList.toggle('affixes', !!c.showAffix);
+    document.body.classList.toggle('tiered', !!c.tiered);
     for (const {
       config: { id },
     } of categories) {
@@ -199,7 +200,7 @@ export function mount(db) {
       lang = v;
       put('language', v);
       updateTags();
-      catalog();
+      catalog(true);
       selection();
     }
   };
@@ -460,9 +461,33 @@ export function mount(db) {
     let b = e.target.closest('[data-base]');
     if (b) changeBase(b.dataset.base, s.family);
   };
-  $('bases').onchange = (e) => changeBase(e.target.value, s.family);
+  $('bases').onchange = (e) => {
+    const base = e.target.value;
+    e.target.value = s.base;
+    changeBase(base, s.family);
+  };
   $('any').onclick = () => changeBase('', s.family);
+  $('catalog').addEventListener(
+    'toggle',
+    (e) => {
+      if (e.target.matches('[data-section]')) updateFoldButton();
+    },
+    true,
+  );
+  $('tabs').onchange = (e) => {
+    if (e.target.id !== 'modSource') return;
+    tab = e.target.value;
+    catalog();
+    $('modSource').focus({ preventScroll: true });
+  };
   $('tabs').onclick = (e) => {
+    if (e.target.closest('[data-fold-sources]')) {
+      const open = !$('catalog').querySelector('[data-section][open]');
+      for (const section of $('catalog').querySelectorAll('[data-section]')) section.open = open;
+      $('catalog').scrollTop = 0;
+      updateFoldButton();
+      return;
+    }
     const b = e.target.closest('[data-tab]');
     if (!b) return;
     tab = b.dataset.tab;
@@ -484,6 +509,7 @@ export function mount(db) {
     if (e.target.closest('[data-clear]')) {
       $('search').value = '';
       $('tag').value = '';
+      if (config().tiered) tab = 'all';
       catalog();
       return;
     }
@@ -508,12 +534,14 @@ export function mount(db) {
     s.properties ??= {};
     const limits = (s.properties[property] ??= {});
     limits[bound] = e.target.value;
-    if (!limits.min && !limits.max) delete s.properties[property];
+    if ([limits.min, limits.max].every((v) => v == null || v === '')) delete s.properties[property];
+    if (property === 'itemLevel' && bound === 'max') catalog(true);
     calc();
   };
   for (let k of controls)
     $(k).oninput = (e) => {
       s[k] = e.target.value;
+      if (k === 'rarity') catalog(true);
       calc();
     };
   $('league').onfocus = (e) => e.target.select();
@@ -624,6 +652,7 @@ export function mount(db) {
       { name: 'Пример · Две группы COUNT', state: doubleCount() },
       { name: 'Пример · Bullseye', state: coinExample() },
       { name: 'Пример · Лучник', state: example() },
+      { name: 'Пример · Кольцо со здоровьем и двумя сопротивлениями', state: ringExample() },
     ];
     modal(
       'Пресеты',
@@ -678,7 +707,7 @@ export function mount(db) {
   $('import').onclick = () =>
     form(
       'Импорт ссылки',
-      'Вставьте длинный адрес поиска PoE 2 Trade с параметрами самоцвета или монеты Просперо. Короткие ссылки с серверным ID не содержат фильтров.',
+      'Вставьте длинный адрес поиска PoE 2 Trade с параметрами предмета. Короткие ссылки с серверным ID не содержат фильтров.',
       'Ссылка Trade',
       '',
       'Импортировать',
@@ -729,12 +758,16 @@ export function mount(db) {
       'Как пользоваться TradeCraft',
       `
 <p>Нажмите на строку, чтобы выбрать свойство или убрать его. Нажатие на цветной тег фильтрует оба списка. Повторное нажатие снимает фильтр. Переключатель EN / RU меняет язык названий. В режиме «Все базы» цветные точки показывают доступные базы. <strong>P</strong> — префикс, <strong>S</strong> — суффикс. Точное описание на английском доступно при наведении. Русские подписи — краткий перевод. Клавиша <strong>/</strong> переводит фокус в поиск.</p>
+<p>Нажмите на заголовок, чтобы свернуть список. В столбце Tier указано число тиров или вариантов свойства. Если их несколько, нажмите на число со стрелкой, чтобы увидеть названия аффиксов и точные диапазоны. У самоцветов и монет iLvl показывает минимальный уровень предмета. Цепочка отмечает свойства с парным эффектом. На вкладке «Парные» показаны только варианты монет с таким эффектом.</p>
 <p><strong>Группы.</strong> Нажмите + AND, + COUNT или + Weighted Sum, чтобы добавить блок. Нажмите номер нужного блока, чтобы сделать его активным. Клик по свойству в каталоге меняет только активную группу. Галочка отмечает свойства в ней, номер показывает первую из других групп, где есть свойство.</p>
 <p>Перетащите свойство из каталога в любой блок или за название из одного блока в другой. Для переноса также можно нажать стрелку в строке. В разные группы можно добавить одно свойство с разными условиями. Все непустые группы действуют одновременно. В пресетах есть пример с двумя COUNT.</p>
 <p><strong>AND</strong> требует каждое свойство. В COUNT задайте границы числа совпадений. Для ровно двух совпадений введите 2 в обоих полях. Пустое поле не ограничивает поиск. При переходе к весам заданные границы сохраняются. Пустые блоки остаются в пресете и пропускаются при создании ссылки.</p>
 <p><strong>Weighted Sum</strong> складывает значения, умноженные на веса. Например, 10% урона с весом 1 и 3% скорости с весом 3 дают 19. Порог задаётся числом или долей от максимума. Максимум учитывает AND и COUNT. Другие взвешенные суммы оцениваются отдельно. Свойства без числа доступны для AND и COUNT. На Trade для сортировки по сумме нажмите Sum.</p>
 <p><strong>Сбалансировать веса</strong> выравнивает вклад выбранных свойств одной группы. Для диапазонов 2–4 и 10–15 в режиме «По максимуму» получаются веса 3,75 и 1. Оба лучших значения дают 15 очков. «По середине» сравнивает середины диапазонов, здесь это 3 и 12,5. Коэффициенты округляются до четырёх знаков. Стрелка у веса показывает вклад от нижней до верхней границы.</p>
 <p>Расчёт учитывает поля «Мин» и «Макс» каждой строки и сохраняет знак веса. Числовые пороги остаются прежними, процент пересчитывается автоматически. После изменения состава группы или границ нажмите кнопку ещё раз. Веса можно скорректировать вручную с учётом важности свойства для билда.</p>
+<p><strong>Кольца.</strong> Выберите базу или оставьте «Все кольца». По умолчанию поиск охватывает все блоки. Нажмите на заголовок, чтобы свернуть блок, или выберите нужный источник в списке «Все источники». В блоке Implicit можно задать собственное свойство базы, в том числе пару сопротивлений для Two-Stone Ring. Это свойство не занимает места префикса или суффикса.</p>
+<p>У колец iLvl показывает уровень предмета для верхнего доступного тира. Поле «Уровень предмета до» в дополнительных фильтрах ограничивает доступные тиры. Средний урон указан отдельно для каждого тира. Например, урон от 1 до 30 даёт 15,5.</p>
+<p>Для редких колец расчёт учитывает лимиты выбранной базы, для магических принимает по одному префиксу и суффиксу. При поиске по всем базам берётся лучший результат. Свойства Genesis Tree и Bloodmark отмечены в списке. Допускается по одному свойству Bloodmark, Desecrated и Corrupted. Условия их получения и усиление катализаторами в расчёт не входят.</p>
 <p><strong>Расчёт для самоцветов</strong> допускает до двух префиксов и двух суффиксов (по одному для магических), одно зачарование Corrupted и один аффикс Desecrated, в том числе парный. Цветные точки отражают доступность, не вероятность. При выборе всех баз расчёт берёт лучший из трёх вариантов. Trade получает категорию Jewel без ограничения разновидности.</p>
 <p>Оценка не учитывает необычные результаты крафта, изменение силы свойств, взаимодействия радиуса и дополнительные аффиксы. При прямом поиске предупреждения не мешают открыть Trade. Если выбран Time-Lost, «Малые» и «Значимые» относятся к пассивным умениям в радиусе.</p>
 <p>Настройки остаются в браузере. Вход нужен только на официальном сайте. Импорт поддерживает длинные ссылки с совместимыми группами и ценой до указанной суммы. Сортировка не импортируется.</p>

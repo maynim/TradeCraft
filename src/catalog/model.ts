@@ -1,20 +1,23 @@
 export type Span = [number, number];
-export type Slot = 'P' | 'S' | 'E';
+export type Slot = 'P' | 'S' | 'E' | 'I';
 export type Limits = { P: number; S: number };
 export interface Base {
   id: string;
   name: string;
+  ru?: string;
   family: string;
   icon?: number;
   tags?: Record<string, boolean>;
   limits?: Record<string, Limits>;
-  implicit?: string;
+  implicitMods?: string[];
   weapon?: Record<string, number>;
   armour?: Record<string, number>;
 }
 export interface Source {
   file: string;
   kind: string;
+  label?: string;
+  tagLabels?: Record<string, string>;
   exclusive?: string;
   tagContains?: string;
   corrupted?: boolean;
@@ -27,12 +30,15 @@ export interface Category {
   tradeCategory: string;
   aliases?: string[];
   defaultBase: string;
+  allBases?: string;
   defaultRarity: string;
   limits: Record<string, Limits>;
   families: Record<string, string>;
   bases: Base[];
   tabs: Record<string, string>;
   showAffix?: boolean;
+  tiered?: boolean;
+  averageRolls?: string[];
   sources: Source[];
   baseFile?: string;
   // Trade filter sections outside stat groups, e.g. weapon or armour properties.
@@ -50,6 +56,7 @@ export interface Tier {
 }
 export interface Modifier {
   group: string;
+  affixGroup?: string;
   slot: Slot;
   bases: string[];
   tiers: Tier[];
@@ -73,14 +80,21 @@ export interface DisplayRow {
   affix: string;
   modTags: string[];
   ilvl: number;
-  tierText: string[];
+  variants?: DisplayVariant[];
+  modifierIndex?: number;
+  sourceLabel?: string;
+  average?: boolean;
   blocked?: boolean;
   caveat?: string;
   shared?: boolean;
   extra?: string;
+  extraRu?: string;
   legacy?: boolean;
-  paired?: Pick<DisplayRow, 'en' | 'ru' | 'full' | 'ilvl'>;
 }
+export type DisplayVariant = Pick<
+  DisplayRow,
+  'full' | 'ru' | 'affix' | 'ilvl' | 'extra' | 'extraRu' | 'min' | 'max' | 'percent'
+>;
 export interface TradeStat extends DisplayRow {
   tradeId: string;
   arity: number;

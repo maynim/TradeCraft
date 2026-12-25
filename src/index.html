@@ -1,10 +1,10 @@
 <!doctype html>
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TradeCraft · Поиск самоцветов и монет для PoE 2 Trade</title>
-<meta name="description" content="Соберите запрос для Path of Exile 2 Trade. Самоцветы и монеты Просперо, фильтры по свойствам и автоматический расчёт весов.">
+<title>TradeCraft · Поиск колец, самоцветов и монет для PoE 2 Trade</title>
+<meta name="description" content="Соберите запрос для Path of Exile 2 Trade. Кольца, самоцветы и монеты Просперо, фильтры по свойствам и автоматический расчёт весов.">
 <meta name="theme-color" content="#101118">
 <meta property="og:title" content="TradeCraft · PoE 2 Trade">
-<meta property="og:description" content="Подберите самоцветы или монеты Просперо по свойствам и откройте готовый поиск в PoE 2 Trade.">
+<meta property="og:description" content="Подберите кольца, самоцветы или монеты Просперо по свойствам и откройте готовый поиск в PoE 2 Trade.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 46'%3E%3Cpath fill='%23171a22' stroke='%23eac48b' stroke-width='2.5' d='M21 2 39 13v19L21 44 3 32V13Z M3 13l18 11 18-11M21 44V24M3 32l10-13 8-17 8 17 10 13M13 19l8 25 8-25'/%3E%3C/svg%3E">
 <style>/*STYLE*/</style></head>
@@ -30,8 +30,10 @@
 <div class="library">
 <div class="tools">
 <div class="search"><span data-icon="search"></span><input type="search" id="search" placeholder="Поиск свойств" aria-label="Поиск по свойствам и тегам" autocomplete="off"><kbd>/</kbd></div>
-<select id="tag" aria-label="Фильтр по тегу"></select>
-<button id="clearTag" class="bare" title="Снять фильтр по тегу" aria-label="Снять фильтр по тегу" data-icon="x" hidden></button>
+<div class="tagFilter">
+  <select id="tag" aria-label="Фильтр по тегу"></select>
+  <button id="clearTag" class="bare" title="Снять фильтр по тегу" aria-label="Снять фильтр по тегу" data-icon="x" hidden></button>
+</div>
 <div class="tabs" id="tabs"></div>
 <div id="language" class="switch" aria-label="Язык свойств"></div>
 </div>

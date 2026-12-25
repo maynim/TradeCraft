@@ -1,9 +1,9 @@
 {
   "name": "tradecraft",
   "type": "module",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "private": true,
-  "description": "Конструктор поисковых запросов PoE 2 Trade для самоцветов и монет Просперо",
+  "description": "Конструктор поиска колец, самоцветов и монет Просперо в PoE 2 Trade",
   "license": "MIT",
   "engines": {
     "node": ">=18"
