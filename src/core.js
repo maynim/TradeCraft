@@ -245,7 +245,7 @@ async function encode(s){
  const str=JSON.stringify(query(s));
  const stream=new Blob([str]).stream().pipeThrough(new CompressionStream('gzip'));
  const bytes=new Uint8Array(await new Response(stream).arrayBuffer());
- return 'https://pathofexile2.com/ru/trade/search/poe2/'+encodeURIComponent(s.league.trim())+'/'+btoa(String.fromCharCode(...bytes)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')
+ return 'https://pathofexile2.com/trade/search/poe2/'+encodeURIComponent(s.league.trim())+'/'+btoa(String.fromCharCode(...bytes)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')
 }
 async function decode(url){
  const u=new URL(url.trim());

@@ -5,7 +5,7 @@ eval(fs.readFileSync(__dirname+'/../src/core.js','utf8')+`
 let s=example();assert.equal(analysis(s).max,42);assert.equal(analysis(s).min,35.7);
 async function test(s){
  const url=await encode(s);
- const prefix='https://pathofexile2.com/ru/trade/search/poe2/'+encodeURIComponent(s.league.trim())+'/';
+ const prefix='https://pathofexile2.com/trade/search/poe2/'+encodeURIComponent(s.league.trim())+'/';
  assert.ok(url.startsWith(prefix));
  assert.match(url.slice(prefix.length),/^H4sI[A-Za-z0-9_-]+$/);
  const u=await decode(url);
@@ -14,8 +14,8 @@ async function test(s){
  return url
 }
 const url=await test(s);
-for(const legacy of ['www.pathofexile.com/trade2','pathofexile2.com/trade']){
- const old=await decode(url.replace('pathofexile2.com/ru/trade',legacy));
+for(const legacy of ['www.pathofexile.com/trade2','pathofexile2.com/ru/trade']){
+ const old=await decode(url.replace('pathofexile2.com/trade',legacy));
  assert.deepEqual(query(old),query(s));
 }
 for(let m of db.mods){
