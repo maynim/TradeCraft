@@ -1,6 +1,13 @@
 {
-  "ignore": ["JewelRadiusLargeSize:1060572482"],
-  "groups": { "JewelRadiusLargeSize": "Radius", "JewelRadiusMediumSize": "Radius" },
+  "ignore": ["JewelRadiusLargeSize:1060572482", "ConquerorsBootsDecompose1:3371943724"],
+  "groups": {
+    "JewelRadiusLargeSize": "Radius",
+    "JewelRadiusMediumSize": "Radius",
+    "TimeInfluenceMovementSpeed1": "MovementVelocity",
+    "TimeInfluenceMovementSpeed2": "MovementVelocity",
+    "TimeInfluenceMovementSpeed3": "MovementVelocity",
+    "AbyssModBootsKurgalSuffixManaCostEfficiencyDodgeRolledRecently": "DodgeRollDistance"
+  },
   "variants": { "JewelRadiusLargeSize:3891355829": "|2", "JewelRadiusMediumSize:3891355829": "|1" },
   "blocked": {
     "266106022": "Противоречие в Trade. Фильтр Cannot cause Immobilisation buildup не соответствует свойству."

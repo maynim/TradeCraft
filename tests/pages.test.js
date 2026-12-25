@@ -356,6 +356,62 @@ it('finds glove affixes by rune, level or skill without a separate socket condit
   }
 });
 
+it('shows compact boot affixes, searches movement tiers and keeps a separate boot draft', () => {
+  const { window, find, input, click, stored, errors } = openApp();
+  const required = (key) => `[data-attribute="${key}"][data-rule="required"]`;
+  const speed = '[data-add="explicit.stat_2250533757"]';
+  const corrupted = '[data-add="enchant.stat_2250533757"]';
+  try {
+    click('#boots');
+    click('[data-lang="ru"]');
+    expect(find('#bases select')).toBeNull();
+    expect(find('#bases').querySelectorAll('[data-rule="any"][aria-pressed="true"]')).toHaveLength(3);
+    expect(find('.requirementMatch').textContent).toContain('160 баз');
+    expect(find('#modSource option[value="chronomancy"]').textContent).toBe('Руна · Сидерий Утреда · 8');
+    expect(find('[data-section="chronomancy-P"]').parentNode).toBe(
+      find('[data-section="chronomancy-S"]').parentNode,
+    );
+    expect(find('[data-section="D-S"] .nmods').textContent).toBe('15');
+    expect(find('[data-section="Bloodmark-S"] .nmods').textContent).toBe('3');
+    expect(find(corrupted).textContent).toContain('3–5% / 10–15%');
+    input('#rarity', 'magic');
+    expect(find(corrupted).textContent).toContain('3–5%');
+    expect(find(corrupted).closest('.modrow').querySelector('details')).toBeNull();
+    input('#search', '12% скорости передвижения');
+    expect(find(corrupted)).toBeNull();
+    input('#rarity', 'rare');
+    expect(find(corrupted)).toBeTruthy();
+    input('#search', '');
+    click(required('dex'));
+    click(required('int'));
+    expect(find(required('str')).disabled).toBe(true);
+    expect(find('.requirementMatch').textContent).toContain('24 базы');
+    input('#search', '35% скорости передвижения');
+    expect(find('#catalog').querySelectorAll('[data-add]')).toHaveLength(1);
+    expect(find(speed).closest('.modrow').querySelectorAll('.tierLine')).toHaveLength(6);
+    input('[data-property="itemLevel"][data-bound="max"]', '81');
+    expect(find(speed)).toBeNull();
+    input('[data-property="itemLevel"][data-bound="max"]', '');
+    input('#search', 'Утреда');
+    expect(find('#catalog').querySelectorAll('[data-add]')).toHaveLength(8);
+    expect(find('[data-add^="rune."]')).toBeNull();
+    expect(find(speed).textContent).toContain('24–32%');
+    click(speed);
+    input('#selection [data-field="lo"]', '30');
+    input('[data-property="evasion"][data-bound="min"]', '180');
+    click('#gloves');
+    expect(find('#amount').textContent).toBe('0');
+    click('#boots');
+    expect(find('#open').disabled).toBe(false);
+    expect(find('#selection [data-field="lo"]').value).toBe('30');
+    expect(stored('draft:boots').properties.evasion.min).toBe('180');
+    expect(stored('draft:boots').groups[0].rows).toHaveLength(1);
+    expect(errors).toEqual([]);
+  } finally {
+    window.close();
+  }
+});
+
 it('keeps an imported exact glove base until a requirement group is chosen', async () => {
   const { window, find, click, stored, errors } = openApp();
   try {

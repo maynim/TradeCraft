@@ -18,9 +18,12 @@ export interface Base {
   extraSkills?: string[];
   weapon?: Record<string, number>;
   armour?: Record<string, number>;
+  // Two defence profiles can have the same Trade name and attribute requirements.
+  alternateArmour?: Record<string, number>;
 }
 export interface Source {
   file: string;
+  upgradeFile?: string;
   kind: string;
   label?: string;
   tagLabels?: Record<string, string>;
@@ -68,6 +71,7 @@ export interface Effect {
 export interface Tier {
   id: string;
   itemLevel: number;
+  rareOnly?: boolean;
   excludeBases?: string[];
   affix: string;
   effects: Effect[];

@@ -107,6 +107,27 @@ function expandOptions(file: RawFile, src: Source): RawFile {
   return expanded;
 }
 
+// Only pair an upgraded enchantment with its ordinary counterpart. The exclusive
+// file also contains unrelated mods (including jewel upgrades with a default weight).
+function withUpgrades(file: RawFile, upgrades: RawFile): RawFile {
+  const expanded = { ...file };
+  for (const [key, mod] of Object.entries(file)) {
+    const id = key.replace(/^Corruption/, 'CorruptionUpgrade');
+    const upgrade = upgrades[id];
+    if (!upgrade || !upgrade.modTags.includes('upgraded_corruption_mod')) continue;
+    if (
+      upgrade.group !== mod.group ||
+      upgrade.weightKey.join() !== mod.weightKey.join() ||
+      upgrade.weightVal.join() !== mod.weightVal.join() ||
+      Object.keys(upgrade.tradeHashes).join() !== Object.keys(mod.tradeHashes).join()
+    )
+      continue;
+    expanded[key] = { ...mod, affix: 'Vaal' };
+    expanded[id] = { ...upgrade, affix: 'Kopec' };
+  }
+  return expanded;
+}
+
 function variant({ full, ru, affix, ilvl, extra, extraRu, min, max, percent }: DisplayRow): DisplayVariant {
   return { full, ru, affix, ilvl, extra, extraRu, min, max, percent };
 }
@@ -173,7 +194,8 @@ export function compile(
   }
   for (const src of config.sources) {
     const implicit = src.kind === 'implicit';
-    const file = expandOptions(files[src.file], src);
+    const source = expandOptions(files[src.file], src);
+    const file = src.upgradeFile ? withUpgrades(source, files[src.upgradeFile]) : source;
     if (implicit) {
       for (const base of config.bases)
         for (const id of base.implicitMods ?? [])
@@ -368,6 +390,7 @@ export function compile(
         itemLevel: ilvl,
         affix,
         effects,
+        ...(src.upgradeFile && m.modTags.includes('upgraded_corruption_mod') && { rareOnly: true }),
         excludeBases: shared?.excludeBases,
       });
       for (const r of tierRows) r.modifierIndex = index;
@@ -493,13 +516,17 @@ export function loadDatabase(): Database {
   const categories = ids.map((id) => {
     const config = read<Category>('categories/' + id);
     if (config.id !== id) throw Error('Unexpected category ID ' + config.id);
-    const sources = config.sources.filter((src) => !src.legacy).map((src) => src.file);
+    const sources = config.sources
+      .filter((src) => !src.legacy)
+      .flatMap((src) => (src.upgradeFile ? [src.file, src.upgradeFile] : [src.file]));
     if (config.baseFile) sources.push(config.baseFile);
     for (const file of sources)
       if (!manifest.files.includes(file)) throw Error('Missing source in manifest ' + file);
-    const files = Object.fromEntries(
-      config.sources.map((src) => [src.file, read<RawFile>(src.legacy ? src.file : 'raw/' + src.file)]),
-    );
+    const files: Record<string, RawFile> = {};
+    for (const src of config.sources) {
+      files[src.file] = read<RawFile>(src.legacy ? src.file : 'raw/' + src.file);
+      if (src.upgradeFile) files[src.upgradeFile] = read<RawFile>('raw/' + src.upgradeFile);
+    }
     return compile(config, files, read('translations/' + id));
   });
   return { categories, patch: manifest.patch, date: manifest.date };

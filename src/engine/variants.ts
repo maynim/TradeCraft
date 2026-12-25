@@ -1,4 +1,4 @@
-import { calculationBases, limitsFor } from '../catalog/availability';
+import { calculationBases, limitsFor, tierApplies } from '../catalog/availability';
 import type { Base, Catalog, Span } from '../catalog/model';
 import { levelCap, num, round, type Row, type Selection, type Group } from './model';
 
@@ -30,7 +30,7 @@ export function components(c: Catalog, s: Selection, base: Base, ids: Set<string
   for (const m of c.modifiers) {
     if (!m.bases.includes(base.id) || (m.corrupted && s.corrupt === 'false')) continue;
     for (const tier of m.tiers) {
-      if (tier.itemLevel > cap || tier.excludeBases?.includes(base.id)) continue;
+      if (tier.itemLevel > cap || !tierApplies(tier, base.id, s.rarity)) continue;
       const values = new Map<string, Span>();
       for (const e of tier.effects) {
         if (!ids.has(e.statId)) continue;

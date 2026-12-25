@@ -1,0 +1,1129 @@
+{
+  "id": "boots",
+  "title": "Сапоги",
+  "icon": "boots",
+  "tradeCategory": "armour.boots",
+  "defaultBase": "",
+  "allBases": "Все сапоги",
+  "defaultRarity": "rare",
+  "limits": {
+    "rare": {
+      "P": 3,
+      "S": 3
+    },
+    "magic": {
+      "P": 1,
+      "S": 1
+    }
+  },
+  "families": {
+    "regular": "Сапоги"
+  },
+  "baseFile": "Bases_boots",
+  "groupByRequirements": true,
+  "equipment": "defence",
+  "bases": [
+    {
+      "id": "adherent-leggings",
+      "name": "Adherent Leggings",
+      "ru": "Сапоги приверженца",
+      "family": "regular"
+    },
+    {
+      "id": "apostle-leggings",
+      "name": "Apostle Leggings",
+      "ru": "Сапоги поборника",
+      "family": "regular"
+    },
+    {
+      "id": "bangled-sandals",
+      "name": "Bangled Sandals",
+      "ru": "Украшенные сандалии",
+      "family": "regular"
+    },
+    {
+      "id": "bastion-sabatons",
+      "name": "Bastion Sabatons",
+      "ru": "Сабатоны бастиона",
+      "family": "regular"
+    },
+    {
+      "id": "blacksteel-sabatons",
+      "name": "Blacksteel Sabatons",
+      "ru": "Сабатоны из чёрной стали",
+      "family": "regular"
+    },
+    {
+      "id": "bladed-shoes",
+      "name": "Bladed Shoes",
+      "ru": "Клинковые ботинки",
+      "family": "regular",
+      "armour": {
+        "Evasion": 115,
+        "EnergyShield": 35
+      }
+    },
+    {
+      "id": "bold-sabatons",
+      "name": "Bold Sabatons",
+      "ru": "Тяжёлые сабатоны",
+      "family": "regular",
+      "armour": {
+        "Armour": 126,
+        "Evasion": 115
+      }
+    },
+    {
+      "id": "bound-boots",
+      "name": "Bound Boots",
+      "ru": "Сапоги с завязками",
+      "family": "regular"
+    },
+    {
+      "id": "bound-leggings",
+      "name": "Bound Leggings",
+      "ru": "Подбитые сапоги",
+      "family": "regular"
+    },
+    {
+      "id": "bound-sandals",
+      "name": "Bound Sandals",
+      "ru": "Сандалии с обмотками",
+      "family": "regular"
+    },
+    {
+      "id": "braced-sabatons",
+      "name": "Braced Sabatons",
+      "ru": "Сабатоны с ремнями",
+      "family": "regular"
+    },
+    {
+      "id": "bronze-greaves",
+      "name": "Bronze Greaves",
+      "ru": "Бронзовые поножи",
+      "family": "regular"
+    },
+    {
+      "id": "bulwark-greaves",
+      "name": "Bulwark Greaves",
+      "ru": "Поножи бастиона",
+      "family": "regular"
+    },
+    {
+      "id": "carved-greaves",
+      "name": "Carved Greaves",
+      "ru": "Резные поножи",
+      "family": "regular"
+    },
+    {
+      "id": "cavalry-boots",
+      "name": "Cavalry Boots",
+      "ru": "Кавалерийские сапоги",
+      "family": "regular"
+    },
+    {
+      "id": "charmed-shoes",
+      "name": "Charmed Shoes",
+      "ru": "Зачарованные ботинки",
+      "family": "regular"
+    },
+    {
+      "id": "cinched-boots",
+      "name": "Cinched Boots",
+      "ru": "Сапоги со шнуровкой",
+      "family": "regular"
+    },
+    {
+      "id": "covered-sabatons",
+      "name": "Covered Sabatons",
+      "ru": "Сплошные сабатоны",
+      "family": "regular"
+    },
+    {
+      "id": "cryptic-leggings",
+      "name": "Cryptic Leggings",
+      "ru": "Скрытые сапоги",
+      "family": "regular"
+    },
+    {
+      "id": "daggerfoot-shoes",
+      "name": "Daggerfoot Shoes",
+      "ru": "Ботинки с кинжалом",
+      "family": "regular"
+    },
+    {
+      "id": "dragonscale-boots",
+      "name": "Dragonscale Boots",
+      "ru": "Сапоги из кожи дракона",
+      "family": "regular"
+    },
+    {
+      "id": "drakeskin-boots",
+      "name": "Drakeskin Boots",
+      "ru": "Сапоги из кожи рептилии",
+      "family": "regular"
+    },
+    {
+      "id": "dunerunner-sandals",
+      "name": "Dunerunner Sandals",
+      "ru": "Сандалии гонца дюн",
+      "family": "regular"
+    },
+    {
+      "id": "elaborate-sandals",
+      "name": "Elaborate Sandals",
+      "ru": "Искусные сандалии",
+      "family": "regular",
+      "armour": {
+        "EnergyShield": 64
+      }
+    },
+    {
+      "id": "elegant-greaves",
+      "name": "Elegant Greaves",
+      "ru": "Элегантные поножи",
+      "family": "regular"
+    },
+    {
+      "id": "elegant-slippers",
+      "name": "Elegant Slippers",
+      "ru": "Нарядные тапочки",
+      "family": "regular"
+    },
+    {
+      "id": "embossed-boots",
+      "name": "Embossed Boots",
+      "ru": "Тиснёные сапоги",
+      "family": "regular"
+    },
+    {
+      "id": "embroidered-boots",
+      "name": "Embroidered Boots",
+      "ru": "Расшитые сапоги",
+      "family": "regular",
+      "armour": {
+        "Evasion": 209
+      }
+    },
+    {
+      "id": "faithful-leggings",
+      "name": "Faithful Leggings",
+      "ru": "Сапоги верного",
+      "family": "regular"
+    },
+    {
+      "id": "feathered-sandals",
+      "name": "Feathered Sandals",
+      "ru": "Пернатые сандалии",
+      "family": "regular"
+    },
+    {
+      "id": "flared-boots",
+      "name": "Flared Boots",
+      "ru": "Ботфорты",
+      "family": "regular"
+    },
+    {
+      "id": "flax-sandals",
+      "name": "Flax Sandals",
+      "ru": "Льняные сандалии",
+      "family": "regular"
+    },
+    {
+      "id": "flexile-sabatons",
+      "name": "Flexile Sabatons",
+      "ru": "Гибкие сабатоны",
+      "family": "regular",
+      "armour": {
+        "Armour": 113,
+        "Evasion": 102
+      }
+    },
+    {
+      "id": "fortress-sabatons",
+      "name": "Fortress Sabatons",
+      "ru": "Сабатоны оплота",
+      "family": "regular"
+    },
+    {
+      "id": "frayed-shoes",
+      "name": "Frayed Shoes",
+      "ru": "Потёртые ботинки",
+      "family": "regular"
+    },
+    {
+      "id": "gilt-leggings",
+      "name": "Gilt Leggings",
+      "ru": "Позолоченные сапоги",
+      "family": "regular",
+      "armour": {
+        "Armour": 113,
+        "EnergyShield": 32
+      }
+    },
+    {
+      "id": "goldwork-sabatons",
+      "name": "Goldwork Sabatons",
+      "ru": "Золочёные сабатоны",
+      "family": "regular"
+    },
+    {
+      "id": "hunting-shoes",
+      "name": "Hunting Shoes",
+      "ru": "Охотничьи ботинки",
+      "family": "regular"
+    },
+    {
+      "id": "iron-greaves",
+      "name": "Iron Greaves",
+      "ru": "Железные поножи",
+      "family": "regular"
+    },
+    {
+      "id": "laced-boots",
+      "name": "Laced Boots",
+      "ru": "Сапоги с тесьмой",
+      "family": "regular"
+    },
+    {
+      "id": "laced-sandals",
+      "name": "Laced Sandals",
+      "ru": "Сандалии на шнуровке",
+      "family": "regular"
+    },
+    {
+      "id": "lattice-sandals",
+      "name": "Lattice Sandals",
+      "ru": "Сетчатые сандалии",
+      "family": "regular"
+    },
+    {
+      "id": "leatherplate-boots",
+      "name": "Leatherplate Boots",
+      "ru": "Сапоги с кожаными пластинами",
+      "family": "regular",
+      "armour": {
+        "Evasion": 186
+      }
+    },
+    {
+      "id": "lionheart-greaves",
+      "name": "Lionheart Greaves",
+      "ru": "Поножи львиного сердца",
+      "family": "regular"
+    },
+    {
+      "id": "lizardscale-boots",
+      "name": "Lizardscale Boots",
+      "ru": "Сапоги из кожи ящера",
+      "family": "regular"
+    },
+    {
+      "id": "luxurious-slippers",
+      "name": "Luxurious Slippers",
+      "ru": "Богатые тапочки",
+      "family": "regular"
+    },
+    {
+      "id": "mail-sabatons",
+      "name": "Mail Sabatons",
+      "ru": "Кольчужные сабатоны",
+      "family": "regular"
+    },
+    {
+      "id": "monument-greaves",
+      "name": "Monument Greaves",
+      "ru": "Монументальные поножи",
+      "family": "regular",
+      "armour": {
+        "Armour": 206
+      }
+    },
+    {
+      "id": "noble-sabatons",
+      "name": "Noble Sabatons",
+      "ru": "Сабатоны дворянина",
+      "family": "regular"
+    },
+    {
+      "id": "ornate-greaves",
+      "name": "Ornate Greaves",
+      "ru": "Украшенные поножи",
+      "family": "regular"
+    },
+    {
+      "id": "padded-leggings",
+      "name": "Padded Leggings",
+      "ru": "Ватные сапоги",
+      "family": "regular"
+    },
+    {
+      "id": "pelt-leggings",
+      "name": "Pelt Leggings",
+      "ru": "Сапоги из шкур",
+      "family": "regular"
+    },
+    {
+      "id": "pious-leggings",
+      "name": "Pious Leggings",
+      "ru": "Сапоги праведника",
+      "family": "regular",
+      "armour": {
+        "Armour": 126,
+        "EnergyShield": 35
+      }
+    },
+    {
+      "id": "plated-greaves",
+      "name": "Plated Greaves",
+      "ru": "Пластинчатые поножи",
+      "family": "regular"
+    },
+    {
+      "id": "quickslip-shoes",
+      "name": "Quickslip Shoes",
+      "ru": "Ботинки быстрого шага",
+      "family": "regular"
+    },
+    {
+      "id": "rawhide-boots",
+      "name": "Rawhide Boots",
+      "ru": "Сыромятные сапоги",
+      "family": "regular"
+    },
+    {
+      "id": "reefsteel-greaves",
+      "name": "Reefsteel Greaves",
+      "ru": "Стальные рифлёные поножи",
+      "family": "regular"
+    },
+    {
+      "id": "rough-greaves",
+      "name": "Rough Greaves",
+      "ru": "Грубые поножи",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-apostle-leggings",
+      "name": "Runeforged Apostle Leggings",
+      "ru": "Руннокованые сапоги поборника",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-bastion-sabatons",
+      "name": "Runeforged Bastion Sabatons",
+      "ru": "Руннокованые сабатоны бастиона",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-blacksteel-sabatons",
+      "name": "Runeforged Blacksteel Sabatons",
+      "ru": "Руннокованые сабатоны из чёрной стали",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-bladed-shoes",
+      "name": "Runeforged Bladed Shoes",
+      "ru": "Руннокованые клинковые ботинки",
+      "family": "regular",
+      "armour": {
+        "Evasion": 103,
+        "EnergyShield": 32,
+        "Ward": 70
+      }
+    },
+    {
+      "id": "runeforged-bold-sabatons",
+      "name": "Runeforged Bold Sabatons",
+      "ru": "Руннокованые тяжёлые сабатоны",
+      "family": "regular",
+      "armour": {
+        "Armour": 114,
+        "Evasion": 103,
+        "Ward": 70
+      }
+    },
+    {
+      "id": "runeforged-bound-sandals",
+      "name": "Runeforged Bound Sandals",
+      "ru": "Руннокованые сандалии с обмотками",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-braced-sabatons",
+      "name": "Runeforged Braced Sabatons",
+      "ru": "Руннокованые сабатоны с ремнями",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-bronze-greaves",
+      "name": "Runeforged Bronze Greaves",
+      "ru": "Руннокованые бронзовые поножи",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-bulwark-greaves",
+      "name": "Runeforged Bulwark Greaves",
+      "ru": "Руннокованые поножи бастиона",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-carved-greaves",
+      "name": "Runeforged Carved Greaves",
+      "ru": "Руннокованые резные поножи",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-cavalry-boots",
+      "name": "Runeforged Cavalry Boots",
+      "ru": "Руннокованые кавалерийские сапоги",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-charmed-shoes",
+      "name": "Runeforged Charmed Shoes",
+      "ru": "Руннокованые зачарованные ботинки",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-cinched-boots",
+      "name": "Runeforged Cinched Boots",
+      "ru": "Руннокованые сапоги со шнуровкой",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-covered-sabatons",
+      "name": "Runeforged Covered Sabatons",
+      "ru": "Руннокованые сплошные сабатоны",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-cryptic-leggings",
+      "name": "Runeforged Cryptic Leggings",
+      "ru": "Руннокованые скрытые сапоги",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-daggerfoot-shoes",
+      "name": "Runeforged Daggerfoot Shoes",
+      "ru": "Руннокованые ботинки с кинжалом",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-dragonscale-boots",
+      "name": "Runeforged Dragonscale Boots",
+      "ru": "Руннокованые сапоги из кожи дракона",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-drakeskin-boots",
+      "name": "Runeforged Drakeskin Boots",
+      "ru": "Руннокованые сапоги из кожи рептилии",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-dunerunner-sandals",
+      "name": "Runeforged Dunerunner Sandals",
+      "ru": "Руннокованые сандалии гонца дюн",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-elaborate-sandals",
+      "name": "Runeforged Elaborate Sandals",
+      "ru": "Руннокованые искусные сандалии",
+      "family": "regular",
+      "armour": {
+        "EnergyShield": 58,
+        "Ward": 70
+      }
+    },
+    {
+      "id": "runeforged-elegant-greaves",
+      "name": "Runeforged Elegant Greaves",
+      "ru": "Руннокованые элегантные поножи",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-elegant-slippers",
+      "name": "Runeforged Elegant Slippers",
+      "ru": "Руннокованые нарядные тапочки",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-embossed-boots",
+      "name": "Runeforged Embossed Boots",
+      "ru": "Руннокованые тиснёные сапоги",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-embroidered-boots",
+      "name": "Runeforged Embroidered Boots",
+      "ru": "Руннокованые расшитые сапоги",
+      "family": "regular",
+      "armour": {
+        "Evasion": 188,
+        "Ward": 70
+      }
+    },
+    {
+      "id": "runeforged-faithful-leggings",
+      "name": "Runeforged Faithful Leggings",
+      "ru": "Руннокованые сапоги верного",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-feathered-sandals",
+      "name": "Runeforged Feathered Sandals",
+      "ru": "Руннокованые пернатые сандалии",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-flared-boots",
+      "name": "Runeforged Flared Boots",
+      "ru": "Руннокованые ботфорты",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-flax-sandals",
+      "name": "Runeforged Flax Sandals",
+      "ru": "Руннокованые льняные сандалии",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-flexile-sabatons",
+      "name": "Runeforged Flexile Sabatons",
+      "ru": "Руннокованые гибкие сабатоны",
+      "family": "regular",
+      "armour": {
+        "Armour": 113,
+        "Evasion": 102,
+        "Ward": 45
+      }
+    },
+    {
+      "id": "runeforged-fortress-sabatons",
+      "name": "Runeforged Fortress Sabatons",
+      "ru": "Руннокованые сабатоны оплота",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-frayed-shoes",
+      "name": "Runeforged Frayed Shoes",
+      "ru": "Руннокованые потёртые ботинки",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-gilt-leggings",
+      "name": "Runeforged Gilt Leggings",
+      "ru": "Руннокованые позолоченные сапоги",
+      "family": "regular",
+      "armour": {
+        "Armour": 113,
+        "EnergyShield": 32,
+        "Ward": 45
+      }
+    },
+    {
+      "id": "runeforged-hunting-shoes",
+      "name": "Runeforged Hunting Shoes",
+      "ru": "Руннокованые охотничьи ботинки",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-iron-greaves",
+      "name": "Runeforged Iron Greaves",
+      "ru": "Руннокованые железные поножи",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-laced-boots",
+      "name": "Runeforged Laced Boots",
+      "ru": "Руннокованые сапоги с тесьмой",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-lattice-sandals",
+      "name": "Runeforged Lattice Sandals",
+      "ru": "Руннокованые сетчатые сандалии",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-leatherplate-boots",
+      "name": "Runeforged Leatherplate Boots",
+      "ru": "Руннокованые сапоги с кожаными пластинами",
+      "family": "regular",
+      "armour": {
+        "Evasion": 186,
+        "Ward": 45
+      }
+    },
+    {
+      "id": "runeforged-lizardscale-boots",
+      "name": "Runeforged Lizardscale Boots",
+      "ru": "Руннокованые сапоги из кожи ящера",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-luxurious-slippers",
+      "name": "Runeforged Luxurious Slippers",
+      "ru": "Руннокованые богатые тапочки",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-mail-sabatons",
+      "name": "Runeforged Mail Sabatons",
+      "ru": "Руннокованые кольчужные сабатоны",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-monument-greaves",
+      "name": "Runeforged Monument Greaves",
+      "ru": "Руннокованые монументальные поножи",
+      "family": "regular",
+      "armour": {
+        "Armour": 206,
+        "Ward": 45
+      }
+    },
+    {
+      "id": "runeforged-noble-sabatons",
+      "name": "Runeforged Noble Sabatons",
+      "ru": "Руннокованые сабатоны дворянина",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-ornate-greaves",
+      "name": "Runeforged Ornate Greaves",
+      "ru": "Руннокованые украшенные поножи",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-padded-leggings",
+      "name": "Runeforged Padded Leggings",
+      "ru": "Руннокованые ватные сапоги",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-pelt-leggings",
+      "name": "Runeforged Pelt Leggings",
+      "ru": "Руннокованые сапоги из шкур",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-pious-leggings",
+      "name": "Runeforged Pious Leggings",
+      "ru": "Руннокованые сапоги праведника",
+      "family": "regular",
+      "armour": {
+        "Armour": 114,
+        "EnergyShield": 32,
+        "Ward": 70
+      }
+    },
+    {
+      "id": "runeforged-quickslip-shoes",
+      "name": "Runeforged Quickslip Shoes",
+      "ru": "Руннокованые ботинки быстрого шага",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-rawhide-boots",
+      "name": "Runeforged Rawhide Boots",
+      "ru": "Руннокованые сыромятные сапоги",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-reefsteel-greaves",
+      "name": "Runeforged Reefsteel Greaves",
+      "ru": "Руннокованые стальные рифлёные поножи",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-rough-greaves",
+      "name": "Runeforged Rough Greaves",
+      "ru": "Руннокованые грубые поножи",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-sandsworn-sandals",
+      "name": "Runeforged Sandsworn Sandals",
+      "ru": "Руннокованые сандалии хранителя песков",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-secured-leggings",
+      "name": "Runeforged Secured Leggings",
+      "ru": "Руннокованые меховые сапоги",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-sekhema-sandals",
+      "name": "Runeforged Sekhema Sandals",
+      "ru": "Руннокованые сандалии Сехемы",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-serpentscale-boots",
+      "name": "Runeforged Serpentscale Boots",
+      "ru": "Руннокованые сапоги из змеиной кожи",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-shamanistic-leggings",
+      "name": "Runeforged Shamanistic Leggings",
+      "ru": "Руннокованые шаманские сапоги",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-silk-slippers",
+      "name": "Runeforged Silk Slippers",
+      "ru": "Руннокованые шёлковые тапочки",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-stacked-sabatons",
+      "name": "Runeforged Stacked Sabatons",
+      "ru": "Руннокованые пластинчатые сабатоны",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-steelpoint-shoes",
+      "name": "Runeforged Steelpoint Shoes",
+      "ru": "Руннокованые ботинки со стальным носком",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-stone-greaves",
+      "name": "Runeforged Stone Greaves",
+      "ru": "Руннокованые каменные поножи",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-straw-sandals",
+      "name": "Runeforged Straw Sandals",
+      "ru": "Руннокованые соломенные сандалии",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-studded-boots",
+      "name": "Runeforged Studded Boots",
+      "ru": "Руннокованые клёпаные сапоги",
+      "family": "regular",
+      "alternateArmour": {
+        "Evasion": 102,
+        "Ward": 32
+      }
+    },
+    {
+      "id": "runeforged-studded-sandals",
+      "name": "Runeforged Studded Sandals",
+      "ru": "Руннокованые клёпаные сандалии",
+      "family": "regular",
+      "armour": {
+        "EnergyShield": 58,
+        "Ward": 45
+      }
+    },
+    {
+      "id": "runeforged-tasalian-greaves",
+      "name": "Runeforged Tasalian Greaves",
+      "ru": "Руннокованые поножи Тасалио",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-threaded-shoes",
+      "name": "Runeforged Threaded Shoes",
+      "ru": "Руннокованые прошитые ботинки",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-totemic-greaves",
+      "name": "Runeforged Totemic Greaves",
+      "ru": "Руннокованые тотемные поножи",
+      "family": "regular",
+      "armour": {
+        "Armour": 207,
+        "Ward": 70
+      }
+    },
+    {
+      "id": "runeforged-treerunner-shoes",
+      "name": "Runeforged Treerunner Shoes",
+      "ru": "Руннокованые ботинки лесного гонца",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-trimmed-greaves",
+      "name": "Runeforged Trimmed Greaves",
+      "ru": "Руннокованые подогнанные поножи",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-vaal-greaves",
+      "name": "Runeforged Vaal Greaves",
+      "ru": "Руннокованые поножи ваал",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-velour-shoes",
+      "name": "Runeforged Velour Shoes",
+      "ru": "Руннокованые бархатные ботинки",
+      "family": "regular",
+      "armour": {
+        "Evasion": 102,
+        "EnergyShield": 32,
+        "Ward": 45
+      }
+    },
+    {
+      "id": "runeforged-veteran-sabatons",
+      "name": "Runeforged Veteran Sabatons",
+      "ru": "Руннокованые сабатоны ветерана",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-wanderer-shoes",
+      "name": "Runeforged Wanderer Shoes",
+      "ru": "Руннокованые ботинки странника",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-warlock-leggings",
+      "name": "Runeforged Warlock Leggings",
+      "ru": "Руннокованые сапоги ведуна",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-weaver-leggings",
+      "name": "Runeforged Weaver Leggings",
+      "ru": "Руннокованые плетёные сапоги",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-wrapped-sandals",
+      "name": "Runeforged Wrapped Sandals",
+      "ru": "Руннокованые плетёные сандалии",
+      "family": "regular"
+    },
+    {
+      "id": "sandsworn-sandals",
+      "name": "Sandsworn Sandals",
+      "ru": "Сандалии хранителя песков",
+      "family": "regular"
+    },
+    {
+      "id": "secured-leggings",
+      "name": "Secured Leggings",
+      "ru": "Меховые сапоги",
+      "family": "regular"
+    },
+    {
+      "id": "sekhema-sandals",
+      "name": "Sekhema Sandals",
+      "ru": "Сандалии Сехемы",
+      "family": "regular"
+    },
+    {
+      "id": "serpentscale-boots",
+      "name": "Serpentscale Boots",
+      "ru": "Сапоги из змеиной кожи",
+      "family": "regular"
+    },
+    {
+      "id": "shamanistic-leggings",
+      "name": "Shamanistic Leggings",
+      "ru": "Шаманские сапоги",
+      "family": "regular"
+    },
+    {
+      "id": "silk-slippers",
+      "name": "Silk Slippers",
+      "ru": "Шёлковые тапочки",
+      "family": "regular"
+    },
+    {
+      "id": "silverbuckled-shoes",
+      "name": "Silverbuckled Shoes",
+      "ru": "Ботинки с серебряной пряжкой",
+      "family": "regular"
+    },
+    {
+      "id": "sleek-boots",
+      "name": "Sleek Boots",
+      "ru": "Модные сапоги",
+      "family": "regular"
+    },
+    {
+      "id": "soldiering-sabatons",
+      "name": "Soldiering Sabatons",
+      "ru": "Солдатские сабатоны",
+      "family": "regular"
+    },
+    {
+      "id": "stacked-sabatons",
+      "name": "Stacked Sabatons",
+      "ru": "Пластинчатые сабатоны",
+      "family": "regular"
+    },
+    {
+      "id": "steelpoint-shoes",
+      "name": "Steelpoint Shoes",
+      "ru": "Ботинки со стальным носком",
+      "family": "regular"
+    },
+    {
+      "id": "stone-greaves",
+      "name": "Stone Greaves",
+      "ru": "Каменные поножи",
+      "family": "regular"
+    },
+    {
+      "id": "straw-sandals",
+      "name": "Straw Sandals",
+      "ru": "Соломенные сандалии",
+      "family": "regular"
+    },
+    {
+      "id": "studded-boots",
+      "name": "Studded Boots",
+      "ru": "Клёпаные сапоги",
+      "family": "regular",
+      "alternateArmour": {
+        "Evasion": 102
+      }
+    },
+    {
+      "id": "studded-sandals",
+      "name": "Studded Sandals",
+      "ru": "Клёпаные сандалии",
+      "family": "regular",
+      "armour": {
+        "EnergyShield": 58
+      }
+    },
+    {
+      "id": "tasalian-greaves",
+      "name": "Tasalian Greaves",
+      "ru": "Поножи Тасалио",
+      "family": "regular"
+    },
+    {
+      "id": "threaded-shoes",
+      "name": "Threaded Shoes",
+      "ru": "Прошитые ботинки",
+      "family": "regular"
+    },
+    {
+      "id": "totemic-greaves",
+      "name": "Totemic Greaves",
+      "ru": "Тотемные поножи",
+      "family": "regular",
+      "armour": {
+        "Armour": 230
+      }
+    },
+    {
+      "id": "treerunner-shoes",
+      "name": "Treerunner Shoes",
+      "ru": "Ботинки лесного гонца",
+      "family": "regular"
+    },
+    {
+      "id": "trimmed-greaves",
+      "name": "Trimmed Greaves",
+      "ru": "Подогнанные поножи",
+      "family": "regular"
+    },
+    {
+      "id": "vaal-greaves",
+      "name": "Vaal Greaves",
+      "ru": "Поножи ваал",
+      "family": "regular"
+    },
+    {
+      "id": "velour-shoes",
+      "name": "Velour Shoes",
+      "ru": "Бархатные ботинки",
+      "family": "regular",
+      "armour": {
+        "Evasion": 102,
+        "EnergyShield": 32
+      }
+    },
+    {
+      "id": "veteran-sabatons",
+      "name": "Veteran Sabatons",
+      "ru": "Сабатоны ветерана",
+      "family": "regular"
+    },
+    {
+      "id": "wanderer-shoes",
+      "name": "Wanderer Shoes",
+      "ru": "Ботинки странника",
+      "family": "regular"
+    },
+    {
+      "id": "warlock-leggings",
+      "name": "Warlock Leggings",
+      "ru": "Сапоги ведуна",
+      "family": "regular"
+    },
+    {
+      "id": "wayfarer-shoes",
+      "name": "Wayfarer Shoes",
+      "ru": "Ботинки путника",
+      "family": "regular"
+    },
+    {
+      "id": "weaver-leggings",
+      "name": "Weaver Leggings",
+      "ru": "Плетёные сапоги",
+      "family": "regular"
+    },
+    {
+      "id": "wrapped-sandals",
+      "name": "Wrapped Sandals",
+      "ru": "Плетёные сандалии",
+      "family": "regular"
+    }
+  ],
+  "tiered": true,
+  "tabs": {
+    "all": "Все источники",
+    "base": "Базовые",
+    "chronomancy": "Сидерий Утреда",
+    "D": "Desecrated",
+    "Bloodmark": "Bloodmark",
+    "E": "Corrupted"
+  },
+  "sources": [
+    {
+      "file": "ModItem",
+      "kind": "explicit",
+      "runes": {
+        "chronomancy": {
+          "name": "Uhtred's Sidereus",
+          "filter": "rune.stat_3132681620"
+        }
+      }
+    },
+    {
+      "file": "ModBloodmarked",
+      "kind": "explicit",
+      "exclusive": "Bloodmark",
+      "label": "Bloodmark"
+    },
+    {
+      "file": "ModVeiled",
+      "kind": "desecrated",
+      "exclusive": "Lightless"
+    },
+    {
+      "file": "ModCorrupted",
+      "upgradeFile": "ModItemExclusive",
+      "kind": "enchant",
+      "exclusive": "Vaal",
+      "corrupted": true
+    }
+  ]
+}

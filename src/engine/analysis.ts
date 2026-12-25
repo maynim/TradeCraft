@@ -112,7 +112,7 @@ export function analysis(catalog: Catalog, s: State) {
   if (skipped) notes.push('Слишком много сочетаний для оценки максимума.');
   else if (!possible) notes.push('Нет подходящей комбинации в обычных лимитах аффиксов.');
   if (rows.some((r) => stats[r.id]?.shared))
-    notes.push('У нескольких аффиксов общий фильтр Trade. Учитывается суммарное значение свойства.');
+    notes.push('У нескольких аффиксов общий фильтр Trade. Складываются только совместимые бонусы.');
   if (s.properties?.quality && wi)
     notes.push('Качество передаётся в Trade. Максимум весов рассчитан без бонуса от качества.');
   if (

@@ -88,5 +88,30 @@ export function examples(catalogs: Catalog[]) {
         },
       ],
     }),
+    bootExample: () => ({
+      ...blank(category(catalogs, 'boots').config),
+      groups: [
+        {
+          ...group('and'),
+          rows: [
+            { ...stat(2250533757), lo: 30 },
+            { ...stat(3299347043), lo: 100 },
+          ],
+        },
+        count(2, [3372524247, 4220027924, 1671376347], 30),
+      ],
+    }),
+    chronomancyExample: () => ({
+      ...blank(category(catalogs, 'boots').config),
+      groups: [
+        {
+          ...group('and'),
+          rows: [
+            { ...stat(2250533757), lo: 30 },
+            { ...stat(924253255), lo: 21 },
+          ],
+        },
+      ],
+    }),
   };
 }

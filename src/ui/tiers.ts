@@ -10,7 +10,14 @@ import {
 import type { Requirements, State } from '../engine/model';
 import { levelCap } from '../engine/model';
 import { meanDamage } from '../engine/variants';
-import { candidates, exactRequirements, limitsFor, variantRu } from '../catalog/availability';
+import {
+  candidates,
+  exactRequirements,
+  limitsFor,
+  matchesRequirements,
+  tierApplies,
+  variantRu,
+} from '../catalog/availability';
 import { esc, options } from './dom';
 import { icon } from '../gems';
 
@@ -42,14 +49,19 @@ export function requirementLabel(rules: Requirements) {
   return [required && 'С ' + required, excluded && 'Без ' + excluded].filter(Boolean).join(' · ');
 }
 
-function requirementButtons(rules: Requirements) {
+function requirementButtons(rules: Requirements, bases: Base[]) {
   const buttons = attributes.map((k) => {
     const active = rules[k] ?? 'any';
     const code = k.toUpperCase();
     const controls = (['excluded', 'any', 'required'] as const).map((rule) => {
       const label = code + ' · ' + ruleLabels[rule];
+      const next = { ...rules, [k]: rule };
+      const disabled = rule !== 'any' && !bases.some((b) => matchesRequirements(b, next));
+      const title = disabled
+        ? 'Нет баз с таким сочетанием требований'
+        : attributeNames[k] + ' · ' + ruleLabels[rule];
       return `<button data-attribute="${k}" data-rule="${rule}" aria-pressed="${active === rule}"
-        aria-label="${label}" title="${attributeNames[k]} · ${ruleLabels[rule]}">${ruleIcons[rule]}</button>`;
+        aria-label="${label}" title="${title}" ${disabled ? 'disabled' : ''}>${ruleIcons[rule]}</button>`;
     });
     return `<div class="attribute ${k}" role="group" aria-label="${attributeNames[k]}" data-state="${active}">
       <div class="attributeLabel"><b>${code}</b><span>${ruleLabels[active]}</span></div>
@@ -61,8 +73,9 @@ function requirementButtons(rules: Requirements) {
 
 function defenceSummary(bases: Base[], lang: Language) {
   const parts: string[] = [];
+  const profiles = bases.flatMap((b) => (b.alternateArmour ? [b.armour, b.alternateArmour] : [b.armour]));
   for (const k of defenceKeys) {
-    const values = bases.map((b) => b.armour?.[k] ?? 0);
+    const values = profiles.map((profile) => profile?.[k] ?? 0);
     const max = Math.max(...values);
     if (max > 0) {
       const label = defences[k][lang];
@@ -83,13 +96,14 @@ function baseSelect(c: Catalog, s: State, lang: Language, list: Base[]) {
     <select aria-label="База предмета" title="${esc(items[s.base])}">${options(items, s.base)}</select></div>`;
 }
 
-// Hybrid defence affixes can share the same primary line, especially maximum life.
+// Hybrid defence affixes can share the same primary line.
 function pairedDefence(c: Catalog, m: DisplayRow, tier: Tier, lang: Language) {
   if (!m.extra || !c.config.bases[0].armour) return '';
   const other = tier.effects.find((e) => e.statId !== m.id);
   if (!other) return '';
   const text = c.stats[other.statId].en;
   if (text.includes('maximum Life')) return lang === 'ru' ? 'Здоровье' : 'Life';
+  if (text.includes('Stun Threshold')) return lang === 'ru' ? 'Порог оглушения' : 'Stun Threshold';
   return defenceKeys
     .filter((k) => text.includes(defences[k].en))
     .map((k) => defences[k][lang])
@@ -129,6 +143,7 @@ function baseCount(n: number) {
 
 function requirementSelector(
   bases: Base[],
+  list: Base[],
   s: State,
   lang: Language,
   selected: Base | undefined,
@@ -150,7 +165,7 @@ function requirementSelector(
   const summary = defenceSummary(bases, lang);
   const title = [count, ...combinations].join(' · ');
   return (
-    requirementButtons(rules) +
+    requirementButtons(rules, list) +
     `
     <div class="requirementInfo">
       <button class="bare clearRules" data-clear-rules aria-label="Сбросить требования" title="Сбросить требования" ${!selected && !s.requirements ? 'disabled' : ''}>${icon('undo')}</button>
@@ -179,7 +194,7 @@ export function baseSelector(c: Catalog, s: State, lang: Language, list: Base[])
     });
   const slots = `<span class="slotLimits">${varies ? 'Обычно ' : ''}<span class="badge P">P</span>${caps.P}<span class="badge S">S</span>${caps.S}</span>`;
   if (c.config.groupByRequirements)
-    return requirementSelector(matching, s, lang, selected, slots, c.config.allBases);
+    return requirementSelector(matching, list, s, lang, selected, slots, c.config.allBases);
   const summary = !selected
     ? 'Поиск по всем базам · ' + list.length
     : implicit.length === 1
@@ -212,16 +227,17 @@ function singleTier(level: number) {
   return `<span class="tierMetrics"><span class="tierCount">1</span><span class="tierLevel">${level}</span></span>`;
 }
 
-// Show the two distinct speed ranges in the row, the accessible label and paired effects.
+// Show separate ranges for regular/upgraded enchantments and signed leech speed.
 function tierRange(tiers: Tier[], id: string, template: string, bold = false) {
   const rolls = ranges(tiers, id);
-  if (rolls.length !== 1 || rolls[0][0] >= 0 || rolls[0][1] <= 0) return format(template, rolls, bold);
+  if (rolls.length !== 1 || (!tiers.some((t) => t.rareOnly) && (rolls[0][0] >= 0 || rolls[0][1] <= 0)))
+    return format(template, rolls, bold);
   const value = tiers.map((t) => spanValue(ranges([t], id)[0]) + '%').join(' / ');
   return bold ? esc(template).replace('#%', '<b>' + value + '</b>') : template.replace('#%', value);
 }
 
 export function tierView(c: Catalog, s: State, m: DisplayRow, lang: Language) {
-  const tiers = c.modifiers[m.modifierIndex!].tiers.filter((t) => !t.excludeBases?.includes(s.base));
+  const tiers = c.modifiers[m.modifierIndex!].tiers.filter((t) => tierApplies(t, s.base, s.rarity));
   const cap = levelCap(s);
   const allowed = tiers.filter((t) => t.itemLevel <= cap);
   const active = allowed.length ? allowed : tiers;

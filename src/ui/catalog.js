@@ -2,7 +2,7 @@ import { renderPanel, renderSections } from './sections';
 import { icon, jewel } from '../gems';
 import { allRows, levelCap } from '../engine/model';
 import { baseSelector, tierView, variantView } from './tiers';
-import { available, candidates } from '../catalog/availability';
+import { available, candidates, tierApplies } from '../catalog/availability';
 import { standard, desecrated, groupName, special } from './labels';
 import { $, esc, options } from './dom';
 const tagNames = {
@@ -316,12 +316,25 @@ export function renderCatalog(c, s, tab, lang, preserve) {
       )
       .join('');
     const cap = levelCap(s);
+    // Match exact percentage rolls only on tiers available for this search.
+    const matches = (m, word) => {
+      if (!m.percent || m.modifierIndex === undefined || !/^\d+%$/.test(word)) return m.text.includes(word);
+      const value = Number(word.slice(0, -1));
+      return c.modifiers[m.modifierIndex].tiers.some(
+        (tier) =>
+          tier.itemLevel <= cap &&
+          tierApplies(tier, s.base, s.rarity) &&
+          tier.effects.some(
+            (e) => e.statId === m.id && e.rolls.some(([lo, hi]) => lo <= value && value <= hi),
+          ),
+      );
+    };
     const pool = c.rows.filter(
       (m) =>
         available(c, m, s) &&
         !(m.ilvl > cap) &&
         (!tag || m.tags.includes(tag)) &&
-        words.every((w) => m.text.includes(w)),
+        words.every((w) => matches(m, w)),
     );
     const render = (m) => affixRow(m, selected.has(m.id), tag);
     if (c.config.tiered) {

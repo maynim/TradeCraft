@@ -6,6 +6,7 @@ import {
   type Category,
   type DisplayRow,
   type DisplayVariant,
+  type Tier,
 } from './model';
 import type { Requirements, Selection, State } from '../engine/model';
 import { group, leagues } from '../engine/model';
@@ -30,6 +31,10 @@ export function exactRequirements(required: Attribute[]): Requirements {
   return Object.fromEntries(attributes.map((k) => [k, required.includes(k) ? 'required' : 'excluded']));
 }
 
+export function matchesRequirements(base: Base, rules: Requirements) {
+  return attributes.every((k) => !rules[k] || base.requirements?.includes(k) === (rules[k] === 'required'));
+}
+
 export function candidates({ config }: Catalog, s: Selection) {
   const rules = s.requirements;
   if (
@@ -48,13 +53,15 @@ export function candidates({ config }: Catalog, s: Selection) {
       s.category === config.id &&
       b.family === s.family &&
       (!s.base || s.base === b.id) &&
-      (!rules ||
-        attributes.every((k) => !rules[k] || b.requirements?.includes(k) === (rules[k] === 'required'))) &&
+      (!rules || matchesRequirements(b, rules)) &&
       (!s.rarity || s.rarity === 'nonunique' || Object.hasOwn(b.limits ?? config.limits, s.rarity)),
   );
 }
 export function available(c: Catalog, m: DisplayRow, s: Selection) {
   return candidates(c, s).some((b) => m.baseIds.includes(b.id));
+}
+export function tierApplies(tier: Tier, baseId: string, rarity: string) {
+  return !tier.excludeBases?.includes(baseId) && !(tier.rareOnly && rarity === 'magic');
 }
 export function limitsFor(c: Catalog, base: Base, rarity: string) {
   const limits = base.limits ?? c.config.limits;
