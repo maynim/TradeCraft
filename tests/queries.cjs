@@ -3,8 +3,21 @@ const db=require('../scripts/catalog.cjs');
 eval(fs.readFileSync(__dirname+'/../src/core.js','utf8')+`
 ;(async()=>{
 let s=example();assert.equal(analysis(s).max,42);assert.equal(analysis(s).min,35.7);
-async function test(s){let url=await encode(s),u=await decode(url);assert.deepEqual(query(u),query(s));return url}
-await test(s);
+async function test(s){
+ const url=await encode(s);
+ const prefix='https://pathofexile2.com/ru/trade/search/poe2/'+encodeURIComponent(s.league.trim())+'/';
+ assert.ok(url.startsWith(prefix));
+ assert.match(url.slice(prefix.length),/^H4sI[A-Za-z0-9_-]+$/);
+ const u=await decode(url);
+ assert.equal(u.league,s.league.trim());
+ assert.deepEqual(query(u),query(s));
+ return url
+}
+const url=await test(s);
+for(const legacy of ['www.pathofexile.com/trade2','pathofexile2.com/trade']){
+ const old=await decode(url.replace('pathofexile2.com/ru/trade',legacy));
+ assert.deepEqual(query(old),query(s));
+}
 for(let m of db.mods){
  for(let mode of ['and','count','weight']){
  if(m.a===null&&mode==='weight')continue;

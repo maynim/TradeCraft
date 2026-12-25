@@ -454,7 +454,7 @@ nav{height:auto;flex-wrap:wrap;padding-top:9px;padding-bottom:9px;gap:7px}
 </div>
 </aside>
 </div>
-<footer>TradeCraft · 1.5.0 <span>PoB 2 · PoE2DB · 19.12.2026</span><button class="bare" id="about">О расчёте и данных</button></footer>
+<footer>TradeCraft · 1.5.1 <span>PoB 2 · PoE2DB · 19.12.2026</span><button class="bare" id="about">О расчёте и данных</button></footer>
 </main>
 <button id="mobile">К запросу</button>
 <dialog id="dialog"><div class="between"><h2 id="modalTitle"></h2><button class="square bare" id="close" aria-label="Закрыть" data-icon="x"></button></div><div id="modalContent"></div></dialog>
@@ -745,12 +745,12 @@ async function encode(s){
  const str=JSON.stringify(query(s));
  const stream=new Blob([str]).stream().pipeThrough(new CompressionStream('gzip'));
  const bytes=new Uint8Array(await new Response(stream).arrayBuffer());
- return 'https://www.pathofexile.com/trade2/search/poe2/'+encodeURIComponent(s.league.trim())+'/'+btoa(String.fromCharCode(...bytes)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')
+ return 'https://pathofexile2.com/ru/trade/search/poe2/'+encodeURIComponent(s.league.trim())+'/'+btoa(String.fromCharCode(...bytes)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')
 }
 async function decode(url){
  const u=new URL(url.trim());
  if(u.protocol!=='https:'||!['pathofexile.com','www.pathofexile.com','ru.pathofexile.com','pathofexile2.com','www.pathofexile2.com'].includes(u.hostname))throw Error('Нужна ссылка с сайта Path of Exile.');
- const p=u.pathname.match(/^\/trade2?\/search\/poe2\/([^/]+)(?:\/([^/]+))?\/?$/);
+ const p=u.pathname.match(/^\/(?:ru\/trade|trade2?)\/search\/poe2\/([^/]+)(?:\/([^/]+))?\/?$/);
  if(!p)throw Error('Нужна ссылка на поиск предметов PoE 2.');
  const s=migrate(blank());s.groups=[];s.league=decodeURIComponent(p[1]);let raw=u.searchParams.get('q')||p[2]||'';
  if(raw.length>65000)throw Error('Слишком длинная ссылка.');

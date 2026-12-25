@@ -245,12 +245,12 @@ async function encode(s){
  const str=JSON.stringify(query(s));
  const stream=new Blob([str]).stream().pipeThrough(new CompressionStream('gzip'));
  const bytes=new Uint8Array(await new Response(stream).arrayBuffer());
- return 'https://www.pathofexile.com/trade2/search/poe2/'+encodeURIComponent(s.league.trim())+'/'+btoa(String.fromCharCode(...bytes)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')
+ return 'https://pathofexile2.com/ru/trade/search/poe2/'+encodeURIComponent(s.league.trim())+'/'+btoa(String.fromCharCode(...bytes)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')
 }
 async function decode(url){
  const u=new URL(url.trim());
  if(u.protocol!=='https:'||!['pathofexile.com','www.pathofexile.com','ru.pathofexile.com','pathofexile2.com','www.pathofexile2.com'].includes(u.hostname))throw Error('Нужна ссылка с сайта Path of Exile.');
- const p=u.pathname.match(/^\/trade2?\/search\/poe2\/([^/]+)(?:\/([^/]+))?\/?$/);
+ const p=u.pathname.match(/^\/(?:ru\/trade|trade2?)\/search\/poe2\/([^/]+)(?:\/([^/]+))?\/?$/);
  if(!p)throw Error('Нужна ссылка на поиск предметов PoE 2.');
  const s=migrate(blank());s.groups=[];s.league=decodeURIComponent(p[1]);let raw=u.searchParams.get('q')||p[2]||'';
  if(raw.length>65000)throw Error('Слишком длинная ссылка.');
