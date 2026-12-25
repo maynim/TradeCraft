@@ -1,0 +1,4494 @@
+{
+  "AssassinAdaptiveCapability1":{
+    "affix":"- Adaptive Capability",
+    "group":"GlobalItemAttributeRequirements",
+    "level":0,
+    "modTags":[],
+    "statOrder":[2619],
+    "tradeHashes":{
+      "752930724":["Equipment and Skill Gems have (15-20)% reduced Attribute Requirements"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"Equipment and Skill Gems have (15-20)% reduced Attribute Requirements"
+  },
+  "AssassinAdvancedThaumaturgy1":{
+    "affix":"- Advanced Thaumaturgy",
+    "group":"GlobalSkillGemQuality",
+    "level":0,
+    "modTags":["gem"],
+    "statOrder":[1140],
+    "tradeHashes":{
+      "3655769732":["+(6-10)% to Quality of all Skills"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"+(6-10)% to Quality of all Skills"
+  },
+  "AssassinBolsteringImplants1":{
+    "affix":"- Bolstering Implants",
+    "group":"GlobalStrengthGemLevel",
+    "level":0,
+    "modTags":["attribute","gem"],
+    "statOrder":[1116],
+    "tradeHashes":{
+      "2339012908":["+1 to Level of all Skills with a Strength requirement"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"+1 to Level of all Skills with a Strength requirement"
+  },
+  "AssassinCoinASolidPlan1":{
+    "affix":"- A Solid Plan",
+    "group":"ReservationEfficiency",
+    "level":0,
+    "modTags":[],
+    "statOrder":[2180],
+    "tradeHashes":{
+      "2587176568":["(30-40)% increased Reservation Efficiency of Skills"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"(30-40)% increased Reservation Efficiency of Skills"
+  },
+  "AssassinCoinAlteredFleshColdToFire1":{
+    "affix":"- Altered Flesh",
+    "group":"ColdDamageTakenAsFire",
+    "level":1,
+    "modTags":["elemental","fire","cold"],
+    "statOrder":[2462],
+    "tradeHashes":{
+      "1189760108":["(18-30)% of Cold Damage from Hits taken as Fire Damage"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"(18-30)% of Cold Damage from Hits taken as Fire Damage"
+  },
+  "AssassinCoinAlteredFleshLightningToFire1":{
+    "affix":"- Altered Flesh",
+    "group":"LightningDamageTakenAsFire",
+    "level":1,
+    "modTags":["elemental","fire","lightning"],
+    "statOrder":[2458],
+    "tradeHashes":{
+      "3375859421":["(18-30)% of Lightning Damage from Hits taken as Fire Damage"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"(18-30)% of Lightning Damage from Hits taken as Fire Damage"
+  },
+  "AssassinCoinAlteredFleshPhysToFire1":{
+    "affix":"- Altered Flesh",
+    "group":"PhysicalDamageTakenAsFirePercent",
+    "level":1,
+    "modTags":["physical","elemental","fire"],
+    "statOrder":[2429],
+    "tradeHashes":{
+      "3342989455":["(6-10)% of Physical Damage from Hits taken as Fire Damage"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"(6-10)% of Physical Damage from Hits taken as Fire Damage"
+  },
+  "AssassinCoinAncestralEmpowerment1":{
+    "affix":"- Ancestral Empowerment",
+    "group":"AncestralBoostDamage",
+    "level":0,
+    "modTags":[],
+    "statOrder":[2418],
+    "tradeHashes":{
+      "3248534916":["Ancestrally Boosted Attacks deal (40-60)% increased Damage"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"Ancestrally Boosted Attacks deal (40-60)% increased Damage"
+  },
+  "AssassinCoinAnvilsWeight1":{
+    "affix":"- Anvil's Weight",
+    "group":"ArmourBreak",
+    "level":0,
+    "modTags":[],
+    "statOrder":[2536],
+    "tradeHashes":{
+      "1776411443":["Break (30-40)% increased Armour"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"Break (30-40)% increased Armour"
+  },
+  "AssassinCoinApexoftheMoment1":{
+    "affix":"- Apex of the Moment",
+    "group":"AssassinCoinApexoftheMoment",
+    "level":0,
+    "modTags":[],
+    "statOrder":[4765],
+    "tradeHashes":{
+      "219621047":["Enemies in your Presence are Slowed by 10%"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"Enemies in your Presence are Slowed by 10%"
+  },
+  "AssassinCoinAvidiy1":{
+    "affix":"- Avidity",
+    "group":"AdditionalFrenzyChargeChance",
+    "level":0,
+    "modTags":[],
+    "statOrder":[5850],
+    "tradeHashes":{
+      "2916861134":["(20-30)% chance when you gain a Frenzy Charge to gain an additional Frenzy Charge"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"(20-30)% chance when you gain a Frenzy Charge to gain an additional Frenzy Charge"
+  },
+  "AssassinCoinAzmeriBrew1":{
+    "affix":"- Azmeri Brew",
+    "group":"LifeFlaskAppliesToMana",
+    "level":0,
+    "modTags":[],
+    "statOrder":[8565],
+    "tradeHashes":{
+      "3559405923":["(80-100)% of Mana Recovery from Flasks also applies to Life"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"(80-100)% of Mana Recovery from Flasks also applies to Life"
+  },
+  "AssassinCoinAzmeriBrew2":{
+    "affix":"- Azmeri Brew",
+    "group":"ManaFlaskAppliesToLife",
+    "level":0,
+    "modTags":[],
+    "statOrder":[8004],
+    "tradeHashes":{
+      "1559012627":["(40-50)% of Life Recovery from Flasks also applies to Mana"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"(40-50)% of Life Recovery from Flasks also applies to Mana"
+  },
+  "AssassinCoinBackStabs1":{
+    "affix":"- Back Stab",
+    "group":"IgnoreArmourChance",
+    "level":0,
+    "modTags":[],
+    "statOrder":[7744],
+    "tradeHashes":{
+      "2839577586":["Hits have (35-50)% chance to ignore Enemy Monster Physical Damage Reduction"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"Hits have (35-50)% chance to ignore Enemy Monster Physical Damage Reduction"
+  },
+  "AssassinCoinBlackenedHeart1":{
+    "affix":"- Blackened Heart",
+    "group":"AssassinCoinBlackenedHeart",
+    "level":0,
+    "modTags":[],
+    "statOrder":[10969],
+    "tradeHashes":{
+      "3073133883":["1% increased Magnitude of Unholy Might Buffs you grant per 100 maximum Mana"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[0],
+    "1":"1% increased Magnitude of Unholy Might Buffs you grant per 100 maximum Mana"
+  },
+  "AssassinCoinBullseye1":{
+    "affix":"- Bullseye",
+    "group":"AssassinCoinBullseye",
+    "level":0,
+    "modTags":[],
+    "statOrder":[4635],
+    "tradeHashes":{
+      "2280697754":["Apply (2-3) Critical Weakness to Enemies when Consuming a Mark on them"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"Apply (2-3) Critical Weakness to Enemies when Consuming a Mark on them"
+  },
+  "AssassinCoinCalledShots1":{
+    "affix":"- Called Shots",
+    "group":"MarkEffect",
+    "level":0,
+    "modTags":[],
+    "statOrder":[2669],
+    "tradeHashes":{
+      "712554801":["(25-30)% increased Effect of your Mark Skills"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"(25-30)% increased Effect of your Mark Skills"
+  },
+  "AssassinCoinCathasBalance1":{
+    "affix":"- The Catha's Balance",
+    "group":"AssassinCoinCathasBalance",
+    "level":0,
+    "modTags":[],
+    "statOrder":[11124],
+    "tradeHashes":{
+      "4191110791":["Companions gain added Attack damage equal to (20-25)% of your main hand Weapon's damage"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"Companions gain added Attack damage equal to (20-25)% of your main hand Weapon's damage"
+  },
+  "AssassinCoinChayulasGift1":{
+    "affix":"- Chayulas Gift",
+    "group":"PhysicalHitAndDoTDamageTakenAsPhyical",
+    "level":0,
+    "modTags":[],
+    "statOrder":[2445],
+    "tradeHashes":{
+      "4228756144":["(5-10)% of Physical Damage taken as Chaos Damage"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"(5-10)% of Physical Damage taken as Chaos Damage"
+  },
+  "AssassinCoinChayulasGift2":{
+    "affix":"- Chayulas Gift",
+    "group":"MaximumChaosResistance",
+    "level":0,
+    "modTags":["chaos_resistance","chaos","resistance"],
+    "statOrder":[1177],
+    "tradeHashes":{
+      "1301765461":["+(3-5)% to Maximum Chaos Resistance"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"+(3-5)% to Maximum Chaos Resistance"
+  },
+  "AssassinCoinCoalStoker1":{
+    "affix":"- Coal Stoker",
+    "group":"AllResistances",
+    "level":0,
+    "modTags":["cold_resistance","elemental_resistance","fire_resistance","lightning_resistance","elemental","fire","cold","lightning","resistance"],
+    "statOrder":[1178],
+    "tradeHashes":{
+      "2901986750":["+(10-12)% to all Elemental Resistances"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"+(10-12)% to all Elemental Resistances"
+  },
+  "AssassinCoinCrimsonPower1":{
+    "affix":"- Crimson Power",
+    "group":"AssassinCoinCrimsonPower",
+    "level":0,
+    "modTags":[],
+    "statOrder":[7168],
+    "tradeHashes":{
+      "1428343098":["Gain additional maximum Life equal to (15-30)% of the Item Energy Shield on Equipped Body Armour"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"Gain additional maximum Life equal to (15-30)% of the Item Energy Shield on Equipped Body Armour"
+  },
+  "AssassinCoinCrushingImpacts1":{
+    "affix":"- Crushing Impacts",
+    "group":"AssassinTitanCrushingImpacts",
+    "level":0,
+    "modTags":[],
+    "statOrder":[10880],
+    "tradeHashes":{
+      "1264234372":["(7-10)% more Damage against Heavy Stunned Enemies"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"(7-10)% more Damage against Heavy Stunned Enemies"
+  },
+  "AssassinCoinDefensiveStyles1":{
+    "affix":"- Defensive Styles",
+    "group":"DeflectGrantsFrenzyCharge",
+    "level":76,
+    "modTags":[],
+    "statOrder":[7207],
+    "tradeHashes":{
+      "1870879728":["Deflecting grants a Frenzy Charge if you haven't Deflected Recently"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"Deflecting grants a Frenzy Charge if you haven't Deflected Recently"
+  },
+  "AssassinCoinDreamersPath1":{
+    "affix":"- Dreamer's Path",
+    "group":"CompanionReviveSpeedIfOnlyCompanions",
+    "level":0,
+    "modTags":["minion"],
+    "statOrder":[9662],
+    "tradeHashes":{
+      "3634268666":["Minions Revive (25-35)% faster if all your Minions are Companions"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"Minions Revive (25-35)% faster if all your Minions are Companions"
+  },
+  "AssassinCoinEarthbreaker1":{
+    "affix":"- Earthbreaker",
+    "group":"AftershockChance",
+    "level":0,
+    "modTags":[],
+    "statOrder":[11232],
+    "tradeHashes":{
+      "2045949233":["(10-15)% Surpassing chance for Slam Skills you use yourself to cause an Aftershock"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"(10-15)% Surpassing chance for Slam Skills you use yourself to cause an Aftershock"
+  },
+  "AssassinCoinElementalExpression1":{
+    "affix":"- Elemental Expression",
+    "group":"PercentageStrength",
+    "level":0,
+    "modTags":["attribute"],
+    "statOrder":[1164],
+    "tradeHashes":{
+      "734614379":["(7-10)% increased Strength"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"(7-10)% increased Strength"
+  },
+  "AssassinCoinElementalExpression2":{
+    "affix":"- Elemental Expression",
+    "group":"PercentageDexterity",
+    "level":0,
+    "modTags":["attribute"],
+    "statOrder":[1165],
+    "tradeHashes":{
+      "4139681126":["(7-10)% increased Dexterity"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"(7-10)% increased Dexterity"
+  },
+  "AssassinCoinElementalExpression3":{
+    "affix":"- Elemental Expression",
+    "group":"PercentageIntelligence",
+    "level":0,
+    "modTags":["attribute"],
+    "statOrder":[1166],
+    "tradeHashes":{
+      "656461285":["(7-10)% increased Intelligence"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"(7-10)% increased Intelligence"
+  },
+  "AssassinCoinElementalExpression4":{
+    "affix":"- Elemental Expression",
+    "group":"DamageWithTriggeredSpells",
+    "level":0,
+    "modTags":["caster_damage","damage","caster"],
+    "statOrder":[10936],
+    "tradeHashes":{
+      "3067892458":["Triggered Spells deal (40-50)% increased Spell Damage"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"Triggered Spells deal (40-50)% increased Spell Damage"
+  },
+  "AssassinCoinEndlessMunitions1":{
+    "affix":"- Endless Munitions",
+    "group":"AdditionalProjectileChance",
+    "level":0,
+    "modTags":[],
+    "statOrder":[5842],
+    "tradeHashes":{
+      "1347539079":["+(40-50)% Surpassing chance to fire an additional Projectile"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"+(40-50)% Surpassing chance to fire an additional Projectile"
+  },
+  "AssassinCoinEnduringElixers1":{
+    "affix":"- Enduring Elixirs",
+    "group":"FlaskDuration",
+    "level":0,
+    "modTags":["flask"],
+    "statOrder":[1064],
+    "tradeHashes":{
+      "3741323227":["(60-80)% increased Flask Effect Duration"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"(60-80)% increased Flask Effect Duration"
+  },
+  "AssassinCoinEnterTheDark1":{
+    "affix":"- Enter the Dark",
+    "group":"CriticalWeaknessWithShades",
+    "level":0,
+    "modTags":[],
+    "statOrder":[4638],
+    "tradeHashes":{
+      "2850904452":["Inflict 1 Critical Weakness on Enemies within 3 metres of Shades you create"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"Inflict 1 Critical Weakness on Enemies within 3 metres of Shades you create"
+  },
+  "AssassinCoinFarShot1":{
+    "affix":"- Far Shot",
+    "group":"AssassinCoinFarShot",
+    "level":0,
+    "modTags":[],
+    "statOrder":[6458],
+    "tradeHashes":{
+      "1799386149":["Projectiles deal (7-10)% more Hit damage to targets in the first 3.5 metres of their movement, scaling down with distance travelled to reach 0% after 7 metres"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"Projectiles deal (7-10)% more Hit damage to targets in the first 3.5 metres of their movement, scaling down with distance travelled to reach 0% after 7 metres"
+  },
+  "AssassinCoinForcedOutcome1":{
+    "affix":"- Forced Outcome",
+    "group":"AssassinCoinForcedOutcome",
+    "level":0,
+    "modTags":[],
+    "statOrder":[7473],
+    "tradeHashes":{
+      "276836516":["Gain 10% increased Critical Hit Chance each second, up to 40%. This Critical Hit Chance is lost whenever you Critically Hit"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"Gain 10% increased Critical Hit Chance each second, up to 40%. This Critical Hit Chance is lost whenever you Critically Hit"
+  },
+  "AssassinCoinForgedInFlame1":{
+    "affix":"- Forged in Flame",
+    "group":"MaximumResistances",
+    "level":0,
+    "modTags":["resistance"],
+    "statOrder":[1720],
+    "tradeHashes":{
+      "569299859":["+(1-3)% to all maximum Resistances"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"+(1-3)% to all maximum Resistances"
+  },
+  "AssassinCoinFromtheAshes1":{
+    "affix":"- From the Ashes",
+    "group":"RingIgniteProliferation",
+    "level":76,
+    "modTags":[],
+    "statOrder":[2170,2170.1],
+    "tradeHashes":{
+      "3314057862":["Ignites you inflict spread to other Enemies that","stay within 1.5 metres for 0.5 seconds"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"Ignites you inflict spread to other Enemies that",
+    "2":"stay within 1.5 metres for 0.5 seconds"
+  },
+  "AssassinCoinFuriousWellspring1":{
+    "affix":"- Furious Wellspring",
+    "group":"MaximumRage",
+    "level":0,
+    "modTags":[],
+    "statOrder":[10141],
+    "tradeHashes":{
+      "1181501418":["+(6-10) to Maximum Rage"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"+(6-10) to Maximum Rage"
+  },
+  "AssassinCoinGatheringWinds1":{
+    "affix":"- Gathering Winds",
+    "group":"TailwindOnEnteringStealth",
+    "level":0,
+    "modTags":[],
+    "statOrder":[7202],
+    "tradeHashes":{
+      "3863309166":["Gain 1 Tailwind when you enter Stealth"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"Gain 1 Tailwind when you enter Stealth"
+  },
+  "AssassinCoinGraspOfTheVoid1":{
+    "affix":"- Grasp of the Void",
+    "group":"DamageWithShades",
+    "level":0,
+    "modTags":["damage"],
+    "statOrder":[6439],
+    "tradeHashes":{
+      "218095694":["(40-60)% increased damage with Shades"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"(40-60)% increased damage with Shades"
+  },
+  "AssassinCoinGraspOfTheVoid2":{
+    "affix":"- Grasp of the Void",
+    "group":"GlobalCooldownRecovery",
+    "level":0,
+    "modTags":[],
+    "statOrder":[4353],
+    "tradeHashes":{
+      "1004011302":["(20-30)% increased Cooldown Recovery Rate"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"(20-30)% increased Cooldown Recovery Rate"
+  },
+  "AssassinCoinGraspingWounds1":{
+    "affix":"- Grasping Wounds",
+    "group":"AssassinCoinGraspingWounds",
+    "level":0,
+    "modTags":[],
+    "statOrder":[8492],
+    "tradeHashes":{
+      "2694936384":["(6-10)% of Life Loss from Hits is prevented, then that much Life is lost over 4 seconds instead"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"(6-10)% of Life Loss from Hits is prevented, then that much Life is lost over 4 seconds instead"
+  },
+  "AssassinCoinHarmonyWithin1":{
+    "affix":"- Harmony Within",
+    "group":"DamageRemovedFromManaBeforeLife",
+    "level":0,
+    "modTags":["resource","life","mana"],
+    "statOrder":[2762],
+    "tradeHashes":{
+      "458438597":["(15-30)% of Damage is taken from Mana before Life"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"(15-30)% of Damage is taken from Mana before Life"
+  },
+  "AssassinCoinHeavySnows1":{
+    "affix":"- Heavy Snows",
+    "group":"ChillEffect",
+    "level":0,
+    "modTags":["elemental","cold","ailment"],
+    "statOrder":[5987],
+    "tradeHashes":{
+      "828179689":["(30-40)% increased Magnitude of Chill you inflict"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"(30-40)% increased Magnitude of Chill you inflict"
+  },
+  "AssassinCoinHeraldOfTheDreamer1":{
+    "affix":"- Herald of the Dreamer",
+    "group":"HeraldDamage",
+    "level":0,
+    "modTags":["damage"],
+    "statOrder":[6400],
+    "tradeHashes":{
+      "21071013":["Herald Skills deal (40-60)% increased Damage"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"Herald Skills deal (40-60)% increased Damage"
+  },
+  "AssassinCoinHollowFocus1":{
+    "affix":"- Hollow Focus",
+    "group":"SkillEffectDuration",
+    "level":0,
+    "modTags":[],
+    "statOrder":[1905],
+    "tradeHashes":{
+      "3377888098":["(20-30)% increased Skill Effect Duration"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"(20-30)% increased Skill Effect Duration"
+  },
+  "AssassinCoinHollowForm1":{
+    "affix":"- Hollow Form",
+    "group":"ChanceToGainAdditionalPowerCharge",
+    "level":0,
+    "modTags":[],
+    "statOrder":[5851],
+    "tradeHashes":{
+      "3537994888":["(15-25)% chance when you gain a Power Charge to gain an additional Power Charge"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"(15-25)% chance when you gain a Power Charge to gain an additional Power Charge"
+  },
+  "AssassinCoinHollowForm2":{
+    "affix":"- Hollow Form",
+    "group":"DamageWhileChanneling",
+    "level":0,
+    "modTags":["damage"],
+    "statOrder":[6394],
+    "tradeHashes":{
+      "3117350999":["(40-50)% increased Damage while Channelling"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"(40-50)% increased Damage while Channelling"
+  },
+  "AssassinCoinHulkingForm1":{
+    "affix":"- Hulking Form",
+    "group":"AssassinTitanSmallPassiveEffect",
+    "level":79,
+    "modTags":[],
+    "statOrder":[10555],
+    "tradeHashes":{
+      "1292410993":["(10-14)% increased effect of Small Passive Skills"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"(10-14)% increased effect of Small Passive Skills"
+  },
+  "AssassinCoinIAmTheBlizzard1":{
+    "affix":"- I am the Blizzard",
+    "group":"DamageGainedAsCold",
+    "level":0,
+    "modTags":["elemental_damage","damage","elemental","cold"],
+    "statOrder":[913],
+    "tradeHashes":{
+      "2505884597":["Gain (5-10)% of Damage as Extra Cold Damage"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"Gain (5-10)% of Damage as Extra Cold Damage"
+  },
+  "AssassinCoinIAmTheBlizzard2":{
+    "affix":"- I am the Blizzard",
+    "group":"ChilledGroundOnFreeze",
+    "level":0,
+    "modTags":["elemental","cold","ailment"],
+    "statOrder":[6142],
+    "tradeHashes":{
+      "2606784727":["On Freezing Enemies create Chilled Ground"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"On Freezing Enemies create Chilled Ground"
+  },
+  "AssassinCoinIAmTheThunder1":{
+    "affix":"- I am the Thunder",
+    "group":"DamageGainedAsLightning",
+    "level":0,
+    "modTags":["elemental_damage","damage","elemental","lightning"],
+    "statOrder":[902],
+    "tradeHashes":{
+      "3278136794":["Gain (5-10)% of Damage as Extra Lightning Damage"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"Gain (5-10)% of Damage as Extra Lightning Damage"
+  },
+  "AssassinCoinIAmTheThunder2":{
+    "affix":"- I am the Thunder",
+    "group":"ShockedGroundOnShockChance",
+    "level":0,
+    "modTags":["elemental","lightning"],
+    "statOrder":[5692],
+    "tradeHashes":{
+      "3578019404":["(5-7)% chance on Shocking Enemies to created Shocked Ground"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"(5-7)% chance on Shocking Enemies to created Shocked Ground"
+  },
+  "AssassinCoinIdolatry1":{
+    "affix":"- Idolatry",
+    "group":"ReservationEfficiencyPerIdol",
+    "level":0,
+    "modTags":[],
+    "statOrder":[10345],
+    "tradeHashes":{
+      "49738426":["(1-2)% increased Reservation Efficiency of Skills per Idol in your Equipment"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"(1-2)% increased Reservation Efficiency of Skills per Idol in your Equipment"
+  },
+  "AssassinCoinIdolatry2":{
+    "affix":"- Idolatry",
+    "group":"CompanionDamagePerIdol",
+    "level":0,
+    "modTags":[],
+    "statOrder":[6063],
+    "tradeHashes":{
+      "2472650718":["Companions deal (6-8)% increased damage per Idol in your Equipment"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"Companions deal (6-8)% increased damage per Idol in your Equipment"
+  },
+  "AssassinCoinImpodingImpacts1":{
+    "affix":"- Imploding Impacts",
+    "group":"ArmourBreakEffect",
+    "level":0,
+    "modTags":["physical"],
+    "statOrder":[2549],
+    "tradeHashes":{
+      "1879206848":["(30-40)% increased effect of Fully Broken Armour"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"(30-40)% increased effect of Fully Broken Armour"
+  },
+  "AssassinCoinIncessantCacophony1":{
+    "affix":"- Incessant Cacophony",
+    "group":"CurseDuration",
+    "level":0,
+    "modTags":["caster","curse"],
+    "statOrder":[6294],
+    "tradeHashes":{
+      "1435748744":["Curse Skills have 100% increased Skill Effect Duration"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"Curse Skills have 100% increased Skill Effect Duration"
+  },
+  "AssassinCoinIntoTheBreach1":{
+    "affix":"- Into The Breach",
+    "group":"RemnantGrantEffectTwiceChance",
+    "level":0,
+    "modTags":[],
+    "statOrder":[6150],
+    "tradeHashes":{
+      "3422093970":["(15-25)% chance for Remnants you pick up to count as picking up an additional Remnant"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"(15-25)% chance for Remnants you pick up to count as picking up an additional Remnant"
+  },
+  "AssassinCoinIntricateSigils1":{
+    "affix":"- Intricate Sigils",
+    "group":"CharmSlots",
+    "level":0,
+    "modTags":["charm"],
+    "statOrder":[1230],
+    "tradeHashes":{
+      "1416292992":["Has 1 Charm Slot"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"Has 1 Charm Slot"
+  },
+  "AssassinCoinJadeHeritage1":{
+    "affix":"- Jade Heritage",
+    "group":"ReducedPhysicalDamageTaken",
+    "level":0,
+    "modTags":["physical"],
+    "statOrder":[1171],
+    "tradeHashes":{
+      "3771516363":["(2-4)% additional Physical Damage Reduction"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[0],
+    "1":"(2-4)% additional Physical Damage Reduction"
+  },
+  "AssassinCoinKeeperOfTheFlame1":{
+    "affix":"- Keeper of the Flame",
+    "group":"CompanionDamage",
+    "level":0,
+    "modTags":["minion_damage","damage","minion"],
+    "statOrder":[6062],
+    "tradeHashes":{
+      "234296660":["Companions deal (40-60)% increased Damage"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"Companions deal (40-60)% increased Damage"
+  },
+  "AssassinCoinKelarisJudgement1":{
+    "affix":"- Kelari's Judgement",
+    "group":"MinionStunBuildup",
+    "level":0,
+    "modTags":[],
+    "statOrder":[9636],
+    "tradeHashes":{
+      "2528874562":["Minions cause (50-100)% increased Stun Buildup"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"Minions cause (50-100)% increased Stun Buildup"
+  },
+  "AssassinCoinKelarisMalediction1":{
+    "affix":"- Kelari's Malediction",
+    "group":"BlindEffect",
+    "level":0,
+    "modTags":[],
+    "statOrder":[5253],
+    "tradeHashes":{
+      "1585769763":["(30-50)% increased Blind Effect"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"(30-50)% increased Blind Effect"
+  },
+  "AssassinCoinLeadMeThroughGrace1":{
+    "affix":"- Lead me through Grace",
+    "group":"MaximumSpiritPercentage",
+    "level":0,
+    "modTags":[],
+    "statOrder":[1641],
+    "tradeHashes":{
+      "1416406066":["(10-15)% increased Spirit"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"(10-15)% increased Spirit"
+  },
+  "AssassinCoinLeadTheCrusade1":{
+    "affix":"- Lead the Crusade",
+    "group":"UniqueSkillsGainXGloryEvery2Seconds",
+    "level":1,
+    "modTags":[],
+    "statOrder":[4419],
+    "tradeHashes":{
+      "2480962043":["Skills which require Glory generate 3 Glory every 2 seconds"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"Skills which require Glory generate 3 Glory every 2 seconds"
+  },
+  "AssassinCoinLucidDreaming1":{
+    "affix":"- Lucid Dreaming",
+    "group":"RemnantEffect",
+    "level":0,
+    "modTags":[],
+    "statOrder":[10300],
+    "tradeHashes":{
+      "1999910726":["Remnants you create have (25-35)% increased effect"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"Remnants you create have (25-35)% increased effect"
+  },
+  "AssassinCoinLurkInTheShadows1":{
+    "affix":"- Lurk in the Shadows",
+    "group":"MaximumDarkness",
+    "level":0,
+    "modTags":[],
+    "statOrder":[9433],
+    "tradeHashes":{
+      "1953405407":["+(4-5) to Maximum Darkness"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"+(4-5) to Maximum Darkness"
+  },
+  "AssassinCoinManifestWeapon1":{
+    "affix":"- Manifest Weapon",
+    "group":"DamageWhileInPresenceOfCompanion",
+    "level":0,
+    "modTags":["minion_damage","damage","minion"],
+    "statOrder":[6333],
+    "tradeHashes":{
+      "693180608":["(30-50)% increased Damage while your Companion is in your Presence"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"(30-50)% increased Damage while your Companion is in your Presence"
+  },
+  "AssassinCoinMartialAdept1":{
+    "affix":"- Martial Addept",
+    "group":"ChanceToGenerateAdditionalCombo",
+    "level":0,
+    "modTags":[],
+    "statOrder":[4488],
+    "tradeHashes":{
+      "4258524206":["(40-50)% chance to build an additional Combo on Hit"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"(40-50)% chance to build an additional Combo on Hit"
+  },
+  "AssassinCoinMartialMaster1":{
+    "affix":"- Martial Master",
+    "group":"CanGainComboFromAnyAttackHit",
+    "level":78,
+    "modTags":["attack"],
+    "statOrder":[5581],
+    "tradeHashes":{
+      "2274473678":["Gain Combo from all Attack Hits"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"Gain Combo from all Attack Hits"
+  },
+  "AssassinCoinMartialMaster2":{
+    "affix":"- Martial Master",
+    "group":"ShareComboAcrossWeaponSetsAndTypes",
+    "level":78,
+    "modTags":[],
+    "statOrder":[10413],
+    "tradeHashes":{
+      "650991853":["Skills can build and retain Combo regardless of Weapon Set"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"Skills can build and retain Combo regardless of Weapon Set"
+  },
+  "AssassinCoinMeditate1":{
+    "affix":"- Meditate",
+    "group":"EnergyShieldRegeneration",
+    "level":0,
+    "modTags":["defences","energy_shield"],
+    "statOrder":[1203],
+    "tradeHashes":{
+      "2339757871":["(20-30)% increased Energy Shield Recharge Rate"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"(20-30)% increased Energy Shield Recharge Rate"
+  },
+  "AssassinCoinMountainsplitter1":{
+    "affix":"- Mountainsplitter",
+    "group":"AftershockAreaOfEffect",
+    "level":0,
+    "modTags":[],
+    "statOrder":[11204],
+    "tradeHashes":{
+      "4236459278":["Slam Skills you use yourself have (15-25)% increased Aftershock Area of Effect"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"Slam Skills you use yourself have (15-25)% increased Aftershock Area of Effect"
+  },
+  "AssassinCoinMuliplyingSquallsColdLimit1":{
+    "affix":"- Multiplying Squalls",
+    "group":"ColdSkillLimit",
+    "level":0,
+    "modTags":[],
+    "statOrder":[6044],
+    "tradeHashes":{
+      "919602716":["+1 to Limit for Cold Skills"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"+1 to Limit for Cold Skills"
+  },
+  "AssassinCoinMuliplyingSquallsFireLimit1":{
+    "affix":"- Multiplying Squalls",
+    "group":"FireSkillLimit",
+    "level":0,
+    "modTags":[],
+    "statOrder":[7048],
+    "tradeHashes":{
+      "605045744":["+1 to Limit for Fire Skills"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"+1 to Limit for Fire Skills"
+  },
+  "AssassinCoinMuliplyingSquallsLightningLimit1":{
+    "affix":"- Multiplying Squalls",
+    "group":"LightningSkillLimit",
+    "level":0,
+    "modTags":[],
+    "statOrder":[8103],
+    "tradeHashes":{
+      "890105549":["+1 to Limit for Lightning Skills"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"+1 to Limit for Lightning Skills"
+  },
+  "AssassinCoinMysteriousLineage1":{
+    "affix":"- Mysterious Lineage",
+    "group":"MaximumLifeIncreasePercent",
+    "level":0,
+    "modTags":["resource","life"],
+    "statOrder":[1051],
+    "tradeHashes":{
+      "983749596":["(4-6)% increased maximum Life"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"(4-6)% increased maximum Life"
+  },
+  "AssassinCoinMysticAttunement1":{
+    "affix":"- Mystic Attunement",
+    "group":"AssassinRingEffect",
+    "level":0,
+    "modTags":[],
+    "statOrder":[6919],
+    "tradeHashes":{
+      "3129377932":["(10-12)% increased bonuses gained from Equipped Rings and Amulets"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"(10-12)% increased bonuses gained from Equipped Rings and Amulets"
+  },
+  "AssassinCoinNavirasOasis1":{
+    "affix":"- Navira's Oasis",
+    "group":"AllFlaskChargeGeneration",
+    "level":0,
+    "modTags":[],
+    "statOrder":[7386],
+    "tradeHashes":{
+      "731781020":["Flasks gain 1 charges per Second"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"Flasks gain 1 charges per Second"
+  },
+  "AssassinCoinNavirasWell1":{
+    "affix":"- Navira's Well",
+    "group":"EnergyShieldRecoveryRate",
+    "level":0,
+    "modTags":["defences","energy_shield"],
+    "statOrder":[1664],
+    "tradeHashes":{
+      "988575597":["(20-30)% increased Energy Shield Recovery rate"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"(20-30)% increased Energy Shield Recovery rate"
+  },
+  "AssassinCoinNoMercy1":{
+    "affix":"- No Mercy",
+    "group":"PoisonMagnitudePerShade",
+    "level":0,
+    "modTags":["poison","chaos","ailment"],
+    "statOrder":[10024],
+    "tradeHashes":{
+      "4025030804":["(8-10)% increased Magnitude of Poison you inflict per Shade you have"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"(8-10)% increased Magnitude of Poison you inflict per Shade you have"
+  },
+  "AssassinCoinNowandAgainEcho1":{
+    "affix":"- Now and Again",
+    "group":"AssassinCoinNowandAgainEcho",
+    "level":0,
+    "modTags":[],
+    "statOrder":[4773],
+    "tradeHashes":{
+      "4015291326":["Cascadable Spells have (12-15)% chance to Echo"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"Cascadable Spells have (12-15)% chance to Echo"
+  },
+  "AssassinCoinNowandAgainRepeat1":{
+    "affix":"- Now and Again",
+    "group":"AssassinCoinNowandAgainRepeat",
+    "level":76,
+    "modTags":[],
+    "statOrder":[4773,4774],
+    "tradeHashes":{
+      "3813829651":["Repeatable Spells have (8-10)% chance to Repeat an additional time"],
+      "4015291326":["Cascadable Spells have (8-10)% chance to Echo"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"Cascadable Spells have (8-10)% chance to Echo",
+    "2":"Repeatable Spells have (8-10)% chance to Repeat an additional time"
+  },
+  "AssassinCoinOnewithWinter1":{
+    "affix":"- One with Winter",
+    "group":"ColdDamageTakenPerFreezeConsume",
+    "level":1,
+    "modTags":[],
+    "statOrder":[6850],
+    "tradeHashes":{
+      "221714616":["Enemies take (4-5)% increased Cold Damage for each time you have Consumed Freeze from them in the past 8 seconds"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"Enemies take (4-5)% increased Cold Damage for each time you have Consumed Freeze from them in the past 8 seconds"
+  },
+  "AssassinCoinOverwhelmingToxicity1":{
+    "affix":"- Overwhelming Toxicity",
+    "group":"AssassinCoinOverwhelmingToxicity",
+    "level":0,
+    "modTags":[],
+    "statOrder":[9831,9928],
+    "tradeHashes":{
+      "785351631":["20% less Poison Duration"],
+      "1755296234":["Targets can be affected by +1 of your Poisons at the same time"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"Targets can be affected by +1 of your Poisons at the same time",
+    "2":"20% less Poison Duration"
+  },
+  "AssassinCoinPenetrate1":{
+    "affix":"- Penetrate",
+    "group":"AssassinCoinPenetrate",
+    "level":0,
+    "modTags":[],
+    "statOrder":[10191,10191.1],
+    "tradeHashes":{
+      "888649875":["Attacks using your Weapons have Added Physical Damage equal","to (8-11)% of the Accuracy Rating on the Weapon"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"Attacks using your Weapons have Added Physical Damage equal",
+    "2":"to (8-11)% of the Accuracy Rating on the Weapon"
+  },
+  "AssassinCoinPointBlank1":{
+    "affix":"- Point Blank",
+    "group":"AssassinDeadeyePointBlank",
+    "level":0,
+    "modTags":[],
+    "statOrder":[6459],
+    "tradeHashes":{
+      "4097623660":["Projectiles deal 0% more Hit damage to targets in the first 3.5 metres of their movement, scaling up with distance travelled to reach (7-10)% after 7 metres"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"Projectiles deal 0% more Hit damage to targets in the first 3.5 metres of their movement, scaling up with distance travelled to reach (7-10)% after 7 metres"
+  },
+  "AssassinCoinPrefixAdditionalMaximumImpale1":{
+    "affix":"",
+    "group":"AdditionalMaximumImpale",
+    "level":0,
+    "modTags":["physical_damage","damage","physical"],
+    "statOrder":[4373],
+    "tradeHashes":{
+      "3379340589":["You can apply +(2-3) Maximum Impales on targets"]
+    },
+    "type":"Prefix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"You can apply +(2-3) Maximum Impales on targets"
+  },
+  "AssassinCoinPrefixAdditionalMaximumImpale2":{
+    "affix":"",
+    "group":"AdditionalMaximumImpale",
+    "level":0,
+    "modTags":["physical_damage","damage","physical"],
+    "statOrder":[4373],
+    "tradeHashes":{
+      "3379340589":["You can apply +(3-4) Maximum Impales on targets"]
+    },
+    "type":"Prefix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"You can apply +(3-4) Maximum Impales on targets"
+  },
+  "AssassinCoinPrefixAilmentEffect1":{
+    "affix":"",
+    "group":"AilmentEffect",
+    "level":0,
+    "modTags":["damage","ailment"],
+    "statOrder":[4571],
+    "tradeHashes":{
+      "1303248024":["(10-15)% increased Magnitude of Ailments you inflict"]
+    },
+    "type":"Prefix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"(10-15)% increased Magnitude of Ailments you inflict"
+  },
+  "AssassinCoinPrefixAilmentEffect2":{
+    "affix":"",
+    "group":"AilmentEffect",
+    "level":0,
+    "modTags":["damage","ailment"],
+    "statOrder":[4571],
+    "tradeHashes":{
+      "1303248024":["(14-25)% increased Magnitude of Ailments you inflict"]
+    },
+    "type":"Prefix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"(14-25)% increased Magnitude of Ailments you inflict"
+  },
+  "AssassinCoinPrefixAllDefences1":{
+    "affix":"",
+    "group":"AllDefences",
+    "level":0,
+    "modTags":["defences"],
+    "statOrder":[2869],
+    "tradeHashes":{
+      "1177404658":["(10-16)% increased Global Armour, Evasion and Energy Shield"]
+    },
+    "type":"Prefix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"(10-16)% increased Global Armour, Evasion and Energy Shield"
+  },
+  "AssassinCoinPrefixAllDefences2":{
+    "affix":"",
+    "group":"AllDefences",
+    "level":0,
+    "modTags":["defences"],
+    "statOrder":[2869],
+    "tradeHashes":{
+      "1177404658":["(14-25)% increased Global Armour, Evasion and Energy Shield"]
+    },
+    "type":"Prefix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"(14-25)% increased Global Armour, Evasion and Energy Shield"
+  },
+  "AssassinCoinPrefixAmbushDamage1":{
+    "affix":"",
+    "group":"AmbushDamage",
+    "level":0,
+    "modTags":["damage"],
+    "statOrder":[4619],
+    "tradeHashes":{
+      "4245807640":["(15-25)% increased Damage with Ambushing Skills"]
+    },
+    "type":"Prefix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"(15-25)% increased Damage with Ambushing Skills"
+  },
+  "AssassinCoinPrefixAmbushDamage2":{
+    "affix":"",
+    "group":"AmbushDamage",
+    "level":0,
+    "modTags":["damage"],
+    "statOrder":[4619],
+    "tradeHashes":{
+      "4245807640":["(20-35)% increased Damage with Ambushing Skills"]
+    },
+    "type":"Prefix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"(20-35)% increased Damage with Ambushing Skills"
+  },
+  "AssassinCoinPrefixAreaOfEffect1":{
+    "affix":"",
+    "group":"AreaOfEffect",
+    "level":0,
+    "modTags":[],
+    "statOrder":[1890],
+    "tradeHashes":{
+      "280731498":["(6-10)% increased Area of Effect"]
+    },
+    "type":"Prefix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"(6-10)% increased Area of Effect"
+  },
+  "AssassinCoinPrefixAreaOfEffect2":{
+    "affix":"",
+    "group":"AreaOfEffect",
+    "level":0,
+    "modTags":[],
+    "statOrder":[1890],
+    "tradeHashes":{
+      "280731498":["(8-12)% increased Area of Effect"]
+    },
+    "type":"Prefix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"(8-12)% increased Area of Effect"
+  },
+  "AssassinCoinPrefixAttackDamage1":{
+    "affix":"",
+    "group":"AttackDamage",
+    "level":0,
+    "modTags":["damage","attack"],
+    "statOrder":[1375],
+    "tradeHashes":{
+      "2843214518":["(15-20)% increased Attack Damage"]
+    },
+    "type":"Prefix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"(15-20)% increased Attack Damage"
+  },
+  "AssassinCoinPrefixAttackDamage2":{
+    "affix":"",
+    "group":"AttackDamage",
+    "level":0,
+    "modTags":["damage","attack"],
+    "statOrder":[1375],
+    "tradeHashes":{
+      "2843214518":["(18-30)% increased Attack Damage"]
+    },
+    "type":"Prefix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"(18-30)% increased Attack Damage"
+  },
+  "AssassinCoinPrefixBeltFlaskRecovery1":{
+    "affix":"",
+    "group":"BeltFlaskRecovery",
+    "level":0,
+    "modTags":["flask","resource","life","mana"],
+    "statOrder":[7100],
+    "tradeHashes":{
+      "2310741722":["(15-25)% increased Life and Mana Recovery from Flasks"]
+    },
+    "type":"Prefix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"(15-25)% increased Life and Mana Recovery from Flasks"
+  },
+  "AssassinCoinPrefixBeltFlaskRecovery2":{
+    "affix":"",
+    "group":"BeltFlaskRecovery",
+    "level":0,
+    "modTags":["flask","resource","life","mana"],
+    "statOrder":[7100],
+    "tradeHashes":{
+      "2310741722":["(20-35)% increased Life and Mana Recovery from Flasks"]
+    },
+    "type":"Prefix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"(20-35)% increased Life and Mana Recovery from Flasks"
+  },
+  "AssassinCoinPrefixBlindEffect1":{
+    "affix":"",
+    "group":"BlindEffect",
+    "level":0,
+    "modTags":[],
+    "statOrder":[5253],
+    "tradeHashes":{
+      "1585769763":["(15-20)% increased Blind Effect"]
+    },
+    "type":"Prefix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"(15-20)% increased Blind Effect"
+  },
+  "AssassinCoinPrefixBlindEffect2":{
+    "affix":"",
+    "group":"BlindEffect",
+    "level":0,
+    "modTags":[],
+    "statOrder":[5253],
+    "tradeHashes":{
+      "1585769763":["(18-30)% increased Blind Effect"]
+    },
+    "type":"Prefix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"(18-30)% increased Blind Effect"
+  },
+  "AssassinCoinPrefixChaosDamage1":{
+    "affix":"",
+    "group":"ChaosDamageForJewel",
+    "level":0,
+    "modTags":["chaos_damage","damage","chaos"],
+    "statOrder":[1035],
+    "tradeHashes":{
+      "736967255":["(13-21)% increased Chaos Damage"]
+    },
+    "type":"Prefix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"(13-21)% increased Chaos Damage"
+  },
+  "AssassinCoinPrefixChaosDamage2":{
+    "affix":"",
+    "group":"ChaosDamageForJewel",
+    "level":0,
+    "modTags":["chaos_damage","damage","chaos"],
+    "statOrder":[1035],
+    "tradeHashes":{
+      "736967255":["(19-31)% increased Chaos Damage"]
+    },
+    "type":"Prefix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"(19-31)% increased Chaos Damage"
+  },
+  "AssassinCoinPrefixChaosResistance1":{
+    "affix":"",
+    "group":"ChaosResistance",
+    "level":0,
+    "modTags":["chaos_resistance","chaos","resistance"],
+    "statOrder":[1189],
+    "tradeHashes":{
+      "2923486259":["+(3-7)% to Chaos Resistance"]
+    },
+    "type":"Prefix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"+(3-7)% to Chaos Resistance"
+  },
+  "AssassinCoinPrefixChaosResistance2":{
+    "affix":"",
+    "group":"ChaosResistance",
+    "level":0,
+    "modTags":["chaos_resistance","chaos","resistance"],
+    "statOrder":[1189],
+    "tradeHashes":{
+      "2923486259":["+(7-11)% to Chaos Resistance"]
+    },
+    "type":"Prefix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"+(7-11)% to Chaos Resistance"
+  },
+  "AssassinCoinPrefixColdResistance1":{
+    "affix":"",
+    "group":"ColdResistance",
+    "level":0,
+    "modTags":["cold_resistance","elemental_resistance","elemental","cold","resistance"],
+    "statOrder":[1185],
+    "tradeHashes":{
+      "4220027924":["+(6-10)% to Cold Resistance"]
+    },
+    "type":"Prefix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"+(6-10)% to Cold Resistance"
+  },
+  "AssassinCoinPrefixColdResistance2":{
+    "affix":"",
+    "group":"ColdResistance",
+    "level":0,
+    "modTags":["cold_resistance","elemental_resistance","elemental","cold","resistance"],
+    "statOrder":[1185],
+    "tradeHashes":{
+      "4220027924":["+(8-15)% to Cold Resistance"]
+    },
+    "type":"Prefix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"+(8-15)% to Cold Resistance"
+  },
+  "AssassinCoinPrefixCriticalStrikeChance1":{
+    "affix":"",
+    "group":"CriticalStrikeChance",
+    "level":0,
+    "modTags":["critical"],
+    "statOrder":[1141],
+    "tradeHashes":{
+      "587431675":["(6-12)% increased Critical Hit Chance"]
+    },
+    "type":"Prefix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"(6-12)% increased Critical Hit Chance"
+  },
+  "AssassinCoinPrefixCriticalStrikeChance2":{
+    "affix":"",
+    "group":"CriticalStrikeChance",
+    "level":0,
+    "modTags":["critical"],
+    "statOrder":[1141],
+    "tradeHashes":{
+      "587431675":["(10-20)% increased Critical Hit Chance"]
+    },
+    "type":"Prefix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"(10-20)% increased Critical Hit Chance"
+  },
+  "AssassinCoinPrefixCriticalStrikeMultiplier1":{
+    "affix":"",
+    "group":"CriticalStrikeMultiplier",
+    "level":0,
+    "modTags":["damage","critical"],
+    "statOrder":[1146],
+    "tradeHashes":{
+      "3556824919":["(12-20)% increased Critical Damage Bonus"]
+    },
+    "type":"Prefix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"(12-20)% increased Critical Damage Bonus"
+  },
+  "AssassinCoinPrefixCriticalStrikeMultiplier2":{
+    "affix":"",
+    "group":"CriticalStrikeMultiplier",
+    "level":0,
+    "modTags":["damage","critical"],
+    "statOrder":[1146],
+    "tradeHashes":{
+      "3556824919":["(18-28)% increased Critical Damage Bonus"]
+    },
+    "type":"Prefix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"(18-28)% increased Critical Damage Bonus"
+  },
+  "AssassinCoinPrefixCurseEffect1":{
+    "affix":"",
+    "group":"CurseEffectiveness",
+    "level":0,
+    "modTags":["caster","curse"],
+    "statOrder":[2667],
+    "tradeHashes":{
+      "2353576063":["(6-8)% increased Curse Magnitudes"]
+    },
+    "type":"Prefix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"(6-8)% increased Curse Magnitudes"
+  },
+  "AssassinCoinPrefixCurseEffect2":{
+    "affix":"",
+    "group":"CurseEffectiveness",
+    "level":0,
+    "modTags":["caster","curse"],
+    "statOrder":[2667],
+    "tradeHashes":{
+      "2353576063":["(8-10)% increased Curse Magnitudes"]
+    },
+    "type":"Prefix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"(8-10)% increased Curse Magnitudes"
+  },
+  "AssassinCoinPrefixDamageVsRareOrUnique1":{
+    "affix":"",
+    "group":"DamageVsRareOrUnique",
+    "level":0,
+    "modTags":["damage"],
+    "statOrder":[3207],
+    "tradeHashes":{
+      "1852872083":["(15-25)% increased Damage with Hits against Rare and Unique Enemies"]
+    },
+    "type":"Prefix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"(15-25)% increased Damage with Hits against Rare and Unique Enemies"
+  },
+  "AssassinCoinPrefixDamageVsRareOrUnique2":{
+    "affix":"",
+    "group":"DamageVsRareOrUnique",
+    "level":0,
+    "modTags":["damage"],
+    "statOrder":[3207],
+    "tradeHashes":{
+      "1852872083":["(20-30)% increased Damage with Hits against Rare and Unique Enemies"]
+    },
+    "type":"Prefix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"(20-30)% increased Damage with Hits against Rare and Unique Enemies"
+  },
+  "AssassinCoinPrefixDamageWithShades1":{
+    "affix":"",
+    "group":"DamageWithShades",
+    "level":0,
+    "modTags":["damage"],
+    "statOrder":[6439],
+    "tradeHashes":{
+      "218095694":["(15-25)% increased damage with Shades"]
+    },
+    "type":"Prefix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"(15-25)% increased damage with Shades"
+  },
+  "AssassinCoinPrefixDamageWithShades2":{
+    "affix":"",
+    "group":"DamageWithShades",
+    "level":0,
+    "modTags":["damage"],
+    "statOrder":[6439],
+    "tradeHashes":{
+      "218095694":["(20-35)% increased damage with Shades"]
+    },
+    "type":"Prefix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"(20-35)% increased damage with Shades"
+  },
+  "AssassinCoinPrefixDamageasExtraCold1":{
+    "affix":"",
+    "group":"DamageasExtraCold",
+    "level":0,
+    "modTags":["elemental_damage","damage","elemental","cold"],
+    "statOrder":[913],
+    "tradeHashes":{
+      "2505884597":["Gain (4-6)% of Damage as Extra Cold Damage"]
+    },
+    "type":"Prefix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"Gain (4-6)% of Damage as Extra Cold Damage"
+  },
+  "AssassinCoinPrefixDamageasExtraCold2":{
+    "affix":"",
+    "group":"DamageasExtraCold",
+    "level":0,
+    "modTags":["elemental_damage","damage","elemental","cold"],
+    "statOrder":[913],
+    "tradeHashes":{
+      "2505884597":["Gain (5-8)% of Damage as Extra Cold Damage"]
+    },
+    "type":"Prefix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"Gain (5-8)% of Damage as Extra Cold Damage"
+  },
+  "AssassinCoinPrefixDamageasExtraFire1":{
+    "affix":"",
+    "group":"DamageasExtraFire",
+    "level":0,
+    "modTags":["elemental_damage","damage","elemental","fire"],
+    "statOrder":[890],
+    "tradeHashes":{
+      "3015669065":["Gain (4-6)% of Damage as Extra Fire Damage"]
+    },
+    "type":"Prefix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"Gain (4-6)% of Damage as Extra Fire Damage"
+  },
+  "AssassinCoinPrefixDamageasExtraFire2":{
+    "affix":"",
+    "group":"DamageasExtraFire",
+    "level":0,
+    "modTags":["elemental_damage","damage","elemental","fire"],
+    "statOrder":[890],
+    "tradeHashes":{
+      "3015669065":["Gain (5-8)% of Damage as Extra Fire Damage"]
+    },
+    "type":"Prefix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"Gain (5-8)% of Damage as Extra Fire Damage"
+  },
+  "AssassinCoinPrefixDamageasExtraLightning1":{
+    "affix":"",
+    "group":"DamageasExtraLightning",
+    "level":0,
+    "modTags":["elemental_damage","damage","elemental","lightning"],
+    "statOrder":[902],
+    "tradeHashes":{
+      "3278136794":["Gain (4-6)% of Damage as Extra Lightning Damage"]
+    },
+    "type":"Prefix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"Gain (4-6)% of Damage as Extra Lightning Damage"
+  },
+  "AssassinCoinPrefixDamageasExtraLightning2":{
+    "affix":"",
+    "group":"DamageasExtraLightning",
+    "level":0,
+    "modTags":["elemental_damage","damage","elemental","lightning"],
+    "statOrder":[902],
+    "tradeHashes":{
+      "3278136794":["Gain (5-8)% of Damage as Extra Lightning Damage"]
+    },
+    "type":"Prefix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"Gain (5-8)% of Damage as Extra Lightning Damage"
+  },
+  "AssassinCoinPrefixDamagingAilmentDuration1":{
+    "affix":"",
+    "group":"DamagingAilmentDuration",
+    "level":0,
+    "modTags":["ailment"],
+    "statOrder":[6440],
+    "tradeHashes":{
+      "1829102168":["(10-15)% increased Duration of Damaging Ailments on Enemies"]
+    },
+    "type":"Prefix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"(10-15)% increased Duration of Damaging Ailments on Enemies"
+  },
+  "AssassinCoinPrefixDamagingAilmentDuration2":{
+    "affix":"",
+    "group":"DamagingAilmentDuration",
+    "level":0,
+    "modTags":["ailment"],
+    "statOrder":[6440],
+    "tradeHashes":{
+      "1829102168":["(14-25)% increased Duration of Damaging Ailments on Enemies"]
+    },
+    "type":"Prefix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"(14-25)% increased Duration of Damaging Ailments on Enemies"
+  },
+  "AssassinCoinPrefixDexterity1":{
+    "affix":"",
+    "group":"Dexterity",
+    "level":0,
+    "modTags":["attribute"],
+    "statOrder":[1158],
+    "tradeHashes":{
+      "3261801346":["+(10-20) to Dexterity"]
+    },
+    "type":"Prefix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"+(10-20) to Dexterity"
+  },
+  "AssassinCoinPrefixDexterity2":{
+    "affix":"",
+    "group":"Dexterity",
+    "level":0,
+    "modTags":["attribute"],
+    "statOrder":[1158],
+    "tradeHashes":{
+      "3261801346":["+(15-25) to Dexterity"]
+    },
+    "type":"Prefix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"+(15-25) to Dexterity"
+  },
+  "AssassinCoinPrefixElectrocuteDamageIncrease1":{
+    "affix":"",
+    "group":"ElectrocuteDamageIncrease",
+    "level":0,
+    "modTags":[],
+    "statOrder":[1247],
+    "tradeHashes":{
+      "997712883":["(15-25)% increased Electrocute Buildup"]
+    },
+    "type":"Prefix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"(15-25)% increased Electrocute Buildup"
+  },
+  "AssassinCoinPrefixElectrocuteDamageIncrease2":{
+    "affix":"",
+    "group":"ElectrocuteDamageIncrease",
+    "level":0,
+    "modTags":[],
+    "statOrder":[1247],
+    "tradeHashes":{
+      "997712883":["(20-35)% increased Electrocute Buildup"]
+    },
+    "type":"Prefix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"(20-35)% increased Electrocute Buildup"
+  },
+  "AssassinCoinPrefixElectrocuteDuration1":{
+    "affix":"",
+    "group":"ElectrocuteDuration",
+    "level":0,
+    "modTags":[],
+    "statOrder":[6686],
+    "tradeHashes":{
+      "1875900720":["(5-10)% increased Electrocution Duration"]
+    },
+    "type":"Prefix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"(5-10)% increased Electrocution Duration"
+  },
+  "AssassinCoinPrefixElectrocuteDuration2":{
+    "affix":"",
+    "group":"ElectrocuteDuration",
+    "level":0,
+    "modTags":[],
+    "statOrder":[6686],
+    "tradeHashes":{
+      "1875900720":["(8-12)% increased Electrocution Duration"]
+    },
+    "type":"Prefix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"(8-12)% increased Electrocution Duration"
+  },
+  "AssassinCoinPrefixElementalDamagePercent1":{
+    "affix":"",
+    "group":"ElementalDamagePercent",
+    "level":0,
+    "modTags":["elemental_damage","damage","elemental","fire","cold","lightning"],
+    "statOrder":[1951],
+    "tradeHashes":{
+      "3141070085":["(15-20)% increased Elemental Damage"]
+    },
+    "type":"Prefix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"(15-20)% increased Elemental Damage"
+  },
+  "AssassinCoinPrefixElementalDamagePercent2":{
+    "affix":"",
+    "group":"ElementalDamagePercent",
+    "level":0,
+    "modTags":["elemental_damage","damage","elemental","fire","cold","lightning"],
+    "statOrder":[1951],
+    "tradeHashes":{
+      "3141070085":["(18-30)% increased Elemental Damage"]
+    },
+    "type":"Prefix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"(18-30)% increased Elemental Damage"
+  },
+  "AssassinCoinPrefixElementalPenetration1":{
+    "affix":"",
+    "group":"ElementalPenetration",
+    "level":0,
+    "modTags":["elemental_damage","damage","elemental"],
+    "statOrder":[3004],
+    "tradeHashes":{
+      "2101383955":["Damage Penetrates (6-10)% Elemental Resistances"]
+    },
+    "type":"Prefix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"Damage Penetrates (6-10)% Elemental Resistances"
+  },
+  "AssassinCoinPrefixElementalPenetration2":{
+    "affix":"",
+    "group":"ElementalPenetration",
+    "level":0,
+    "modTags":["elemental_damage","damage","elemental"],
+    "statOrder":[3004],
+    "tradeHashes":{
+      "2101383955":["Damage Penetrates (9-15)% Elemental Resistances"]
+    },
+    "type":"Prefix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"Damage Penetrates (9-15)% Elemental Resistances"
+  },
+  "AssassinCoinPrefixEnergyGeneration1":{
+    "affix":"",
+    "group":"EnergyGeneration",
+    "level":0,
+    "modTags":[],
+    "statOrder":[6861],
+    "tradeHashes":{
+      "4236566306":["Meta Skills gain (8-15)% increased Energy"]
+    },
+    "type":"Prefix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"Meta Skills gain (8-15)% increased Energy"
+  },
+  "AssassinCoinPrefixEnergyGeneration2":{
+    "affix":"",
+    "group":"EnergyGeneration",
+    "level":0,
+    "modTags":[],
+    "statOrder":[6861],
+    "tradeHashes":{
+      "4236566306":["Meta Skills gain (12-20)% increased Energy"]
+    },
+    "type":"Prefix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"Meta Skills gain (12-20)% increased Energy"
+  },
+  "AssassinCoinPrefixEnergyShieldDelay1":{
+    "affix":"",
+    "group":"EnergyShieldDelay",
+    "level":0,
+    "modTags":["defences","energy_shield"],
+    "statOrder":[1204],
+    "tradeHashes":{
+      "1782086450":["(6-10)% faster start of Energy Shield Recharge"]
+    },
+    "type":"Prefix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"(6-10)% faster start of Energy Shield Recharge"
+  },
+  "AssassinCoinPrefixEnergyShieldDelay2":{
+    "affix":"",
+    "group":"EnergyShieldDelay",
+    "level":0,
+    "modTags":["defences","energy_shield"],
+    "statOrder":[1204],
+    "tradeHashes":{
+      "1782086450":["(9-14)% faster start of Energy Shield Recharge"]
+    },
+    "type":"Prefix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"(9-14)% faster start of Energy Shield Recharge"
+  },
+  "AssassinCoinPrefixEvasionAppliesToDeflection1":{
+    "affix":"",
+    "group":"EvasionAppliesToDeflection",
+    "level":0,
+    "modTags":["defences","evasion"],
+    "statOrder":[1194],
+    "tradeHashes":{
+      "3033371881":["Gain Deflection Rating equal to (8-15)% of Evasion Rating"]
+    },
+    "type":"Prefix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"Gain Deflection Rating equal to (8-15)% of Evasion Rating"
+  },
+  "AssassinCoinPrefixEvasionAppliesToDeflection2":{
+    "affix":"",
+    "group":"EvasionAppliesToDeflection",
+    "level":0,
+    "modTags":["defences","evasion"],
+    "statOrder":[1194],
+    "tradeHashes":{
+      "3033371881":["Gain Deflection Rating equal to (12-18)% of Evasion Rating"]
+    },
+    "type":"Prefix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"Gain Deflection Rating equal to (12-18)% of Evasion Rating"
+  },
+  "AssassinCoinPrefixExertedAttackDamage1":{
+    "affix":"",
+    "group":"ExertedAttackDamage",
+    "level":0,
+    "modTags":["damage","attack"],
+    "statOrder":[6754],
+    "tradeHashes":{
+      "1569101201":["Empowered Attacks deal (15-25)% increased Damage"]
+    },
+    "type":"Prefix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"Empowered Attacks deal (15-25)% increased Damage"
+  },
+  "AssassinCoinPrefixExertedAttackDamage2":{
+    "affix":"",
+    "group":"ExertedAttackDamage",
+    "level":0,
+    "modTags":["damage","attack"],
+    "statOrder":[6754],
+    "tradeHashes":{
+      "1569101201":["Empowered Attacks deal (20-30)% increased Damage"]
+    },
+    "type":"Prefix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"Empowered Attacks deal (20-30)% increased Damage"
+  },
+  "AssassinCoinPrefixFasterAilmentDamageForJewel1":{
+    "affix":"",
+    "group":"FasterAilmentDamageForJewel",
+    "level":0,
+    "modTags":["damage","ailment"],
+    "statOrder":[2630],
+    "tradeHashes":{
+      "538241406":["Damaging Ailments deal damage (5-10)% faster"]
+    },
+    "type":"Prefix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"Damaging Ailments deal damage (5-10)% faster"
+  },
+  "AssassinCoinPrefixFasterAilmentDamageForJewel2":{
+    "affix":"",
+    "group":"FasterAilmentDamageForJewel",
+    "level":0,
+    "modTags":["damage","ailment"],
+    "statOrder":[2630],
+    "tradeHashes":{
+      "538241406":["Damaging Ailments deal damage (8-15)% faster"]
+    },
+    "type":"Prefix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"Damaging Ailments deal damage (8-15)% faster"
+  },
+  "AssassinCoinPrefixFireResistance1":{
+    "affix":"",
+    "group":"FireResistance",
+    "level":0,
+    "modTags":["elemental_resistance","fire_resistance","elemental","fire","resistance"],
+    "statOrder":[1179],
+    "tradeHashes":{
+      "3372524247":["+(6-10)% to Fire Resistance"]
+    },
+    "type":"Prefix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"+(6-10)% to Fire Resistance"
+  },
+  "AssassinCoinPrefixFireResistance2":{
+    "affix":"",
+    "group":"FireResistance",
+    "level":0,
+    "modTags":["elemental_resistance","fire_resistance","elemental","fire","resistance"],
+    "statOrder":[1179],
+    "tradeHashes":{
+      "3372524247":["+(8-15)% to Fire Resistance"]
+    },
+    "type":"Prefix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"+(8-15)% to Fire Resistance"
+  },
+  "AssassinCoinPrefixFreezeDamageIncrease1":{
+    "affix":"",
+    "group":"FreezeDamageIncrease",
+    "level":0,
+    "modTags":["elemental","cold","ailment"],
+    "statOrder":[1240],
+    "tags":["no_fire_spell_mods","no_lightning_spell_mods","no_chaos_spell_mods"],
+    "tradeHashes":{
+      "473429811":["(15-25)% increased Freeze Buildup"]
+    },
+    "type":"Prefix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"(15-25)% increased Freeze Buildup"
+  },
+  "AssassinCoinPrefixFreezeDamageIncrease2":{
+    "affix":"",
+    "group":"FreezeDamageIncrease",
+    "level":0,
+    "modTags":["elemental","cold","ailment"],
+    "statOrder":[1240],
+    "tags":["no_fire_spell_mods","no_lightning_spell_mods","no_chaos_spell_mods"],
+    "tradeHashes":{
+      "473429811":["(20-35)% increased Freeze Buildup"]
+    },
+    "type":"Prefix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"(20-35)% increased Freeze Buildup"
+  },
+  "AssassinCoinPrefixFreezeDuration1":{
+    "affix":"",
+    "group":"FreezeDuration",
+    "level":0,
+    "modTags":[],
+    "statOrder":[1871],
+    "tradeHashes":{
+      "1073942215":["(5-10)% increased Freeze Duration on Enemies"]
+    },
+    "type":"Prefix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"(5-10)% increased Freeze Duration on Enemies"
+  },
+  "AssassinCoinPrefixFreezeDuration2":{
+    "affix":"",
+    "group":"FreezeDuration",
+    "level":0,
+    "modTags":[],
+    "statOrder":[1871],
+    "tradeHashes":{
+      "1073942215":["(8-12)% increased Freeze Duration on Enemies"]
+    },
+    "type":"Prefix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"(8-12)% increased Freeze Duration on Enemies"
+  },
+  "AssassinCoinPrefixGlobalCooldownRecovery1":{
+    "affix":"",
+    "group":"GlobalCooldownRecovery",
+    "level":0,
+    "modTags":[],
+    "statOrder":[4353],
+    "tradeHashes":{
+      "1004011302":["(10-12)% increased Cooldown Recovery Rate"]
+    },
+    "type":"Prefix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"(10-12)% increased Cooldown Recovery Rate"
+  },
+  "AssassinCoinPrefixGlobalCooldownRecovery2":{
+    "affix":"",
+    "group":"GlobalCooldownRecovery",
+    "level":0,
+    "modTags":[],
+    "statOrder":[4353],
+    "tradeHashes":{
+      "1004011302":["(12-15)% increased Cooldown Recovery Rate"]
+    },
+    "type":"Prefix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"(12-15)% increased Cooldown Recovery Rate"
+  },
+  "AssassinCoinPrefixGlobalEnergyShieldPercent1":{
+    "affix":"",
+    "group":"GlobalEnergyShieldPercent",
+    "level":0,
+    "modTags":["defences","energy_shield"],
+    "statOrder":[1047],
+    "tradeHashes":{
+      "2482852589":["(15-20)% increased maximum Energy Shield"]
+    },
+    "type":"Prefix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"(15-20)% increased maximum Energy Shield"
+  },
+  "AssassinCoinPrefixGlobalEnergyShieldPercent2":{
+    "affix":"",
+    "group":"GlobalEnergyShieldPercent",
+    "level":0,
+    "modTags":["defences","energy_shield"],
+    "statOrder":[1047],
+    "tradeHashes":{
+      "2482852589":["(18-30)% increased maximum Energy Shield"]
+    },
+    "type":"Prefix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"(18-30)% increased maximum Energy Shield"
+  },
+  "AssassinCoinPrefixGlobalEvasionRatingPercent1":{
+    "affix":"",
+    "group":"GlobalEvasionRatingPercent",
+    "level":0,
+    "modTags":["defences","evasion"],
+    "statOrder":[1045],
+    "tradeHashes":{
+      "2106365538":["(15-20)% increased Evasion Rating"]
+    },
+    "type":"Prefix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"(15-20)% increased Evasion Rating"
+  },
+  "AssassinCoinPrefixGlobalEvasionRatingPercent2":{
+    "affix":"",
+    "group":"GlobalEvasionRatingPercent",
+    "level":0,
+    "modTags":["defences","evasion"],
+    "statOrder":[1045],
+    "tradeHashes":{
+      "2106365538":["(18-30)% increased Evasion Rating"]
+    },
+    "type":"Prefix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"(18-30)% increased Evasion Rating"
+  },
+  "AssassinCoinPrefixGloryGeneration1":{
+    "affix":"",
+    "group":"GloryGeneration",
+    "level":0,
+    "modTags":[],
+    "statOrder":[7414],
+    "tradeHashes":{
+      "3143918757":["(15-25)% increased Glory generation"]
+    },
+    "type":"Prefix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"(15-25)% increased Glory generation"
+  },
+  "AssassinCoinPrefixGloryGeneration2":{
+    "affix":"",
+    "group":"GloryGeneration",
+    "level":0,
+    "modTags":[],
+    "statOrder":[7414],
+    "tradeHashes":{
+      "3143918757":["(20-35)% increased Glory generation"]
+    },
+    "type":"Prefix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"(20-35)% increased Glory generation"
+  },
+  "AssassinCoinPrefixImpaleEffect1":{
+    "affix":"",
+    "group":"ImpaleEffect",
+    "level":0,
+    "modTags":["physical"],
+    "statOrder":[4375],
+    "tradeHashes":{
+      "859094198":["(12-18)% increased Impale Magnitude"]
+    },
+    "type":"Prefix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"(12-18)% increased Impale Magnitude"
+  },
+  "AssassinCoinPrefixImpaleEffect2":{
+    "affix":"",
+    "group":"ImpaleEffect",
+    "level":0,
+    "modTags":["physical"],
+    "statOrder":[4375],
+    "tradeHashes":{
+      "859094198":["(16-25)% increased Impale Magnitude"]
+    },
+    "type":"Prefix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"(16-25)% increased Impale Magnitude"
+  },
+  "AssassinCoinPrefixImpaleSurpassingChanceExtraction1":{
+    "affix":"",
+    "group":"ImpaleSurpassingChanceExtraction",
+    "level":0,
+    "modTags":["physical_damage","damage","physical"],
+    "statOrder":[10805],
+    "tradeHashes":{
+      "2158964500":["(12-15)% Surpassing chance to extract an additional Impale"]
+    },
+    "type":"Prefix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"(12-15)% Surpassing chance to extract an additional Impale"
+  },
+  "AssassinCoinPrefixImpaleSurpassingChanceExtraction2":{
+    "affix":"",
+    "group":"ImpaleSurpassingChanceExtraction",
+    "level":0,
+    "modTags":["physical_damage","damage","physical"],
+    "statOrder":[10805],
+    "tradeHashes":{
+      "2158964500":["(15-25)% Surpassing chance to extract an additional Impale"]
+    },
+    "type":"Prefix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"(15-25)% Surpassing chance to extract an additional Impale"
+  },
+  "AssassinCoinPrefixIncreasedAccuracyPercent1":{
+    "affix":"",
+    "group":"IncreasedAccuracyPercent",
+    "level":0,
+    "modTags":["attack"],
+    "statOrder":[1557],
+    "tradeHashes":{
+      "624954515":["(15-25)% increased Accuracy Rating"]
+    },
+    "type":"Prefix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"(15-25)% increased Accuracy Rating"
+  },
+  "AssassinCoinPrefixIncreasedAccuracyPercent2":{
+    "affix":"",
+    "group":"IncreasedAccuracyPercent",
+    "level":0,
+    "modTags":["attack"],
+    "statOrder":[1557],
+    "tradeHashes":{
+      "624954515":["(20-35)% increased Accuracy Rating"]
+    },
+    "type":"Prefix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"(20-35)% increased Accuracy Rating"
+  },
+  "AssassinCoinPrefixIncreasedAilmentThreshold1":{
+    "affix":"",
+    "group":"IncreasedAilmentThreshold",
+    "level":0,
+    "modTags":["ailment"],
+    "statOrder":[1273],
+    "tradeHashes":{
+      "3544800472":["(15-25)% increased Elemental Ailment Threshold"]
+    },
+    "type":"Prefix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"(15-25)% increased Elemental Ailment Threshold"
+  },
+  "AssassinCoinPrefixIncreasedAilmentThreshold2":{
+    "affix":"",
+    "group":"IncreasedAilmentThreshold",
+    "level":0,
+    "modTags":["ailment"],
+    "statOrder":[1273],
+    "tradeHashes":{
+      "3544800472":["(20-40)% increased Elemental Ailment Threshold"]
+    },
+    "type":"Prefix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"(20-40)% increased Elemental Ailment Threshold"
+  },
+  "AssassinCoinPrefixIncreasedBlockChance1":{
+    "affix":"",
+    "group":"IncreasedBlockChance",
+    "level":0,
+    "modTags":["block"],
+    "statOrder":[1354],
+    "tradeHashes":{
+      "4147897060":["(5-10)% increased Block chance"]
+    },
+    "type":"Prefix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"(5-10)% increased Block chance"
+  },
+  "AssassinCoinPrefixIncreasedBlockChance2":{
+    "affix":"",
+    "group":"IncreasedBlockChance",
+    "level":0,
+    "modTags":["block"],
+    "statOrder":[1354],
+    "tradeHashes":{
+      "4147897060":["(8-15)% increased Block chance"]
+    },
+    "type":"Prefix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"(8-15)% increased Block chance"
+  },
+  "AssassinCoinPrefixIncreasedStunThreshold1":{
+    "affix":"",
+    "group":"IncreasedStunThreshold",
+    "level":0,
+    "modTags":[],
+    "statOrder":[1265],
+    "tradeHashes":{
+      "680068163":["(15-25)% increased Stun Threshold"]
+    },
+    "type":"Prefix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"(15-25)% increased Stun Threshold"
+  },
+  "AssassinCoinPrefixIncreasedStunThreshold2":{
+    "affix":"",
+    "group":"IncreasedStunThreshold",
+    "level":0,
+    "modTags":[],
+    "statOrder":[1265],
+    "tradeHashes":{
+      "680068163":["(20-40)% increased Stun Threshold"]
+    },
+    "type":"Prefix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"(20-40)% increased Stun Threshold"
+  },
+  "AssassinCoinPrefixIntelligence1":{
+    "affix":"",
+    "group":"Intelligence",
+    "level":0,
+    "modTags":["attribute"],
+    "statOrder":[1159],
+    "tradeHashes":{
+      "328541901":["+(10-20) to Intelligence"]
+    },
+    "type":"Prefix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"+(10-20) to Intelligence"
+  },
+  "AssassinCoinPrefixIntelligence2":{
+    "affix":"",
+    "group":"Intelligence",
+    "level":0,
+    "modTags":["attribute"],
+    "statOrder":[1159],
+    "tradeHashes":{
+      "328541901":["+(15-25) to Intelligence"]
+    },
+    "type":"Prefix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"+(15-25) to Intelligence"
+  },
+  "AssassinCoinPrefixLifeLeechAmount1":{
+    "affix":"",
+    "group":"LifeLeechAmount",
+    "level":0,
+    "modTags":["resource","life"],
+    "statOrder":[2119],
+    "tradeHashes":{
+      "2112395885":["(10-15)% increased amount of Life Leeched"]
+    },
+    "type":"Prefix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"(10-15)% increased amount of Life Leeched"
+  },
+  "AssassinCoinPrefixLifeLeechAmount2":{
+    "affix":"",
+    "group":"LifeLeechAmount",
+    "level":0,
+    "modTags":["resource","life"],
+    "statOrder":[2119],
+    "tradeHashes":{
+      "2112395885":["(14-20)% increased amount of Life Leeched"]
+    },
+    "type":"Prefix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"(14-20)% increased amount of Life Leeched"
+  },
+  "AssassinCoinPrefixLifeRecoupForJewel1":{
+    "affix":"",
+    "group":"LifeRecoupForJewel",
+    "level":0,
+    "modTags":["resource","life"],
+    "statOrder":[1217],
+    "tradeHashes":{
+      "1444556985":["(4-8)% of Damage taken Recouped as Life"]
+    },
+    "type":"Prefix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"(4-8)% of Damage taken Recouped as Life"
+  },
+  "AssassinCoinPrefixLifeRecoupForJewel2":{
+    "affix":"",
+    "group":"LifeRecoupForJewel",
+    "level":0,
+    "modTags":["resource","life"],
+    "statOrder":[1217],
+    "tradeHashes":{
+      "1444556985":["(7-12)% of Damage taken Recouped as Life"]
+    },
+    "type":"Prefix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"(7-12)% of Damage taken Recouped as Life"
+  },
+  "AssassinCoinPrefixLifeRegenerationRate1":{
+    "affix":"",
+    "group":"LifeRegenerationRate",
+    "level":0,
+    "modTags":["resource","life"],
+    "statOrder":[1216],
+    "tradeHashes":{
+      "44972811":["(10-15)% increased Life Regeneration rate"]
+    },
+    "type":"Prefix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"(10-15)% increased Life Regeneration rate"
+  },
+  "AssassinCoinPrefixLifeRegenerationRate2":{
+    "affix":"",
+    "group":"LifeRegenerationRate",
+    "level":0,
+    "modTags":["resource","life"],
+    "statOrder":[1216],
+    "tradeHashes":{
+      "44972811":["(13-19)% increased Life Regeneration rate"]
+    },
+    "type":"Prefix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"(13-19)% increased Life Regeneration rate"
+  },
+  "AssassinCoinPrefixLightningResistance1":{
+    "affix":"",
+    "group":"LightningResistance",
+    "level":0,
+    "modTags":["elemental_resistance","lightning_resistance","elemental","lightning","resistance"],
+    "statOrder":[1188],
+    "tradeHashes":{
+      "1671376347":["+(6-10)% to Lightning Resistance"]
+    },
+    "type":"Prefix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"+(6-10)% to Lightning Resistance"
+  },
+  "AssassinCoinPrefixLightningResistance2":{
+    "affix":"",
+    "group":"LightningResistance",
+    "level":0,
+    "modTags":["elemental_resistance","lightning_resistance","elemental","lightning","resistance"],
+    "statOrder":[1188],
+    "tradeHashes":{
+      "1671376347":["+(8-15)% to Lightning Resistance"]
+    },
+    "type":"Prefix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"+(8-15)% to Lightning Resistance"
+  },
+  "AssassinCoinPrefixManaCostEfficiency1":{
+    "affix":"",
+    "group":"ManaCostEfficiency",
+    "level":0,
+    "modTags":["resource","mana"],
+    "statOrder":[5049],
+    "tradeHashes":{
+      "4101445926":["(10-15)% increased Mana Cost Efficiency"]
+    },
+    "type":"Prefix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"(10-15)% increased Mana Cost Efficiency"
+  },
+  "AssassinCoinPrefixManaCostEfficiency2":{
+    "affix":"",
+    "group":"ManaCostEfficiency",
+    "level":0,
+    "modTags":["resource","mana"],
+    "statOrder":[5049],
+    "tradeHashes":{
+      "4101445926":["(14-20)% increased Mana Cost Efficiency"]
+    },
+    "type":"Prefix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"(14-20)% increased Mana Cost Efficiency"
+  },
+  "AssassinCoinPrefixManaRegeneration1":{
+    "affix":"",
+    "group":"ManaRegeneration",
+    "level":0,
+    "modTags":["resource","mana"],
+    "statOrder":[1223],
+    "tradeHashes":{
+      "789117908":["(10-15)% increased Mana Regeneration Rate"]
+    },
+    "type":"Prefix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"(10-15)% increased Mana Regeneration Rate"
+  },
+  "AssassinCoinPrefixManaRegeneration2":{
+    "affix":"",
+    "group":"ManaRegeneration",
+    "level":0,
+    "modTags":["resource","mana"],
+    "statOrder":[1223],
+    "tradeHashes":{
+      "789117908":["(13-19)% increased Mana Regeneration Rate"]
+    },
+    "type":"Prefix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"(13-19)% increased Mana Regeneration Rate"
+  },
+  "AssassinCoinPrefixMarkEffect1":{
+    "affix":"",
+    "group":"MarkEffect",
+    "level":0,
+    "modTags":[],
+    "statOrder":[2669],
+    "tradeHashes":{
+      "712554801":["(15-25)% increased Effect of your Mark Skills"]
+    },
+    "type":"Prefix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"(15-25)% increased Effect of your Mark Skills"
+  },
+  "AssassinCoinPrefixMarkEffect2":{
+    "affix":"",
+    "group":"MarkEffect",
+    "level":0,
+    "modTags":[],
+    "statOrder":[2669],
+    "tradeHashes":{
+      "712554801":["(20-35)% increased Effect of your Mark Skills"]
+    },
+    "type":"Prefix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"(20-35)% increased Effect of your Mark Skills"
+  },
+  "AssassinCoinPrefixMaximumDarkness1":{
+    "affix":"",
+    "group":"MaximumDarkness",
+    "level":0,
+    "modTags":[],
+    "statOrder":[9433],
+    "tradeHashes":{
+      "1953405407":["+(3-5) to Maximum Darkness"]
+    },
+    "type":"Prefix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"+(3-5) to Maximum Darkness"
+  },
+  "AssassinCoinPrefixMaximumDarkness2":{
+    "affix":"",
+    "group":"MaximumDarkness",
+    "level":0,
+    "modTags":[],
+    "statOrder":[9433],
+    "tradeHashes":{
+      "1953405407":["+(4-7) to Maximum Darkness"]
+    },
+    "type":"Prefix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"+(4-7) to Maximum Darkness"
+  },
+  "AssassinCoinPrefixMaximumLifeIncreasePercent1":{
+    "affix":"",
+    "group":"MaximumLifeIncreasePercent",
+    "level":0,
+    "modTags":["resource","life"],
+    "statOrder":[1051],
+    "tradeHashes":{
+      "983749596":["(3-5)% increased maximum Life"]
+    },
+    "type":"Prefix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"(3-5)% increased maximum Life"
+  },
+  "AssassinCoinPrefixMaximumLifeIncreasePercent2":{
+    "affix":"",
+    "group":"MaximumLifeIncreasePercent",
+    "level":0,
+    "modTags":["resource","life"],
+    "statOrder":[1051],
+    "tradeHashes":{
+      "983749596":["(4-7)% increased maximum Life"]
+    },
+    "type":"Prefix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"(4-7)% increased maximum Life"
+  },
+  "AssassinCoinPrefixMaximumLifeOnKillPercent1":{
+    "affix":"",
+    "group":"MaximumLifeOnKillPercent",
+    "level":0,
+    "modTags":["resource","life"],
+    "statOrder":[1737],
+    "tradeHashes":{
+      "2023107756":["Recover (1-2)% of maximum Life on Kill"]
+    },
+    "type":"Prefix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"Recover (1-2)% of maximum Life on Kill"
+  },
+  "AssassinCoinPrefixMaximumLifeOnKillPercent2":{
+    "affix":"",
+    "group":"MaximumLifeOnKillPercent",
+    "level":0,
+    "modTags":["resource","life"],
+    "statOrder":[1737],
+    "tradeHashes":{
+      "2023107756":["Recover (2-3)% of maximum Life on Kill"]
+    },
+    "type":"Prefix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"Recover (2-3)% of maximum Life on Kill"
+  },
+  "AssassinCoinPrefixMaximumManaIncreasePercent1":{
+    "affix":"",
+    "group":"MaximumManaIncreasePercent",
+    "level":0,
+    "modTags":["resource","mana"],
+    "statOrder":[1056],
+    "tradeHashes":{
+      "2748665614":["(3-5)% increased maximum Mana"]
+    },
+    "type":"Prefix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"(3-5)% increased maximum Mana"
+  },
+  "AssassinCoinPrefixMaximumManaIncreasePercent2":{
+    "affix":"",
+    "group":"MaximumManaIncreasePercent",
+    "level":0,
+    "modTags":["resource","mana"],
+    "statOrder":[1056],
+    "tradeHashes":{
+      "2748665614":["(4-7)% increased maximum Mana"]
+    },
+    "type":"Prefix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"(4-7)% increased maximum Mana"
+  },
+  "AssassinCoinPrefixMaximumManaOnKillPercent1":{
+    "affix":"",
+    "group":"MaximumManaOnKillPercent",
+    "level":0,
+    "modTags":["resource","mana"],
+    "statOrder":[1739],
+    "tradeHashes":{
+      "1030153674":["Recover (1-2)% of maximum Mana on Kill"]
+    },
+    "type":"Prefix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"Recover (1-2)% of maximum Mana on Kill"
+  },
+  "AssassinCoinPrefixMaximumManaOnKillPercent2":{
+    "affix":"",
+    "group":"MaximumManaOnKillPercent",
+    "level":0,
+    "modTags":["resource","mana"],
+    "statOrder":[1739],
+    "tradeHashes":{
+      "1030153674":["Recover (2-3)% of maximum Mana on Kill"]
+    },
+    "type":"Prefix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"Recover (2-3)% of maximum Mana on Kill"
+  },
+  "AssassinCoinPrefixMovementSpeedWhileStealth1":{
+    "affix":"",
+    "group":"MovementSpeedWhileStealth",
+    "level":0,
+    "modTags":["speed"],
+    "statOrder":[9725],
+    "tradeHashes":{
+      "2288454660":["(4-5)% increased Movement Speed while in Stealth"]
+    },
+    "type":"Prefix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"(4-5)% increased Movement Speed while in Stealth"
+  },
+  "AssassinCoinPrefixMovementSpeedWhileStealth2":{
+    "affix":"",
+    "group":"MovementSpeedWhileStealth",
+    "level":0,
+    "modTags":["speed"],
+    "statOrder":[9725],
+    "tradeHashes":{
+      "2288454660":["(5-7)% increased Movement Speed while in Stealth"]
+    },
+    "type":"Prefix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"(5-7)% increased Movement Speed while in Stealth"
+  },
+  "AssassinCoinPrefixMovementVelocity1":{
+    "affix":"",
+    "group":"MovementVelocity",
+    "level":0,
+    "modTags":["speed"],
+    "statOrder":[837],
+    "tradeHashes":{
+      "2250533757":["(2-4)% increased Movement Speed"]
+    },
+    "type":"Prefix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"(2-4)% increased Movement Speed"
+  },
+  "AssassinCoinPrefixMovementVelocity2":{
+    "affix":"",
+    "group":"MovementVelocity",
+    "level":0,
+    "modTags":["speed"],
+    "statOrder":[837],
+    "tradeHashes":{
+      "2250533757":["(4-6)% increased Movement Speed"]
+    },
+    "type":"Prefix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"(4-6)% increased Movement Speed"
+  },
+  "AssassinCoinPrefixPhysicalDamagePercent1":{
+    "affix":"",
+    "group":"PhysicalDamagePercent",
+    "level":0,
+    "modTags":["physical_damage","damage","physical"],
+    "statOrder":[1406],
+    "tradeHashes":{
+      "1310194496":["(15-20)% increased Global Physical Damage"]
+    },
+    "type":"Prefix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"(15-20)% increased Global Physical Damage"
+  },
+  "AssassinCoinPrefixPhysicalDamagePercent2":{
+    "affix":"",
+    "group":"PhysicalDamagePercent",
+    "level":0,
+    "modTags":["physical_damage","damage","physical"],
+    "statOrder":[1406],
+    "tradeHashes":{
+      "1310194496":["(18-30)% increased Global Physical Damage"]
+    },
+    "type":"Prefix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"(18-30)% increased Global Physical Damage"
+  },
+  "AssassinCoinPrefixPinBuildup1":{
+    "affix":"",
+    "group":"PinBuildup",
+    "level":0,
+    "modTags":[],
+    "statOrder":[7715],
+    "tradeHashes":{
+      "3473929743":["(15-25)% increased Pin Buildup"]
+    },
+    "type":"Prefix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"(15-25)% increased Pin Buildup"
+  },
+  "AssassinCoinPrefixPinBuildup2":{
+    "affix":"",
+    "group":"PinBuildup",
+    "level":0,
+    "modTags":[],
+    "statOrder":[7715],
+    "tradeHashes":{
+      "3473929743":["(20-35)% increased Pin Buildup"]
+    },
+    "type":"Prefix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"(20-35)% increased Pin Buildup"
+  },
+  "AssassinCoinPrefixPinDuration1":{
+    "affix":"",
+    "group":"PinDuration",
+    "level":0,
+    "modTags":[],
+    "statOrder":[9996],
+    "tradeHashes":{
+      "3985867204":["(5-10)% increased Pin Duration"]
+    },
+    "type":"Prefix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"(5-10)% increased Pin Duration"
+  },
+  "AssassinCoinPrefixPinDuration2":{
+    "affix":"",
+    "group":"PinDuration",
+    "level":0,
+    "modTags":[],
+    "statOrder":[9996],
+    "tradeHashes":{
+      "3985867204":["(8-12)% increased Pin Duration"]
+    },
+    "type":"Prefix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"(8-12)% increased Pin Duration"
+  },
+  "AssassinCoinPrefixProjectileSpeed1":{
+    "affix":"",
+    "group":"ProjectileSpeed",
+    "level":0,
+    "modTags":["speed"],
+    "statOrder":[1059],
+    "tradeHashes":{
+      "3759663284":["(12-18)% increased Projectile Speed"]
+    },
+    "type":"Prefix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"(12-18)% increased Projectile Speed"
+  },
+  "AssassinCoinPrefixProjectileSpeed2":{
+    "affix":"",
+    "group":"ProjectileSpeed",
+    "level":0,
+    "modTags":["speed"],
+    "statOrder":[1059],
+    "tradeHashes":{
+      "3759663284":["(15-22)% increased Projectile Speed"]
+    },
+    "type":"Prefix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"(15-22)% increased Projectile Speed"
+  },
+  "AssassinCoinPrefixRemnantEffect1":{
+    "affix":"",
+    "group":"RemnantEffect",
+    "level":0,
+    "modTags":[],
+    "statOrder":[10300],
+    "tradeHashes":{
+      "1999910726":["Remnants you create have (10-15)% increased effect"]
+    },
+    "type":"Prefix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"Remnants you create have (10-15)% increased effect"
+  },
+  "AssassinCoinPrefixRemnantEffect2":{
+    "affix":"",
+    "group":"RemnantEffect",
+    "level":0,
+    "modTags":[],
+    "statOrder":[10300],
+    "tradeHashes":{
+      "1999910726":["Remnants you create have (13-18)% increased effect"]
+    },
+    "type":"Prefix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"Remnants you create have (13-18)% increased effect"
+  },
+  "AssassinCoinPrefixRemnantPickupRadiusIncrease1":{
+    "affix":"",
+    "group":"RemnantPickupRadiusIncrease",
+    "level":0,
+    "modTags":[],
+    "statOrder":[10302],
+    "tradeHashes":{
+      "3482326075":["Remnants can be collected from (15-25)% further away"]
+    },
+    "type":"Prefix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"Remnants can be collected from (15-25)% further away"
+  },
+  "AssassinCoinPrefixRemnantPickupRadiusIncrease2":{
+    "affix":"",
+    "group":"RemnantPickupRadiusIncrease",
+    "level":0,
+    "modTags":[],
+    "statOrder":[10302],
+    "tradeHashes":{
+      "3482326075":["Remnants can be collected from (22-35)% further away"]
+    },
+    "type":"Prefix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"Remnants can be collected from (22-35)% further away"
+  },
+  "AssassinCoinPrefixShadeDuration1":{
+    "affix":"",
+    "group":"ShadeDuration",
+    "level":0,
+    "modTags":[],
+    "statOrder":[10404],
+    "tradeHashes":{
+      "2401517567":["(15-25)% increased Shade duration"]
+    },
+    "type":"Prefix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"(15-25)% increased Shade duration"
+  },
+  "AssassinCoinPrefixShadeDuration2":{
+    "affix":"",
+    "group":"ShadeDuration",
+    "level":0,
+    "modTags":[],
+    "statOrder":[10404],
+    "tradeHashes":{
+      "2401517567":["(20-35)% increased Shade duration"]
+    },
+    "type":"Prefix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"(20-35)% increased Shade duration"
+  },
+  "AssassinCoinPrefixShadeLife1":{
+    "affix":"",
+    "group":"ShadeLife",
+    "level":0,
+    "modTags":["resource","life"],
+    "statOrder":[10406],
+    "tradeHashes":{
+      "3725547027":["Shades have (15-25)% increased maximum Life"]
+    },
+    "type":"Prefix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"Shades have (15-25)% increased maximum Life"
+  },
+  "AssassinCoinPrefixShadeLife2":{
+    "affix":"",
+    "group":"ShadeLife",
+    "level":0,
+    "modTags":["resource","life"],
+    "statOrder":[10406],
+    "tradeHashes":{
+      "3725547027":["Shades have (20-35)% increased maximum Life"]
+    },
+    "type":"Prefix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"Shades have (20-35)% increased maximum Life"
+  },
+  "AssassinCoinPrefixSkillEffectDuration1":{
+    "affix":"",
+    "group":"SkillEffectDuration",
+    "level":0,
+    "modTags":[],
+    "statOrder":[1905],
+    "tradeHashes":{
+      "3377888098":["(8-15)% increased Skill Effect Duration"]
+    },
+    "type":"Prefix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"(8-15)% increased Skill Effect Duration"
+  },
+  "AssassinCoinPrefixSkillEffectDuration2":{
+    "affix":"",
+    "group":"SkillEffectDuration",
+    "level":0,
+    "modTags":[],
+    "statOrder":[1905],
+    "tradeHashes":{
+      "3377888098":["(12-20)% increased Skill Effect Duration"]
+    },
+    "type":"Prefix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"(12-20)% increased Skill Effect Duration"
+  },
+  "AssassinCoinPrefixStrength1":{
+    "affix":"",
+    "group":"Strength",
+    "level":0,
+    "modTags":["attribute"],
+    "statOrder":[1157],
+    "tradeHashes":{
+      "4080418644":["+(10-20) to Strength"]
+    },
+    "type":"Prefix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"+(10-20) to Strength"
+  },
+  "AssassinCoinPrefixStrength2":{
+    "affix":"",
+    "group":"Strength",
+    "level":0,
+    "modTags":["attribute"],
+    "statOrder":[1157],
+    "tradeHashes":{
+      "4080418644":["+(15-25) to Strength"]
+    },
+    "type":"Prefix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"+(15-25) to Strength"
+  },
+  "AssassinCoinPrefixStunDamageIncrease1":{
+    "affix":"",
+    "group":"StunDamageIncrease",
+    "level":0,
+    "modTags":[],
+    "statOrder":[1234],
+    "tradeHashes":{
+      "239367161":["(15-25)% increased Stun Buildup"]
+    },
+    "type":"Prefix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"(15-25)% increased Stun Buildup"
+  },
+  "AssassinCoinPrefixStunDamageIncrease2":{
+    "affix":"",
+    "group":"StunDamageIncrease",
+    "level":0,
+    "modTags":[],
+    "statOrder":[1234],
+    "tradeHashes":{
+      "239367161":["(20-35)% increased Stun Buildup"]
+    },
+    "type":"Prefix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"(20-35)% increased Stun Buildup"
+  },
+  "AssassinCoinPrefixWarcrySpeed1":{
+    "affix":"",
+    "group":"WarcrySpeed",
+    "level":0,
+    "modTags":["speed"],
+    "statOrder":[3267],
+    "tradeHashes":{
+      "1316278494":["(15-25)% increased Warcry Speed"]
+    },
+    "type":"Prefix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"(15-25)% increased Warcry Speed"
+  },
+  "AssassinCoinPrefixWarcrySpeed2":{
+    "affix":"",
+    "group":"WarcrySpeed",
+    "level":0,
+    "modTags":["speed"],
+    "statOrder":[3267],
+    "tradeHashes":{
+      "1316278494":["(20-40)% increased Warcry Speed"]
+    },
+    "type":"Prefix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"(20-40)% increased Warcry Speed"
+  },
+  "AssassinCoinPrefixWitheredEffect1":{
+    "affix":"",
+    "group":"WitheredEffect",
+    "level":0,
+    "modTags":["chaos"],
+    "statOrder":[11154],
+    "tradeHashes":{
+      "3973629633":["(10-15)% increased Withered Magnitude"]
+    },
+    "type":"Prefix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"(10-15)% increased Withered Magnitude"
+  },
+  "AssassinCoinPrefixWitheredEffect2":{
+    "affix":"",
+    "group":"WitheredEffect",
+    "level":0,
+    "modTags":["chaos"],
+    "statOrder":[11154],
+    "tradeHashes":{
+      "3973629633":["(14-25)% increased Withered Magnitude"]
+    },
+    "type":"Prefix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"(14-25)% increased Withered Magnitude"
+  },
+  "AssassinCoinProtectMeFromHarm1":{
+    "affix":"- Protect me from Harm",
+    "group":"PercentEvasionRatingAsExtraArmour",
+    "level":0,
+    "modTags":["defences","armour","evasion"],
+    "statOrder":[6957],
+    "tradeHashes":{
+      "1546604934":["Gain (12-18)% of Evasion Rating as extra Armour"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"Gain (12-18)% of Evasion Rating as extra Armour"
+  },
+  "AssassinCoinReactiveGrowth1":{
+    "affix":"- Reactive Growth",
+    "group":"AssassinCoinReactiveGrowth",
+    "level":0,
+    "modTags":[],
+    "statOrder":[4465,6716],
+    "tradeHashes":{
+      "130984807":["(4-5)% less Damage taken of each Elemental Damage Type per matching Adaptation"],
+      "356428267":["Adapt to the highest Elemental Damage Type of each Hit you take"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"Adapt to the highest Elemental Damage Type of each Hit you take",
+    "2":"(4-5)% less Damage taken of each Elemental Damage Type per matching Adaptation"
+  },
+  "AssassinCoinReaper1":{
+    "affix":"- Reaper",
+    "group":"AssassinCoinReaper",
+    "level":0,
+    "modTags":[],
+    "statOrder":[6102],
+    "tradeHashes":{
+      "3148791135":["Consume all Power Charges when you enter Stealth to gain equivalent Reaper's Touch"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"Consume all Power Charges when you enter Stealth to gain equivalent Reaper's Touch"
+  },
+  "AssassinCoinRefractedInfusion1":{
+    "affix":"- Refracted Infusion",
+    "group":"AssassinCoinRefractedInfusion",
+    "level":0,
+    "modTags":[],
+    "statOrder":[5736],
+    "tradeHashes":{
+      "251272389":["(30-50)% chance when collecting an Elemental Infusion to gain another different Elemental Infusion"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"(30-50)% chance when collecting an Elemental Infusion to gain another different Elemental Infusion"
+  },
+  "AssassinCoinRelentlessPursuit1":{
+    "affix":"- Relentless Pursuit",
+    "group":"SlowPotency",
+    "level":0,
+    "modTags":[],
+    "statOrder":[5086],
+    "tradeHashes":{
+      "924253255":["(25-40)% reduced Slowing Potency of Debuffs on You"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"(25-40)% reduced Slowing Potency of Debuffs on You"
+  },
+  "AssassinCoinRenlysTraining1":{
+    "affix":"- Renly's Training",
+    "group":"BlockChanceIncrease",
+    "level":0,
+    "modTags":[],
+    "statOrder":[1354],
+    "tradeHashes":{
+      "4147897060":["(20-30)% increased Block chance"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"(20-30)% increased Block chance"
+  },
+  "AssassinCoinRighteousBastion1":{
+    "affix":"- Righteous Bastion",
+    "group":"GuardOnBlockBasedOnDamagePrevention",
+    "level":1,
+    "modTags":[],
+    "statOrder":[7289],
+    "tradeHashes":{
+      "934192761":["Gain Guard for 4 seconds equal to (10-12)% of Damage Blocked"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"Gain Guard for 4 seconds equal to (10-12)% of Damage Blocked"
+  },
+  "AssassinCoinRunicMeridians1":{
+    "affix":"- Runic Meridians",
+    "group":"AllResistancesPerSocketedRune",
+    "level":0,
+    "modTags":["cold_resistance","elemental_resistance","fire_resistance","lightning_resistance","elemental","fire","cold","lightning","resistance"],
+    "statOrder":[10349],
+    "tradeHashes":{
+      "2136270435":["+(1-2)% to all Elemental Resistances per Rune in your Equipment"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"+(1-2)% to all Elemental Resistances per Rune in your Equipment"
+  },
+  "AssassinCoinRunningAssault1":{
+    "affix":"- Running Assault",
+    "group":"MovementVelocityPenaltyWhilePerformingAction",
+    "level":0,
+    "modTags":["speed"],
+    "statOrder":[9731],
+    "tradeHashes":{
+      "2590797182":["(10-15)% reduced Movement Speed Penalty from using Skills while moving"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"(10-15)% reduced Movement Speed Penalty from using Skills while moving"
+  },
+  "AssassinCoinRupturetheSoul1":{
+    "affix":"- Rupture the Soul",
+    "group":"AssassinCoinRupturetheSoul",
+    "level":0,
+    "modTags":[],
+    "statOrder":[3290],
+    "tradeHashes":{
+      "939568070":["Cursed Enemies killed by you, or by Allies in your Presence, have a 6% chance to explode, dealing a quarter of their maximum Life as Chaos damage"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"Cursed Enemies killed by you, or by Allies in your Presence, have a 6% chance to explode, dealing a quarter of their maximum Life as Chaos damage"
+  },
+  "AssassinCoinSacredFlow1":{
+    "affix":"- Sacred Flow",
+    "group":"AssassinCoinSacredFlow",
+    "level":0,
+    "modTags":[],
+    "statOrder":[10681],
+    "tradeHashes":{
+      "187400278":["+(12-18) to Spirit for each of your empty Charm slots"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"+(12-18) to Spirit for each of your empty Charm slots"
+  },
+  "AssassinCoinSacredRituals1":{
+    "affix":"- Sacred Rituals",
+    "group":"AssassinCoinSacredRituals",
+    "level":0,
+    "modTags":[],
+    "statOrder":[6277,6277.1],
+    "tradeHashes":{
+      "3322550838":["(15-20)% of your current Energy Shield is added to your Armour for","determining your Physical Damage Reduction from Armour"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"(15-20)% of your current Energy Shield is added to your Armour for",
+    "2":"determining your Physical Damage Reduction from Armour"
+  },
+  "AssassinCoinSanguimancy1":{
+    "affix":"- Sanguimancy",
+    "group":"LifeCost",
+    "level":0,
+    "modTags":["resource","life"],
+    "statOrder":[5081],
+    "tradeHashes":{
+      "2480498143":["(30-50)% of Skill Mana Costs Converted to Life Costs"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"(30-50)% of Skill Mana Costs Converted to Life Costs"
+  },
+  "AssassinCoinSanguineTides1":{
+    "affix":"- Sanguine Tides",
+    "group":"AssassinCoinSanguineTides",
+    "level":0,
+    "modTags":[],
+    "statOrder":[2119,2120],
+    "tradeHashes":{
+      "1570501432":["Leech Life 30% slower"],
+      "2112395885":["50% increased amount of Life Leeched"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"50% increased amount of Life Leeched",
+    "2":"Leech Life 30% slower"
+  },
+  "AssassinCoinSapOfNightmares1":{
+    "affix":"- Sap of Nightmares",
+    "group":"ManaLeechAmount",
+    "level":0,
+    "modTags":["resource","mana"],
+    "statOrder":[2121],
+    "tradeHashes":{
+      "2839066308":["(30-40)% increased amount of Mana Leeched"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"(30-40)% increased amount of Mana Leeched"
+  },
+  "AssassinCoinSapOfNightmares2":{
+    "affix":"- Sap of Nightmares",
+    "group":"LifeLeechAmount",
+    "level":0,
+    "modTags":["resource","life"],
+    "statOrder":[2119],
+    "tradeHashes":{
+      "2112395885":["(30-40)% increased amount of Life Leeched"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"(30-40)% increased amount of Life Leeched"
+  },
+  "AssassinCoinShademaster1":{
+    "affix":"- Shademaster",
+    "group":"AdditionalShadeLimit",
+    "level":0,
+    "modTags":[],
+    "statOrder":[5065],
+    "tradeHashes":{
+      "4085211790":["+1 to Shade Limit"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"+1 to Shade Limit"
+  },
+  "AssassinCoinShaperofStorms1":{
+    "affix":"- Shaper of Storms",
+    "group":"PhysicalDamageCanShock",
+    "level":0,
+    "modTags":["elemental","lightning","ailment"],
+    "statOrder":[2923],
+    "tradeHashes":{
+      "3848047105":["Physical Damage from Hits also Contributes to Shock Chance"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"Physical Damage from Hits also Contributes to Shock Chance"
+  },
+  "AssassinCoinShaperofWinter1":{
+    "affix":"- Shaper of Winter",
+    "group":"PhysicalDamageCanChill",
+    "level":0,
+    "modTags":["elemental","cold","ailment"],
+    "statOrder":[2920],
+    "tradeHashes":{
+      "2227042420":["Physical Damage from Hits also Contributes to Chill Magnitude"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"Physical Damage from Hits also Contributes to Chill Magnitude"
+  },
+  "AssassinCoinSlinkAway1":{
+    "affix":"- Slink Away",
+    "group":"DeflectionAndEnergyShieldFasterStart",
+    "level":0,
+    "modTags":[],
+    "statOrder":[1194,1204],
+    "tradeHashes":{
+      "1782086450":["(8-12)% faster start of Energy Shield Recharge"],
+      "3033371881":["Gain Deflection Rating equal to (10-15)% of Evasion Rating"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"Gain Deflection Rating equal to (10-15)% of Evasion Rating",
+    "2":"(8-12)% faster start of Energy Shield Recharge"
+  },
+  "AssassinCoinSmithsMasterwork1":{
+    "affix":"- Smith's Masterwork",
+    "group":"BodyArmourFromBodyArmour",
+    "level":0,
+    "modTags":["defences","armour"],
+    "statOrder":[5282],
+    "tradeHashes":{
+      "1015576579":["(60-80)% increased Armour from Equipped Body Armour"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"(60-80)% increased Armour from Equipped Body Armour"
+  },
+  "AssassinCoinSmithsMasterwork2":{
+    "affix":"- Smith's Masterwork",
+    "group":"EvasionRatingFromBodyArmour",
+    "level":0,
+    "modTags":["defences","evasion"],
+    "statOrder":[5283],
+    "tradeHashes":{
+      "3509362078":["(60-80)% increased Evasion Rating from Equipped Body Armour"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"(60-80)% increased Evasion Rating from Equipped Body Armour"
+  },
+  "AssassinCoinSmithsMasterwork3":{
+    "affix":"- Smith's Masterwork",
+    "group":"MaximumEnergyShieldFromBodyArmour",
+    "level":0,
+    "modTags":["defences","energy_shield"],
+    "statOrder":[9441],
+    "tradeHashes":{
+      "1195319608":["(60-80)% increased Energy Shield from Equipped Body Armour"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"(60-80)% increased Energy Shield from Equipped Body Armour"
+  },
+  "AssassinCoinSoullessFormDamageBypassEnergyShield1":{
+    "affix":"- Soulless Form",
+    "group":"DamageBypassEnergyShieldPercent",
+    "level":0,
+    "modTags":[],
+    "statOrder":[1680],
+    "tradeHashes":{
+      "2448633171":["(12-18)% of Damage taken bypasses Energy Shield"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"(12-18)% of Damage taken bypasses Energy Shield"
+  },
+  "AssassinCoinSoullessFormManaRecoveryBasedOnLife1":{
+    "affix":"- Soulless Form",
+    "group":"AssassinCoinSoullessFormManaRecoveryBasedOnLife",
+    "level":0,
+    "modTags":[],
+    "statOrder":[10292],
+    "tradeHashes":{
+      "469662523":["Regenerate Mana equal to 0.333333% of maximum Life per second"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"Regenerate Mana equal to 0.333333% of maximum Life per second"
+  },
+  "AssassinCoinStoneSkin1":{
+    "affix":"- Stone Skin",
+    "group":"AssassinTitanBodyArmourFinal",
+    "level":0,
+    "modTags":[],
+    "statOrder":[4776],
+    "tradeHashes":{
+      "964903593":["(16-24)% more Armour from Equipped Body Armour"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"(16-24)% more Armour from Equipped Body Armour"
+  },
+  "AssassinCoinStormsRecollectionRemnantEffect1":{
+    "affix":"- Storm's Recollection",
+    "group":"RemnantEffect",
+    "level":79,
+    "modTags":[],
+    "statOrder":[10300],
+    "tradeHashes":{
+      "1999910726":["Remnants you create have (40-50)% increased effect"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"Remnants you create have (40-50)% increased effect"
+  },
+  "AssassinCoinStormsRecollectionRemnantReach1":{
+    "affix":"- Storm's Recollection",
+    "group":"RemnantPickRangeAndEffect",
+    "level":0,
+    "modTags":[],
+    "statOrder":[10300,10302],
+    "tradeHashes":{
+      "1999910726":["Remnants you create have (20-30)% increased effect"],
+      "3482326075":["Remnants can be collected from 50% further away"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"Remnants you create have (20-30)% increased effect",
+    "2":"Remnants can be collected from 50% further away"
+  },
+  "AssassinCoinStrikeTrue1":{
+    "affix":"- Strike True",
+    "group":"CriticalWeaknessEffect",
+    "level":0,
+    "modTags":[],
+    "statOrder":[6257],
+    "tradeHashes":{
+      "2004772241":["(40-50)% increased Magnitude of Critical Weakness inflicted"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"(40-50)% increased Magnitude of Critical Weakness inflicted"
+  },
+  "AssassinCoinStrikeTwice1":{
+    "affix":"- Strike Twice",
+    "group":"ShockEffect",
+    "level":0,
+    "modTags":["elemental","lightning","ailment"],
+    "statOrder":[10436],
+    "tradeHashes":{
+      "2527686725":["(30-40)% increased Magnitude of Shock you inflict"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"(30-40)% increased Magnitude of Shock you inflict"
+  },
+  "AssassinCoinSunderMyEnemies1":{
+    "affix":"- Sunder my Enemies",
+    "group":"CriticalStrikesAllElementalPenetration",
+    "level":0,
+    "modTags":[],
+    "statOrder":[6254],
+    "tradeHashes":{
+      "2550130596":["Critical Hits ignore non-negative Enemy Monster Elemental Resistances"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"Critical Hits ignore non-negative Enemy Monster Elemental Resistances"
+  },
+  "AssassinCoinSundertheFlesh1":{
+    "affix":"- Sunder the Flesh",
+    "group":"AssassinCoinSunderTheFlesh",
+    "level":0,
+    "modTags":[],
+    "statOrder":[5088,10602],
+    "tradeHashes":{
+      "791835907":["+(1.5-3)% to Spell Critical Hit Chance"],
+      "1853099731":["Maximum base Critical Hit Chance for Spells is 15%"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"Maximum base Critical Hit Chance for Spells is 15%",
+    "2":"+(1.5-3)% to Spell Critical Hit Chance"
+  },
+  "AssassinCoinSustainablePractices1":{
+    "affix":"- Sustainable Practices",
+    "group":"AssassinCoinSustainablePractices",
+    "level":0,
+    "modTags":[],
+    "statOrder":[6711],
+    "tradeHashes":{
+      "2733471571":["(15-20)% of Evasion Rating also grants Elemental Damage reduction"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"(15-20)% of Evasion Rating also grants Elemental Damage reduction"
+  },
+  "AssassinCoinTemperWeapon1":{
+    "affix":"- Temper Weapon",
+    "group":"ExertedAttackDamage",
+    "level":0,
+    "modTags":["damage","attack"],
+    "statOrder":[6754],
+    "tradeHashes":{
+      "1569101201":["Empowered Attacks deal (40-60)% increased Damage"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"Empowered Attacks deal (40-60)% increased Damage"
+  },
+  "AssassinCoinTheFourthTeachingBaseRechargeTime1":{
+    "affix":"- The Fourth Teaching",
+    "group":"AssassinCoinTheFourthTeachingBaseRechargeTime",
+    "level":0,
+    "modTags":[],
+    "statOrder":[342],
+    "tradeHashes":{
+      "4231559485":["-0.3 seconds to base Energy Shield Recharge delay"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"-0.3 seconds to base Energy Shield Recharge delay"
+  },
+  "AssassinCoinTheFourthTeachingRechargeRate1":{
+    "affix":"- The Fourth Teaching",
+    "group":"AssassinCoinTheFourthTeachingRechargeRate",
+    "level":0,
+    "modTags":[],
+    "statOrder":[6599],
+    "tradeHashes":{
+      "3867758038":["(14-20)% more Energy Shield Recharge Rate while on Low Energy Shield"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"(14-20)% more Energy Shield Recharge Rate while on Low Energy Shield"
+  },
+  "AssassinCoinTheSoulSpringsEternal1":{
+    "affix":"- The Soul Springs Eternal",
+    "group":"MetaReservationEfficiency",
+    "level":0,
+    "modTags":[],
+    "statOrder":[10340],
+    "tradeHashes":{
+      "1672384027":["Meta Skills have (20-30)% increased Reservation Efficiency"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"Meta Skills have (20-30)% increased Reservation Efficiency"
+  },
+  "AssassinCoinTheSoulSpringsEternal2":{
+    "affix":"- The Soul Springs Eternal",
+    "group":"EnergyGeneration",
+    "level":0,
+    "modTags":[],
+    "statOrder":[6861],
+    "tradeHashes":{
+      "4236566306":["Meta Skills gain (40-50)% increased Energy"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"Meta Skills gain (40-50)% increased Energy"
+  },
+  "AssassinCoinTheStormLord1":{
+    "affix":"- The Storm Lord",
+    "group":"LightningDamageElectrocuteAndCannotShock",
+    "level":76,
+    "modTags":[],
+    "statOrder":[2931,5046],
+    "tradeHashes":{
+      "960127487":["Lightning damage from Hits does not Contribute to Shock Chance"],
+      "1017648537":["Lightning damage from Hits Contributes to Electrocution Buildup"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"Lightning damage from Hits does not Contribute to Shock Chance",
+    "2":"Lightning damage from Hits Contributes to Electrocution Buildup"
+  },
+  "AssassinCoinThreadsOfChaos1":{
+    "affix":"- Threads of Chaos",
+    "group":"DamagePerElementalAilmentOnEnemy",
+    "level":0,
+    "modTags":["elemental","fire","cold","lightning"],
+    "statOrder":[6323],
+    "tradeHashes":{
+      "3388405805":["(10-15)% increased Damage for each type of Elemental Ailment on Enemy"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"(10-15)% increased Damage for each type of Elemental Ailment on Enemy"
+  },
+  "AssassinCoinThrillingChase1":{
+    "affix":"- Thrilling Chase",
+    "group":"AssassinCoinThrillingChase",
+    "level":0,
+    "modTags":[],
+    "statOrder":[5693],
+    "tradeHashes":{
+      "4193188499":["Benefits from consuming Frenzy Charges for your Skills have (15-20)% chance to be doubled"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"Benefits from consuming Frenzy Charges for your Skills have (15-20)% chance to be doubled"
+  },
+  "AssassinCoinTurningoftheSeasonsDamageAsRandomElement1":{
+    "affix":"- Turning of the Seasons",
+    "group":"DamageAsExtraRandomElement",
+    "level":0,
+    "modTags":["elemental_damage","damage","elemental"],
+    "statOrder":[930],
+    "tradeHashes":{
+      "915546383":["Gain (10-15)% of Physical Damage as Extra Damage of a random Element"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"Gain (10-15)% of Physical Damage as Extra Damage of a random Element"
+  },
+  "AssassinCoinTurningoftheSeasonsExposure1":{
+    "affix":"- Turning of the Seasons",
+    "group":"DamageAsExtraRandomElementAndExposureEffect",
+    "level":76,
+    "modTags":[],
+    "statOrder":[930,6989],
+    "tradeHashes":{
+      "915546383":["Gain 10% of Physical Damage as Extra Damage of a random Element"],
+      "2074866941":["(10-20)% increased Exposure Effect"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"Gain 10% of Physical Damage as Extra Damage of a random Element",
+    "2":"(10-20)% increased Exposure Effect"
+  },
+  "AssassinCoinTurtleCharm1":{
+    "affix":"- Turtle Charm",
+    "group":"MaximumBlockChance",
+    "level":75,
+    "modTags":["block"],
+    "statOrder":[1959],
+    "tradeHashes":{
+      "480796730":["+(2-4)% to maximum Block chance"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"+(2-4)% to maximum Block chance"
+  },
+  "AssassinCoinUnboundAvatar1":{
+    "affix":"- Unbound Avatar",
+    "group":"ElementalDamagePercent",
+    "level":0,
+    "modTags":["elemental_damage","damage","elemental","fire","cold","lightning"],
+    "statOrder":[1951],
+    "tradeHashes":{
+      "3141070085":["(20-30)% increased Elemental Damage"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"(20-30)% increased Elemental Damage"
+  },
+  "AssassinCoinUnboundAvatar2":{
+    "affix":"- Unbound Avatar",
+    "group":"AilmentChance",
+    "level":0,
+    "modTags":["ailment"],
+    "statOrder":[4566],
+    "tradeHashes":{
+      "1772247089":["(40-50)% increased chance to inflict Ailments"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"(40-50)% increased chance to inflict Ailments"
+  },
+  "AssassinCoinUnnammedHeartwoodCombined1":{
+    "affix":"- Unnamed Heartwood",
+    "group":"AdditionalTotemAndCostEfficiency",
+    "level":79,
+    "modTags":[],
+    "statOrder":[2204,10534],
+    "tradeHashes":{
+      "429867172":["+1 to maximum number of Summoned Totems"],
+      "1397301201":["(20-50)% increased Cost Efficiency of Skills used by Totems"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"+1 to maximum number of Summoned Totems",
+    "2":"(20-50)% increased Cost Efficiency of Skills used by Totems"
+  },
+  "AssassinCoinUnnammedHeartwoodMaximumTotem1":{
+    "affix":"- Unnamed Heartwood",
+    "group":"AdditionalTotems",
+    "level":0,
+    "modTags":[],
+    "statOrder":[2204],
+    "tradeHashes":{
+      "429867172":["+1 to maximum number of Summoned Totems"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"+1 to maximum number of Summoned Totems"
+  },
+  "AssassinCoinUnnammedHeartwoodTotemCostEfficiency1":{
+    "affix":"- Unnamed Heartwood",
+    "group":"TotemCostEfficiency",
+    "level":0,
+    "modTags":[],
+    "statOrder":[10535],
+    "tradeHashes":{
+      "519646095":["(50-100)% increased Mana Cost Efficiency of Skills used by Totems"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"(50-100)% increased Mana Cost Efficiency of Skills used by Totems"
+  },
+  "AssassinCoinVitalitySiphon1":{
+    "affix":"- Vitality Siphon",
+    "group":"AssassinCoinVitalitySiphon",
+    "level":0,
+    "modTags":[],
+    "statOrder":[5040],
+    "tradeHashes":{
+      "782941180":["(5-7.5)% of Spell Damage Leeched as Life"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"(5-7.5)% of Spell Damage Leeched as Life"
+  },
+  "AssassinCoinWarcallersBellow1":{
+    "affix":"- Warcaller's Bellow",
+    "group":"WarcryCorpseExplosion",
+    "level":0,
+    "modTags":[],
+    "statOrder":[6122],
+    "tradeHashes":{
+      "11014011":["Warcries Explode Corpses dealing (5-8)% of their Life as Physical Damage"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"Warcries Explode Corpses dealing (5-8)% of their Life as Physical Damage"
+  },
+  "AssassinCoinWatchHowIDoIt1":{
+    "affix":"- Watch How I Do It",
+    "group":"MainHandWeaponDamageAura",
+    "level":0,
+    "modTags":["attack","aura"],
+    "statOrder":[4925,4925.1],
+    "tradeHashes":{
+      "3868419741":["Allies in your Presence gain added Attack Damage equal","to (10-12)% of your main hand Weapon's damage"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"Allies in your Presence gain added Attack Damage equal",
+    "2":"to (10-12)% of your main hand Weapon's damage"
+  },
+  "AssassinCoinWayOfTheMountain1":{
+    "affix":"- Way of the Mountain",
+    "group":"ImmobilisationBuildup",
+    "level":0,
+    "modTags":[],
+    "statOrder":[7713],
+    "tradeHashes":{
+      "330530785":["(35-45)% increased Immobilisation Buildup"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"(35-45)% increased Immobilisation Buildup"
+  },
+  "AssassinCoinWayOfTheStonefist1":{
+    "affix":"- Way of the Stonefist",
+    "group":"UnarmedDamage",
+    "level":0,
+    "modTags":["damage","attack"],
+    "statOrder":[3529],
+    "tradeHashes":{
+      "2037855018":["(40-60)% increased Damage with Unarmed Attacks"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"(40-60)% increased Damage with Unarmed Attacks"
+  },
+  "AssassinCoinWeaponMasteryBombardment1":{
+    "affix":"- Weapon Mastery: Bombardment",
+    "group":"AttackRepeatChance",
+    "level":76,
+    "modTags":[],
+    "statOrder":[4338],
+    "tradeHashes":{
+      "3182919012":["Repeatable Attacks have (10-15)% chance to Repeat an additional time"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"Repeatable Attacks have (10-15)% chance to Repeat an additional time"
+  },
+  "AssassinCoinWeaponMasteryBombardment2":{
+    "affix":"- Weapon Mastery: Bombardment",
+    "group":"AdditionalChainChance",
+    "level":1,
+    "modTags":[],
+    "statOrder":[4967],
+    "tradeHashes":{
+      "3919642001":["Projectiles have (30-50)% additional chance to Chain"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"Projectiles have (30-50)% additional chance to Chain"
+  },
+  "AssassinCoinWeaponMasteryConsideration1":{
+    "affix":"- Weapon Mastery: Consideration",
+    "group":"BlockPercent",
+    "level":1,
+    "modTags":["block"],
+    "statOrder":[1344],
+    "tradeHashes":{
+      "1702195217":["+(8-10)% to Block chance"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"+(8-10)% to Block chance"
+  },
+  "AssassinCoinWeaponMasteryConsideration2":{
+    "affix":"- Weapon Mastery: Consideration",
+    "group":"MaximumSpiritPercentage",
+    "level":79,
+    "modTags":[],
+    "statOrder":[1641],
+    "tradeHashes":{
+      "1416406066":["8% increased Spirit"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"8% increased Spirit"
+  },
+  "AssassinCoinWeaponMasteryConsideration3":{
+    "affix":"- Weapon Mastery: Consideration",
+    "group":"SurpassingChanceBranchingFissure",
+    "level":1,
+    "modTags":[],
+    "statOrder":[10800],
+    "tradeHashes":{
+      "2439995214":["Fissures Branch an additional time"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"Fissures Branch an additional time"
+  },
+  "AssassinCoinWeaponMasteryConviction1":{
+    "affix":"- Weapon Mastery: Conviction",
+    "group":"LeechBloodLossOnKill",
+    "level":1,
+    "modTags":[],
+    "statOrder":[7948],
+    "tradeHashes":{
+      "889764165":["(15-20)% of Blood Loss on enemies Leeched as Life on Killing Blow"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"(15-20)% of Blood Loss on enemies Leeched as Life on Killing Blow"
+  },
+  "AssassinCoinWeaponMasteryConviction2":{
+    "affix":"- Weapon Mastery: Conviction",
+    "group":"PhysicalDamageLucky",
+    "level":1,
+    "modTags":[],
+    "statOrder":[9961],
+    "tradeHashes":{
+      "3587689189":["Physical Damage with Hits is Lucky"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"Physical Damage with Hits is Lucky"
+  },
+  "AssassinCoinWeaponMasteryConviction3":{
+    "affix":"- Weapon Mastery: Conviction",
+    "group":"FinalStrikesRepeat",
+    "level":76,
+    "modTags":[],
+    "statOrder":[10334],
+    "tradeHashes":{
+      "2880620593":["Final Strikes can be performed twice in succession"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"Final Strikes can be performed twice in succession"
+  },
+  "AssassinCoinWeaponMasteryDetermination1":{
+    "affix":"- Weapon Mastery: Determination",
+    "group":"IntimidateOnKillChance",
+    "level":1,
+    "modTags":[],
+    "statOrder":[5887],
+    "tradeHashes":{
+      "3645995347":["Intimidate enemies in your Presence on kill"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"Intimidate enemies in your Presence on kill"
+  },
+  "AssassinCoinWeaponMasteryDetermination2":{
+    "affix":"- Weapon Mastery: Determination",
+    "group":"ParryBaseDuration",
+    "level":1,
+    "modTags":[],
+    "statOrder":[9900],
+    "tradeHashes":{
+      "1156833964":["Parried Debuff lasts for an additional +1 second"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"Parried Debuff lasts for an additional +1 second"
+  },
+  "AssassinCoinWeaponMasteryDetermination3":{
+    "affix":"- Weapon Mastery: Determination",
+    "group":"AssassinGainVampiricBoostPerDuration",
+    "level":1,
+    "modTags":[],
+    "statOrder":[4785],
+    "tradeHashes":{
+      "2957328852":["Your Strikes are Vampirically Boosted once every 6 seconds"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"Your Strikes are Vampirically Boosted once every 6 seconds"
+  },
+  "AssassinCoinWeaponMasteryMalice1":{
+    "affix":"- Weapon Mastery: Malice",
+    "group":"EmpoweredAttacksImpale",
+    "level":1,
+    "modTags":[],
+    "statOrder":[4370],
+    "tradeHashes":{
+      "2459521163":["Hits with Empowered Attacks Impale"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"Hits with Empowered Attacks Impale"
+  },
+  "AssassinCoinWeaponMasteryMalice2":{
+    "affix":"- Weapon Mastery: Malice",
+    "group":"CorruptedBloodFromAmbushGlobal",
+    "level":1,
+    "modTags":[],
+    "statOrder":[4403],
+    "tradeHashes":{
+      "2530234429":["Ambushing Hits inflict Corrupted Blood equal to (15-25)% of Damage"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"Ambushing Hits inflict Corrupted Blood equal to (15-25)% of Damage"
+  },
+  "AssassinCoinWeaponMasteryPinpoint1":{
+    "affix":"- Weapon Mastery: Pinpoint",
+    "group":"AssassinCoinMasterAtArmsIgniteDuration",
+    "level":1,
+    "modTags":[],
+    "statOrder":[1874],
+    "tradeHashes":{
+      "1953229354":["(15-20)% more Ignite duration"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"(15-20)% more Ignite duration"
+  },
+  "AssassinCoinWeaponMasteryPinpoint2":{
+    "affix":"- Weapon Mastery: Pinpoint",
+    "group":"GlobalCooldownRecovery",
+    "level":1,
+    "modTags":[],
+    "statOrder":[4353],
+    "tradeHashes":{
+      "1004011302":["(15-20)% increased Cooldown Recovery Rate"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"(15-20)% increased Cooldown Recovery Rate"
+  },
+  "AssassinCoinWeaponMasteryRuin1":{
+    "affix":"- Weapon Mastery: Ruin",
+    "group":"MeleeSplash",
+    "level":0,
+    "modTags":["attack"],
+    "statOrder":[1359],
+    "tradeHashes":{
+      "3675300253":["Strikes deal Splash Damage"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"Strikes deal Splash Damage"
+  },
+  "AssassinCoinWeaponMasteryRuin2":{
+    "affix":"- Weapon Mastery: Ruin",
+    "group":"GloryOnKill",
+    "level":1,
+    "modTags":[],
+    "statOrder":[7185],
+    "tradeHashes":{
+      "1702986429":["Generate 1 Glory when you kill an enemy"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"Generate 1 Glory when you kill an enemy"
+  },
+  "AssassinCoinWeaponMasteryRuin3":{
+    "affix":"- Weapon Mastery: Ruin",
+    "group":"WarcriesExertAnAdditionalAttack",
+    "level":1,
+    "modTags":["attack"],
+    "statOrder":[11098],
+    "tradeHashes":{
+      "1434716233":["Warcries Empower an additional Attack"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"Warcries Empower an additional Attack"
+  },
+  "AssassinCoinWhispersoftheFlesh1":{
+    "affix":"- Whispers of the Flesh",
+    "group":"AssassinCoinWhispersoftheFlesh",
+    "level":0,
+    "modTags":[],
+    "statOrder":[6774],
+    "tradeHashes":{
+      "3679978192":["Targets Cursed by you have (50-100)% reduced Life Regeneration Rate"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"Targets Cursed by you have (50-100)% reduced Life Regeneration Rate"
+  },
+  "AssassinCoinWildwoodPersistence1":{
+    "affix":"- Wildwood Persistence",
+    "group":"LifeRecoveryPerMissingLife",
+    "level":0,
+    "modTags":[],
+    "statOrder":[8012],
+    "tradeHashes":{
+      "3193713651":["(5-6)% increased Life Recovery rate per 5% missing Unreserved Life"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"(5-6)% increased Life Recovery rate per 5% missing Unreserved Life"
+  },
+  "AssassinCoinWildwoodPersistence2":{
+    "affix":"- Wildwood Persistence",
+    "group":"CorruptedBloodImmunity",
+    "level":0,
+    "modTags":["bleed","physical","ailment"],
+    "statOrder":[4408],
+    "tradeHashes":{
+      "1658498488":["Corrupted Blood cannot be inflicted on you"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"Corrupted Blood cannot be inflicted on you"
+  },
+  "AssassinCoinWoodenWall1":{
+    "affix":"- Wooden Wall",
+    "group":"TotemTakeDamageBeforeYou",
+    "level":0,
+    "modTags":[],
+    "statOrder":[6410],
+    "tradeHashes":{
+      "2762445213":["(8-12)% of Damage from Hits is taken from your nearest Totem's Life before you"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"(8-12)% of Damage from Hits is taken from your nearest Totem's Life before you"
+  },
+  "AssassinIntegratedEfficiency1":{
+    "affix":"- Integrated Efficiency",
+    "group":"AssassinIntegratedEfficiencyDamage",
+    "level":0,
+    "modTags":[],
+    "statOrder":[7779],
+    "tradeHashes":{
+      "3947148752":["Skills deal (10-12)% increased Damage per Connected Red Support Gem"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"Skills deal (10-12)% increased Damage per Connected Red Support Gem"
+  },
+  "AssassinIntegratedEfficiency2":{
+    "affix":"- Integrated Efficiency",
+    "group":"AssassinIntegratedEfficiencySkillSpeed",
+    "level":0,
+    "modTags":[],
+    "statOrder":[7780],
+    "tradeHashes":{
+      "1943936136":["Skills have (3-4)% increased Skill Speed per Connected Green Support Gem"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"Skills have (3-4)% increased Skill Speed per Connected Green Support Gem"
+  },
+  "AssassinIntegratedEfficiency3":{
+    "affix":"- Integrated Efficiency",
+    "group":"AssassinIntegratedEfficiencyMovementSpeed",
+    "level":0,
+    "modTags":[],
+    "statOrder":[7781],
+    "tradeHashes":{
+      "610095670":["Skills have (6-8)% increased Critical Hit Chance per Connected Blue Support Gem"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"Skills have (6-8)% increased Critical Hit Chance per Connected Blue Support Gem"
+  },
+  "AssassinMotoricImplants1":{
+    "affix":"- Motoric Implants",
+    "group":"GlobalIntelligenceGemLevel",
+    "level":0,
+    "modTags":["attribute","gem"],
+    "statOrder":[1118],
+    "tradeHashes":{
+      "493812998":["+1 to Level of all Skills with an Intelligence requirement"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"+1 to Level of all Skills with an Intelligence requirement"
+  },
+  "AssassinNeurologicalImplants1":{
+    "affix":"- Neurological Implants",
+    "group":"GlobalDexterityGemLevel",
+    "level":0,
+    "modTags":["attribute","gem"],
+    "statOrder":[1117],
+    "tradeHashes":{
+      "146924886":["+1 to Level of all Skills with a Dexterity requirement"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"+1 to Level of all Skills with a Dexterity requirement"
+  },
+  "AssassinPolishThatGear1":{
+    "affix":"- Polish That Gear",
+    "group":"ArmourAppliesToDeflection",
+    "level":0,
+    "modTags":["defences","armour"],
+    "statOrder":[1197],
+    "tradeHashes":{
+      "1752419596":["Gain Deflection Rating equal to (8-10)% of Armour"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"Gain Deflection Rating equal to (8-10)% of Armour"
+  },
+  "AssassinPolishThatGear2":{
+    "affix":"- Polish That Gear",
+    "group":"AssassinTacticianPolishThatGear",
+    "level":0,
+    "modTags":[],
+    "statOrder":[1274],
+    "tradeHashes":{
+      "3846708615":["Gain (50-60)% of Evasion Rating as extra Ailment Threshold"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"Gain (50-60)% of Evasion Rating as extra Ailment Threshold"
+  },
+  "AssassinRightWhereWeWantThem1":{
+    "affix":"- Right Where We Want Them",
+    "group":"PhysicalDamagePin",
+    "level":0,
+    "modTags":["physical"],
+    "statOrder":[5072],
+    "tradeHashes":{
+      "2041668411":["Physical Damage is Pinning"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"Physical Damage is Pinning"
+  },
+  "AssassinRightWhereWeWantThem2":{
+    "affix":"- Right Where We Want Them",
+    "group":"AssassinTacticianRightWhereWeWantThem",
+    "level":0,
+    "modTags":[],
+    "statOrder":[9997],
+    "tradeHashes":{
+      "451088309":["Pinned enemies cannot perform actions"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"Pinned enemies cannot perform actions"
+  },
+  "AssassinSuppressingFire1":{
+    "affix":"- Suppressing Fire",
+    "group":"AssassinTacticianSupressingFire",
+    "level":0,
+    "modTags":[],
+    "statOrder":[4775],
+    "tradeHashes":{
+      "266106022":["(15-18)% more Immobilisation buildup"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"(15-18)% more Immobilisation buildup"
+  },
+  "AssassinThaumaturgicalInfusion1":{
+    "affix":"- Thaumaturgical Infusion",
+    "group":"AssassinThaumaturgicalInfusionFire",
+    "level":76,
+    "modTags":[],
+    "statOrder":[9448],
+    "tradeHashes":{
+      "3810671395":["+1% to Maximum Fire Resistance per 3 Red Support Gems Socketed"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"+1% to Maximum Fire Resistance per 3 Red Support Gems Socketed"
+  },
+  "AssassinThaumaturgicalInfusion2":{
+    "affix":"- Thaumaturgical Infusion",
+    "group":"AssassinThaumaturgicalInfusionCold",
+    "level":76,
+    "modTags":[],
+    "statOrder":[9471],
+    "tradeHashes":{
+      "4155166839":["+1% to Maximum Lightning Resistance per 3 Green Support Gems Socketed"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"+1% to Maximum Lightning Resistance per 3 Green Support Gems Socketed"
+  },
+  "AssassinThaumaturgicalInfusion3":{
+    "affix":"- Thaumaturgical Infusion",
+    "group":"AssassinThaumaturgicalInfusionLightning",
+    "level":76,
+    "modTags":[],
+    "statOrder":[9431],
+    "tradeHashes":{
+      "3481131474":["+1% to Maximum Cold Resistance per 3 Blue Support Gems Socketed"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"+1% to Maximum Cold Resistance per 3 Blue Support Gems Socketed"
+  },
+  "AssassinWhoeverPaysBest1":{
+    "affix":"- Whoever Pays Best",
+    "group":"BannersGainGlory",
+    "level":0,
+    "modTags":[],
+    "statOrder":[4965],
+    "tradeHashes":{
+      "4149302743":["Banners gain 4 Glory per second"]
+    },
+    "type":"Suffix",
+    "weightKey":["default"],
+    "weightVal":[1],
+    "1":"Banners gain 4 Glory per second"
+  }
+}

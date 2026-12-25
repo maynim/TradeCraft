@@ -1,0 +1,13 @@
+{
+  "name": "tradecraft",
+  "version": "1.5.0",
+  "private": true,
+  "description": "Конструктор поисковых запросов PoE 2 Trade для самоцветов и монет Просперо",
+  "license": "MIT",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "build": "node scripts/build.cjs",
+    "test": "node tests/queries.cjs && node tests/groups.cjs && node tests/pages.cjs",
+    "start": "node scripts/preview.cjs"
+  }
+}
