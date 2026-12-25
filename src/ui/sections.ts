@@ -4,7 +4,7 @@ import { $, esc, options } from './dom';
 import { desecrated } from './labels';
 
 function source(m: DisplayRow) {
-  if (m.slot === 'I' || m.slot === 'E') return m.slot;
+  if (m.slot === 'I' || m.slot === 'E') return m.sourceLabel ?? m.slot;
   if (desecrated(m)) return 'D';
   return m.sourceLabel ?? 'base';
 }
@@ -33,7 +33,7 @@ export function renderPanel({
 }: PanelOptions) {
   const count = rows.filter((m) => selected.has(m.id)).length;
   const id = sourceKey + '-' + slot;
-  const kind = titles[slot];
+  const kind = sourceKey === 'skills' ? 'от базы' : titles[slot];
   const name = title ? title + ' · ' + kind : kind[0].toUpperCase() + kind.slice(1);
   const caption = title ? '<strong>' + esc(title) + '</strong> ' + kind : '<strong>' + name + '</strong>';
   const level = tiered ? 'Уровень предмета для верхнего доступного тира' : 'Минимальный уровень предмета';
@@ -77,7 +77,7 @@ export function renderSections(
       const rows = items.filter((m) => m.slot === slot);
       if (!rows.length) continue;
       // Implicits and corruptions share a row, just like the two slots of an affix source.
-      const pair = slot === 'I' || slot === 'E' ? 'implicitAndCorrupted' : key;
+      const pair = key === 'I' || key === 'E' ? 'implicitAndCorrupted' : key;
       if (!pairs.has(pair)) pairs.set(pair, []);
       sides.add(slot === 'P' || slot === 'I' ? 'left' : 'right');
       pairs

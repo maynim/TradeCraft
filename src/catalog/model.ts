@@ -10,6 +10,8 @@ export interface Base {
   tags?: Record<string, boolean>;
   limits?: Record<string, Limits>;
   implicitMods?: string[];
+  skillIds?: Record<string, string>;
+  extraSkills?: string[];
   weapon?: Record<string, number>;
   armour?: Record<string, number>;
 }

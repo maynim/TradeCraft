@@ -154,6 +154,51 @@ it('groups ring sources together, applies tier limits, and keeps drafts and impo
     window.close();
   }
 });
+it('filters granted skills by amulet base and restores their levels from a Trade link', async () => {
+  const { window, find, input, click, stored, errors } = openApp();
+  const change = (selector, value) => {
+    const el = find(selector);
+    el.value = value;
+    el.dispatchEvent(new window.Event('change', { bubbles: true }));
+  };
+  const skill = '[data-add="skill.herald_of_ice"]';
+  try {
+    click('#amulets');
+    expect(find('#bases select').options).toHaveLength(24);
+    expect(find('[data-section="skills-I"] .nmods').textContent).toBe('58');
+    expect(find('[data-section="I-I"] .nmods').textContent).toBe('14');
+    expect(find('[data-section="E-E"] .nmods').textContent).toBe('12');
+    expect(find('[data-section="Bloodmark-S"] .nmods').textContent).toBe('9');
+    expect(find('[data-section="base-P"]').parentElement).toBe(find('[data-section="base-S"]').parentElement);
+    change('#bases select', 'lament');
+    expect(find('.slotLimits').textContent).toBe('P2S3');
+    expect(find('.baseSummary').textContent).toContain('42');
+    change('#modSource', 'skills');
+    expect(window.document.querySelectorAll('[data-add]')).toHaveLength(42);
+    expect(find('[data-add="skill.archmage"]')).toBeNull();
+    expect(find('details.tiers')).toBeNull();
+    click('[data-lang="ru"]');
+    input('#search', 'Herald of Ice');
+    expect(find(skill).textContent).toContain('Вестник льда');
+    expect(find(skill).textContent).toContain('1–20');
+    click(skill);
+    input('[data-field="lo"]', '17');
+    await find('#copy').onclick();
+    const url = find('#url').value;
+    click('#close');
+    click('#rings');
+    expect(find(skill)).toBeNull();
+    click('#import');
+    find('#field').value = url;
+    await find('#form').onsubmit({ preventDefault() {} });
+    expect(find('#amulets').getAttribute('aria-pressed')).toBe('true');
+    expect(find('#bases select').value).toBe('lament');
+    expect(stored('draft:amulets').groups[0].rows[0]).toMatchObject({ id: 'skill.herald_of_ice', lo: 17 });
+    expect(errors).toEqual([]);
+  } finally {
+    window.close();
+  }
+});
 it('keeps fold state, exposes per-row tiers, and searches all ring sources at once', () => {
   const { window, find, click, input, stored, errors } = openApp();
   const life = '[data-add="explicit.stat_3299347043"]';

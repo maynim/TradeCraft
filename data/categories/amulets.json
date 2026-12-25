@@ -1,0 +1,337 @@
+{
+  "id": "amulets",
+  "title": "Амулеты",
+  "icon": "amulet",
+  "tradeCategory": "accessory.amulet",
+  "defaultBase": "",
+  "allBases": "Все амулеты",
+  "defaultRarity": "rare",
+  "limits": {
+    "rare": {
+      "P": 3,
+      "S": 3
+    },
+    "magic": {
+      "P": 1,
+      "S": 1
+    }
+  },
+  "families": {
+    "regular": "Амулеты"
+  },
+  "baseFile": "Bases_amulet",
+  "bases": [
+    {
+      "id": "absent",
+      "name": "Absent Amulet",
+      "ru": "Амулет отсутствия",
+      "family": "regular",
+      "limits": {
+        "rare": {
+          "P": 2,
+          "S": 2
+        },
+        "magic": {
+          "P": 1,
+          "S": 1
+        }
+      }
+    },
+    {
+      "id": "amber",
+      "name": "Amber Amulet",
+      "ru": "Амулет с янтарём",
+      "family": "regular",
+      "implicitMods": ["AmuletImplicitStrength1"]
+    },
+    {
+      "id": "azure",
+      "name": "Azure Amulet",
+      "ru": "Лазурный амулет",
+      "family": "regular",
+      "implicitMods": ["AmuletImplicitManaRegeneration1"]
+    },
+    {
+      "id": "bloodstone",
+      "name": "Bloodstone Amulet",
+      "ru": "Амулет с кровавым камнем",
+      "family": "regular",
+      "implicitMods": ["AmuletImplicitIncreasedLife1"]
+    },
+    {
+      "id": "corona",
+      "name": "Corona Amulet",
+      "ru": "Амулет свечения",
+      "family": "regular",
+      "implicitMods": ["AmuletImplicitHelmetSocket1"]
+    },
+    {
+      "id": "crimson",
+      "name": "Crimson Amulet",
+      "ru": "Алый амулет",
+      "family": "regular",
+      "implicitMods": ["AmuletImplicitLifeRegeneration1"]
+    },
+    {
+      "id": "distorted",
+      "name": "Distorted Amulet",
+      "ru": "Искажённый амулет",
+      "family": "regular",
+      "limits": {
+        "rare": {
+          "P": 3,
+          "S": 2
+        },
+        "magic": {
+          "P": 1,
+          "S": 1
+        }
+      }
+    },
+    {
+      "id": "dusk",
+      "name": "Dusk Amulet",
+      "ru": "Сумеречный амулет",
+      "family": "regular",
+      "limits": {
+        "rare": {
+          "P": 4,
+          "S": 2
+        },
+        "magic": {
+          "P": 1,
+          "S": 1
+        }
+      }
+    },
+    {
+      "id": "enriched-bloodstone",
+      "name": "Enriched Bloodstone Amulet",
+      "ru": "Обогащённый амулет с кровавым камнем",
+      "family": "regular",
+      "tags": {
+        "amulet": true,
+        "default": true
+      },
+      "implicitMods": ["AmuletImplicitIncreasedMaximumLifePercent1"]
+    },
+    {
+      "id": "enriched-crimson",
+      "name": "Enriched Crimson Amulet",
+      "ru": "Обогащённый алый амулет",
+      "family": "regular",
+      "tags": {
+        "amulet": true,
+        "default": true
+      },
+      "implicitMods": ["AmuletImplicitLifeRegenerationPercent1"]
+    },
+    {
+      "id": "gloam",
+      "name": "Gloam Amulet",
+      "ru": "Мглистый амулет",
+      "family": "regular",
+      "limits": {
+        "rare": {
+          "P": 2,
+          "S": 4
+        },
+        "magic": {
+          "P": 1,
+          "S": 1
+        }
+      }
+    },
+    {
+      "id": "gold",
+      "name": "Gold Amulet",
+      "ru": "Золотой амулет",
+      "family": "regular",
+      "implicitMods": ["AmuletImplicitItemFoundRarityIncrease1"]
+    },
+    {
+      "id": "jade",
+      "name": "Jade Amulet",
+      "ru": "Амулет с нефритом",
+      "family": "regular",
+      "implicitMods": ["AmuletImplicitDexterity1"]
+    },
+    {
+      "id": "lament",
+      "name": "Lament Amulet",
+      "ru": "Амулет горести",
+      "family": "regular",
+      "limits": {
+        "rare": {
+          "P": 2,
+          "S": 3
+        },
+        "magic": {
+          "P": 1,
+          "S": 1
+        }
+      },
+      "extraSkills": [
+        "skill.arcane_parry",
+        "skill.seething_metal",
+        "skill.parts_scavenger",
+        "skill.jagged_edge",
+        "skill.spirits_of_solerai"
+      ]
+    },
+    {
+      "id": "lapis",
+      "name": "Lapis Amulet",
+      "ru": "Амулет с лазуритом",
+      "family": "regular",
+      "implicitMods": ["AmuletImplicitIntelligence1"]
+    },
+    {
+      "id": "lunar",
+      "name": "Lunar Amulet",
+      "ru": "Лунный амулет",
+      "family": "regular",
+      "implicitMods": ["AmuletImplicitEnergyShield1"]
+    },
+    {
+      "id": "pearlescent",
+      "name": "Pearlescent Amulet",
+      "ru": "Амулет с перламутром",
+      "family": "regular",
+      "implicitMods": ["AmuletImplicitAllElementalResistances"]
+    },
+    {
+      "id": "penumbra",
+      "name": "Penumbra Amulet",
+      "ru": "Амулет полутени",
+      "family": "regular",
+      "limits": {
+        "rare": {
+          "P": 5,
+          "S": 1
+        },
+        "magic": {
+          "P": 1,
+          "S": 1
+        }
+      }
+    },
+    {
+      "id": "portent",
+      "name": "Portent Amulet",
+      "ru": "Амулет предвестия",
+      "family": "regular",
+      "limits": {
+        "rare": {
+          "P": 3,
+          "S": 2
+        },
+        "magic": {
+          "P": 1,
+          "S": 1
+        }
+      },
+      "skillIds": {
+        "Blink": "skill.blink_reservation",
+        "Mirage Archer": "skill.mirage_archer"
+      },
+      "extraSkills": ["skill.grim_bargain", "skill.cloak_of_darkness"]
+    },
+    {
+      "id": "solar",
+      "name": "Solar Amulet",
+      "ru": "Солнечный амулет",
+      "family": "regular",
+      "implicitMods": ["AmuletImplicitBaseSpirit1"]
+    },
+    {
+      "id": "stellar",
+      "name": "Stellar Amulet",
+      "ru": "Звёздный амулет",
+      "family": "regular",
+      "implicitMods": ["AmuletImplicitAllAttributes1"]
+    },
+    {
+      "id": "tenebrous",
+      "name": "Tenebrous Amulet",
+      "ru": "Тусклый амулет",
+      "family": "regular",
+      "limits": {
+        "rare": {
+          "P": 1,
+          "S": 5
+        },
+        "magic": {
+          "P": 1,
+          "S": 1
+        }
+      }
+    },
+    {
+      "id": "twisted",
+      "name": "Twisted Amulet",
+      "ru": "Искривлённый амулет",
+      "family": "regular",
+      "limits": {
+        "rare": {
+          "P": 2,
+          "S": 3
+        },
+        "magic": {
+          "P": 1,
+          "S": 1
+        }
+      }
+    }
+  ],
+  "tiered": true,
+  "tabs": {
+    "all": "Все источники",
+    "base": "Базовые",
+    "D": "Desecrated",
+    "Bloodmark": "Bloodmark",
+    "I": "Implicit",
+    "E": "Corrupted",
+    "skills": "Умения"
+  },
+  "sources": [
+    {
+      "file": "ModItem",
+      "kind": "explicit"
+    },
+    {
+      "file": "ModBloodmarked",
+      "kind": "explicit",
+      "exclusive": "Bloodmark",
+      "label": "Bloodmark"
+    },
+    {
+      "file": "ModItemExclusive",
+      "kind": "implicit",
+      "exclusive": "BaseImplicit"
+    },
+    {
+      "file": "ModVeiled",
+      "kind": "desecrated",
+      "exclusive": "Lightless"
+    },
+    {
+      "file": "ModCorrupted",
+      "kind": "enchant",
+      "exclusive": "Vaal",
+      "corrupted": true
+    }
+  ],
+  "properties": {
+    "itemLevel": {
+      "section": "type_filters",
+      "key": "ilvl",
+      "label": "Уровень предмета"
+    },
+    "quality": {
+      "section": "type_filters",
+      "key": "quality",
+      "label": "Качество, %"
+    }
+  }
+}

@@ -291,7 +291,7 @@ footer{flex-wrap:wrap}#bottom .square{width:40px}
 .coin .tabs button{padding:0 8px}
 .coin .empty button{display:inline}
 @media(min-width:1051px) and (max-height:875px){#coinArt{width:46px;height:46px}}
-@media(max-width:1280px){#categories{margin-left:0}.league{margin-left:0}#categories button{font-size:12px;padding:0 8px}.brandnote{display:none}}
+@media(max-width:1380px){#categories{margin-left:0}.league{margin-left:0}#categories button{font-size:12px;padding:0 8px}.brandnote{display:none}}
 @media(max-width:1080px){#categories .icon{display:none}.actions button .icon{display:none}.actions .square .icon{display:block}.league input{width:182px}nav{gap:6px}}
 @media(max-width:940px){
 nav{height:auto;flex-wrap:wrap;padding-top:9px;padding-bottom:9px;gap:7px}
@@ -402,6 +402,7 @@ nav{height:auto;flex-wrap:wrap;padding-top:9px;padding-bottom:9px;gap:7px}
 .tiered #catalog{grid-auto-rows:max-content}
 .sourceRow{grid-column:1/-1;display:grid;grid-template-columns:inherit;gap:inherit;align-items:start}
 .sourceRow>.S,.sourceRow>.E{grid-column:-2}
+.sourceRow>[data-source="skills"]{grid-column:1/-1}
 .modhead{position:sticky;top:0;z-index:4;margin:0;padding:0 0 0 8px;justify-content:start;gap:6px;min-height:var(--head-height);height:auto;font-size:12px;border:0;border-radius:6px;color:#b9c1d7}
 .modhead:hover{filter:brightness(1.13)}
 .modhead>.icon{width:13px;height:13px;transform:rotate(-90deg)}
@@ -475,7 +476,7 @@ span.tierMetrics{cursor:default}
 }
 @container(max-width:330px){.tierDamage{flex-direction:column}}
 
-@media(min-width:941px) and (max-width:1180px){nav{padding:0 15px;gap:6px}.league span,.actions button:not(.square) .icon{display:none}.league input{width:180px}.brand{font-size:24px}}
+@media(min-width:941px) and (max-width:1260px){nav{padding:0 15px;gap:6px}.league span,.actions button:not(.square) .icon{display:none}.league input{width:clamp(180px,calc(100vw - 936px),232px)}.brand{font-size:24px}}
 @media(max-width:810px){
   .tiered #bases{flex:1 0 100%;gap:12px;flex-wrap:wrap}
   .baseChoice{flex:1 1 235px}
@@ -486,4 +487,4 @@ span.tierMetrics{cursor:default}
   .baseInfo{font-size:12px;line-height:1.25}
   .tiered #bases{gap:8px}
 }
-@media(max-width:395px){#categories .icon{display:none}}
+@media(max-width:450px){#categories .icon{display:none}#categories button{padding-inline:4px;flex:1 1 auto}}

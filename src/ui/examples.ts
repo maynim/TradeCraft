@@ -40,5 +40,18 @@ export function examples(catalogs: Catalog[]) {
         count(2, [3372524247, 4220027924, 1671376347], 30),
       ],
     }),
+    amuletExample: () => ({
+      ...blank(category(catalogs, 'amulets').config),
+      groups: [
+        {
+          ...group('and'),
+          rows: [
+            { ...stat(3299347043), lo: 100 },
+            { ...stat(3981240776), lo: 30 },
+            { ...stat(124131830), lo: 2 },
+          ],
+        },
+      ],
+    }),
   };
 }

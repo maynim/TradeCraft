@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type {
+  Base,
   Catalog,
   Category,
   Database,
@@ -36,6 +37,35 @@ const trade = new Map(
     .map((e) => [e.id, e.text]),
 );
 const lookup = (obj: Lookup, key: string) => (Object.hasOwn(obj, key) ? obj[key] : '');
+const skillFilters = [...trade].filter(([id]) => id.startsWith('skill.'));
+
+// Each variant grants one skill. Its level is a Trade roll, independent of the item level.
+function grantedSkills(base: Base, implicit = '') {
+  const skills = new Map<string, Span>();
+  for (const line of implicit.split('\n')) {
+    if (!line.includes('Grants Skill: Level')) continue;
+    const match = line.match(/Grants Skill: Level \((\d+)-(\d+)\) (.+)$/);
+    if (!match) throw Error('Unknown granted skill format on ' + base.name);
+    const [, lo, hi, name] = match;
+    let id = base.skillIds?.[name];
+    if (!id) {
+      const filters = skillFilters.filter(([, text]) => text === 'Grants Skill: Level # ' + name);
+      if (filters.length !== 1) throw Error('Missing or ambiguous Trade skill ' + name);
+      id = filters[0][0];
+    }
+    skills.set(id, [Number(lo), Number(hi)]);
+  }
+  // Additional variants share the base's level range until they appear in RePoE.
+  const extra = base.extraSkills?.filter((id) => !skills.has(id));
+  if (extra?.length) {
+    const ranges = [...skills.values()];
+    if (!ranges.length || ranges.some(([a, z]) => a !== ranges[0][0] || z !== ranges[0][1]))
+      throw Error('Ambiguous skill levels on ' + base.name);
+    for (const id of extra) skills.set(id, ranges[0]);
+  }
+  return skills;
+}
+
 const token = /\(([\d.]+)-([\d.]+)\)|(\d+(?:\.\d+)?)/g;
 function values(text: string, count: number) {
   const matches = Array.from(text.matchAll(token));
@@ -80,8 +110,8 @@ export function compile(
     stats: Record<string, TradeStat> = {},
     mods = new Map<string, number>();
   const modifiers: Modifier[] = [];
-  const tags = config.baseFile
-    ? read<Record<string, { tags: Record<string, boolean> }>>('raw/' + config.baseFile)
+  const baseData = config.baseFile
+    ? read<Record<string, { tags: Record<string, boolean>; implicit?: string }>>('raw/' + config.baseFile)
     : {};
   if (
     new Set(config.bases.map((b) => b.id)).size !== config.bases.length ||
@@ -111,7 +141,7 @@ export function compile(
       const bases = config.bases
         .filter((b) => {
           if (implicit) return b.implicitMods?.includes(key);
-          const baseTags = b.tags ?? tags[b.name].tags;
+          const baseTags = b.tags ?? baseData[b.name].tags;
           const index = m.weightKey.findIndex((t) => baseTags[t]);
           if (!(m.weightVal[index] > 0)) return false;
           matched.add(m.weightKey[index]);
@@ -162,10 +192,13 @@ export function compile(
           throw Error('Unexpected translation placeholders ' + id);
         const ru = config.tiered ? (label ?? template) : (label?.replace('#', number ?? '#') ?? full);
         const n = full.startsWith('Notable Passive') ? 2 : full.startsWith('Small Passive') ? 1 : 0;
+        const reduced = full.includes('reduced') && template.includes('increased');
         const en = config.tiered
           ? negativeRange
             ? template.replace('#', '−#')
-            : template
+            : reduced
+              ? template.replace('increased', 'reduced')
+              : template
           : config.showAffix
             ? full
             : full
@@ -175,10 +208,7 @@ export function compile(
                 .replace(/^\+?#%? to /, '')
                 .replace(/^#% (faster |reduced |Surpassing )/, '$1')
                 .replace(/^./, (m) => m.toUpperCase());
-        const inv =
-          !!negativeRange ||
-          (full.includes('reduced') && template.includes('increased')) ||
-          (full.includes('slower') && template.includes('faster'));
+        const inv = !!negativeRange || reduced || (full.includes('slower') && template.includes('faster'));
         const blocked = lookup(overrides.blocked, h);
         const caveat = [
           blocked,
@@ -263,6 +293,49 @@ export function compile(
       }
       modifiers[index].tiers.push({ id: key, itemLevel: ilvl, affix, effects });
       for (const r of tierRows) r.modifierIndex = index;
+    }
+  }
+  for (const base of config.bases) {
+    for (const [id, [min, max]] of grantedSkills(base, baseData[base.name]?.implicit)) {
+      const en = trade.get(id);
+      const ru = labels[id] ?? (strict ? undefined : en);
+      if (
+        !id.startsWith('skill.') ||
+        !en?.startsWith('Grants Skill: Level # ') ||
+        !ru ||
+        ru.split('#').length !== 2 ||
+        min > max
+      )
+        throw Error('Invalid granted skill ' + id + ' on ' + base.name);
+      const group = 'BaseImplicit';
+      const item: DisplayRow = {
+        group,
+        id,
+        baseIds: [base.id],
+        en,
+        full: en,
+        ru,
+        slot: 'I',
+        min,
+        max,
+        ilvl: 1,
+        nodeType: 0,
+        percent: false,
+        inverted: false,
+        affix: '',
+        modTags: ['skill'],
+        modifierIndex: modifiers.length,
+        sourceLabel: 'skills',
+      };
+      modifiers.push({
+        group,
+        slot: 'I',
+        bases: item.baseIds,
+        tiers: [{ id, itemLevel: 1, affix: '', effects: [{ statId: id, rolls: [[min, max]] }] }],
+      });
+      rows.set(base.id + ':' + id, item);
+      if (stats[id]) combine(stats[id], item);
+      else stats[id] = { ...item, tradeId: id, arity: 1 };
     }
   }
   const catalog = { config, modifiers, rows: [...rows.values()], stats };

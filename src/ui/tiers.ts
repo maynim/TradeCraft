@@ -56,7 +56,9 @@ export function baseSelector(c: Catalog, s: State, lang: Language) {
     : implicit.length === 1
       ? tierView(c, s, implicit[0], lang).line
       : implicit.length > 1
-        ? 'Варианты собственного свойства · ' + implicit.length
+        ? (implicit.every((m) => m.sourceLabel === 'skills')
+            ? 'Одно умение из '
+            : 'Варианты собственного свойства · ') + implicit.length
         : 'Особые лимиты аффиксов';
   return (
     '<div class="baseChoice">' +

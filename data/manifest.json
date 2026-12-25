@@ -5,6 +5,7 @@
   "files": [
     "Bases_jewel",
     "Bases_ring",
+    "Bases_amulet",
     "ModJewel",
     "ModItem",
     "ModItemExclusive",
