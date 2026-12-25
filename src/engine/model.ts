@@ -1,3 +1,7 @@
+import type { Attribute } from '../catalog/model';
+
+// Missing keys leave that attribute unrestricted in both the catalog and Trade.
+export type Requirements = Partial<Record<Attribute, 'required' | 'excluded'>>;
 export type Input = number | string;
 export type Mode = 'and' | 'count' | 'weight';
 export interface Row {
@@ -22,6 +26,7 @@ export interface Selection {
   category: string;
   family: string;
   base: string;
+  requirements?: Requirements;
   rarity: string;
   corrupt: string;
   itemLevel?: number;

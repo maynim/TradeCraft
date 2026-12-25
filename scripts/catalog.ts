@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { attributes, type Attribute } from '../src/catalog/model';
 import type {
   Base,
   Catalog,
@@ -14,6 +15,7 @@ import type {
   TradeStat,
 } from '../src/catalog/model';
 import { blank, variantRu } from '../src/catalog/availability';
+import { equipmentProperties } from '../src/catalog/equipment';
 import { meanDamage, rollBounds } from '../src/engine/variants';
 import { row } from '../src/engine/model';
 import manifest from '../data/manifest.json';
@@ -21,6 +23,12 @@ import overrides from '../data/overrides/filters.json';
 
 const read = <T>(path: string): T => JSON.parse(readFileSync(join('data', path + '.json'), 'utf8'));
 type Lookup = Record<string, string>;
+interface RawBase {
+  tags: Record<string, boolean>;
+  implicit?: string;
+  armour?: Base['armour'];
+  req?: Partial<Record<Attribute | 'level', number>> | [];
+}
 interface RawMod {
   group: string;
   type: string;
@@ -132,9 +140,22 @@ export function compile(
     stats: Record<string, TradeStat> = {},
     mods = new Map<string, number>();
   const modifiers: Modifier[] = [];
-  const baseData = config.baseFile
-    ? read<Record<string, { tags: Record<string, boolean>; implicit?: string }>>('raw/' + config.baseFile)
-    : {};
+  const baseData = config.baseFile ? read<Record<string, RawBase>>('raw/' + config.baseFile) : {};
+  const rawBase = (b: Base) => baseData[b.name] ?? (b.sourceName ? baseData[b.sourceName] : undefined);
+  config = {
+    ...config,
+    ...(config.equipment && {
+      properties: { ...equipmentProperties(config.equipment), ...config.properties },
+    }),
+    bases: config.bases.map((b) => {
+      const { armour, req } = rawBase(b) ?? {};
+      if (!b.armour && armour && !Array.isArray(armour)) b = { ...b, armour };
+      if (!config.groupByRequirements) return b;
+      if (!req) throw Error('Missing attribute requirements for ' + b.name);
+      const requirements = attributes.filter((k) => !Array.isArray(req) && (req[k] ?? 0) > 0);
+      return { ...b, requirements };
+    }),
+  };
   if (
     new Set(config.bases.map((b) => b.id)).size !== config.bases.length ||
     config.bases.some((b) => !b.id || !Object.hasOwn(config.families, b.family)) ||
@@ -170,12 +191,15 @@ export function compile(
     for (const [key, m] of Object.entries(file)) {
       if (src.tagContains && !m.weightKey.some((t) => t.includes(src.tagContains!))) continue;
       const shared = src.sharedImplicits?.[key];
+      // Only a configured rune supplies a conditional spawn tag. Preserve earlier base exclusions.
+      const runeTag = m.weightKey.find((tag) => src.runes && Object.hasOwn(src.runes, tag));
       const matched = new Set<string>();
       const bases = config.bases
         .filter((b) => {
           if (implicit) return !!shared || b.implicitMods?.includes(key);
-          const baseTags = b.tags ?? baseData[b.name].tags;
-          const index = m.weightKey.findIndex((t) => baseTags[t]);
+          const baseTags = b.tags ?? rawBase(b)?.tags;
+          if (!baseTags) throw Error('Missing base tags for ' + b.name);
+          const index = m.weightKey.findIndex((t) => baseTags[t] || t === runeTag);
           if (!(m.weightVal[index] > 0)) return false;
           matched.add(m.weightKey[index]);
           return true;
@@ -193,7 +217,8 @@ export function compile(
       const affix = m.affix.replace(/^-\s*/, '');
       const ilvl = implicit ? (shared?.itemLevel ?? 1) : Math.max(1, m.level);
       const sourceLabels = new Set([...matched].map((tag) => src.tagLabels?.[tag]));
-      const sourceLabel = src.label ?? (sourceLabels.size === 1 ? [...sourceLabels][0] : undefined);
+      const sourceLabel =
+        runeTag ?? src.label ?? (sourceLabels.size === 1 ? [...sourceLabels][0] : undefined);
       const tierRows: DisplayRow[] = [];
       const entries: { item: DisplayRow; arity: number; full: string }[] = [];
       const effects = [];
@@ -215,6 +240,9 @@ export function compile(
         if (rolls.length !== arity && !overrides.mismatch.includes(h) && !lookup(overrides.blocked, h))
           throw Error('Unexpected number of values in ' + binding);
         const scalar = arity === 1 && rolls.length === 1;
+        // Decay rolls both faster and slower leech under the same signed Trade stat.
+        const signedSlower = runeTag && scalar && full.includes('slower') && template.includes('faster');
+        if (signedSlower) rolls[0] = [-rolls[0][1], -rolls[0][0]];
         const average = config.averageRolls?.includes(id);
         if (average && (rolls.length !== 2 || !rolls.flat().every(Number.isInteger)))
           throw Error('Expected two integer damage rolls ' + id);
@@ -241,7 +269,10 @@ export function compile(
                 .replace(/^\+?#%? to /, '')
                 .replace(/^#% (faster |reduced |Surpassing )/, '$1')
                 .replace(/^./, (m) => m.toUpperCase());
-        const inv = !!negativeRange || reduced || (full.includes('slower') && template.includes('faster'));
+        const inv =
+          !!negativeRange ||
+          reduced ||
+          (!signedSlower && full.includes('slower') && template.includes('faster'));
         const blocked = lookup(overrides.blocked, h);
         const caveat = [
           blocked,
@@ -284,7 +315,7 @@ export function compile(
           if (!config.tiered) item.extraRu = others.map((entry) => variantRu(config, entry.item)).join(' ');
         }
         const displayKey = config.tiered
-          ? JSON.stringify([id, slot, m.group, bases])
+          ? JSON.stringify([id, slot, m.group, runeTag, bases])
           : config.showAffix
             ? [id, slot, affix].join(':')
             : id;
@@ -309,7 +340,15 @@ export function compile(
       const natural = lookup(overrides.groups, key) || m.group;
       const group = shared ? natural : (src.exclusive ?? natural);
       const affixGroup = config.tiered && (slot === 'P' || slot === 'S') ? natural : undefined;
-      const modKey = JSON.stringify([src.file, group, affixGroup, slot, bases, effects.map((e) => e.statId)]);
+      const modKey = JSON.stringify([
+        src.file,
+        group,
+        affixGroup,
+        slot,
+        runeTag,
+        bases,
+        effects.map((e) => e.statId),
+      ]);
       let index = mods.get(modKey);
       if (index === undefined) {
         index = modifiers.length;
@@ -333,9 +372,55 @@ export function compile(
       });
       for (const r of tierRows) r.modifierIndex = index;
     }
+    // Keep old Trade links and saved groups readable. Only the unlocked affixes
+    // belong in the picker, so the rune itself never gets a catalog row.
+    for (const [tag, { name, filter: id }] of Object.entries(src.runes ?? {})) {
+      const full = trade.get(id);
+      const title = config.tabs[tag];
+      const unlocked = [...rows.values()].filter((r) => r.sourceLabel === tag);
+      if (
+        !title ||
+        !name ||
+        !id.startsWith('rune.stat_') ||
+        !full ||
+        full.includes('#') ||
+        !labels[id] ||
+        stats[id] ||
+        !unlocked.length
+      )
+        throw Error('Invalid rune source ' + config.id + ' ' + tag);
+      const baseIds = [...new Set(unlocked.flatMap((r) => r.baseIds))];
+      const group = 'rune:' + tag;
+      const item: DisplayRow = {
+        group,
+        id,
+        baseIds,
+        full,
+        affix: name,
+        sourceLabel: tag,
+        slot: 'R',
+        en: name + ' · ' + full,
+        ru: title + ' · ' + labels[id],
+        ilvl: 1,
+        min: null,
+        max: null,
+        percent: false,
+        inverted: false,
+        nodeType: 0,
+        modTags: ['rune'],
+        modifierIndex: modifiers.length,
+      };
+      modifiers.push({
+        group,
+        bases: baseIds,
+        slot: 'R',
+        tiers: [{ id, affix: name, itemLevel: 1, effects: [{ statId: id, rolls: [] }] }],
+      });
+      stats[id] = { ...item, tradeId: id, arity: 0 };
+    }
   }
   for (const base of config.bases) {
-    for (const [id, [min, max]] of grantedSkills(base, baseData[base.name]?.implicit)) {
+    for (const [id, [min, max]] of grantedSkills(base, rawBase(base)?.implicit)) {
       const en = trade.get(id);
       const ru = labels[id] ?? (strict ? undefined : en);
       if (

@@ -1,13 +1,100 @@
-import type { Catalog, DisplayRow, Span, Tier } from '../catalog/model';
-import type { State } from '../engine/model';
+import {
+  attributes,
+  type Attribute,
+  type Base,
+  type Catalog,
+  type DisplayRow,
+  type Span,
+  type Tier,
+} from '../catalog/model';
+import type { Requirements, State } from '../engine/model';
 import { levelCap } from '../engine/model';
 import { meanDamage } from '../engine/variants';
-import { candidates, limitsFor, variantRu } from '../catalog/availability';
+import { candidates, exactRequirements, limitsFor, variantRu } from '../catalog/availability';
 import { esc, options } from './dom';
 import { icon } from '../gems';
 
 type Language = 'ru' | 'en';
 const name = (base: { name: string; ru?: string }, lang: Language) => (lang === 'ru' && base.ru) || base.name;
+
+const defences = {
+  Armour: { ru: 'Броня', en: 'Armour' },
+  Evasion: { ru: 'Уклонение', en: 'Evasion' },
+  EnergyShield: { ru: 'Энерг. щит', en: 'Energy Shield' },
+  Ward: { ru: 'Рунический барьер', en: 'Runic Ward' },
+};
+const defenceKeys = Object.keys(defences) as (keyof typeof defences)[];
+const shortDefence = { Armour: 'AR', Evasion: 'EV', EnergyShield: 'ES', Ward: 'Ward' };
+
+const attributeNames = { str: 'Сила', dex: 'Ловкость', int: 'Интеллект' };
+const ruleLabels = { excluded: 'Исключить', any: 'Неважно', required: 'Обязательно' };
+const ruleIcons = { excluded: icon('x'), any: '<span class="anyRule"></span>', required: icon('check') };
+
+function combinationLabel(keys: Attribute[]) {
+  const label = keys.join('/').toUpperCase();
+  return label === 'DEX/INT' ? 'INT/DEX' : label;
+}
+
+export function requirementLabel(rules: Requirements) {
+  const required = combinationLabel(attributes.filter((k) => rules[k] === 'required'));
+  const excluded = combinationLabel(attributes.filter((k) => rules[k] === 'excluded'));
+  if (attributes.every((k) => rules[k])) return required ? 'Только ' + required : 'Без требований';
+  return [required && 'С ' + required, excluded && 'Без ' + excluded].filter(Boolean).join(' · ');
+}
+
+function requirementButtons(rules: Requirements) {
+  const buttons = attributes.map((k) => {
+    const active = rules[k] ?? 'any';
+    const code = k.toUpperCase();
+    const controls = (['excluded', 'any', 'required'] as const).map((rule) => {
+      const label = code + ' · ' + ruleLabels[rule];
+      return `<button data-attribute="${k}" data-rule="${rule}" aria-pressed="${active === rule}"
+        aria-label="${label}" title="${attributeNames[k]} · ${ruleLabels[rule]}">${ruleIcons[rule]}</button>`;
+    });
+    return `<div class="attribute ${k}" role="group" aria-label="${attributeNames[k]}" data-state="${active}">
+      <div class="attributeLabel"><b>${code}</b><span>${ruleLabels[active]}</span></div>
+      <div class="attributeOptions">${controls.join('')}</div>
+    </div>`;
+  });
+  return `<div class="requirements" role="group" aria-label="Требуемые характеристики">${buttons.join('')}</div>`;
+}
+
+function defenceSummary(bases: Base[], lang: Language) {
+  const parts: string[] = [];
+  for (const k of defenceKeys) {
+    const values = bases.map((b) => b.armour?.[k] ?? 0);
+    const max = Math.max(...values);
+    if (max > 0) {
+      const label = defences[k][lang];
+      parts.push(
+        `<span class="defenceValue" title="${label}" data-short="${shortDefence[k]}"><span>${label}</span> <b>${spanValue([Math.min(...values), max])}</b></span>`,
+      );
+    }
+  }
+  return parts.join(' · ');
+}
+
+function baseSelect(c: Catalog, s: State, lang: Language, list: Base[]) {
+  const items: Record<string, string> = { '': c.config.allBases ?? 'Все базы' };
+  const collator = new Intl.Collator(lang);
+  for (const b of [...list].sort((a, b) => collator.compare(name(a, lang), name(b, lang))))
+    items[b.id] = name(b, lang);
+  return `<div class="baseChoice">${icon(c.config.icon)}
+    <select aria-label="База предмета" title="${esc(items[s.base])}">${options(items, s.base)}</select></div>`;
+}
+
+// Hybrid defence affixes can share the same primary line, especially maximum life.
+function pairedDefence(c: Catalog, m: DisplayRow, tier: Tier, lang: Language) {
+  if (!m.extra || !c.config.bases[0].armour) return '';
+  const other = tier.effects.find((e) => e.statId !== m.id);
+  if (!other) return '';
+  const text = c.stats[other.statId].en;
+  if (text.includes('maximum Life')) return lang === 'ru' ? 'Здоровье' : 'Life';
+  return defenceKeys
+    .filter((k) => text.includes(defences[k].en))
+    .map((k) => defences[k][lang])
+    .join(' + ');
+}
 
 function ranges(tiers: Tier[], id: string) {
   const values = tiers.map((t) => t.effects.find((e) => e.statId === id)!.rolls);
@@ -18,6 +105,7 @@ function ranges(tiers: Tier[], id: string) {
 }
 
 function spanValue([lo, hi]: Span) {
+  if (lo < 0 && lo !== hi) return lo + '…' + hi;
   return lo === hi ? String(lo) : lo + '–' + hi;
 }
 
@@ -26,21 +114,57 @@ function format(template: string, rolls: Span[], bold = true) {
   return template
     .split(/(#%?)/)
     .map((text, i) => {
-      if (i % 2 === 0) return esc(text);
+      if (i % 2 === 0) return bold ? esc(text) : text;
       const value = spanValue(rolls[(i - 1) / 2]) + text.slice(1);
       return bold ? '<b>' + value + '</b>' : value;
     })
     .join('');
 }
 
-export function baseSelector(c: Catalog, s: State, lang: Language) {
-  const list = candidates(c, { ...s, base: '' });
+const plurals = new Intl.PluralRules('ru');
+function baseCount(n: number) {
+  const form = plurals.select(n);
+  return n + (form === 'one' ? ' база' : form === 'few' ? ' базы' : ' баз');
+}
+
+function requirementSelector(
+  bases: Base[],
+  s: State,
+  lang: Language,
+  selected: Base | undefined,
+  slots: string,
+  allBases = 'Все базы',
+) {
+  const rules = selected?.requirements ? exactRequirements(selected.requirements) : (s.requirements ?? {});
+  const combinations = [
+    ...new Set(bases.map((b) => combinationLabel(b.requirements ?? []) || 'Без требований')),
+  ].sort((a, b) => a.length - b.length);
+  const label = selected
+    ? name(selected, lang)
+    : !s.requirements
+      ? allBases
+      : combinations.length <= 2
+        ? combinations.join(' или ')
+        : requirementLabel(rules);
+  const count = baseCount(bases.length);
+  const summary = defenceSummary(bases, lang);
+  const title = [count, ...combinations].join(' · ');
+  return (
+    requirementButtons(rules) +
+    `
+    <div class="requirementInfo">
+      <button class="bare clearRules" data-clear-rules aria-label="Сбросить требования" title="Сбросить требования" ${!selected && !s.requirements ? 'disabled' : ''}>${icon('undo')}</button>
+      <div class="requirementResult" aria-live="polite">
+        <div class="requirementMatch">${slots}<strong title="${esc(selected ? label : title)}">${esc(label)}</strong><span>${count}</span></div>
+        <div class="baseSummary" title="Базовая защита без качества и модификаторов">${summary}</div>
+      </div>
+    </div>`
+  );
+}
+
+export function baseSelector(c: Catalog, s: State, lang: Language, list: Base[]) {
   const selected = list.find((b) => b.id === s.base);
-  const items = list.map((b) => [b.id, name(b, lang)]).sort((a, b) => a[1].localeCompare(b[1], lang));
-  const select =
-    '<select aria-label="База предмета">' +
-    options({ '': c.config.allBases ?? 'Все базы', ...Object.fromEntries(items) }, s.base) +
-    '</select>';
+  const matching = selected ? [selected] : s.requirements ? candidates(c, s) : list;
   const innate = c.rows.filter((m) => m.slot === 'I');
   const common = innate.filter((m) => list.length > 1 && m.baseIds.length === c.config.bases.length);
   const implicit = innate.filter((m) => selected && !common.includes(m) && m.baseIds.includes(selected.id));
@@ -49,10 +173,13 @@ export function baseSelector(c: Catalog, s: State, lang: Language) {
     : (c.config.limits[s.rarity] ?? c.config.limits.rare ?? c.config.limits.magic);
   const varies =
     !selected &&
-    list.some((b) => {
+    matching.some((b) => {
       const v = limitsFor(c, b, s.rarity);
       return v.P !== caps.P || v.S !== caps.S;
     });
+  const slots = `<span class="slotLimits">${varies ? 'Обычно ' : ''}<span class="badge P">P</span>${caps.P}<span class="badge S">S</span>${caps.S}</span>`;
+  if (c.config.groupByRequirements)
+    return requirementSelector(matching, s, lang, selected, slots, c.config.allBases);
   const summary = !selected
     ? 'Поиск по всем базам · ' + list.length
     : implicit.length === 1
@@ -61,20 +188,16 @@ export function baseSelector(c: Catalog, s: State, lang: Language) {
         ? (implicit.every((m) => m.sourceLabel === 'skills')
             ? 'Одно умение из '
             : 'Варианты собственного свойства · ') + implicit.length
-        : 'Особые лимиты аффиксов';
+        : selected.armour
+          ? defenceSummary([selected], lang)
+          : 'Особые лимиты аффиксов';
   return (
-    '<div class="baseChoice">' +
-    icon(c.config.icon) +
-    select +
-    '</div>' +
-    '<div class="baseInfo"><span class="slotLimits">' +
-    (varies ? 'Обычно ' : '') +
-    '<span class="badge P">P</span>' +
-    caps.P +
-    '<span class="badge S">S</span>' +
-    caps.S +
-    '</span>' +
-    '<span class="baseSummary">' +
+    baseSelect(c, s, lang, list) +
+    '<div class="baseInfo">' +
+    slots +
+    '<span class="baseSummary"' +
+    (selected?.armour ? ' title="Базовая защита без качества и модификаторов"' : '') +
+    '>' +
     [summary, ...common.map((m) => tierView(c, s, m, lang).line)].join(' · ') +
     '</span></div>'
   );
@@ -89,12 +212,20 @@ function singleTier(level: number) {
   return `<span class="tierMetrics"><span class="tierCount">1</span><span class="tierLevel">${level}</span></span>`;
 }
 
+// Show the two distinct speed ranges in the row, the accessible label and paired effects.
+function tierRange(tiers: Tier[], id: string, template: string, bold = false) {
+  const rolls = ranges(tiers, id);
+  if (rolls.length !== 1 || rolls[0][0] >= 0 || rolls[0][1] <= 0) return format(template, rolls, bold);
+  const value = tiers.map((t) => spanValue(ranges([t], id)[0]) + '%').join(' / ');
+  return bold ? esc(template).replace('#%', '<b>' + value + '</b>') : template.replace('#%', value);
+}
+
 export function tierView(c: Catalog, s: State, m: DisplayRow, lang: Language) {
   const tiers = c.modifiers[m.modifierIndex!].tiers.filter((t) => !t.excludeBases?.includes(s.base));
   const cap = levelCap(s);
   const allowed = tiers.filter((t) => t.itemLevel <= cap);
   const active = allowed.length ? allowed : tiers;
-  const line = format(m[lang], ranges(active, m.id));
+  const line = tierRange(active, m.id, m[lang], true);
   const baseNames =
     m.slot === 'I' && m.baseIds.length < c.config.bases.length
       ? c.config.bases
@@ -102,9 +233,15 @@ export function tierView(c: Catalog, s: State, m: DisplayRow, lang: Language) {
           .map((b) => name(b, lang))
           .join(', ')
       : '';
-  const label = baseNames ? '<span class="tierHint">' + esc(baseNames) + '</span> ' : '';
+  const prefix = baseNames || pairedDefence(c, m, active[0], lang);
+  const description = [prefix, tierRange(active, m.id, m[lang])].filter(Boolean).join(' · ');
+  const label = prefix ? '<span class="tierHint">' + esc(prefix) + '</span> ' : '';
   const annotations: string[] = [];
-  if (m.extra) annotations.push('Парный эффект');
+  if (m.extra) {
+    for (const { statId } of active[0].effects) {
+      if (statId !== m.id) annotations.push('В паре с ' + tierRange(active, statId, c.stats[statId][lang]));
+    }
+  }
   if (m.shared) annotations.push('Общий фильтр Trade');
   if (!m.average && c.stats[m.id].arity > 1) annotations.push('Только наличие');
   const hint = [m.en, ...annotations].join(' · ');
@@ -113,10 +250,10 @@ export function tierView(c: Catalog, s: State, m: DisplayRow, lang: Language) {
     const average = m.average
       ? damageLabel(tiers[0].effects.find((e) => e.statId === m.id)!.rolls, lang)
       : '';
-    return { line, label, details: singleTier(level), hint, average };
+    return { line, label, details: singleTier(level), hint, average, description };
   }
   const count = allowed.length === tiers.length ? tiers.length : allowed.length + '/' + tiers.length;
-  const title = 'Тиры · ' + count + ' · ' + m[lang];
+  const title = 'Тиры · ' + count + ' · ' + description;
   const lines = tiers
     .slice()
     .reverse()
@@ -127,7 +264,7 @@ export function tierView(c: Catalog, s: State, m: DisplayRow, lang: Language) {
           if (statId !== m.id) return '<small>' + format(template, rolls) + '</small>';
           if (!m.average) return format(template, rolls);
           const title = format(template, rolls, false);
-          return `<span class="tierDamage" title="${title}"><b>${rolls.map(spanValue).join(' → ')}</b>${damageLabel(rolls, lang)}</span>`;
+          return `<span class="tierDamage" title="${esc(title)}"><b>${rolls.map(spanValue).join(' → ')}</b>${damageLabel(rolls, lang)}</span>`;
         })
         .join(' ');
       return (
@@ -145,7 +282,7 @@ export function tierView(c: Catalog, s: State, m: DisplayRow, lang: Language) {
     .join('');
   const key = m.modifierIndex + '-' + m.id;
   const details = rowDetails(key, title, count, level, [...annotations, m.caveat], lines);
-  return { line, label, details, hint };
+  return { line, label, details, hint, description };
 }
 
 function rowDetails(

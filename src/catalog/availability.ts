@@ -1,5 +1,13 @@
-import type { Base, Catalog, Category, DisplayRow, DisplayVariant } from './model';
-import type { Selection, State } from '../engine/model';
+import {
+  attributes,
+  type Attribute,
+  type Base,
+  type Catalog,
+  type Category,
+  type DisplayRow,
+  type DisplayVariant,
+} from './model';
+import type { Requirements, Selection, State } from '../engine/model';
 import { group, leagues } from '../engine/model';
 
 export function blank(config: Category): State {
@@ -18,12 +26,30 @@ export function blank(config: Category): State {
     groups: [group('and')],
   };
 }
+export function exactRequirements(required: Attribute[]): Requirements {
+  return Object.fromEntries(attributes.map((k) => [k, required.includes(k) ? 'required' : 'excluded']));
+}
+
 export function candidates({ config }: Catalog, s: Selection) {
+  const rules = s.requirements;
+  if (
+    rules &&
+    (!config.groupByRequirements ||
+      s.base ||
+      typeof rules !== 'object' ||
+      Array.isArray(rules) ||
+      Object.entries(rules).some(
+        ([k, v]) => !attributes.includes(k as Attribute) || (v !== 'required' && v !== 'excluded'),
+      ))
+  )
+    return [];
   return config.bases.filter(
     (b) =>
       s.category === config.id &&
       b.family === s.family &&
       (!s.base || s.base === b.id) &&
+      (!rules ||
+        attributes.every((k) => !rules[k] || b.requirements?.includes(k) === (rules[k] === 'required'))) &&
       (!s.rarity || s.rarity === 'nonunique' || Object.hasOwn(b.limits ?? config.limits, s.rarity)),
   );
 }
@@ -34,6 +60,39 @@ export function limitsFor(c: Catalog, base: Base, rarity: string) {
   const limits = base.limits ?? c.config.limits;
   return limits[rarity] ?? limits.rare ?? limits.magic;
 }
+// Base defence values are sent to Trade separately. Only the available tiers and
+// affix limits affect the local optimiser, so evaluate identical pools once.
+const pools = new WeakMap<Catalog, Map<Base, number>>();
+export function calculationBases(c: Catalog, s: Selection) {
+  const bases = candidates(c, s);
+  if (bases.length < 2) return bases;
+  let ids = pools.get(c);
+  if (!ids) {
+    ids = new Map<Base, number>();
+    const signatures = new Map<string, number>();
+    for (const base of c.config.bases) {
+      const signature = c.modifiers
+        .map((m) =>
+          m.bases.includes(base.id)
+            ? m.tiers.map((t) => (t.excludeBases?.includes(base.id) ? '0' : '1')).join('')
+            : '',
+        )
+        .join(',');
+      if (!signatures.has(signature)) signatures.set(signature, signatures.size);
+      ids.set(base, signatures.get(signature)!);
+    }
+    pools.set(c, ids);
+  }
+  const seen = new Set<string>();
+  return bases.filter((b) => {
+    const { P, S } = limitsFor(c, b, s.rarity);
+    const key = [ids.get(b), P, S].join('/');
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+}
+
 export function supportsRarity(c: Catalog, s: Selection) {
   return (
     !s.rarity ||

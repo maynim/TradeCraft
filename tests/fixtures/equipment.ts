@@ -15,7 +15,7 @@ export function equipment(id: keyof typeof data) {
       bases: [{ id, family: 'normal', name, ...base }],
       tabs: { all: 'All' },
       sources: [{ kind: 'explicit', file: 'ModItem' }],
-      properties: { dps: { section: 'weapon_filters', key: 'dps', label: 'DPS' } },
+      equipment: id === 'bow' ? 'damage' : id === 'body' ? 'defence' : undefined,
     },
     { ModItem: mods },
     {},

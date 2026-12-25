@@ -1,5 +1,6 @@
 import type { Catalog } from '../catalog/model';
-import { available, candidates, range, supportsRarity } from '../catalog/availability';
+import { isTotal } from '../catalog/equipment';
+import { available, calculationBases, range, supportsRarity } from '../catalog/availability';
 import { best } from './optimizer';
 import { levelCap, num, round, allRows, type Input, type Mode, type State } from './model';
 import { rollBounds } from './variants';
@@ -8,8 +9,9 @@ export function analysis(catalog: Catalog, s: State) {
     errors: string[] = [],
     notes: string[] = [];
   const { stats, config } = catalog;
+  const invalidProperties = new Set<string>();
   const cap = levelCap(s);
-  const bases = candidates(catalog, s);
+  const bases = calculationBases(catalog, s);
   if (!bases.length) errors.push('Проверьте категорию и базу предмета.');
   if (!supportsRarity(catalog, s)) errors.push('Недоступная редкость предмета.');
   if (s.itemLevel !== undefined && (!Number.isInteger(s.itemLevel) || s.itemLevel < 1))
@@ -27,15 +29,17 @@ export function analysis(catalog: Catalog, s: State) {
       (v) =>
         v !== null &&
         ((id === 'itemLevel' && (!Number.isInteger(v) || v < 1)) ||
-          (id === 'quality' && (!Number.isInteger(v) || v < 0))),
+          ((id === 'quality' || isTotal(prop)) && ((!prop.decimal && !Number.isInteger(v)) || v < 0))),
     );
     if (
       invalid ||
       !valid(value.min ?? '') ||
       !valid(value.max ?? '') ||
       (lo !== null && hi !== null && lo > hi)
-    )
+    ) {
+      invalidProperties.add(id);
       errors.push(prop.label + ' — проверьте границы.');
+    }
   }
   if (!s.league.trim() || s.league.length > 100 || /[/?#\\]/.test(s.league) || /^\.+$/.test(s.league))
     errors.push('Проверьте название лиги.');
@@ -110,7 +114,12 @@ export function analysis(catalog: Catalog, s: State) {
   if (rows.some((r) => stats[r.id]?.shared))
     notes.push('У нескольких аффиксов общий фильтр Trade. Учитывается суммарное значение свойства.');
   if (s.properties?.quality && wi)
-    notes.push('Качество передаётся в Trade. Максимум рассчитан без усиления катализаторами.');
+    notes.push('Качество передаётся в Trade. Максимум весов рассчитан без бонуса от качества.');
+  if (
+    wi &&
+    Object.keys(s.properties ?? {}).some((k) => config.properties?.[k] && isTotal(config.properties[k]))
+  )
+    notes.push('Итоговые характеристики проверяет Trade. Максимум весов рассчитан по аффиксам.');
   if (wi > 1)
     notes.push(
       'Максимум каждой суммы рассчитан отдельно. Один предмет может не достигнуть всех порогов сразу.',
@@ -120,6 +129,7 @@ export function analysis(catalog: Catalog, s: State) {
   const first = (t: Mode) => info[s.groups.findIndex((g) => g.type === t && g.rows.length)];
   return {
     info,
+    invalidProperties,
     errors,
     notes,
     max: possible ? (first('weight')?.max ?? 0) : null,

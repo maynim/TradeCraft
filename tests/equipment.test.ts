@@ -1,7 +1,7 @@
 import { it, expect } from 'vitest';
 import { loadDatabase } from '../scripts/catalog';
 import { equipment } from './fixtures/equipment';
-import { blank } from '../src/catalog/availability';
+import { blank, category } from '../src/catalog/availability';
 import { group, row } from '../src/engine/model';
 import { analysis } from '../src/engine/analysis';
 import { rollBounds } from '../src/engine/variants';
@@ -10,6 +10,44 @@ import { query, encode, decode } from '../src/trade/codec';
 const life = 'explicit.stat_3299347043',
   physical = 'explicit.stat_1509134228',
   accuracy = 'explicit.stat_691932474';
+
+it('keeps final stats separate from affix groups on a catalog with numeric equipment filters', async () => {
+  const { catalog, state } = equipment('bow');
+  state.properties = {
+    dps: { min: 500 },
+    physicalDps: { max: 220 },
+    elementalDps: { min: 320, max: 515 },
+    attackSpeed: { min: '1,65' },
+    criticalChance: { min: 6.5 },
+  };
+  const q = query(catalog, state);
+  expect(q.stats).toEqual([{ type: 'and', filters: [] }]);
+  expect(q.filters.equipment_filters.filters).toEqual({
+    dps: { min: 500 },
+    pdps: { max: 220 },
+    edps: { min: 320, max: 515 },
+    aps: { min: 1.65 },
+    crit: { min: 6.5 },
+  });
+  const restored = await decode([catalog], await encode(catalog, state));
+  expect(query(catalog, restored)).toEqual(q);
+});
+
+it('validates final stat ranges and rejects unrelated categories', () => {
+  const { categories } = loadDatabase();
+  const c = category(categories, 'gloves');
+  const state = blank(c.config);
+  for (const min of [-1, 'x', 500, '1,5']) {
+    state.properties = { evasion: { min, max: 450 } };
+    expect(() => query(c, state)).toThrow('Уклонение');
+  }
+  expect(() => query(c, { ...state, properties: { dps: { min: 500 } } })).toThrow('Неизвестный параметр');
+  const ring = category(categories, 'rings');
+  expect(() => query(ring, { ...blank(ring.config), properties: { evasion: { min: 80 } } })).toThrow(
+    'Неизвестный параметр',
+  );
+});
+
 it('preserves both damage rolls and chooses the right tiers by item level', () => {
   const { catalog: c, state: s } = equipment('ring');
   const cold = c.modifiers.find((m) => m.group === 'ColdDamage')!;
@@ -45,7 +83,7 @@ it('sums physical damage across two bow prefixes and charges only one slot for a
   expect(analysis(c, s).max).toBe(79);
   s.properties = { dps: { min: 500 } };
   const q = query(c, s);
-  expect(q.filters.weapon_filters.filters.dps).toEqual({ min: 500 });
+  expect(q.filters.equipment_filters.filters.dps).toEqual({ min: 500 });
   expect(query(c, await decode([c], await encode(c, s)))).toEqual(q);
 });
 it('uses defence tags and overrides affix limits on a specific armour base', () => {

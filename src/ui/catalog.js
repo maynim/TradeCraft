@@ -2,7 +2,7 @@ import { renderPanel, renderSections } from './sections';
 import { icon, jewel } from '../gems';
 import { allRows, levelCap } from '../engine/model';
 import { baseSelector, tierView, variantView } from './tiers';
-import { available, range, candidates } from '../catalog/availability';
+import { available, candidates } from '../catalog/availability';
 import { standard, desecrated, groupName, special } from './labels';
 import { $, esc, options } from './dom';
 const tagNames = {
@@ -35,6 +35,8 @@ const tagNames = {
   attribute: 'Атрибуты',
   aura: 'Ауры',
   skill: 'Умения',
+  projectile: 'Снаряды',
+  mark: 'Метки',
   resource: 'Ресурсы',
   small: 'Малые умения',
   notable: 'Значимые умения',
@@ -53,6 +55,8 @@ const palettes = {
   life: '#ff8eaf',
   caster: '#ac9aff',
   skill: '#a4c6ff',
+  projectile: '#80d9ac',
+  mark: '#e6bd77',
   minion: '#dea0fa',
   chaos: '#c397ff',
   poison: '#8ed76b',
@@ -71,6 +75,8 @@ const enTag = (t) =>
 tagNames.other = 'Без тега';
 tagNames.gem = 'Камни';
 const topics = {
+  projectile: /projectile/i,
+  mark: /\bmark skills/i,
   attack: /\battacks?\b/i,
   damage: /damage/i,
   critical: /critical/i,
@@ -95,15 +101,32 @@ const topics = {
 
 export function prepareSearch(catalog) {
   const mods = catalog.rows;
+  const runes = new Map(
+    Object.values(catalog.stats)
+      .filter((m) => m.slot === 'R')
+      .map((m) => [m.sourceLabel, m]),
+  );
   for (const m of mods) {
     if (m.nodeType) m.modTags.push(m.nodeType === 1 ? 'small' : 'notable');
+    const rune = runes.get(m.sourceLabel);
+    const tiers = catalog.modifiers[m.modifierIndex]?.tiers ?? [];
     m.text = [
       m.full,
       m.en,
       m.ru,
       m.affix,
       m.sourceLabel,
-      ...(catalog.modifiers[m.modifierIndex]?.tiers.map((t) => t.affix) ?? []),
+      ...(rune ? [rune.en, rune.ru, 'rune руна руны'] : []),
+      ...tiers.map((t) => t.affix),
+      ...(m.en.includes('to Level of')
+        ? tiers.flatMap(
+            (t) =>
+              t.effects
+                .find((e) => e.statId === m.id)
+                ?.rolls.flat()
+                .map((n) => '+' + n) ?? [],
+          )
+        : []),
       ...(m.slot === 'I'
         ? catalog.config.bases.filter((b) => m.baseIds.includes(b.id)).flatMap((b) => [b.name, b.ru])
         : []),
@@ -142,11 +165,12 @@ export function renderCatalog(c, s, tab, lang, preserve) {
   function bases() {
     if (c.config.icon === 'coin') return;
     $('any').classList.toggle('on', !s.base);
-    const list = candidates(c, { ...s, base: '' });
-    $('any').hidden = list.length > 6;
-    if (list.length > 6) {
+    const list = candidates(c, { ...s, base: '', requirements: undefined });
+    const useSelect = c.config.groupByRequirements || list.length > 6;
+    $('any').hidden = useSelect;
+    if (useSelect) {
       $('bases').innerHTML = c.config.tiered
-        ? baseSelector(c, s, lang)
+        ? baseSelector(c, s, lang, list)
         : '<select aria-label="База предмета">' +
           options({ '': 'Все базы', ...Object.fromEntries(list.map((b) => [b.id, b.name])) }, s.base) +
           '</select>';
@@ -214,7 +238,6 @@ export function renderCatalog(c, s, tab, lang, preserve) {
       view.ru ?? m.ru,
       m.affix,
       m.tags.map((t) => (lang === 'ru' ? tagNames[t] : enTag(t))).join(' · '),
-      m.modifierIndex !== undefined && m.extra ? 'В паре с ' + m.extra : '',
       m.caveat,
       m.shared ? 'Общий фильтр Trade для нескольких аффиксов' : '',
       bs.length < 10 ? bs.map((b) => b.name).join(', ') : '',
@@ -236,11 +259,10 @@ export function renderCatalog(c, s, tab, lang, preserve) {
         ? '<span class="tierWarning" title="' + esc(m.caveat) + '">!</span> '
         : '';
     const pair = m.extra ? '<span class="paired" title="Парный эффект">' + icon('link') + '</span> ' : '';
-    const description = view.description ?? m[lang] + ' ' + range(m);
     return `<div class="modrow${on ? ' chosen' : chosen ? ' elsewhere' : ''}" title="${esc(hint)}">
       <div class="tierMain">
         <button class="hit" draggable="${!m.blocked}" ${m.blocked ? 'disabled' : ''} aria-pressed="${on}"
-          data-add="${esc(m.id)}" aria-label="${esc((c.config.showAffix ? m.affix + ' ' : '') + groupName(m) + description)}">
+          data-add="${esc(m.id)}" aria-label="${esc((c.config.showAffix ? m.affix + ' ' : '') + groupName(m) + view.description)}">
           ${status}${pair}${view.label}<span class="desc">${view.line}</span>${view.average ?? ''}${dots}<span class="mark">${m.blocked ? '!' : on ? icon('check') : chosen ? '№' + used[0] : icon('plus')}</span>
         </button>
         <span class="tierTags">${tags}</span>

@@ -1,0 +1,1152 @@
+{
+  "id": "gloves",
+  "title": "Перчатки",
+  "icon": "gloves",
+  "tradeCategory": "armour.gloves",
+  "defaultBase": "",
+  "allBases": "Все перчатки",
+  "defaultRarity": "rare",
+  "limits": {
+    "rare": {
+      "P": 3,
+      "S": 3
+    },
+    "magic": {
+      "P": 1,
+      "S": 1
+    }
+  },
+  "families": {
+    "regular": "Перчатки"
+  },
+  "baseFile": "Bases_gloves",
+  "groupByRequirements": true,
+  "equipment": "defence",
+  "bases": [
+    {
+      "id": "adherent-cuffs",
+      "name": "Adherent Cuffs",
+      "ru": "Манжеты приверженца",
+      "family": "regular"
+    },
+    {
+      "id": "adorned-gloves",
+      "name": "Adorned Gloves",
+      "ru": "Украшенные перчатки",
+      "family": "regular",
+      "armour": {
+        "EnergyShield": 43
+      }
+    },
+    {
+      "id": "adorned-wraps",
+      "name": "Adorned Wraps",
+      "ru": "Украшенные обмотки",
+      "family": "regular"
+    },
+    {
+      "id": "aged-cuffs",
+      "name": "Aged Cuffs",
+      "ru": "Старинные манжеты",
+      "family": "regular"
+    },
+    {
+      "id": "ancient-cuffs",
+      "name": "Ancient Cuffs",
+      "ru": "Древние манжеты",
+      "family": "regular"
+    },
+    {
+      "id": "ancient-mitts",
+      "name": "Ancient Mitts",
+      "ru": "Старинные рукавицы",
+      "family": "regular"
+    },
+    {
+      "id": "bandage-wraps",
+      "name": "Bandage Wraps",
+      "ru": "Обмотки из бинтов",
+      "family": "regular"
+    },
+    {
+      "id": "barbed-bracers",
+      "name": "Barbed Bracers",
+      "ru": "Колючие наручи",
+      "family": "regular"
+    },
+    {
+      "id": "baroque-gloves",
+      "name": "Baroque Gloves",
+      "ru": "Вычурные перчатки",
+      "family": "regular"
+    },
+    {
+      "id": "blacksteel-gauntlets",
+      "name": "Blacksteel Gauntlets",
+      "ru": "Перчатки из чёрной стали",
+      "family": "regular"
+    },
+    {
+      "id": "bolstered-mitts",
+      "name": "Bolstered Mitts",
+      "ru": "Укреплённые рукавицы",
+      "family": "regular"
+    },
+    {
+      "id": "bound-bracers",
+      "name": "Bound Bracers",
+      "ru": "Обмотанные наручи",
+      "family": "regular"
+    },
+    {
+      "id": "bound-cuffs",
+      "name": "Bound Cuffs",
+      "ru": "Обвязанные манжеты",
+      "family": "regular"
+    },
+    {
+      "id": "braided-cuffs",
+      "name": "Braided Cuffs",
+      "ru": "Сутажные манжеты",
+      "family": "regular"
+    },
+    {
+      "id": "buckled-wraps",
+      "name": "Buckled Wraps",
+      "ru": "Обмотки с пряжками",
+      "family": "regular"
+    },
+    {
+      "id": "burnished-gauntlets",
+      "name": "Burnished Gauntlets",
+      "ru": "Полированные перчатки",
+      "family": "regular",
+      "armour": {
+        "Armour": 75,
+        "Evasion": 68
+      }
+    },
+    {
+      "id": "cambric-wraps",
+      "name": "Cambric Wraps",
+      "ru": "Батистовые обмотки",
+      "family": "regular"
+    },
+    {
+      "id": "captain-gauntlets",
+      "name": "Captain Gauntlets",
+      "ru": "Перчатки капитана",
+      "family": "regular"
+    },
+    {
+      "id": "commander-gauntlets",
+      "name": "Commander Gauntlets",
+      "ru": "Перчатки командира",
+      "family": "regular"
+    },
+    {
+      "id": "cultist-gauntlets",
+      "name": "Cultist Gauntlets",
+      "ru": "Перчатки культиста",
+      "family": "regular"
+    },
+    {
+      "id": "destroyer-mitts",
+      "name": "Destroyer Mitts",
+      "sourceName": "Grand Mitts",
+      "ru": "Рукавицы разрушителя",
+      "family": "regular",
+      "armour": {
+        "Armour": 153
+      }
+    },
+    {
+      "id": "detailed-mitts",
+      "name": "Detailed Mitts",
+      "ru": "Украшенные рукавицы",
+      "family": "regular"
+    },
+    {
+      "id": "doubled-gauntlets",
+      "name": "Doubled Gauntlets",
+      "ru": "Двухслойные перчатки",
+      "family": "regular"
+    },
+    {
+      "id": "elegant-mitts",
+      "name": "Elegant Mitts",
+      "ru": "Элегантные рукавицы",
+      "family": "regular"
+    },
+    {
+      "id": "elegant-wraps",
+      "name": "Elegant Wraps",
+      "ru": "Утончённые обмотки",
+      "family": "regular"
+    },
+    {
+      "id": "embellished-gloves",
+      "name": "Embellished Gloves",
+      "ru": "Разукрашенные перчатки",
+      "family": "regular"
+    },
+    {
+      "id": "embroidered-gloves",
+      "name": "Embroidered Gloves",
+      "ru": "Расшитые перчатки",
+      "family": "regular",
+      "armour": {
+        "EnergyShield": 39
+      }
+    },
+    {
+      "id": "engraved-bracers",
+      "name": "Engraved Bracers",
+      "ru": "Резные наручи",
+      "family": "regular",
+      "armour": {
+        "Evasion": 139
+      }
+    },
+    {
+      "id": "feathered-mitts",
+      "name": "Feathered Mitts",
+      "ru": "Оперённые рукавицы",
+      "family": "regular"
+    },
+    {
+      "id": "fine-bracers",
+      "name": "Fine Bracers",
+      "ru": "Искусные наручи",
+      "family": "regular"
+    },
+    {
+      "id": "firm-bracers",
+      "name": "Firm Bracers",
+      "ru": "Плотные наручи",
+      "family": "regular"
+    },
+    {
+      "id": "furtive-wraps",
+      "name": "Furtive Wraps",
+      "ru": "Скрытые обмотки",
+      "family": "regular",
+      "armour": {
+        "Evasion": 68,
+        "EnergyShield": 21
+      }
+    },
+    {
+      "id": "gauze-wraps",
+      "name": "Gauze Wraps",
+      "ru": "Обмотки из муслина",
+      "family": "regular"
+    },
+    {
+      "id": "gleaming-cuffs",
+      "name": "Gleaming Cuffs",
+      "ru": "Сверкающие манжеты",
+      "family": "regular"
+    },
+    {
+      "id": "gold-gloves",
+      "name": "Gold Gloves",
+      "ru": "Золотые перчатки",
+      "family": "regular"
+    },
+    {
+      "id": "goldcast-cuffs",
+      "name": "Goldcast Cuffs",
+      "ru": "Золотые манжеты",
+      "family": "regular"
+    },
+    {
+      "id": "grand-bracers",
+      "name": "Grand Bracers",
+      "ru": "Великолепные наручи",
+      "family": "regular"
+    },
+    {
+      "id": "grand-manchettes",
+      "name": "Grand Manchettes",
+      "ru": "Великолепные манжеты",
+      "family": "regular"
+    },
+    {
+      "id": "grim-gloves",
+      "name": "Grim Gloves",
+      "ru": "Мрачные перчатки",
+      "family": "regular"
+    },
+    {
+      "id": "hardened-bracers",
+      "name": "Hardened Bracers",
+      "ru": "Жёсткие наручи",
+      "family": "regular",
+      "armour": {
+        "Evasion": 124
+      }
+    },
+    {
+      "id": "heirloom-cuffs",
+      "name": "Heirloom Cuffs",
+      "ru": "Фамильные манжеты",
+      "family": "regular"
+    },
+    {
+      "id": "hunting-bracers",
+      "name": "Hunting Bracers",
+      "ru": "Охотничьи наручи",
+      "family": "regular"
+    },
+    {
+      "id": "intricate-gloves",
+      "name": "Intricate Gloves",
+      "ru": "Затейливые перчатки",
+      "family": "regular"
+    },
+    {
+      "id": "ironmail-gauntlets",
+      "name": "Ironmail Gauntlets",
+      "ru": "Железные кольчужные перчатки",
+      "family": "regular"
+    },
+    {
+      "id": "jewelled-gloves",
+      "name": "Jewelled Gloves",
+      "ru": "Инкрустированные перчатки",
+      "family": "regular"
+    },
+    {
+      "id": "kalguuran-cuffs",
+      "name": "Kalguuran Cuffs",
+      "ru": "Калгууранские манжеты",
+      "family": "regular"
+    },
+    {
+      "id": "knightly-mitts",
+      "name": "Knightly Mitts",
+      "ru": "Рыцарские рукавицы",
+      "family": "regular"
+    },
+    {
+      "id": "layered-gauntlets",
+      "name": "Layered Gauntlets",
+      "ru": "Пластинчатые перчатки",
+      "family": "regular"
+    },
+    {
+      "id": "linen-wraps",
+      "name": "Linen Wraps",
+      "ru": "Льняные обмотки",
+      "family": "regular"
+    },
+    {
+      "id": "massive-mitts",
+      "name": "Massive Mitts",
+      "ru": "Массивные рукавицы",
+      "family": "regular"
+    },
+    {
+      "id": "moulded-mitts",
+      "name": "Moulded Mitts",
+      "ru": "Литые рукавицы",
+      "family": "regular"
+    },
+    {
+      "id": "ominous-gloves",
+      "name": "Ominous Gloves",
+      "ru": "Зловещие перчатки",
+      "family": "regular"
+    },
+    {
+      "id": "opulent-gloves",
+      "name": "Opulent Gloves",
+      "ru": "Богатые перчатки",
+      "family": "regular"
+    },
+    {
+      "id": "ornate-cuffs",
+      "name": "Ornate Cuffs",
+      "ru": "Изысканные манжеты",
+      "family": "regular"
+    },
+    {
+      "id": "ornate-gauntlets",
+      "name": "Ornate Gauntlets",
+      "ru": "Изысканные перчатки",
+      "family": "regular",
+      "armour": {
+        "Armour": 84,
+        "Evasion": 77
+      }
+    },
+    {
+      "id": "ornate-mitts",
+      "name": "Ornate Mitts",
+      "ru": "Фактурные рукавицы",
+      "family": "regular"
+    },
+    {
+      "id": "pauascale-gloves",
+      "name": "Pauascale Gloves",
+      "ru": "Перчатки с перламутром",
+      "family": "regular"
+    },
+    {
+      "id": "plate-gauntlets",
+      "name": "Plate Gauntlets",
+      "ru": "Латные перчатки",
+      "family": "regular"
+    },
+    {
+      "id": "plated-mitts",
+      "name": "Plated Mitts",
+      "ru": "Пластинчатые рукавицы",
+      "family": "regular"
+    },
+    {
+      "id": "polished-bracers",
+      "name": "Polished Bracers",
+      "ru": "Полированные наручи",
+      "family": "regular"
+    },
+    {
+      "id": "refined-bracers",
+      "name": "Refined Bracers",
+      "ru": "Обрамлённые наручи",
+      "family": "regular"
+    },
+    {
+      "id": "righteous-cuffs",
+      "name": "Righteous Cuffs",
+      "ru": "Манжеты праведника",
+      "family": "regular",
+      "armour": {
+        "Armour": 75,
+        "EnergyShield": 21
+      }
+    },
+    {
+      "id": "ringmail-gauntlets",
+      "name": "Ringmail Gauntlets",
+      "ru": "Кольчужные перчатки",
+      "family": "regular"
+    },
+    {
+      "id": "riveted-mitts",
+      "name": "Riveted Mitts",
+      "ru": "Клёпаные рукавицы",
+      "family": "regular"
+    },
+    {
+      "id": "rope-cuffs",
+      "name": "Rope Cuffs",
+      "ru": "Верёвочные манжеты",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-adherent-cuffs",
+      "name": "Runeforged Adherent Cuffs",
+      "ru": "Руннокованые манжеты приверженца",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-adorned-gloves",
+      "name": "Runeforged Adorned Gloves",
+      "ru": "Руннокованые украшенные перчатки",
+      "family": "regular",
+      "armour": {
+        "EnergyShield": 39,
+        "Ward": 48
+      }
+    },
+    {
+      "id": "runeforged-adorned-wraps",
+      "name": "Runeforged Adorned Wraps",
+      "ru": "Руннокованые украшенные обмотки",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-aged-cuffs",
+      "name": "Runeforged Aged Cuffs",
+      "ru": "Руннокованые старинные манжеты",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-ancient-cuffs",
+      "name": "Runeforged Ancient Cuffs",
+      "ru": "Руннокованые древние манжеты",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-ancient-mitts",
+      "name": "Runeforged Ancient Mitts",
+      "ru": "Руннокованые старинные рукавицы",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-barbed-bracers",
+      "name": "Runeforged Barbed Bracers",
+      "ru": "Руннокованые колючие наручи",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-baroque-gloves",
+      "name": "Runeforged Baroque Gloves",
+      "ru": "Руннокованые вычурные перчатки",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-blacksteel-gauntlets",
+      "name": "Runeforged Blacksteel Gauntlets",
+      "ru": "Руннокованые перчатки из чёрной стали",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-bolstered-mitts",
+      "name": "Runeforged Bolstered Mitts",
+      "ru": "Руннокованые укреплённые рукавицы",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-bound-bracers",
+      "name": "Runeforged Bound Bracers",
+      "ru": "Руннокованые обмотанные наручи",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-bound-cuffs",
+      "name": "Runeforged Bound Cuffs",
+      "ru": "Руннокованые обвязанные манжеты",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-buckled-wraps",
+      "name": "Runeforged Buckled Wraps",
+      "ru": "Руннокованые обмотки с пряжками",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-burnished-gauntlets",
+      "name": "Runeforged Burnished Gauntlets",
+      "ru": "Руннокованые полированные перчатки",
+      "family": "regular",
+      "armour": {
+        "Armour": 75,
+        "Evasion": 68,
+        "Ward": 31
+      }
+    },
+    {
+      "id": "runeforged-commander-gauntlets",
+      "name": "Runeforged Commander Gauntlets",
+      "ru": "Руннокованые перчатки командира",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-cultist-gauntlets",
+      "name": "Runeforged Cultist Gauntlets",
+      "ru": "Руннокованые перчатки культиста",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-destroyer-mitts",
+      "name": "Runeforged Destroyer Mitts",
+      "sourceName": "Runeforged Grand Mitts",
+      "ru": "Руннокованые рукавицы разрушителя",
+      "family": "regular",
+      "armour": {
+        "Armour": 141,
+        "Ward": 48
+      }
+    },
+    {
+      "id": "runeforged-detailed-mitts",
+      "name": "Runeforged Detailed Mitts",
+      "ru": "Руннокованые украшенные рукавицы",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-doubled-gauntlets",
+      "name": "Runeforged Doubled Gauntlets",
+      "ru": "Руннокованые двухслойные перчатки",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-elegant-wraps",
+      "name": "Runeforged Elegant Wraps",
+      "ru": "Руннокованые утончённые обмотки",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-embroidered-gloves",
+      "name": "Runeforged Embroidered Gloves",
+      "ru": "Руннокованые расшитые перчатки",
+      "family": "regular",
+      "armour": {
+        "EnergyShield": 39,
+        "Ward": 31
+      }
+    },
+    {
+      "id": "runeforged-engraved-bracers",
+      "name": "Runeforged Engraved Bracers",
+      "ru": "Руннокованые резные наручи",
+      "family": "regular",
+      "armour": {
+        "Evasion": 128,
+        "Ward": 48
+      }
+    },
+    {
+      "id": "runeforged-feathered-mitts",
+      "name": "Runeforged Feathered Mitts",
+      "ru": "Руннокованые оперённые рукавицы",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-fine-bracers",
+      "name": "Runeforged Fine Bracers",
+      "ru": "Руннокованые искусные наручи",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-firm-bracers",
+      "name": "Runeforged Firm Bracers",
+      "ru": "Руннокованые плотные наручи",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-furtive-wraps",
+      "name": "Runeforged Furtive Wraps",
+      "ru": "Руннокованые скрытые обмотки",
+      "family": "regular",
+      "armour": {
+        "Evasion": 68,
+        "EnergyShield": 21,
+        "Ward": 31
+      }
+    },
+    {
+      "id": "runeforged-gauze-wraps",
+      "name": "Runeforged Gauze Wraps",
+      "ru": "Руннокованые обмотки из муслина",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-gleaming-cuffs",
+      "name": "Runeforged Gleaming Cuffs",
+      "ru": "Руннокованые сверкающие манжеты",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-gold-gloves",
+      "name": "Runeforged Gold Gloves",
+      "ru": "Руннокованые золотые перчатки",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-goldcast-cuffs",
+      "name": "Runeforged Goldcast Cuffs",
+      "ru": "Руннокованые золотые манжеты",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-grand-bracers",
+      "name": "Runeforged Grand Bracers",
+      "ru": "Руннокованые великолепные наручи",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-grand-manchettes",
+      "name": "Runeforged Grand Manchettes",
+      "ru": "Руннокованые великолепные манжеты",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-grim-gloves",
+      "name": "Runeforged Grim Gloves",
+      "ru": "Руннокованые мрачные перчатки",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-hardened-bracers",
+      "name": "Runeforged Hardened Bracers",
+      "ru": "Руннокованые жёсткие наручи",
+      "family": "regular",
+      "armour": {
+        "Evasion": 124,
+        "Ward": 31
+      }
+    },
+    {
+      "id": "runeforged-intricate-gloves",
+      "name": "Runeforged Intricate Gloves",
+      "ru": "Руннокованые затейливые перчатки",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-jewelled-gloves",
+      "name": "Runeforged Jewelled Gloves",
+      "ru": "Руннокованые инкрустированные перчатки",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-kalguuran-cuffs",
+      "name": "Runeforged Kalguuran Cuffs",
+      "ru": "Руннокованые калгууранские манжеты",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-knightly-mitts",
+      "name": "Runeforged Knightly Mitts",
+      "ru": "Руннокованые рыцарские рукавицы",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-layered-gauntlets",
+      "name": "Runeforged Layered Gauntlets",
+      "ru": "Руннокованые пластинчатые перчатки",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-linen-wraps",
+      "name": "Runeforged Linen Wraps",
+      "ru": "Руннокованые льняные обмотки",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-massive-mitts",
+      "name": "Runeforged Massive Mitts",
+      "ru": "Руннокованые массивные рукавицы",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-moulded-mitts",
+      "name": "Runeforged Moulded Mitts",
+      "ru": "Руннокованые литые рукавицы",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-opulent-gloves",
+      "name": "Runeforged Opulent Gloves",
+      "ru": "Руннокованые богатые перчатки",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-ornate-cuffs",
+      "name": "Runeforged Ornate Cuffs",
+      "ru": "Руннокованые изысканные манжеты",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-ornate-gauntlets",
+      "name": "Runeforged Ornate Gauntlets",
+      "ru": "Руннокованые изысканные перчатки",
+      "family": "regular",
+      "armour": {
+        "Armour": 78,
+        "Evasion": 70,
+        "Ward": 48
+      }
+    },
+    {
+      "id": "runeforged-ornate-mitts",
+      "name": "Runeforged Ornate Mitts",
+      "ru": "Руннокованые фактурные рукавицы",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-pauascale-gloves",
+      "name": "Runeforged Pauascale Gloves",
+      "ru": "Руннокованые перчатки с перламутром",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-plate-gauntlets",
+      "name": "Runeforged Plate Gauntlets",
+      "ru": "Руннокованые латные перчатки",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-polished-bracers",
+      "name": "Runeforged Polished Bracers",
+      "ru": "Руннокованые полированные наручи",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-refined-bracers",
+      "name": "Runeforged Refined Bracers",
+      "ru": "Руннокованые обрамлённые наручи",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-righteous-cuffs",
+      "name": "Runeforged Righteous Cuffs",
+      "ru": "Руннокованые манжеты праведника",
+      "family": "regular",
+      "armour": {
+        "Armour": 75,
+        "EnergyShield": 21,
+        "Ward": 31
+      }
+    },
+    {
+      "id": "runeforged-ringmail-gauntlets",
+      "name": "Runeforged Ringmail Gauntlets",
+      "ru": "Руннокованые кольчужные перчатки",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-riveted-mitts",
+      "name": "Runeforged Riveted Mitts",
+      "ru": "Руннокованые клёпаные рукавицы",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-rope-cuffs",
+      "name": "Runeforged Rope Cuffs",
+      "ru": "Руннокованые верёвочные манжеты",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-sectioned-bracers",
+      "name": "Runeforged Sectioned Bracers",
+      "ru": "Руннокованые сегментные наручи",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-secured-wraps",
+      "name": "Runeforged Secured Wraps",
+      "ru": "Руннокованые крепкие обмотки",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-signet-cuffs",
+      "name": "Runeforged Signet Cuffs",
+      "ru": "Руннокованые манжеты с печаткой",
+      "family": "regular",
+      "armour": {
+        "Armour": 78,
+        "EnergyShield": 22,
+        "Ward": 48
+      }
+    },
+    {
+      "id": "runeforged-sirenscale-gloves",
+      "name": "Runeforged Sirenscale Gloves",
+      "ru": "Руннокованые перчатки из чешуи сирены",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-sombre-gloves",
+      "name": "Runeforged Sombre Gloves",
+      "ru": "Руннокованые тёмные перчатки",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-spiked-bracers",
+      "name": "Runeforged Spiked Bracers",
+      "ru": "Руннокованые шипастые наручи",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-spined-bracers",
+      "name": "Runeforged Spined Bracers",
+      "ru": "Руннокованые щетинистые наручи",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-spiral-wraps",
+      "name": "Runeforged Spiral Wraps",
+      "ru": "Руннокованые витые обмотки",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-stalking-bracers",
+      "name": "Runeforged Stalking Bracers",
+      "ru": "Руннокованые наручи погони",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-steelmail-gauntlets",
+      "name": "Runeforged Steelmail Gauntlets",
+      "ru": "Руннокованые стальные кольчужные перчатки",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-stitched-gloves",
+      "name": "Runeforged Stitched Gloves",
+      "ru": "Руннокованые сшитые перчатки",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-stocky-mitts",
+      "name": "Runeforged Stocky Mitts",
+      "ru": "Руннокованые толстые рукавицы",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-suede-bracers",
+      "name": "Runeforged Suede Bracers",
+      "ru": "Руннокованые замшевые наручи",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-tempered-mitts",
+      "name": "Runeforged Tempered Mitts",
+      "ru": "Руннокованые закалённые рукавицы",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-titan-mitts",
+      "name": "Runeforged Titan Mitts",
+      "ru": "Руннокованые рукавицы титана",
+      "family": "regular",
+      "armour": {
+        "Armour": 137,
+        "Ward": 31
+      }
+    },
+    {
+      "id": "runeforged-torn-gloves",
+      "name": "Runeforged Torn Gloves",
+      "ru": "Руннокованые рваные перчатки",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-utility-wraps",
+      "name": "Runeforged Utility Wraps",
+      "ru": "Руннокованые практичные обмотки",
+      "family": "regular",
+      "armour": {
+        "Evasion": 70,
+        "EnergyShield": 22,
+        "Ward": 48
+      }
+    },
+    {
+      "id": "runeforged-vaal-gloves",
+      "name": "Runeforged Vaal Gloves",
+      "ru": "Руннокованые перчатки ваал",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-vaal-mitts",
+      "name": "Runeforged Vaal Mitts",
+      "ru": "Руннокованые рукавицы ваал",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-vaal-wraps",
+      "name": "Runeforged Vaal Wraps",
+      "ru": "Руннокованые обмотки ваал",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-war-wraps",
+      "name": "Runeforged War Wraps",
+      "ru": "Руннокованые военные обмотки",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-zealot-gauntlets",
+      "name": "Runeforged Zealot Gauntlets",
+      "ru": "Руннокованые перчатки подвижника",
+      "family": "regular"
+    },
+    {
+      "id": "sectioned-bracers",
+      "name": "Sectioned Bracers",
+      "ru": "Сегментные наручи",
+      "family": "regular"
+    },
+    {
+      "id": "secured-wraps",
+      "name": "Secured Wraps",
+      "ru": "Крепкие обмотки",
+      "family": "regular"
+    },
+    {
+      "id": "signet-cuffs",
+      "name": "Signet Cuffs",
+      "ru": "Манжеты с печаткой",
+      "family": "regular",
+      "armour": {
+        "Armour": 84,
+        "EnergyShield": 24
+      }
+    },
+    {
+      "id": "sirenscale-gloves",
+      "name": "Sirenscale Gloves",
+      "ru": "Перчатки из чешуи сирены",
+      "family": "regular"
+    },
+    {
+      "id": "sombre-gloves",
+      "name": "Sombre Gloves",
+      "ru": "Тёмные перчатки",
+      "family": "regular"
+    },
+    {
+      "id": "spiked-bracers",
+      "name": "Spiked Bracers",
+      "ru": "Шипастые наручи",
+      "family": "regular"
+    },
+    {
+      "id": "spined-bracers",
+      "name": "Spined Bracers",
+      "ru": "Щетинистые наручи",
+      "family": "regular"
+    },
+    {
+      "id": "spiral-wraps",
+      "name": "Spiral Wraps",
+      "ru": "Витые обмотки",
+      "family": "regular"
+    },
+    {
+      "id": "stalking-bracers",
+      "name": "Stalking Bracers",
+      "ru": "Наручи погони",
+      "family": "regular"
+    },
+    {
+      "id": "steelmail-gauntlets",
+      "name": "Steelmail Gauntlets",
+      "ru": "Стальные кольчужные перчатки",
+      "family": "regular"
+    },
+    {
+      "id": "stitched-gloves",
+      "name": "Stitched Gloves",
+      "ru": "Сшитые перчатки",
+      "family": "regular"
+    },
+    {
+      "id": "stocky-mitts",
+      "name": "Stocky Mitts",
+      "ru": "Толстые рукавицы",
+      "family": "regular"
+    },
+    {
+      "id": "suede-bracers",
+      "name": "Suede Bracers",
+      "ru": "Замшевые наручи",
+      "family": "regular"
+    },
+    {
+      "id": "swift-bracers",
+      "name": "Swift Bracers",
+      "ru": "Наручи быстроты",
+      "family": "regular"
+    },
+    {
+      "id": "tempered-mitts",
+      "name": "Tempered Mitts",
+      "ru": "Закалённые рукавицы",
+      "family": "regular"
+    },
+    {
+      "id": "titan-mitts",
+      "name": "Titan Mitts",
+      "ru": "Рукавицы титана",
+      "family": "regular",
+      "armour": {
+        "Armour": 137
+      }
+    },
+    {
+      "id": "torn-gloves",
+      "name": "Torn Gloves",
+      "ru": "Рваные перчатки",
+      "family": "regular"
+    },
+    {
+      "id": "utility-wraps",
+      "name": "Utility Wraps",
+      "ru": "Практичные обмотки",
+      "family": "regular",
+      "armour": {
+        "Evasion": 77,
+        "EnergyShield": 24
+      }
+    },
+    {
+      "id": "vaal-gloves",
+      "name": "Vaal Gloves",
+      "ru": "Перчатки ваал",
+      "family": "regular"
+    },
+    {
+      "id": "vaal-mitts",
+      "name": "Vaal Mitts",
+      "ru": "Рукавицы ваал",
+      "family": "regular"
+    },
+    {
+      "id": "vaal-wraps",
+      "name": "Vaal Wraps",
+      "ru": "Обмотки ваал",
+      "family": "regular"
+    },
+    {
+      "id": "war-wraps",
+      "name": "War Wraps",
+      "ru": "Военные обмотки",
+      "family": "regular"
+    },
+    {
+      "id": "zealot-gauntlets",
+      "name": "Zealot Gauntlets",
+      "ru": "Перчатки подвижника",
+      "family": "regular"
+    }
+  ],
+  "tiered": true,
+  "averageRolls": [
+    "explicit.stat_4067062424",
+    "explicit.stat_1573130764",
+    "explicit.stat_1754445556",
+    "explicit.stat_3032590688"
+  ],
+  "tabs": {
+    "all": "Все источники",
+    "base": "Базовые",
+    "marksman": "Охота Колра",
+    "decay": "Мрачность Катлы",
+    "D": "Desecrated",
+    "Bloodmark": "Bloodmark",
+    "E": "Corrupted"
+  },
+  "sources": [
+    {
+      "file": "ModItem",
+      "kind": "explicit",
+      "runes": {
+        "marksman": { "name": "Kolr's Hunt", "filter": "rune.stat_201332984" },
+        "decay": { "name": "Katla's Gloom", "filter": "rune.stat_2547063279" }
+      }
+    },
+    {
+      "file": "ModBloodmarked",
+      "kind": "explicit",
+      "exclusive": "Bloodmark",
+      "label": "Bloodmark"
+    },
+    {
+      "file": "ModVeiled",
+      "kind": "desecrated",
+      "exclusive": "Lightless"
+    },
+    {
+      "file": "ModCorrupted",
+      "kind": "enchant",
+      "exclusive": "Vaal",
+      "corrupted": true
+    }
+  ]
+}

@@ -1,8 +1,11 @@
 import { prepareSearch, renderCatalog, updateTags as renderTags } from './catalog';
 import { updateFoldButton } from './sections';
+import { requirementLabel } from './tiers';
+import { isTotal } from '../catalog/equipment';
+import { renderProperties, setTotalsOpen, updateTotals } from './properties';
 import { groupLabel, renderGroups } from './editor';
 import { $, esc, options } from './dom';
-import { category, available as supports, blank } from '../catalog/availability';
+import { category, available as supports, blank, exactRequirements } from '../catalog/availability';
 import { allRows, group, modes, statuses, currencies, leagues, num } from '../engine/model';
 import { rollBounds, balancedWeights } from '../engine/variants';
 import { analysis } from '../engine/analysis';
@@ -14,7 +17,17 @@ import { groupControls, scoreNumber } from './groups';
 
 export function mount(db) {
   const { categories } = db;
-  const { example, doubleCount, coinExample, ringExample, amuletExample, beltExample } = examples(categories);
+  const {
+    example,
+    doubleCount,
+    coinExample,
+    ringExample,
+    amuletExample,
+    beltExample,
+    gloveExample,
+    defenceExample,
+    projectileExample,
+  } = examples(categories);
   const store = storage(() => localStorage),
     { get, put } = store;
   const currentCatalog = () => category(categories, s.category);
@@ -23,7 +36,6 @@ export function mount(db) {
   const available = (m, state) => supports(category(categories, state.category), m, state);
   categories.forEach(prepareSearch);
   function catalog(preserve = false) {
-    updateToggle();
     renderCatalog(currentCatalog(), s, tab, lang, preserve);
   }
   function updateTags() {
@@ -47,6 +59,7 @@ export function mount(db) {
   });
   function baseName(state) {
     const { config: c } = category(categories, state.category);
+    if (state.requirements) return c.title + ' · ' + requirementLabel(state.requirements);
     if (state.base) {
       const base = c.bases.find((b) => b.id === state.base);
       return (lang === 'ru' && base.ru) || base.name;
@@ -139,7 +152,7 @@ export function mount(db) {
     put(draftKey(s), s);
     const prevLeague = s.league;
     s = draft(id);
-    if (!allRows(s).length) s.league = prevLeague;
+    if (!allRows(s).length && !Object.keys(s.properties ?? {}).length) s.league = prevLeague;
     resetView();
     full();
   }
@@ -147,36 +160,7 @@ export function mount(db) {
   function full() {
     categoryUI();
     for (let k of controls) $(k).value = s[k];
-    $('more').open = !!(
-      s.rarity !== config().defaultRarity ||
-      s.corrupt ||
-      s.status !== 'available' ||
-      Object.keys(s.properties ?? {}).length
-    );
-    const properties = Object.entries(config().properties ?? {});
-    $('properties').hidden = !properties.length;
-    $('properties').innerHTML = properties
-      .map(
-        ([id, p]) =>
-          '<div class="price">' +
-          ['min', 'max']
-            .map(
-              (key) =>
-                '<label>' +
-                esc(p.label) +
-                (key === 'min' ? ' от' : ' до') +
-                '<input autocomplete="off" inputmode="decimal" data-property="' +
-                esc(id) +
-                '" data-bound="' +
-                key +
-                '" value="' +
-                esc(s.properties?.[id]?.[key] ?? '') +
-                '"></label>',
-            )
-            .join('') +
-          '</div>',
-      )
-      .join('');
+    renderProperties(config(), s);
     updateTags();
     catalog();
     selection();
@@ -184,10 +168,10 @@ export function mount(db) {
   }
   let lang = get('language', 'en') === 'ru' ? 'ru' : 'en',
     folded = false;
-  function updateToggle() {
+  function updateToggle(count = $('amount').textContent) {
     $('toggle').setAttribute('aria-expanded', !folded);
     $('toggle').innerHTML =
-      icon('filter') + (folded ? 'Показать запрос' : 'Скрыть запрос') + '<b>' + allRows(s).length + '</b>';
+      icon('filter') + (folded ? 'Показать запрос' : 'Скрыть запрос') + '<b>' + count + '</b>';
   }
   $('toggle').onclick = () => {
     folded = !folded;
@@ -217,8 +201,6 @@ export function mount(db) {
     $('jumpTo').innerHTML = $('destination').innerHTML;
     $('jump').hidden = s.groups.length < 2;
     $('hint').hidden = s.groups.length >= 2;
-    $('mobile').textContent = 'К запросу · ' + allRows(s).length;
-    $('amount').textContent = allRows(s).length;
   }
   function reveal(i, last = false) {
     const box = $('selection'),
@@ -275,11 +257,15 @@ export function mount(db) {
   };
   function selection() {
     quickUI();
-    $('selection').innerHTML = renderGroups(s, currentCatalog().stats, lang, balanceControls);
+    $('selection').innerHTML = renderGroups(s, currentCatalog(), lang, balanceControls);
     calc();
   }
   function calc() {
     const a = analysis(currentCatalog(), s);
+    const count = allRows(s).length + updateTotals(config(), s, a.invalidProperties);
+    $('mobile').textContent = 'К запросу · ' + count;
+    $('amount').textContent = count;
+    updateToggle(count);
     for (const [i, g] of s.groups.entries()) {
       const el = $('selection').children[i],
         info = a.info[i],
@@ -429,24 +415,31 @@ export function mount(db) {
     g.type = e.target.value;
     activate(i);
   };
-  function changeBase(base, family) {
-    const next = { ...s, base, family },
+  function changeBase(base, family, requirements, focus) {
+    const next = { ...s, base, family, requirements },
       keep = allRows(s).filter((r) => available(byId.get(r.id), next));
     function apply() {
       s = { ...next, groups: s.groups.map((g) => ({ ...g, rows: g.rows.filter((r) => keep.includes(r)) })) };
+      if (config().groupByRequirements) {
+        updateTags();
+        catalog(true);
+        selection();
+        if (focus) $('bases').querySelector(focus)?.focus({ preventScroll: true });
+        return;
+      }
       resetView();
       full();
     }
     if (keep.length === allRows(s).length) apply();
     else
       confirmBox(
-        'Сменить базу?',
-        'На ' +
+        config().groupByRequirements ? 'Сменить требования?' : 'Сменить базу?',
+        'Для варианта «' +
           baseName(next) +
-          ' недоступны выбранные свойства (' +
+          '» недоступны выбранные свойства (' +
           (allRows(s).length - keep.length) +
           '). При переходе они будут убраны из запроса.',
-        'Перейти на ' + baseName(next),
+        config().groupByRequirements ? 'Применить требования' : 'Перейти на ' + baseName(next),
         apply,
       );
   }
@@ -458,13 +451,29 @@ export function mount(db) {
     changeBase(next?.id ?? '', family);
   };
   $('bases').onclick = (e) => {
-    let b = e.target.closest('[data-base]');
+    if (e.target.closest('[data-clear-rules]')) return changeBase('', s.family);
+    const option = e.target.closest('[data-attribute]');
+    if (option) {
+      const { attribute, rule } = option.dataset;
+      const selected = config().bases.find((b) => b.id === s.base);
+      const rules = selected ? exactRequirements(selected.requirements) : { ...s.requirements };
+      if ((rules[attribute] ?? 'any') === rule) return;
+      if (rule === 'any') delete rules[attribute];
+      else rules[attribute] = rule;
+      return changeBase(
+        '',
+        s.family,
+        Object.keys(rules).length ? rules : undefined,
+        '[data-attribute="' + attribute + '"][data-rule="' + rule + '"]',
+      );
+    }
+    const b = e.target.closest('[data-base]');
     if (b) changeBase(b.dataset.base, s.family);
   };
   $('bases').onchange = (e) => {
-    const base = e.target.value;
+    const value = e.target.value;
     e.target.value = s.base;
-    changeBase(base, s.family);
+    changeBase(value, s.family);
   };
   $('any').onclick = () => changeBase('', s.family);
   $('catalog').addEventListener(
@@ -528,26 +537,43 @@ export function mount(db) {
         .querySelector('[data-add="' + id + '"]')
         ?.focus({ preventScroll: true });
   };
-  $('properties').oninput = (e) => {
+  $('toggleTotals').onclick = () => setTotalsOpen($('totalFields').hidden);
+  $('clearTotals').onclick = () => {
+    for (const [id, p] of Object.entries(config().properties)) if (isTotal(p)) delete s.properties[id];
+    for (const el of $('totalFields').querySelectorAll('input')) el.value = '';
+    setTotalsOpen(true);
+    calc();
+  };
+  $('properties').oninput = $('totalFields').oninput = (e) => {
     const { property, bound } = e.target.dataset;
     if (!property) return;
     s.properties ??= {};
     const limits = (s.properties[property] ??= {});
     limits[bound] = e.target.value;
     if ([limits.min, limits.max].every((v) => v == null || v === '')) delete s.properties[property];
-    if (property === 'itemLevel' && bound === 'max') catalog(true);
-    calc();
+    if (property === 'itemLevel' && bound === 'max') {
+      catalog(true);
+      selection();
+    } else calc();
   };
   for (let k of controls)
     $(k).oninput = (e) => {
       s[k] = e.target.value;
-      if (k === 'rarity') catalog(true);
-      calc();
+      if (k === 'rarity') {
+        catalog(true);
+        selection();
+      } else calc();
     };
   $('league').onfocus = (e) => e.target.select();
   $('reset').onclick = () => {
     let old = s;
-    s = { ...blank(config()), base: s.base, family: s.family, league: s.league };
+    s = {
+      ...blank(config()),
+      base: s.base,
+      family: s.family,
+      requirements: s.requirements,
+      league: s.league,
+    };
     resetView();
     full();
     undo(old, 'Запрос сброшен');
@@ -655,6 +681,9 @@ export function mount(db) {
       { name: 'Пример · Кольцо со здоровьем и двумя сопротивлениями', state: ringExample() },
       { name: 'Пример · Амулет со здоровьем, духом и уровнем чар', state: amuletExample() },
       { name: 'Пример · Пояс с двумя ячейками, здоровьем и сопротивлениями', state: beltExample() },
+      { name: 'Пример · Перчатки со здоровьем, скоростью атаки и физическим уроном', state: gloveExample() },
+      { name: 'Пример · Перчатки с уклонением, энергощитом и здоровьем', state: defenceExample() },
+      { name: 'Пример · Перчатки с +2 к уровню умений снарядов', state: projectileExample() },
     ];
     modal(
       'Пресеты',
@@ -668,7 +697,11 @@ export function mount(db) {
             '<small>' +
             (error
               ? esc(error)
-              : esc(baseName(state)) + ' · ' + allRows(state).length + ' св. · ' + esc(state.league)) +
+              : esc(baseName(state)) +
+                ' · Фильтры ' +
+                (allRows(state).length + Object.keys(state.properties ?? {}).length) +
+                ' · ' +
+                esc(state.league)) +
             '</small></button>' +
             (i < presets.length
               ? '<button class="square bare" aria-label="Удалить" data-del="' +
@@ -770,7 +803,10 @@ export function mount(db) {
 <p><strong>Кольца.</strong> Выберите базу или оставьте «Все кольца». По умолчанию поиск охватывает все блоки. Нажмите на заголовок, чтобы свернуть блок, или выберите нужный источник в списке «Все источники». В блоке Implicit можно задать собственное свойство базы, в том числе пару сопротивлений для Two-Stone Ring. Это свойство не занимает места префикса или суффикса.</p>
 <p><strong>Амулеты.</strong> Для поиска по духу, здоровью или уровню чар откройте «Базовые». В блоке «Умения» можно выбрать умение амулета и задать его уровень. У амулетов горести, предвестия и отсутствия бывает по одному такому умению. Чтобы искать любое из нескольких, добавьте их в группу COUNT с минимумом 1.</p>
 <p><strong>Пояса.</strong> В блоке Implicit можно одновременно выбрать бонус базы и число ячеек для оберегов. Для двух ячеек укажите минимум 2. Вторая доступна с iLvl 30. У Forking, Invoking, Sinew и Stalking Belt всегда одна собственная ячейка. Дополнительная ячейка Bloodmark задаётся отдельно. Варианты «Наследия волшебника» ищутся по названию.</p>
-<p>У колец, амулетов и поясов iLvl показывает уровень предмета для верхнего доступного тира. Поле «Уровень предмета до» в дополнительных фильтрах ограничивает доступные тиры. Средний урон указан отдельно для каждого тира. Например, урон от 1 до 30 даёт 15,5.</p>
+<p><strong>Перчатки.</strong> У каждой характеристики три кнопки. × исключает требование, – оставляет его на ваше усмотрение, ✓ делает обязательным. Например, выберите × для STR, – для DEX и ✓ для INT, чтобы искать базы INT или INT/DEX. Круговая стрелка сбрасывает только требования. Рядом показаны диапазоны базовой защиты без качества и модификаторов. Ссылка с конкретной базой сохраняет её до изменения требований.</p>
+<p><strong>Руны перчаток.</strong> «Охота Колра» открывает свойства Меткого стрелка, «Мрачность Катлы» — Разложения. Выберите источник или найдите свойство по названию руны. Для +2 к уровню умений снарядов добавьте суффикс из «Охоты Колра» и задайте минимум 2.</p>
+<p><strong>Итоговые характеристики.</strong> Укажите минимум, максимум или обе границы в панели «Ваш запрос». Например, для перчаток можно задать уклонение от 180 и энергетический щит от 50, а в группе AND выбрать здоровье. Trade проверит все три условия. Расчёт весов учитывает только аффиксы. Нажмите на заголовок, чтобы свернуть поля и увидеть заданные границы. Круговая стрелка в заголовке очищает только этот блок.</p>
+<p>У колец, амулетов, поясов и перчаток iLvl показывает уровень предмета для верхнего доступного тира. Поле «Уровень предмета до» в дополнительных фильтрах ограничивает доступные тиры. Средний урон указан отдельно для каждого тира. Например, урон от 1 до 30 даёт 15,5.</p>
 <p>Для редких колец и амулетов расчёт учитывает лимиты выбранной базы, для магических принимает по одному префиксу и суффиксу. При поиске по всем базам берётся лучший результат. Свойства Genesis Tree и Bloodmark отмечены в списке. Допускается по одному свойству Bloodmark, Desecrated и Corrupted. Условия их получения и усиление катализаторами в расчёт не входят.</p>
 <p><strong>Расчёт для самоцветов</strong> допускает до двух префиксов и двух суффиксов (по одному для магических), одно зачарование Corrupted и один аффикс Desecrated, в том числе парный. Цветные точки отражают доступность, не вероятность. При выборе всех баз расчёт берёт лучший из трёх вариантов. Trade получает категорию Jewel без ограничения разновидности.</p>
 <p>Оценка не учитывает необычные результаты крафта, изменение силы свойств, взаимодействия радиуса и дополнительные аффиксы. При прямом поиске предупреждения не мешают открыть Trade. Если выбран Time-Lost, «Малые» и «Значимые» относятся к пассивным умениям в радиусе.</p>

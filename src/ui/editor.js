@@ -1,14 +1,17 @@
 import { icon } from '../gems';
 import { range } from '../catalog/availability';
-import { modes } from '../engine/model';
+import { modes, row } from '../engine/model';
+import { rollBounds } from '../engine/variants';
 import { badge, groupName, special } from './labels';
 import { esc, options } from './dom';
 export const groupLabel = (g, i) => '№' + (i + 1) + ' · ' + modes[g.type];
-export function renderGroups(s, stats, lang, balanceControls) {
+export function renderGroups(s, catalog, lang, balanceControls) {
   function groupRow(g, i, r, j) {
-    const m = stats[r.id],
+    const m = catalog.stats[r.id],
       weight = g.type === 'weight',
-      title = esc(m.en + ' · ' + range(m));
+      bounds = catalog.config.tiered && m.min !== null && rollBounds(catalog, s, row(m.id)),
+      values = bounds ? range({ min: bounds[0], max: bounds[1], percent: m.percent }) : range(m),
+      title = esc(m.en + ' · ' + values);
     const field = (k, l, ph) =>
       '<input autocomplete="off" inputmode="decimal" title="' +
       l +
@@ -39,14 +42,14 @@ export function renderGroups(s, stats, lang, balanceControls) {
       '"><div class="dragname" draggable="true" title="' +
       esc(m.full) +
       ' · ' +
-      range(m) +
+      values +
       '">' +
       badge(m) +
       '<span>' +
       special(m) +
       groupName(m) +
       (m.average ? 'Средний урон · ' : '') +
-      esc(m[lang]) +
+      esc(m.slot === 'R' ? (lang === 'ru' ? catalog.config.tabs[m.sourceLabel] : m.affix) : m[lang]) +
       '</span></div>' +
       (m.min === null
         ? ''

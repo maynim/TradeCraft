@@ -1,4 +1,4 @@
-import { candidates, limitsFor } from '../catalog/availability';
+import { calculationBases, limitsFor } from '../catalog/availability';
 import type { Base, Catalog, Span } from '../catalog/model';
 import { levelCap, num, round, type Row, type Selection, type Group } from './model';
 
@@ -111,7 +111,7 @@ export function rollBounds(c: Catalog, s: Selection, r: Row): Span | null {
   if (!m || m.min === null || !(min <= max)) return null;
   let lo = Infinity,
     hi = -Infinity;
-  for (const base of candidates(c, s)) {
+  for (const base of calculationBases(c, s)) {
     const blocks = components(c, s, base, new Set([r.id]), { left: 400000 });
     if (!blocks) return null;
     for (const { options } of blocks)
@@ -133,9 +133,14 @@ export function rollBounds(c: Catalog, s: Selection, r: Row): Span | null {
 export function balancedWeights(c: Catalog, s: Selection, g: Group) {
   if (g.type !== 'weight' || g.rows.length < 2) throw Error('Для баланса нужны хотя бы два свойства.');
   const refs = g.rows.map((r, j) => {
-    const bounds = rollBounds(c, s, r);
+    let bounds = rollBounds(c, s, r);
+    // Faster and slower leech share one filter. Compare magnitudes on the
+    // preferred side instead of balancing around an impossible zero roll.
+    if (bounds && bounds[0] < 0 && bounds[1] > 0) {
+      bounds = rollBounds(c, s, (num(r.w) ?? 1) < 0 ? { ...r, hi: 0 } : { ...r, lo: 0 });
+    }
     if (!bounds) throw Error('Строка ' + (j + 1) + ' · Проверьте границы свойства.');
-    const [lo, hi] = bounds;
+    const [lo, hi] = bounds[1] < 0 ? [-bounds[1], -bounds[0]] : bounds;
     const ref = g.balanceBy === 'mid' ? (lo + hi) / 2 : hi;
     if (!ref) throw Error('Нельзя сбалансировать нулевое значение.');
     return ref;

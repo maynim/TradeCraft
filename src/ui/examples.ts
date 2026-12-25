@@ -66,5 +66,27 @@ export function examples(catalogs: Catalog[]) {
         count(2, [3372524247, 4220027924, 1671376347], 30),
       ],
     }),
+    projectileExample: () => ({
+      ...blank(category(catalogs, 'gloves').config),
+      groups: [{ ...group('and'), rows: [{ ...stat(1202301673), lo: 2 }] }],
+    }),
+    defenceExample: () => ({
+      ...blank(category(catalogs, 'gloves').config),
+      properties: { evasion: { min: 180 }, energyShield: { min: 50 } },
+      groups: [{ ...group('and'), rows: [{ ...stat(3299347043), lo: 100 }] }],
+    }),
+    gloveExample: () => ({
+      ...blank(category(catalogs, 'gloves').config),
+      groups: [
+        {
+          ...group('and'),
+          rows: [
+            { ...stat(3299347043), lo: 100 },
+            { ...stat(681332047), lo: 12 },
+            { ...stat(3032590688), lo: 15 },
+          ],
+        },
+      ],
+    }),
   };
 }

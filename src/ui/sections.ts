@@ -71,7 +71,8 @@ export function renderSections(
   const sides = new Set<'left' | 'right'>();
   for (const [key, items] of groups) {
     const title = config.tabs[key] ?? key;
-    filters[key] = title + ' · ' + items.length;
+    const runeSource = config.sources.some((src) => src.runes?.[key]);
+    filters[key] = (runeSource ? 'Руна · ' : '') + title + ' · ' + items.length;
     if (filter !== 'all' && filter !== key) continue;
     for (const slot of ['P', 'S', 'I', 'E'] as const) {
       const rows = items.filter((m) => m.slot === slot);

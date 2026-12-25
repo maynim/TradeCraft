@@ -1,9 +1,13 @@
 export type Span = [number, number];
-export type Slot = 'P' | 'S' | 'E' | 'I';
+export const attributes = ['str', 'dex', 'int'] as const;
+export type Attribute = (typeof attributes)[number];
+export type Slot = 'P' | 'S' | 'E' | 'I' | 'R';
 export type Limits = { P: number; S: number };
 export interface Base {
   id: string;
   name: string;
+  sourceName?: string;
+  requirements?: Attribute[];
   ru?: string;
   family: string;
   icon?: number;
@@ -20,6 +24,7 @@ export interface Source {
   kind: string;
   label?: string;
   tagLabels?: Record<string, string>;
+  runes?: Record<string, { name: string; filter: string }>;
   sharedImplicits?: Record<string, { itemLevel: number; excludeBases?: string[] }>;
   optionMods?: string[];
   exclusive?: string;
@@ -45,8 +50,16 @@ export interface Category {
   averageRolls?: string[];
   sources: Source[];
   baseFile?: string;
+  groupByRequirements?: boolean;
+  equipment?: 'defence' | 'damage';
   // Trade filter sections outside stat groups, e.g. weapon or armour properties.
-  properties?: Record<string, { section: string; key: string; label: string }>;
+  properties?: Record<string, Property>;
+}
+export interface Property {
+  section: string;
+  key: string;
+  label: string;
+  decimal?: boolean;
 }
 export interface Effect {
   statId: string;

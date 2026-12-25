@@ -246,6 +246,145 @@ it('shows belt bonuses and charm slots together and remembers the chosen Legacy'
     window.close();
   }
 });
+it('filters gloves with independent attribute buttons and keeps partial requirements on import', async () => {
+  const { window, find, input, click, stored, errors } = openApp();
+  const button = (k, rule) => `[data-attribute="${k}"][data-rule="${rule}"]`;
+  const choose = (k, rule) => click(button(k, rule));
+  const active = (k) => find(`[data-attribute="${k}"][aria-pressed="true"]`).dataset.rule;
+  try {
+    click('#gloves');
+    click('[data-lang="ru"]');
+    expect(find('#bases select')).toBeNull();
+    expect(window.document.querySelectorAll('#bases [data-attribute]')).toHaveLength(9);
+    expect(['str', 'dex', 'int'].map(active)).toEqual(['any', 'any', 'any']);
+    expect(find('.requirementMatch').textContent).toContain('164 базы');
+    expect(find('[data-section="base-P"] .nmods').textContent).toBe('35');
+    expect(find('[data-section="D-S"] .nmods').textContent).toBe('13');
+    expect(find('[data-section="Bloodmark-S"] .nmods').textContent).toBe('4');
+    expect(find('[data-section="E-E"] .nmods').textContent).toBe('14');
+    expect(find('[data-section="I-I"]')).toBeNull();
+    choose('str', 'required');
+    choose('dex', 'excluded');
+    choose('int', 'excluded');
+    expect(find('.baseSummary').textContent).toContain('Броня 38–187');
+    expect(find('[data-add="explicit.stat_4015621042"]')).toBeNull();
+    expect(find('[data-add="explicit.stat_3299347043"] .tierHint').textContent).toBe('Броня');
+    click('[data-add="explicit.stat_3484657501"]');
+    expect(find('#selection .dragname').title).toContain('16–190');
+    choose('dex', 'required');
+    choose('str', 'excluded');
+    expect(find('#dialog').open).toBe(true);
+    expect(active('str')).toBe('required');
+    click('#no');
+    expect(find('#selection .dragname')).toBeTruthy();
+    choose('dex', 'excluded');
+    choose('int', 'required');
+    expect(find('#selection .dragname').title).toContain('9–85');
+    click('[data-add="explicit.stat_3484657501"]');
+    expect(find('.baseSummary').textContent).toContain('Рунический барьер 0–134');
+    expect(find('[data-add="explicit.stat_3321629045"]')).toBeTruthy();
+    choose('dex', 'any');
+    choose('str', 'excluded');
+    expect(find('.requirementMatch').textContent).toContain('52 базы');
+    expect(find('.requirementMatch strong').textContent).toBe('INT или INT/DEX');
+    expect(find('[data-add="explicit.stat_3321629045"]')).toBeNull();
+    expect(find('[data-add="explicit.stat_1999113824"]')).toBeTruthy();
+    expect(find('[data-add="explicit.stat_4015621042"]')).toBeTruthy();
+    expect(window.document.activeElement).toBe(find(button('str', 'excluded')));
+    input('[data-property="ward"][data-bound="min"]', '100');
+    input('[data-property="energyShield"][data-bound="max"]', '60');
+    click('[data-add="explicit.stat_681332047"]');
+    await find('#copy').onclick();
+    const url = find('#url').value;
+    click('#close');
+    click('#belts');
+    expect(find('[data-property="ward"]')).toBeNull();
+    click('#import');
+    find('#field').value = url;
+    await find('#form').onsubmit({ preventDefault() {} });
+    expect(find('#gloves').getAttribute('aria-pressed')).toBe('true');
+    expect(['str', 'dex', 'int'].map(active)).toEqual(['excluded', 'any', 'required']);
+    expect(stored('draft:gloves').requirements).toEqual({ str: 'excluded', int: 'required' });
+    expect(stored('draft:gloves').properties).toEqual({ ward: { min: 100 }, energyShield: { max: 60 } });
+    click('[data-clear-rules]');
+    expect(stored('draft:gloves').requirements).toBeUndefined();
+    expect(find('#selection .dragname')).toBeTruthy();
+    expect(find('[data-property="ward"][data-bound="min"]').value).toBe('100');
+    for (const k of ['str', 'dex', 'int']) choose(k, 'excluded');
+    click('#reset');
+    expect(['str', 'dex', 'int'].map(active)).toEqual(['excluded', 'excluded', 'excluded']);
+    expect(find('.requirementMatch').textContent).toContain('6 баз');
+    expect(errors).toEqual([]);
+  } finally {
+    window.close();
+  }
+});
+it('finds glove affixes by rune, level or skill without a separate socket condition', () => {
+  const { window, find, input, click, stored, errors } = openApp();
+  const suffix = '[data-add="explicit.stat_1202301673"]';
+  const draft = () => stored('draft:gloves');
+  try {
+    click('#gloves');
+    click('[data-lang="ru"]');
+    expect(find('[data-add^="rune."]')).toBeNull();
+    expect(find('#modSource option[value="marksman"]').textContent).toBe('Руна · Охота Колра · 12');
+    expect(find('#modSource option[value="decay"]').textContent).toBe('Руна · Мрачность Катлы · 14');
+    input('#search', '+2 к уровню умений снарядов');
+    expect(find('#catalog').querySelectorAll('[data-add]')).toHaveLength(1);
+    expect(find(suffix).closest('[data-section]').dataset.section).toBe('marksman-S');
+    expect(find(suffix).textContent).toContain('+1–2 к уровню всех умений снарядов');
+    click('[data-section="marksman-S"] .tierMetrics');
+    const body = find('[data-section="marksman-S"] .tierBody').textContent;
+    expect(body).toContain('iLvl 65+2');
+    expect(body).toContain('iLvl 45+1');
+    click(suffix);
+    input('#selection [data-field="lo"]', '2');
+    expect(draft().groups[0].rows).toHaveLength(1);
+    input('#search', 'Kolr');
+    expect(find('[data-section="marksman-P"]')).toBeTruthy();
+    expect(find('[data-section="decay-S"]')).toBeNull();
+    expect(draft().groups[0].rows).toMatchObject([{ id: 'explicit.stat_1202301673', lo: '2' }]);
+    expect(find('#open').disabled).toBe(false);
+    input('#search', 'Катлы');
+    expect(find('[data-section="decay-P"]')).toBeTruthy();
+    expect(find('[data-section="decay-S"]')).toBeTruthy();
+    expect(find('[data-add^="rune."]')).toBeNull();
+    expect(find(suffix)).toBeNull();
+    expect(errors).toEqual([]);
+  } finally {
+    window.close();
+  }
+});
+
+it('keeps an imported exact glove base until a requirement group is chosen', async () => {
+  const { window, find, click, stored, errors } = openApp();
+  try {
+    click('#import');
+    find('#field').value =
+      'https://pathofexile2.com/trade/search/poe2/Standard?q=' +
+      encodeURIComponent(JSON.stringify({ type: 'Runeforged Adherent Cuffs' }));
+    await find('#form').onsubmit({ preventDefault() {} });
+    expect(stored('draft:gloves').base).toBe('runeforged-adherent-cuffs');
+    expect(find('.requirementMatch').textContent).toContain('Runeforged Adherent Cuffs');
+    expect(find('.baseSummary').textContent).toContain('134');
+    click('[data-attribute="str"][data-rule="excluded"]');
+    click('[data-attribute="dex"][data-rule="required"]');
+    expect(stored('draft:gloves').base).toBe('');
+    expect(stored('draft:gloves').requirements).toEqual({
+      str: 'excluded',
+      dex: 'required',
+      int: 'required',
+    });
+    expect(find('[data-add="explicit.stat_1999113824"]')).toBeTruthy();
+    expect(find('[data-add="explicit.stat_3321629045"]')).toBeNull();
+    click('#belts');
+    click('#gloves');
+    expect(find('[data-attribute="dex"][aria-pressed="true"]').dataset.rule).toBe('required');
+    expect(errors).toEqual([]);
+  } finally {
+    window.close();
+  }
+});
 it('keeps fold state, exposes per-row tiers, and searches all ring sources at once', () => {
   const { window, find, click, input, stored, errors } = openApp();
   const life = '[data-add="explicit.stat_3299347043"]';
@@ -382,6 +521,79 @@ it('shows compact jewel tags, all paired effects, base colours and Time-Lost lab
     input('#search', 'missing-property');
     click('[data-clear]');
     expect(find('.modpanel.E .tierMain')).toBeTruthy();
+    expect(errors).toEqual([]);
+  } finally {
+    window.close();
+  }
+});
+
+it('keeps final defence above affixes and clears only those ranges on gloves', () => {
+  const { window, find, input, click, stored, errors } = openApp();
+  const min = '#totalFields [data-property="evasion"][data-bound="min"]';
+  const max = '#totalFields [data-property="evasion"][data-bound="max"]';
+  try {
+    click('#gloves');
+    expect(find('#totals').hidden).toBe(false);
+    expect(find('#totals').nextElementSibling).toBe(find('#modes'));
+    expect(find('#totalFields').querySelectorAll('input')).toHaveLength(8);
+    expect(find('#properties [data-property="evasion"]')).toBeNull();
+    expect(find('#clearTotals').disabled).toBe(true);
+    click('[data-add="explicit.stat_3299347043"]');
+    input(min, '250');
+    input(max, '190');
+    expect(find(min).getAttribute('aria-invalid')).toBe('true');
+    expect(find('#messages').textContent).toContain('Уклонение');
+    expect(find('#open').disabled).toBe(true);
+    input(max, '');
+    input('[data-property="armour"][data-bound="max"]', '0');
+    expect(find('#open').disabled).toBe(false);
+    expect(find('#totalCount').textContent).toBe('2');
+    expect(find('#amount').textContent).toBe('3');
+    click('#toggleTotals');
+    expect(find('#totalFields').hidden).toBe(true);
+    expect(find('#totalSummary').textContent).toContain('Уклонение ≥ 250');
+    expect(find('#totalSummary').textContent).toContain('Броня ≤ 0');
+    click('#rings');
+    expect(find('#totals').hidden).toBe(true);
+    click('#gloves');
+    expect(find(min).value).toBe('250');
+    expect(find('#more').open).toBe(false);
+    click('#more summary');
+    input('#properties [data-property="quality"][data-bound="min"]', '20');
+    click('#clearTotals');
+    expect(find(min).value).toBe('');
+    expect(find('#amount').textContent).toBe('1');
+    expect(stored('draft:gloves').properties).toEqual({ quality: { min: '20' } });
+    expect(find('#selection .dragname')).toBeTruthy();
+    expect(errors).toEqual([]);
+  } finally {
+    window.close();
+  }
+});
+
+it('loads the combined glove example and restores the totals and the affix from one link', async () => {
+  const { window, find, click, stored, errors } = openApp();
+  try {
+    click('#saved');
+    const example = Array.from(window.document.querySelectorAll('[data-load]')).find((b) =>
+      b.textContent.includes('Перчатки с уклонением'),
+    );
+    example.click();
+    expect(find('#gloves').getAttribute('aria-pressed')).toBe('true');
+    expect(find('#amount').textContent).toBe('3');
+    expect(find('#totalCount').textContent).toBe('2');
+    expect(find('#open').disabled).toBe(false);
+    await find('#copy').onclick();
+    const url = find('#url').value;
+    click('#close');
+    click('#clearTotals');
+    click('#import');
+    find('#field').value = url;
+    await find('#form').onsubmit({ preventDefault() {} });
+    const draft = stored('draft:gloves');
+    expect(draft.properties).toEqual({ evasion: { min: 180 }, energyShield: { min: 50 } });
+    expect(draft.groups[0].rows).toMatchObject([{ id: 'explicit.stat_3299347043', lo: 100 }]);
+    expect(draft.requirements).toBeUndefined();
     expect(errors).toEqual([]);
   } finally {
     window.close();

@@ -1,4 +1,4 @@
-import type { Catalog } from '../catalog/model';
+import { attributes, type Catalog } from '../catalog/model';
 import { blank, candidates, available } from '../catalog/availability';
 import { analysis } from '../engine/analysis';
 import {
@@ -39,6 +39,14 @@ export function query(catalog: Catalog, s: State) {
   else tf.category = { option: catalog.config.tradeCategory };
   if (s.rarity) tf.rarity = { option: s.rarity };
   if (Object.keys(tf).length) q.filters.type_filters = { filters: tf };
+  if (s.requirements) {
+    const filters: Record<string, Value> = {};
+    for (const k of attributes) {
+      const rule = s.requirements[k];
+      if (rule) filters[k] = rule === 'required' ? { min: 1 } : { max: 0 };
+    }
+    if (Object.keys(filters).length) q.filters.req_filters = { filters };
+  }
   if (s.corrupt) q.filters.misc_filters = { filters: { corrupted: { option: s.corrupt } } };
   if (s.price !== '')
     q.filters.trade_filters = { filters: { price: { option: s.currency, max: num(s.price)! } } };
@@ -158,13 +166,30 @@ export async function decode(catalogs: Catalog[], url: string) {
   s.status = q.status?.option || 'available';
   check(Object.hasOwn(statuses, s.status), 'этот статус');
   const properties = Object.entries(config.properties ?? {});
-  keys(f, ['type_filters', 'trade_filters', 'misc_filters', ...properties.map(([, p]) => p.section)]);
   for (const v of Object.values(f) as { disabled?: boolean }[]) check(!v?.disabled, 'отключённые секции');
   const sections: Record<string, string[]> = {
     type_filters: ['category', 'rarity'],
     trade_filters: ['price'],
     misc_filters: ['corrupted'],
   };
+  if (config.groupByRequirements) {
+    sections.req_filters = [...attributes];
+    const req = f.req_filters?.filters;
+    if (req && Object.keys(req).length) {
+      for (const k of attributes) {
+        const v = req[k];
+        if (v == null) continue;
+        keys(v, ['min', 'max']);
+        if (v.min == null && v.max == null && typeof v === 'object') continue;
+        check(!base, 'одновременный выбор базы и группы требований');
+        check(
+          (v.min === 1 && v.max == null) || (v.max === 0 && v.min == null),
+          'произвольные границы требований к характеристикам',
+        );
+        (s.requirements ??= {})[k] = v.min === 1 ? 'required' : 'excluded';
+      }
+    }
+  }
   for (const [id, { section, key }] of properties) {
     (sections[section] ??= []).push(key);
     const value = f[section]?.filters?.[key];
@@ -176,6 +201,7 @@ export async function decode(catalogs: Catalog[], url: string) {
     );
     (s.properties ??= {})[id] = value;
   }
+  keys(f, Object.keys(sections));
   for (const [section, allowed] of Object.entries(sections)) keys(f[section]?.filters, allowed);
   keys(tr.price, ['max', 'option']);
   s.rarity = t.rarity?.option || '';

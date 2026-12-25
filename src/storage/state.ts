@@ -1,5 +1,5 @@
-import type { Catalog } from '../catalog/model';
-import { blank, candidates, category } from '../catalog/availability';
+import { attributes, type Catalog } from '../catalog/model';
+import { blank, candidates, category, exactRequirements } from '../catalog/availability';
 import { allRows, group, modes, type State, type Mode, type Row, type Input } from '../engine/model';
 interface OldQuery {
   mode?: Mode;
@@ -12,6 +12,7 @@ interface OldQuery {
   active?: number;
 }
 type Legacy = Partial<Omit<State, 'base' | 'groups'>> & OldQuery & { base: number; tl?: boolean };
+type SavedState = Omit<State, 'requirements'> & { requirements?: State['requirements'] | string };
 export function upgradeGroups(old: OldQuery) {
   if (old.groups?.length) return { groups: old.groups, active: old.active ?? 0 };
   const { mode = 'and', rows = [], count = 1, min = '', pct = 85, auto = false } = old;
@@ -35,7 +36,7 @@ export function upgradeGroups(old: OldQuery) {
   };
 }
 // The only place where the v1 numeric positions and coin namespace have meaning.
-export function migrate(catalogs: Catalog[], input: Legacy | State): State {
+export function migrate(catalogs: Catalog[], input: Legacy | SavedState): State {
   const old = structuredClone(input);
   let s: State;
   if (typeof old.base === 'number') {
@@ -52,6 +53,14 @@ export function migrate(catalogs: Catalog[], input: Legacy | State): State {
     for (const r of allRows(s)) r.id = r.id.replace(/^coin\./, 'explicit.');
   } else s = old as State;
   const c = category(catalogs, s.category);
+  // The original dropdown represented an exact combination, including "none".
+  const saved = old.requirements;
+  if (typeof saved === 'string') {
+    const parts = saved.split('-');
+    const required = attributes.filter((k) => parts.includes(k));
+    if (saved !== (required.join('-') || 'none')) throw Error('Неизвестная группа требований.');
+    s.requirements = exactRequirements(required);
+  }
   if (!candidates(c, s).length || !s.groups?.length || !s.groups[s.active])
     throw Error('Неизвестная база или группа.');
   for (const g of s.groups) {
