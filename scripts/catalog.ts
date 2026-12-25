@@ -75,7 +75,7 @@ function grantedSkills(base: Base, implicit = '') {
   return skills;
 }
 
-const token = /\(([\d.]+)-([\d.]+)\)|(\d+(?:\.\d+)?)/g;
+const token = /\((-?[\d.]+)-([\d.]+)\)|(\d+(?:\.\d+)?)/g;
 function values(text: string, count: number) {
   const matches = Array.from(text.matchAll(token));
   // Prefer variable rolls over fixed constants in descriptions (e.g. metres travelled).
@@ -248,34 +248,44 @@ export function compile(
         const binding = key + ':' + h;
         if (overrides.ignore.includes(binding)) continue;
         const id = src.kind + '.stat_' + h + lookup(overrides.variants, binding);
-        const template = trade.get(id);
-        if (!template) throw Error('Unknown Trade filter ' + id + ' in ' + key);
+        const tradeText = trade.get(id);
+        if (!tradeText) throw Error('Unknown Trade filter ' + id + ' in ' + key);
+        // Some tiers have numerical rolls even though Trade can only test for presence.
+        const template = lookup(overrides.displayOnlyRolls, id) || tradeText;
         const full = strings.join(' '),
-          arity = (template.match(/#/g) || []).length;
+          arity = (tradeText.match(/#/g) || []).length,
+          rollCount = (template.match(/#/g) || []).length;
+        if (arity && template !== tradeText) throw Error('Review display-only override for ' + id);
         // Negative ranges in RePoE run from e.g. -25 to -15. Show the magnitude
         // and let the Trade codec invert both the bounds and the weight.
         const negativeRange = config.tiered && arity === 1 && /-\([\d.]+-[\d.]+\)/.test(full);
         const { rolls, number } = values(
           negativeRange ? full.replace(/-\(([\d.]+)-([\d.]+)\)/, '($2-$1)') : full,
-          arity,
+          rollCount,
         );
-        if (rolls.length !== arity && !overrides.mismatch.includes(h) && !lookup(overrides.blocked, h))
+        if (rolls.length !== rollCount && !overrides.mismatch.includes(h) && !lookup(overrides.blocked, h))
           throw Error('Unexpected number of values in ' + binding);
         const scalar = arity === 1 && rolls.length === 1;
         // Decay rolls both faster and slower leech under the same signed Trade stat.
         const signedSlower = runeTag && scalar && full.includes('slower') && template.includes('faster');
         if (signedSlower) rolls[0] = [-rolls[0][1], -rolls[0][0]];
+        let reduced = full.includes('reduced') && template.includes('increased');
+        // A Bloodmark can shorten or extend curses. Express its signed roll as
+        // increased duration, in the same direction as the Trade filter.
+        if (reduced && scalar && rolls[0][0] < 0 && rolls[0][1] > 0) {
+          rolls[0] = [-rolls[0][1], -rolls[0][0]];
+          reduced = false;
+        }
         const average = config.averageRolls?.includes(id);
         if (average && (rolls.length !== 2 || !rolls.flat().every(Number.isInteger)))
           throw Error('Expected two integer damage rolls ' + id);
         const [a, z] = average ? meanDamage(rolls) : scalar ? rolls[0] : [null, null];
         const label = labels[binding] ?? labels[id];
         if (!label && strict) throw Error('Missing translation ' + binding + ' ' + id);
-        if (config.tiered && label && (label.match(/#/g) ?? []).length !== arity)
+        if (config.tiered && label && (label.match(/#/g) ?? []).length !== rollCount)
           throw Error('Unexpected translation placeholders ' + id);
         const ru = config.tiered ? (label ?? template) : (label?.replace('#', number ?? '#') ?? full);
         const n = full.startsWith('Notable Passive') ? 2 : full.startsWith('Small Passive') ? 1 : 0;
-        const reduced = full.includes('reduced') && template.includes('increased');
         const en = config.tiered
           ? negativeRange
             ? template.replace('#', '−#')

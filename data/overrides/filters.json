@@ -9,6 +9,9 @@
     "AbyssModBootsKurgalSuffixManaCostEfficiencyDodgeRolledRecently": "DodgeRollDistance"
   },
   "variants": { "JewelRadiusLargeSize:3891355829": "|2", "JewelRadiusMediumSize:3891355829": "|1" },
+  "displayOnlyRolls": {
+    "explicit.stat_3987691524": "Inherent Rage loss starts # seconds later"
+  },
   "blocked": {
     "266106022": "Противоречие в Trade. Фильтр Cannot cause Immobilisation buildup не соответствует свойству."
   },
@@ -22,6 +25,7 @@
     "939568070"
   ],
   "warnings": {
+    "3987691524": "Для задержки потери свирепости в справочнике Trade нет числового поля. Поиск проверяет только наличие свойства.",
     "AbyssModRingAmuletKurgalSuffixRecoverPercentMaxManaOnKill:1604736568": "У восстановления маны при убийстве фильтр Trade помечен как Jewel. Проверьте выдачу для выбранной базы.",
     "939568070": "В описании патча 1.0.1 указано 10%, в RePoE и PoE2DB — 12%. Значение требует проверки."
   }

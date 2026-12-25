@@ -412,6 +412,58 @@ it('shows compact boot affixes, searches movement tiers and keeps a separate boo
   }
 });
 
+it('shows helmet tiers, filters by rune and keeps the helmet draft separate from boots', () => {
+  const { window, find, input, click, stored, errors } = openApp();
+  const rage = '[data-add="explicit.stat_1181501418"]';
+  const minions = '[data-add="explicit.stat_2162097452"]';
+  const enchant = '[data-add="enchant.stat_2162097452"]';
+  try {
+    click('#helmets');
+    click('[data-lang="ru"]');
+    expect(find('#bases select')).toBeNull();
+    expect(find('#bases').querySelectorAll('[data-rule="any"][aria-pressed="true"]')).toHaveLength(3);
+    expect(find('.requirementMatch').textContent).toContain('162 базы');
+    expect(find('#modSource option[value="berserking"]').textContent).toBe('Руна · Резня Вораны · 14');
+    expect(find('[data-section="berserking-P"]').parentNode).toBe(
+      find('[data-section="berserking-S"]').parentNode,
+    );
+    expect(find('[data-section="D-S"] .nmods').textContent).toBe('17');
+    expect(find('[data-section="Bloodmark-S"] .nmods').textContent).toBe('3');
+    expect(find('[data-section="E-E"] .nmods').textContent).toBe('14');
+    expect(find('[data-add="enchant.stat_3981240776"]').textContent).toContain('+20–30 / +40–50');
+    input('#search', '+2 к уровню умений приспешников');
+    expect(find(minions).textContent).toContain('+1–2');
+    expect(find(enchant).textContent).toContain('+1 / +2');
+    input('#rarity', 'magic');
+    expect(find(enchant)).toBeNull();
+    expect(find(minions)).toBeTruthy();
+    input('#rarity', 'rare');
+    input('#search', 'Резня Вораны');
+    expect(find('#catalog').querySelectorAll('[data-add]')).toHaveLength(14);
+    expect(find('[data-add^="rune."]')).toBeNull();
+    const delay = find('[data-add="explicit.stat_3987691524"]');
+    expect(delay.textContent).toContain('1 / 3–5 сек.');
+    expect(delay.closest('.modrow').querySelector('.tierBody').textContent).toContain('только наличие');
+    input('#search', '+12 к максимуму свирепости');
+    expect(find('#catalog').querySelectorAll('[data-add]')).toHaveLength(1);
+    input('[data-property="itemLevel"][data-bound="max"]', '74');
+    expect(find(rage)).toBeNull();
+    input('[data-property="itemLevel"][data-bound="max"]', '75');
+    click(rage);
+    input('#selection [data-field="lo"]', '12');
+    click('#boots');
+    expect(find('#amount').textContent).toBe('0');
+    click('#helmets');
+    expect(find('#open').disabled).toBe(false);
+    expect(stored('draft:helmets').groups[0].rows).toMatchObject([
+      { id: 'explicit.stat_1181501418', lo: '12' },
+    ]);
+    expect(errors).toEqual([]);
+  } finally {
+    window.close();
+  }
+});
+
 it('keeps an imported exact glove base until a requirement group is chosen', async () => {
   const { window, find, click, stored, errors } = openApp();
   try {

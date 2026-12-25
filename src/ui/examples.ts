@@ -113,5 +113,30 @@ export function examples(catalogs: Catalog[]) {
         },
       ],
     }),
+    helmetExample: () => ({
+      ...blank(category(catalogs, 'helmets').config),
+      properties: { energyShield: { min: 150 } },
+      groups: [
+        {
+          ...group('and'),
+          rows: [
+            { ...stat(2162097452), lo: 2 },
+            { ...stat(3299347043), lo: 100 },
+          ],
+        },
+      ],
+    }),
+    berserkingExample: () => ({
+      ...blank(category(catalogs, 'helmets').config),
+      groups: [
+        {
+          ...group('and'),
+          rows: [
+            { ...stat(1181501418), lo: 10 },
+            { ...stat(3292710273), lo: 6 },
+          ],
+        },
+      ],
+    }),
   };
 }

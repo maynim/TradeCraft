@@ -37,6 +37,10 @@ const tagNames = {
   skill: 'Умения',
   projectile: 'Снаряды',
   mark: 'Метки',
+  rage: 'Свирепость',
+  warcry: 'Боевые кличи',
+  glory: 'Слава',
+  power_charge: 'Заряды энергии',
   resource: 'Ресурсы',
   small: 'Малые умения',
   notable: 'Значимые умения',
@@ -57,6 +61,10 @@ const palettes = {
   skill: '#a4c6ff',
   projectile: '#80d9ac',
   mark: '#e6bd77',
+  rage: '#ff9575',
+  warcry: '#eeb673',
+  glory: '#edd584',
+  power_charge: '#91bfff',
   minion: '#dea0fa',
   chaos: '#c397ff',
   poison: '#8ed76b',
@@ -70,8 +78,13 @@ const palettes = {
   other: '#a1a7b6',
 };
 const enTag = (t) =>
-  ({ energy_shield: 'Energy Shield', small: 'Small', notable: 'Notable', other: 'Untagged' })[t] ||
-  t[0].toUpperCase() + t.slice(1);
+  ({
+    energy_shield: 'Energy Shield',
+    power_charge: 'Power Charges',
+    small: 'Small',
+    notable: 'Notable',
+    other: 'Untagged',
+  })[t] || t[0].toUpperCase() + t.slice(1);
 tagNames.other = 'Без тега';
 tagNames.gem = 'Камни';
 const topics = {
@@ -118,15 +131,6 @@ export function prepareSearch(catalog) {
       m.sourceLabel,
       ...(rune ? [rune.en, rune.ru, 'rune руна руны'] : []),
       ...tiers.map((t) => t.affix),
-      ...(m.en.includes('to Level of')
-        ? tiers.flatMap(
-            (t) =>
-              t.effects
-                .find((e) => e.statId === m.id)
-                ?.rolls.flat()
-                .map((n) => '+' + n) ?? [],
-          )
-        : []),
       ...(m.slot === 'I'
         ? catalog.config.bases.filter((b) => m.baseIds.includes(b.id)).flatMap((b) => [b.name, b.ru])
         : []),
@@ -143,6 +147,9 @@ export function prepareSearch(catalog) {
   for (let m of mods) {
     m.tags = m.modTags.filter((k) => Object.hasOwn(tagNames, k));
     if (!m.tags.length) m.tags = Object.keys(topics).filter((t) => topics[t].test(m.en));
+    if (/\brage\b/i.test(m.en)) m.tags.push('rage');
+    if (/\bwarcr(y|ies)\b/i.test(m.en)) m.tags.push('warcry');
+    if (/\bglory\b/i.test(m.en)) m.tags.push('glory');
     if (!m.tags.length) m.tags = ['other'];
     m.text +=
       ' ' +
@@ -316,10 +323,13 @@ export function renderCatalog(c, s, tab, lang, preserve) {
       )
       .join('');
     const cap = levelCap(s);
-    // Match exact percentage rolls only on tiers available for this search.
+    // Match exact bonuses only on tiers available for this search.
     const matches = (m, word) => {
-      if (!m.percent || m.modifierIndex === undefined || !/^\d+%$/.test(word)) return m.text.includes(word);
-      const value = Number(word.slice(0, -1));
+      const percent = m.percent && /^[+-]?\d+%$/.test(word);
+      const bonus =
+        !m.percent && /^\+\d+$/.test(word) && (m.ru.startsWith('+#') || m.en.includes('to Level of'));
+      if (m.modifierIndex === undefined || (!percent && !bonus)) return m.text.includes(word);
+      const value = Number(percent ? word.slice(0, -1) : word);
       return c.modifiers[m.modifierIndex].tiers.some(
         (tier) =>
           tier.itemLevel <= cap &&

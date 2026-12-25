@@ -103,6 +103,9 @@ function pairedDefence(c: Catalog, m: DisplayRow, tier: Tier, lang: Language) {
   if (!other) return '';
   const text = c.stats[other.statId].en;
   if (text.includes('maximum Life')) return lang === 'ru' ? 'Здоровье' : 'Life';
+  if (text.includes('maximum Mana')) return lang === 'ru' ? 'Мана' : 'Mana';
+  if (text.includes('Light Radius')) return lang === 'ru' ? 'Обзор' : 'Light Radius';
+  if (text.includes('Accuracy Rating')) return lang === 'ru' ? 'Меткость' : 'Accuracy';
   if (text.includes('Stun Threshold')) return lang === 'ru' ? 'Порог оглушения' : 'Stun Threshold';
   return defenceKeys
     .filter((k) => text.includes(defences[k].en))
@@ -227,13 +230,20 @@ function singleTier(level: number) {
   return `<span class="tierMetrics"><span class="tierCount">1</span><span class="tierLevel">${level}</span></span>`;
 }
 
-// Show separate ranges for regular/upgraded enchantments and signed leech speed.
+// Preserve distinct ranges for upgrades, disjoint signed rolls and presence-only filters.
 function tierRange(tiers: Tier[], id: string, template: string, bold = false) {
   const rolls = ranges(tiers, id);
-  if (rolls.length !== 1 || (!tiers.some((t) => t.rareOnly) && (rolls[0][0] >= 0 || rolls[0][1] <= 0)))
-    return format(template, rolls, bold);
-  const value = tiers.map((t) => spanValue(ranges([t], id)[0]) + '%').join(' / ');
-  return bold ? esc(template).replace('#%', '<b>' + value + '</b>') : template.replace('#%', value);
+  if (rolls.length !== 1 || tiers.length < 2) return format(template, rolls, bold);
+  const spans = tiers.map((t) => ranges([t], id)[0]);
+  const separate =
+    tiers.some((t) => t.rareOnly) ||
+    (rolls[0][0] < 0 && rolls[0][1] > 0) ||
+    (spans.length === 2 && spans[1][0] > spans[0][1] + 1);
+  if (!separate) return format(template, rolls, bold);
+  return (bold ? esc(template) : template).replace(/(\+?)#(%?)/, (_, sign, unit) => {
+    const value = spans.map((span) => sign + spanValue(span) + unit).join(' / ');
+    return bold ? '<b>' + value + '</b>' : value;
+  });
 }
 
 export function tierView(c: Catalog, s: State, m: DisplayRow, lang: Language) {

@@ -1,0 +1,1166 @@
+{
+  "id": "helmets",
+  "title": "Шлемы",
+  "icon": "helmet",
+  "tradeCategory": "armour.helmet",
+  "defaultBase": "",
+  "allBases": "Все шлемы",
+  "defaultRarity": "rare",
+  "limits": {
+    "rare": {
+      "P": 3,
+      "S": 3
+    },
+    "magic": {
+      "P": 1,
+      "S": 1
+    }
+  },
+  "families": {
+    "regular": "Шлемы"
+  },
+  "baseFile": "Bases_helmet",
+  "groupByRequirements": true,
+  "equipment": "defence",
+  "bases": [
+    {
+      "id": "ancestral-tiara",
+      "name": "Ancestral Tiara",
+      "ru": "Фамильная тиара",
+      "family": "regular"
+    },
+    {
+      "id": "archon-crown",
+      "name": "Archon Crown",
+      "ru": "Корона архонта",
+      "family": "regular",
+      "armour": {
+        "Armour": 169,
+        "EnergyShield": 47
+      }
+    },
+    {
+      "id": "beaded-circlet",
+      "name": "Beaded Circlet",
+      "ru": "Обруч с чётками",
+      "family": "regular"
+    },
+    {
+      "id": "brigand-mask",
+      "name": "Brigand Mask",
+      "ru": "Маска грабителя",
+      "family": "regular"
+    },
+    {
+      "id": "brimmed-helm",
+      "name": "Brimmed Helm",
+      "ru": "Шлем с полями",
+      "family": "regular"
+    },
+    {
+      "id": "chain-tiara",
+      "name": "Chain Tiara",
+      "ru": "Цепная тиара",
+      "family": "regular"
+    },
+    {
+      "id": "champion-helm",
+      "name": "Champion Helm",
+      "ru": "Шлем чемпиона",
+      "family": "regular"
+    },
+    {
+      "id": "closed-helm",
+      "name": "Closed Helm",
+      "ru": "Закрытый шлем",
+      "family": "regular"
+    },
+    {
+      "id": "commander-greathelm",
+      "name": "Commander Greathelm",
+      "ru": "Большой шлем командира",
+      "family": "regular"
+    },
+    {
+      "id": "corsair-cap",
+      "name": "Corsair Cap",
+      "ru": "Треуголка корсара",
+      "family": "regular"
+    },
+    {
+      "id": "covert-hood",
+      "name": "Covert Hood",
+      "ru": "Капюшон агента",
+      "family": "regular",
+      "armour": {
+        "Evasion": 261
+      }
+    },
+    {
+      "id": "cowled-helm",
+      "name": "Cowled Helm",
+      "ru": "Шлем с капюшоном",
+      "family": "regular"
+    },
+    {
+      "id": "cryptic-crown",
+      "name": "Cryptic Crown",
+      "ru": "Скрытая корона",
+      "family": "regular"
+    },
+    {
+      "id": "cryptic-helm",
+      "name": "Cryptic Helm",
+      "ru": "Скрытый шлем",
+      "family": "regular"
+    },
+    {
+      "id": "cultist-crown",
+      "name": "Cultist Crown",
+      "ru": "Корона культиста",
+      "family": "regular"
+    },
+    {
+      "id": "death-mask",
+      "name": "Death Mask",
+      "ru": "Маска смерти",
+      "family": "regular",
+      "armour": {
+        "Evasion": 153,
+        "EnergyShield": 47
+      }
+    },
+    {
+      "id": "decorated-helm",
+      "name": "Decorated Helm",
+      "ru": "Украшенный шлем",
+      "family": "regular",
+      "armour": {
+        "Armour": 151,
+        "Evasion": 137
+      }
+    },
+    {
+      "id": "desert-cap",
+      "name": "Desert Cap",
+      "ru": "Капюшон пустынника",
+      "family": "regular"
+    },
+    {
+      "id": "divine-crown",
+      "name": "Divine Crown",
+      "ru": "Корона божества",
+      "family": "regular"
+    },
+    {
+      "id": "druidic-crown",
+      "name": "Druidic Crown",
+      "ru": "Корона друида",
+      "family": "regular"
+    },
+    {
+      "id": "elite-greathelm",
+      "name": "Elite Greathelm",
+      "ru": "Большой шлем элиты",
+      "family": "regular"
+    },
+    {
+      "id": "face-mask",
+      "name": "Face Mask",
+      "ru": "Лицевая маска",
+      "family": "regular"
+    },
+    {
+      "id": "faridun-mask",
+      "name": "Faridun Mask",
+      "ru": "Фаридунская маска",
+      "family": "regular"
+    },
+    {
+      "id": "feathered-tiara",
+      "name": "Feathered Tiara",
+      "ru": "Тиара с перьями",
+      "family": "regular"
+    },
+    {
+      "id": "felt-cap",
+      "name": "Felt Cap",
+      "ru": "Войлочная шляпа",
+      "family": "regular"
+    },
+    {
+      "id": "fierce-greathelm",
+      "name": "Fierce Greathelm",
+      "ru": "Свирепый большой шлем",
+      "family": "regular"
+    },
+    {
+      "id": "freebooter-cap",
+      "name": "Freebooter Cap",
+      "ru": "Шляпа флибустьера",
+      "family": "regular"
+    },
+    {
+      "id": "gallant-helm",
+      "name": "Gallant Helm",
+      "ru": "Шлем героя",
+      "family": "regular",
+      "armour": {
+        "Armour": 169,
+        "Evasion": 153
+      }
+    },
+    {
+      "id": "gladiatorial-helm",
+      "name": "Gladiatorial Helm",
+      "ru": "Шлем гладиатора",
+      "family": "regular"
+    },
+    {
+      "id": "gold-circlet",
+      "name": "Gold Circlet",
+      "ru": "Венец из золота",
+      "family": "regular"
+    },
+    {
+      "id": "goliath-greathelm",
+      "name": "Goliath Greathelm",
+      "ru": "Большой шлем голиафа",
+      "family": "regular",
+      "armour": {
+        "Armour": 293
+      }
+    },
+    {
+      "id": "grinning-mask",
+      "name": "Grinning Mask",
+      "ru": "Ухмыляющаяся маска",
+      "family": "regular"
+    },
+    {
+      "id": "guarded-helm",
+      "name": "Guarded Helm",
+      "ru": "Шлем с забралом",
+      "family": "regular"
+    },
+    {
+      "id": "guardian-greathelm",
+      "name": "Guardian Greathelm",
+      "ru": "Большой шлем стража",
+      "family": "regular",
+      "armour": {
+        "Armour": 306
+      }
+    },
+    {
+      "id": "heavy-crown",
+      "name": "Heavy Crown",
+      "ru": "Тяжёлая корона",
+      "family": "regular"
+    },
+    {
+      "id": "hewn-mask",
+      "name": "Hewn Mask",
+      "ru": "Обтёсанная маска",
+      "family": "regular"
+    },
+    {
+      "id": "hooded-mask",
+      "name": "Hooded Mask",
+      "ru": "Маска с капюшоном",
+      "family": "regular"
+    },
+    {
+      "id": "horned-crown",
+      "name": "Horned Crown",
+      "ru": "Корона с рогами",
+      "family": "regular"
+    },
+    {
+      "id": "hunter-hood",
+      "name": "Hunter Hood",
+      "ru": "Капюшон охотника",
+      "family": "regular"
+    },
+    {
+      "id": "imperial-greathelm",
+      "name": "Imperial Greathelm",
+      "ru": "Имперский большой шлем",
+      "family": "regular"
+    },
+    {
+      "id": "iron-crown",
+      "name": "Iron Crown",
+      "ru": "Железная корона",
+      "family": "regular"
+    },
+    {
+      "id": "jade-tiara",
+      "name": "Jade Tiara",
+      "ru": "Нефритовая тиара",
+      "family": "regular"
+    },
+    {
+      "id": "kamasan-tiara",
+      "name": "Kamasan Tiara",
+      "ru": "Тиара Камасы",
+      "family": "regular"
+    },
+    {
+      "id": "lace-hood",
+      "name": "Lace Hood",
+      "ru": "Вышитый капюшон",
+      "family": "regular"
+    },
+    {
+      "id": "lavish-crown",
+      "name": "Lavish Crown",
+      "ru": "Богатая корона",
+      "family": "regular",
+      "armour": {
+        "Armour": 151,
+        "EnergyShield": 43
+      }
+    },
+    {
+      "id": "leatherbound-hood",
+      "name": "Leatherbound Hood",
+      "ru": "Кожаный капюшон",
+      "family": "regular"
+    },
+    {
+      "id": "magus-tiara",
+      "name": "Magus Tiara",
+      "ru": "Тиара волшебника",
+      "family": "regular",
+      "armour": {
+        "EnergyShield": 86
+      }
+    },
+    {
+      "id": "martyr-crown",
+      "name": "Martyr Crown",
+      "ru": "Корона мученика",
+      "family": "regular"
+    },
+    {
+      "id": "masked-greathelm",
+      "name": "Masked Greathelm",
+      "ru": "Большой шлем с маской",
+      "family": "regular"
+    },
+    {
+      "id": "noble-circlet",
+      "name": "Noble Circlet",
+      "ru": "Венец аристократа",
+      "family": "regular",
+      "armour": {
+        "EnergyShield": 78
+      }
+    },
+    {
+      "id": "paragon-greathelm",
+      "name": "Paragon Greathelm",
+      "ru": "Большой шлем эталона",
+      "family": "regular"
+    },
+    {
+      "id": "plumed-cap",
+      "name": "Plumed Cap",
+      "ru": "Павлиний капюшон",
+      "family": "regular",
+      "sourceName": "Armoured Cap",
+      "armour": {
+        "Evasion": 279
+      }
+    },
+    {
+      "id": "runeforged-ancestral-tiara",
+      "name": "Runeforged Ancestral Tiara",
+      "ru": "Руннокованая фамильная тиара",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-archon-crown",
+      "name": "Runeforged Archon Crown",
+      "ru": "Руннокованая корона архонта",
+      "family": "regular",
+      "armour": {
+        "Armour": 152,
+        "EnergyShield": 42,
+        "Ward": 85
+      }
+    },
+    {
+      "id": "runeforged-beaded-circlet",
+      "name": "Runeforged Beaded Circlet",
+      "ru": "Руннокованый обруч с чётками",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-brigand-mask",
+      "name": "Runeforged Brigand Mask",
+      "ru": "Руннокованая маска грабителя",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-brimmed-helm",
+      "name": "Runeforged Brimmed Helm",
+      "ru": "Руннокованый шлем с полями",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-chain-tiara",
+      "name": "Runeforged Chain Tiara",
+      "ru": "Руннокованая цепная тиара",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-champion-helm",
+      "name": "Runeforged Champion Helm",
+      "ru": "Руннокованый шлем чемпиона",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-closed-helm",
+      "name": "Runeforged Closed Helm",
+      "ru": "Руннокованый закрытый шлем",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-commander-greathelm",
+      "name": "Runeforged Commander Greathelm",
+      "ru": "Руннокованый большой шлем командира",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-corsair-cap",
+      "name": "Runeforged Corsair Cap",
+      "ru": "Руннокованая треуголка корсара",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-covert-hood",
+      "name": "Runeforged Covert Hood",
+      "ru": "Руннокованый капюшон агента",
+      "family": "regular",
+      "armour": {
+        "Evasion": 235,
+        "Ward": 81
+      }
+    },
+    {
+      "id": "runeforged-cowled-helm",
+      "name": "Runeforged Cowled Helm",
+      "ru": "Руннокованый шлем с капюшоном",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-cryptic-crown",
+      "name": "Runeforged Cryptic Crown",
+      "ru": "Руннокованая скрытая корона",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-cryptic-helm",
+      "name": "Runeforged Cryptic Helm",
+      "ru": "Руннокованый скрытый шлем",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-cultist-crown",
+      "name": "Runeforged Cultist Crown",
+      "ru": "Руннокованая корона культиста",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-death-mask",
+      "name": "Runeforged Death Mask",
+      "ru": "Руннокованая маска смерти",
+      "family": "regular",
+      "armour": {
+        "Evasion": 138,
+        "EnergyShield": 42,
+        "Ward": 85
+      }
+    },
+    {
+      "id": "runeforged-decorated-helm",
+      "name": "Runeforged Decorated Helm",
+      "ru": "Руннокованый украшенный шлем",
+      "family": "regular",
+      "armour": {
+        "Armour": 151,
+        "Evasion": 137,
+        "Ward": 63
+      }
+    },
+    {
+      "id": "runeforged-desert-cap",
+      "name": "Runeforged Desert Cap",
+      "ru": "Руннокованый капюшон пустынника",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-divine-crown",
+      "name": "Runeforged Divine Crown",
+      "ru": "Руннокованая корона божества",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-druidic-crown",
+      "name": "Runeforged Druidic Crown",
+      "ru": "Руннокованая корона друида",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-elite-greathelm",
+      "name": "Runeforged Elite Greathelm",
+      "ru": "Руннокованый большой шлем элиты",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-face-mask",
+      "name": "Runeforged Face Mask",
+      "ru": "Руннокованая лицевая маска",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-faridun-mask",
+      "name": "Runeforged Faridun Mask",
+      "ru": "Руннокованая фаридунская маска",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-feathered-tiara",
+      "name": "Runeforged Feathered Tiara",
+      "ru": "Руннокованая тиара с перьями",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-felt-cap",
+      "name": "Runeforged Felt Cap",
+      "ru": "Руннокованая войлочная шляпа",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-fierce-greathelm",
+      "name": "Runeforged Fierce Greathelm",
+      "ru": "Руннокованый свирепый большой шлем",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-freebooter-cap",
+      "name": "Runeforged Freebooter Cap",
+      "ru": "Руннокованая шляпа флибустьера",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-gallant-helm",
+      "name": "Runeforged Gallant Helm",
+      "ru": "Руннокованый шлем героя",
+      "family": "regular",
+      "armour": {
+        "Armour": 152,
+        "Evasion": 138,
+        "Ward": 85
+      }
+    },
+    {
+      "id": "runeforged-gladiatorial-helm",
+      "name": "Runeforged Gladiatorial Helm",
+      "ru": "Руннокованый шлем гладиатора",
+      "family": "regular",
+      "alternateArmour": {
+        "Armour": 150,
+        "Evasion": 137,
+        "Ward": 65
+      }
+    },
+    {
+      "id": "runeforged-gold-circlet",
+      "name": "Runeforged Gold Circlet",
+      "ru": "Руннокованый венец из золота",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-goliath-greathelm",
+      "name": "Runeforged Goliath Greathelm",
+      "ru": "Руннокованый большой шлем голиафа",
+      "family": "regular",
+      "armour": {
+        "Armour": 263,
+        "Ward": 82
+      }
+    },
+    {
+      "id": "runeforged-grinning-mask",
+      "name": "Runeforged Grinning Mask",
+      "ru": "Руннокованая ухмыляющаяся маска",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-guarded-helm",
+      "name": "Runeforged Guarded Helm",
+      "ru": "Руннокованый шлем с забралом",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-guardian-greathelm",
+      "name": "Runeforged Guardian Greathelm",
+      "ru": "Руннокованый большой шлем стража",
+      "family": "regular",
+      "armour": {
+        "Armour": 245,
+        "Ward": 133
+      }
+    },
+    {
+      "id": "runeforged-heavy-crown",
+      "name": "Runeforged Heavy Crown",
+      "ru": "Руннокованая тяжёлая корона",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-hewn-mask",
+      "name": "Runeforged Hewn Mask",
+      "ru": "Руннокованая обтёсанная маска",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-hooded-mask",
+      "name": "Runeforged Hooded Mask",
+      "ru": "Руннокованая маска с капюшоном",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-horned-crown",
+      "name": "Runeforged Horned Crown",
+      "ru": "Руннокованая корона с рогами",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-hunter-hood",
+      "name": "Runeforged Hunter Hood",
+      "ru": "Руннокованый капюшон охотника",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-imperial-greathelm",
+      "name": "Runeforged Imperial Greathelm",
+      "ru": "Руннокованый имперский большой шлем",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-iron-crown",
+      "name": "Runeforged Iron Crown",
+      "ru": "Руннокованая железная корона",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-jade-tiara",
+      "name": "Runeforged Jade Tiara",
+      "ru": "Руннокованая нефритовая тиара",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-kamasan-tiara",
+      "name": "Runeforged Kamasan Tiara",
+      "ru": "Руннокованая тиара Камасы",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-lace-hood",
+      "name": "Runeforged Lace Hood",
+      "ru": "Руннокованый вышитый капюшон",
+      "family": "regular",
+      "armour": {
+        "Evasion": 84,
+        "Ward": 35
+      }
+    },
+    {
+      "id": "runeforged-lavish-crown",
+      "name": "Runeforged Lavish Crown",
+      "ru": "Руннокованая богатая корона",
+      "family": "regular",
+      "armour": {
+        "Armour": 151,
+        "EnergyShield": 43,
+        "Ward": 63
+      }
+    },
+    {
+      "id": "runeforged-leatherbound-hood",
+      "name": "Runeforged Leatherbound Hood",
+      "ru": "Руннокованый кожаный капюшон",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-magus-tiara",
+      "name": "Runeforged Magus Tiara",
+      "ru": "Руннокованая тиара волшебника",
+      "family": "regular",
+      "armour": {
+        "EnergyShield": 69,
+        "Ward": 133
+      }
+    },
+    {
+      "id": "runeforged-martyr-crown",
+      "name": "Runeforged Martyr Crown",
+      "ru": "Руннокованая корона мученика",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-masked-greathelm",
+      "name": "Runeforged Masked Greathelm",
+      "ru": "Руннокованый большой шлем с маской",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-noble-circlet",
+      "name": "Runeforged Noble Circlet",
+      "ru": "Руннокованый венец аристократа",
+      "family": "regular",
+      "armour": {
+        "EnergyShield": 78,
+        "Ward": 63
+      }
+    },
+    {
+      "id": "runeforged-paragon-greathelm",
+      "name": "Runeforged Paragon Greathelm",
+      "ru": "Руннокованый большой шлем эталона",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-plumed-cap",
+      "name": "Runeforged Plumed Cap",
+      "ru": "Руннокованый павлиний капюшон",
+      "family": "regular",
+      "sourceName": "Runeforged Armoured Cap",
+      "armour": {
+        "Evasion": 223,
+        "Ward": 133
+      }
+    },
+    {
+      "id": "runeforged-rusted-greathelm",
+      "name": "Runeforged Rusted Greathelm",
+      "ru": "Руннокованый ржавый большой шлем",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-saintly-crown",
+      "name": "Runeforged Saintly Crown",
+      "ru": "Руннокованая корона святого",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-sentinel-greathelm",
+      "name": "Runeforged Sentinel Greathelm",
+      "ru": "Руннокованый большой шлем часового",
+      "family": "regular",
+      "armour": {
+        "Armour": 274,
+        "Ward": 63
+      }
+    },
+    {
+      "id": "runeforged-shabby-hood",
+      "name": "Runeforged Shabby Hood",
+      "ru": "Руннокованый потрёпанный капюшон",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-shaded-mask",
+      "name": "Runeforged Shaded Mask",
+      "ru": "Руннокованая маска тени",
+      "family": "regular",
+      "armour": {
+        "Evasion": 137,
+        "EnergyShield": 43,
+        "Ward": 63
+      }
+    },
+    {
+      "id": "runeforged-shielded-helm",
+      "name": "Runeforged Shielded Helm",
+      "ru": "Руннокованый шлем с горжетом",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-skycrown-tiara",
+      "name": "Runeforged Skycrown Tiara",
+      "ru": "Руннокованая тиара небес",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-soaring-mask",
+      "name": "Runeforged Soaring Mask",
+      "ru": "Руннокованая парящая маска",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-soldier-greathelm",
+      "name": "Runeforged Soldier Greathelm",
+      "ru": "Руннокованый большой шлем солдата",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-solid-mask",
+      "name": "Runeforged Solid Mask",
+      "ru": "Руннокованая цельная маска",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-sorcerous-tiara",
+      "name": "Runeforged Sorcerous Tiara",
+      "ru": "Руннокованая чародейская тиара",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-spired-greathelm",
+      "name": "Runeforged Spired Greathelm",
+      "ru": "Руннокованый остроконечный большой шлем",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-spiritbone-crown",
+      "name": "Runeforged Spiritbone Crown",
+      "ru": "Руннокованая корона из костей духа",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-swathed-cap",
+      "name": "Runeforged Swathed Cap",
+      "ru": "Руннокованый капюшон с куфией",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-trapper-hood",
+      "name": "Runeforged Trapper Hood",
+      "ru": "Руннокованый капюшон ловчего",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-tribal-mask",
+      "name": "Runeforged Tribal Mask",
+      "ru": "Руннокованая племенная маска",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-twig-circlet",
+      "name": "Runeforged Twig Circlet",
+      "ru": "Руннокованый венок из ветвей",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-twilight-tiara",
+      "name": "Runeforged Twilight Tiara",
+      "ru": "Руннокованая сумеречная тиара",
+      "family": "regular",
+      "armour": {
+        "EnergyShield": 75,
+        "Ward": 83
+      }
+    },
+    {
+      "id": "runeforged-veiled-mask",
+      "name": "Runeforged Veiled Mask",
+      "ru": "Руннокованая маска с вуалью",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-velvet-cap",
+      "name": "Runeforged Velvet Cap",
+      "ru": "Руннокованая бархатная шляпа",
+      "family": "regular",
+      "armour": {
+        "Evasion": 248,
+        "Ward": 63
+      }
+    },
+    {
+      "id": "runeforged-vermeil-circlet",
+      "name": "Runeforged Vermeil Circlet",
+      "ru": "Руннокованый вермелевый обруч",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-viper-cap",
+      "name": "Runeforged Viper Cap",
+      "ru": "Руннокованая голова гадюки",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-visored-helm",
+      "name": "Runeforged Visored Helm",
+      "ru": "Руннокованый шлем с козырьком",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-warded-helm",
+      "name": "Runeforged Warded Helm",
+      "ru": "Руннокованый шлем с решёткой",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-warmonger-greathelm",
+      "name": "Runeforged Warmonger Greathelm",
+      "ru": "Руннокованый большой шлем зачинщика",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-warrior-greathelm",
+      "name": "Runeforged Warrior Greathelm",
+      "ru": "Руннокованый большой шлем воина",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-wicker-tiara",
+      "name": "Runeforged Wicker Tiara",
+      "ru": "Руннокованая тиара из прутьев",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-woven-cap",
+      "name": "Runeforged Woven Cap",
+      "ru": "Руннокованая тканая шляпа",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-wrapped-greathelm",
+      "name": "Runeforged Wrapped Greathelm",
+      "ru": "Руннокованый обмотанный большой шлем",
+      "family": "regular"
+    },
+    {
+      "id": "rusted-greathelm",
+      "name": "Rusted Greathelm",
+      "ru": "Ржавый большой шлем",
+      "family": "regular"
+    },
+    {
+      "id": "saintly-crown",
+      "name": "Saintly Crown",
+      "ru": "Корона святого",
+      "family": "regular"
+    },
+    {
+      "id": "sentinel-greathelm",
+      "name": "Sentinel Greathelm",
+      "ru": "Большой шлем часового",
+      "family": "regular",
+      "armour": {
+        "Armour": 274
+      }
+    },
+    {
+      "id": "shabby-hood",
+      "name": "Shabby Hood",
+      "ru": "Потрёпанный капюшон",
+      "family": "regular"
+    },
+    {
+      "id": "shaded-mask",
+      "name": "Shaded Mask",
+      "ru": "Маска тени",
+      "family": "regular",
+      "armour": {
+        "Evasion": 137,
+        "EnergyShield": 43
+      }
+    },
+    {
+      "id": "shielded-helm",
+      "name": "Shielded Helm",
+      "ru": "Шлем с горжетом",
+      "family": "regular"
+    },
+    {
+      "id": "skycrown-tiara",
+      "name": "Skycrown Tiara",
+      "ru": "Тиара небес",
+      "family": "regular"
+    },
+    {
+      "id": "soaring-mask",
+      "name": "Soaring Mask",
+      "ru": "Парящая маска",
+      "family": "regular"
+    },
+    {
+      "id": "soldier-greathelm",
+      "name": "Soldier Greathelm",
+      "ru": "Большой шлем солдата",
+      "family": "regular"
+    },
+    {
+      "id": "solid-mask",
+      "name": "Solid Mask",
+      "ru": "Цельная маска",
+      "family": "regular"
+    },
+    {
+      "id": "sorcerous-tiara",
+      "name": "Sorcerous Tiara",
+      "ru": "Чародейская тиара",
+      "family": "regular"
+    },
+    {
+      "id": "spired-greathelm",
+      "name": "Spired Greathelm",
+      "ru": "Остроконечный большой шлем",
+      "family": "regular"
+    },
+    {
+      "id": "spiritbone-crown",
+      "name": "Spiritbone Crown",
+      "ru": "Корона из костей духа",
+      "family": "regular"
+    },
+    {
+      "id": "swathed-cap",
+      "name": "Swathed Cap",
+      "ru": "Капюшон с куфией",
+      "family": "regular"
+    },
+    {
+      "id": "trapper-hood",
+      "name": "Trapper Hood",
+      "ru": "Капюшон ловчего",
+      "family": "regular"
+    },
+    {
+      "id": "tribal-mask",
+      "name": "Tribal Mask",
+      "ru": "Племенная маска",
+      "family": "regular"
+    },
+    {
+      "id": "twig-circlet",
+      "name": "Twig Circlet",
+      "ru": "Венок из ветвей",
+      "family": "regular"
+    },
+    {
+      "id": "twilight-tiara",
+      "name": "Twilight Tiara",
+      "ru": "Сумеречная тиара",
+      "family": "regular",
+      "armour": {
+        "EnergyShield": 84
+      }
+    },
+    {
+      "id": "veiled-mask",
+      "name": "Veiled Mask",
+      "ru": "Маска с вуалью",
+      "family": "regular"
+    },
+    {
+      "id": "velvet-cap",
+      "name": "Velvet Cap",
+      "ru": "Бархатная шляпа",
+      "family": "regular",
+      "armour": {
+        "Evasion": 248
+      }
+    },
+    {
+      "id": "vermeil-circlet",
+      "name": "Vermeil Circlet",
+      "ru": "Вермелевый обруч",
+      "family": "regular"
+    },
+    {
+      "id": "viper-cap",
+      "name": "Viper Cap",
+      "ru": "Голова гадюки",
+      "family": "regular"
+    },
+    {
+      "id": "visored-helm",
+      "name": "Visored Helm",
+      "ru": "Шлем с козырьком",
+      "family": "regular"
+    },
+    {
+      "id": "warded-helm",
+      "name": "Warded Helm",
+      "ru": "Шлем с решёткой",
+      "family": "regular"
+    },
+    {
+      "id": "warmonger-greathelm",
+      "name": "Warmonger Greathelm",
+      "ru": "Большой шлем зачинщика",
+      "family": "regular"
+    },
+    {
+      "id": "warrior-greathelm",
+      "name": "Warrior Greathelm",
+      "ru": "Большой шлем воина",
+      "family": "regular"
+    },
+    {
+      "id": "wicker-tiara",
+      "name": "Wicker Tiara",
+      "ru": "Тиара из прутьев",
+      "family": "regular"
+    },
+    {
+      "id": "woven-cap",
+      "name": "Woven Cap",
+      "ru": "Тканая шляпа",
+      "family": "regular"
+    },
+    {
+      "id": "wrapped-greathelm",
+      "name": "Wrapped Greathelm",
+      "ru": "Обмотанный большой шлем",
+      "family": "regular"
+    }
+  ],
+  "tiered": true,
+  "tabs": {
+    "all": "Все источники",
+    "base": "Базовые",
+    "berserking": "Резня Вораны",
+    "D": "Desecrated",
+    "Bloodmark": "Bloodmark",
+    "E": "Corrupted"
+  },
+  "sources": [
+    {
+      "file": "ModItem",
+      "kind": "explicit",
+      "runes": {
+        "berserking": {
+          "name": "Vorana's Carnage",
+          "filter": "rune.stat_1770091046"
+        }
+      }
+    },
+    {
+      "file": "ModBloodmarked",
+      "kind": "explicit",
+      "exclusive": "Bloodmark",
+      "label": "Bloodmark"
+    },
+    {
+      "file": "ModVeiled",
+      "kind": "desecrated",
+      "exclusive": "Lightless"
+    },
+    {
+      "file": "ModCorrupted",
+      "upgradeFile": "ModItemExclusive",
+      "kind": "enchant",
+      "exclusive": "Vaal",
+      "corrupted": true
+    }
+  ]
+}
