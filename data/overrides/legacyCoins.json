@@ -1,0 +1,48 @@
+{
+  "AssassinCoinHulkingForm1": {
+    "1": "(10-14)% increased effect of Small Passive Skills",
+    "affix": "- Hulking Form",
+    "group": "AssassinTitanSmallPassiveEffect",
+    "level": 79,
+    "modTags": [],
+    "statOrder": [
+      10555
+    ],
+    "tradeHashes": {
+      "1292410993": [
+        "(10-14)% increased effect of Small Passive Skills"
+      ]
+    },
+    "type": "Suffix",
+    "weightKey": [
+      "default"
+    ],
+    "weightVal": [
+      1
+    ]
+  },
+  "AssassinCoinIntricateSigils1": {
+    "1": "Has 1 Charm Slot",
+    "affix": "- Intricate Sigils",
+    "group": "CharmSlots",
+    "level": 0,
+    "modTags": [
+      "charm"
+    ],
+    "statOrder": [
+      1230
+    ],
+    "tradeHashes": {
+      "1416292992": [
+        "Has 1 Charm Slot"
+      ]
+    },
+    "type": "Suffix",
+    "weightKey": [
+      "default"
+    ],
+    "weightVal": [
+      1
+    ]
+  }
+}

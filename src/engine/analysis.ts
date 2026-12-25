@@ -1,0 +1,107 @@
+import type { Catalog } from '../catalog/model';
+import { available, candidates, range, supportsRarity } from '../catalog/availability';
+import { best } from './optimizer';
+import { num, round, allRows, type Input, type Mode, type State } from './model';
+export function analysis(catalog: Catalog, s: State) {
+  const rows = allRows(s),
+    errors: string[] = [],
+    notes: string[] = [];
+  const { stats, config } = catalog;
+  const bases = candidates(catalog, s);
+  if (!bases.length) errors.push('Проверьте категорию и базу предмета.');
+  if (!supportsRarity(catalog, s)) errors.push('Недоступная редкость предмета.');
+  if (s.itemLevel !== undefined && (!Number.isInteger(s.itemLevel) || s.itemLevel < 1))
+    errors.push('Проверьте уровень предмета.');
+  const valid = (v: Input) => v === '' || (String(v).trim() !== '' && Number.isFinite(num(v)));
+  for (const [id, value] of Object.entries(s.properties ?? {})) {
+    const prop = config.properties?.[id];
+    if (!prop) {
+      errors.push('Неизвестный параметр предмета.');
+      continue;
+    }
+    const lo = num(value.min),
+      hi = num(value.max);
+    if (!valid(value.min ?? '') || !valid(value.max ?? '') || (lo !== null && hi !== null && lo > hi))
+      errors.push(prop.label + ' — проверьте границы.');
+  }
+  if (!s.league.trim() || s.league.length > 100 || /[/?#\\]/.test(s.league) || /^\.+$/.test(s.league))
+    errors.push('Проверьте название лиги.');
+  if (!valid(s.price) || (s.price !== '' && num(s.price)! <= 0)) errors.push('Цена должна быть больше нуля.');
+  const results = bases.map((b) => best(catalog, s, b)),
+    skipped = results.includes(null);
+  const cs = results.filter((x) => x !== null);
+  const possible = !skipped && cs.some((x) => x.possible);
+  let ci = 0,
+    wi = 0;
+  const info = s.groups.map((g, i) => {
+    const n = g.rows.length,
+      key = 'Группа ' + (i + 1) + ' · ',
+      data: { max: number | null; min: number | null } = { max: null, min: null };
+    if (!n) return data;
+    if (g.type === 'count') {
+      const lo = num(g.count),
+        hi = num(g.countMax);
+      if (
+        (lo === null && hi === null) ||
+        [lo, hi].some((v) => v !== null && (!Number.isInteger(v) || v < 0 || v > n)) ||
+        (lo !== null && hi !== null && lo > hi)
+      )
+        errors.push(key + 'проверьте число совпадений от 0 до ' + n + '.');
+      data.max = skipped ? null : Math.max(...cs.map((x) => x.tops[ci]));
+      ci++;
+    }
+    if (g.type === 'weight') {
+      data.max = possible ? Math.max(...cs.map((x) => x.scores[wi])) : null;
+      wi++;
+      if (g.auto && (!valid(g.pct) || num(g.pct) === null || num(g.pct)! < 0 || num(g.pct)! > 100))
+        errors.push(key + 'Проверьте процент.');
+      if (g.auto && data.max === null)
+        errors.push(key + 'нельзя вычислить процент. Задайте сумму числом или измените условия.');
+      data.min = g.auto && data.max !== null ? round((data.max * num(g.pct)!) / 100) : num(g.min);
+      if (
+        (!g.auto && !valid(g.min)) ||
+        !valid(g.max) ||
+        (g.max !== '' && data.min !== null && num(g.max)! < data.min)
+      )
+        errors.push(key + 'проверьте границы суммы.');
+      if (data.max !== null && data.min !== null && data.min > data.max)
+        notes.push(key + 'порог выше расчётного максимума.');
+    }
+    for (const r of g.rows) {
+      const m = stats[r.id];
+      if (!m) {
+        errors.push(key + 'Неизвестный фильтр ' + r.id);
+        continue;
+      }
+      if (!available(catalog, m, s)) errors.push(key + m.en + ' недоступно на этой базе.');
+      if (!valid(r.lo) || !valid(r.hi) || (r.lo !== '' && r.hi !== '' && num(r.lo)! > num(r.hi)!))
+        errors.push(key + m.en + ' — проверьте границы.');
+      if (g.type === 'weight' && (m.min === null || !valid(r.w) || !num(r.w)))
+        errors.push(key + m.en + ' — нужен числовой эффект и ненулевой вес.');
+      if (m.blocked) errors.push('Нет подтверждённого фильтра Trade для ' + m.en);
+      if (m.caveat && !m.blocked) notes.push(m.caveat);
+      if (m.min !== null && ((num(r.lo) ?? -Infinity) > m.max! || (num(r.hi) ?? Infinity) < m.min))
+        notes.push(m.en + ' выходит за обычный диапазон ' + range(m) + '.');
+    }
+    return data;
+  });
+  if (skipped) notes.push('Слишком много сочетаний для оценки максимума.');
+  else if (!possible) notes.push('Нет подходящей комбинации в обычных лимитах аффиксов.');
+  if (rows.some((r) => stats[r.id]?.shared))
+    notes.push('У нескольких аффиксов общий фильтр Trade. Учитывается суммарное значение свойства.');
+  if (wi > 1)
+    notes.push(
+      'Максимум каждой суммы рассчитан отдельно. Один предмет может не достигнуть всех порогов сразу.',
+    );
+  if (!s.base)
+    notes.push('Поиск по категории ' + config.title + '. В выдаче возможны другие разновидности предметов.');
+  const first = (t: Mode) => info[s.groups.findIndex((g) => g.type === t && g.rows.length)];
+  return {
+    info,
+    errors,
+    notes,
+    max: possible ? (first('weight')?.max ?? 0) : null,
+    min: first('weight')?.min ?? null,
+    maxCount: first('count')?.max ?? 0,
+  };
+}

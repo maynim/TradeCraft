@@ -1,0 +1,420 @@
+[
+  {
+    "old": {
+      "base": 1,
+      "tl": false,
+      "mode": "weight",
+      "rows": [
+        {
+          "id": "explicit.stat_2843214518",
+          "mode": "weight",
+          "w": 1,
+          "lo": "",
+          "hi": ""
+        },
+        {
+          "id": "explicit.stat_681332047",
+          "mode": "weight",
+          "w": 3,
+          "lo": "",
+          "hi": ""
+        },
+        {
+          "id": "explicit.stat_4188894176",
+          "mode": "weight",
+          "w": 1.5,
+          "lo": "",
+          "hi": ""
+        }
+      ],
+      "league": "Conquerors of Wraeclast",
+      "status": "available",
+      "rarity": "nonunique",
+      "price": "",
+      "currency": "divine",
+      "min": "",
+      "pct": 85,
+      "count": 1,
+      "corrupt": "",
+      "auto": true
+    },
+    "expected": {
+      "status": {
+        "option": "available"
+      },
+      "stats": [
+        {
+          "type": "weight",
+          "filters": [
+            {
+              "id": "explicit.stat_2843214518",
+              "value": {
+                "weight": 1
+              },
+              "disabled": false
+            },
+            {
+              "id": "explicit.stat_681332047",
+              "value": {
+                "weight": 3
+              },
+              "disabled": false
+            },
+            {
+              "id": "explicit.stat_4188894176",
+              "value": {
+                "weight": 1.5
+              },
+              "disabled": false
+            }
+          ],
+          "value": {
+            "min": 35.7
+          }
+        }
+      ],
+      "filters": {
+        "type_filters": {
+          "filters": {
+            "rarity": {
+              "option": "nonunique"
+            }
+          }
+        }
+      },
+      "type": "Emerald"
+    },
+    "url": "https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACo1Q0U7DMAz8l3uOKtKka8g7X4HQlFEPLGVp16RjU-V_R2WAitQH3myf786-GbmEMmX4Gf1QuE_wCJfAMRwiQdQXnuGfZ5TbQPD4IH57L1A4ciw03jHu4EHXIfIrl2rh7GtnTa1tox0ULiFOtJh8s70WhY7z4tLBH0PMJGpTZ-e0MfWDbbdkzL9lrHbOPVrd7jbPqZoNpZfV5okTvGmqVpbx7-_3WParflWOYeRy-5Nt6tOU-DwRRETUT6hPJxpD7CCfjOTbapEBAAA"
+  },
+  {
+    "old": {
+      "base": 1,
+      "tl": false,
+      "league": "Conquerors of Wraeclast",
+      "status": "available",
+      "rarity": "nonunique",
+      "price": "",
+      "currency": "divine",
+      "corrupt": "",
+      "groups": [
+        {
+          "type": "count",
+          "rows": [
+            {
+              "id": "explicit.stat_2843214518",
+              "mode": "and",
+              "w": 1,
+              "lo": "",
+              "hi": ""
+            },
+            {
+              "id": "explicit.stat_4188894176",
+              "mode": "and",
+              "w": 1,
+              "lo": "",
+              "hi": ""
+            },
+            {
+              "id": "explicit.stat_3141070085",
+              "mode": "and",
+              "w": 1,
+              "lo": "",
+              "hi": ""
+            },
+            {
+              "id": "explicit.stat_1839076647",
+              "mode": "and",
+              "w": 1,
+              "lo": "",
+              "hi": ""
+            }
+          ],
+          "count": 2,
+          "countMax": "",
+          "min": "",
+          "max": "",
+          "auto": false,
+          "pct": 85
+        },
+        {
+          "type": "count",
+          "rows": [
+            {
+              "id": "explicit.stat_3556824919",
+              "mode": "and",
+              "w": 1,
+              "lo": "",
+              "hi": ""
+            },
+            {
+              "id": "explicit.stat_2250533757",
+              "mode": "and",
+              "w": 1,
+              "lo": "",
+              "hi": ""
+            }
+          ],
+          "count": 1,
+          "countMax": "",
+          "min": "",
+          "max": "",
+          "auto": false,
+          "pct": 85
+        }
+      ],
+      "active": 0
+    },
+    "expected": {
+      "status": {
+        "option": "available"
+      },
+      "stats": [
+        {
+          "type": "count",
+          "filters": [
+            {
+              "id": "explicit.stat_2843214518",
+              "value": {},
+              "disabled": false
+            },
+            {
+              "id": "explicit.stat_4188894176",
+              "value": {},
+              "disabled": false
+            },
+            {
+              "id": "explicit.stat_3141070085",
+              "value": {},
+              "disabled": false
+            },
+            {
+              "id": "explicit.stat_1839076647",
+              "value": {},
+              "disabled": false
+            }
+          ],
+          "value": {
+            "min": 2
+          }
+        },
+        {
+          "type": "count",
+          "filters": [
+            {
+              "id": "explicit.stat_3556824919",
+              "value": {},
+              "disabled": false
+            },
+            {
+              "id": "explicit.stat_2250533757",
+              "value": {},
+              "disabled": false
+            }
+          ],
+          "value": {
+            "min": 1
+          }
+        }
+      ],
+      "filters": {
+        "type_filters": {
+          "filters": {
+            "rarity": {
+              "option": "nonunique"
+            }
+          }
+        }
+      },
+      "type": "Emerald"
+    },
+    "url": "https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACp2SzWrDMBCE32XOoujXknXvU4QSlFgBgSK7lhQajN49uKFtCqUQ33Z3-IbZZRfk4krNsAvGqYQxwcJdXIjuED0a-dQz7G5BuU4eFsexpgKCU4jFz3cpDLDwH1MMx1BeVmTPjRScScUMCC4uVg-7NIIh5NV6gD25mH0jf9KSGWN6yXS3hRZMMqopNWoLzYzoqe46qf-n335UnEOC5W11fO5MQqnOcNmzfktUzhVVQmj1bFTW1tl3tnvq_UP_UM5uDuX660PSmGoK79WjtdbI186vZz-7OKDdAKA5S9FXAgAA"
+  },
+  {
+    "old": {
+      "base": 6,
+      "tl": false,
+      "mode": "and",
+      "rows": [
+        {
+          "id": "coin.stat_2843214518",
+          "mode": "and",
+          "w": 1,
+          "lo": 20,
+          "hi": ""
+        },
+        {
+          "id": "coin.stat_2280697754",
+          "mode": "and",
+          "w": 1,
+          "lo": "",
+          "hi": ""
+        }
+      ],
+      "league": "Conquerors of Wraeclast",
+      "status": "available",
+      "rarity": "magic",
+      "price": "",
+      "currency": "divine",
+      "min": "",
+      "pct": 85,
+      "count": 1,
+      "corrupt": "",
+      "auto": false
+    },
+    "expected": {
+      "status": {
+        "option": "available"
+      },
+      "stats": [
+        {
+          "type": "and",
+          "filters": [
+            {
+              "id": "explicit.stat_2843214518",
+              "value": {
+                "min": 20
+              },
+              "disabled": false
+            },
+            {
+              "id": "explicit.stat_2280697754",
+              "value": {},
+              "disabled": false
+            }
+          ]
+        }
+      ],
+      "filters": {
+        "type_filters": {
+          "filters": {
+            "rarity": {
+              "option": "magic"
+            }
+          }
+        }
+      },
+      "type": "Prospero's Coin"
+    },
+    "url": "https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACm2P3wqCMBTGXyW-m25GqGnabnuB7iNi5YwDc5NtSiHn3cMkMPDuHH58_0aEqGIfIEe4LpKzkFCDIqPuRoPFlwfIy4j47vREbQ2BhkzUfgZUQ0K_OkMPirtJcMuqfJ-leZFWEBiU6fWU0JKFzBIWqClMATVko0zQLNZdsio5HMuyyBcuK-orXxeN5qa3xb84vfIU339zW_WkB5iZxW_j2bvQae-2YXNyZMEfbQRQ0igBAAA"
+  },
+  {
+    "old": {
+      "base": 0,
+      "tl": true,
+      "mode": "and",
+      "rows": [
+        {
+          "id": "explicit.stat_3391917254",
+          "mode": "and",
+          "w": 1,
+          "lo": "",
+          "hi": ""
+        }
+      ],
+      "league": "Conquerors of Wraeclast",
+      "status": "available",
+      "rarity": "nonunique",
+      "price": "",
+      "currency": "divine",
+      "min": "",
+      "pct": 85,
+      "count": 1,
+      "corrupt": "",
+      "auto": false
+    },
+    "expected": {
+      "status": {
+        "option": "available"
+      },
+      "stats": [
+        {
+          "type": "and",
+          "filters": [
+            {
+              "id": "explicit.stat_3391917254",
+              "value": {},
+              "disabled": false
+            }
+          ]
+        }
+      ],
+      "filters": {
+        "type_filters": {
+          "filters": {
+            "rarity": {
+              "option": "nonunique"
+            }
+          }
+        }
+      },
+      "type": "Time-Lost Ruby"
+    },
+    "url": "https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAClWOzQrCMBCEX0XmHAWtIs0zeBJvUkpqUliIaW02xRL23aUWod5m-JifjMiGU4TO6HqmLkDDjIa8abyDqC-P0PcMnno302Ch0JJnNyyALDTcu_f0IN7Ngbooyn25Px9ORyiMxicHnUXBUpyLLXRrfHRSSbXqWjbqlV_JwQzE09_R0IUU6JUcRETU7-GNnm576SJvrqmZIB8xjprE5QAAAA"
+  },
+  {
+    "old": {
+      "base": 6,
+      "tl": false,
+      "mode": "and",
+      "rows": [
+        {
+          "id": "coin.stat_1416292992",
+          "mode": "and",
+          "w": 1,
+          "lo": "",
+          "hi": ""
+        },
+        {
+          "id": "coin.stat_1292410993",
+          "mode": "and",
+          "w": 1,
+          "lo": "",
+          "hi": ""
+        }
+      ],
+      "league": "Conquerors of Wraeclast",
+      "status": "available",
+      "rarity": "magic",
+      "price": "",
+      "currency": "divine",
+      "min": "",
+      "pct": 85,
+      "count": 1,
+      "corrupt": "",
+      "auto": false
+    },
+    "expected": {
+      "status": {
+        "option": "available"
+      },
+      "stats": [
+        {
+          "type": "and",
+          "filters": [
+            {
+              "id": "explicit.stat_1416292992",
+              "value": {},
+              "disabled": false
+            },
+            {
+              "id": "explicit.stat_1292410993",
+              "value": {},
+              "disabled": false
+            }
+          ]
+        }
+      ],
+      "filters": {
+        "type_filters": {
+          "filters": {
+            "rarity": {
+              "option": "magic"
+            }
+          }
+        }
+      },
+      "type": "Prospero's Coin"
+    },
+    "url": "https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACn2PwQrCMBBEf0Xm4iWIjUVIrv6AdyklNlEWYlOStFjK_rvUIlQQb7s83jAzIWWT-wQ9IXSZQgsNMxjy5uodWLx5gr5MyGPnZtpaCNzIZxcXQBYa7tl5aijvZqEuyuIolVRKQmAwvnfQEwtYSnOwhb4ZnxyL37ZUsiz2Sh3-2xVXqyZLw3r1r85oIuXxa-bD3KkBM7P4bDvHkDoXwzZtToFa8AsmDff8IAEAAA"
+  }
+]

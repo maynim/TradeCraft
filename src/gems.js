@@ -11,6 +11,7 @@ down:'m6 9 6 6 6-6',flag:'M5 21V4q4-2 8 0t7 0v10q-3 2-7 0t-8 0',
 gem:'M3 9 8 3h8l5 6-9 12ZM3 9h18M12 21 9 9l3-6 3 6-3 12'
 };
 function icon(k){return '<svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="'+icons[k]+'"/></svg>'}
+export {icon, jewel}
 function jewel(i){
  let hull=[
  [[50,4],[79,15],[93,41],[84,71],[50,96],[16,71],[7,41],[21,15]],

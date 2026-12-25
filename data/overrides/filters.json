@@ -1,0 +1,20 @@
+{
+  "ignore": ["JewelRadiusLargeSize:1060572482"],
+  "groups": { "JewelRadiusLargeSize": "Radius", "JewelRadiusMediumSize": "Radius" },
+  "variants": { "JewelRadiusLargeSize:3891355829": "|2", "JewelRadiusMediumSize:3891355829": "|1" },
+  "blocked": {
+    "266106022": "Противоречие в Trade. Фильтр Cannot cause Immobilisation buildup не соответствует свойству."
+  },
+  "mismatch": [
+    "3322550838",
+    "2530234429",
+    "3645995347",
+    "3810671395",
+    "4155166839",
+    "3481131474",
+    "939568070"
+  ],
+  "warnings": {
+    "939568070": "В описании патча 1.0.1 указано 10%, в RePoE и PoE2DB — 12%. Значение требует проверки."
+  }
+}

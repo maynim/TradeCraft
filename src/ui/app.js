@@ -1,0 +1,749 @@
+import { prepareSearch, renderCatalog, updateTags as renderTags } from './catalog';
+import { groupLabel, renderGroups } from './editor';
+import { $, esc, options } from './dom';
+import { category, available as supports, blank } from '../catalog/availability';
+import { allRows, group, modes, statuses, currencies, leagues, num } from '../engine/model';
+import { rollBounds, balancedWeights } from '../engine/variants';
+import { analysis } from '../engine/analysis';
+import { encode, decode } from '../trade/codec';
+import { storage, migrate } from '../storage/state';
+import { examples } from './examples';
+import { icon } from '../gems';
+import { groupControls, scoreNumber } from './groups';
+
+export function mount(db) {
+  const { categories } = db;
+  const { example, doubleCount, coinExample } = examples(categories);
+  const store = storage(() => localStorage),
+    { get, put } = store;
+  const currentCatalog = () => category(categories, s.category);
+  const config = () => currentCatalog().config;
+  const byId = { get: (id) => currentCatalog().stats[id] };
+  const available = (m, state) => supports(category(categories, state.category), m, state);
+  prepareSearch(categories.flatMap((c) => c.rows));
+  function catalog(preserve = false) {
+    updateToggle();
+    renderCatalog(currentCatalog(), s, tab, lang, preserve);
+  }
+  function updateTags() {
+    renderTags(currentCatalog(), s, lang);
+  }
+  const draftKey = (s) => 'draft:' + s.category;
+  const fresh = (id) => (id === 'jewels' ? example() : blank(category(categories, id).config));
+  let notifyTimer;
+  let s,
+    tab = 'all',
+    presets = get('saved', []);
+  const { balanceControls, previousWeights, applyBalance, addTo, bindGroupDrag } = groupControls({
+    state: () => s,
+    byId,
+    redraw,
+    notify,
+    calc,
+    $,
+    options,
+    balancedWeights: (g) => balancedWeights(currentCatalog(), s, g),
+  });
+  function baseName(state) {
+    const { config: c } = category(categories, state.category);
+    return state.base
+      ? c.bases.find((b) => b.id === state.base).name
+      : state.family === 'regular'
+        ? 'Все базы'
+        : 'Все ' + c.families[state.family];
+  }
+  function notify(t) {
+    $('toast').textContent = t;
+    $('toast').className = 'visible';
+    clearTimeout(notifyTimer);
+    notifyTimer = setTimeout(() => ($('toast').className = ''), 3000);
+  }
+  function draft(id) {
+    const initial = fresh(id);
+    try {
+      return migrate(categories, get(draftKey(initial), initial));
+    } catch (err) {
+      notify('Не удалось прочитать черновик. ' + err.message);
+      return initial;
+    }
+  }
+  const last = get('lastCategory', 'coins');
+  s = draft(categories.some((c) => c.config.id === last) ? last : categories[0].config.id);
+  $('categories').innerHTML = categories
+    .map(
+      ({ config: c }) =>
+        '<button id="' +
+        esc(c.id) +
+        '">' +
+        (c.icon === 'gem' ? icon('gem') : '') +
+        esc(c.title) +
+        '</button>',
+    )
+    .join('');
+  for (let e of document.querySelectorAll('[data-icon]'))
+    e.insertAdjacentHTML('afterbegin', icon(e.dataset.icon));
+  $('leagues').innerHTML = leagues.map((l) => '<option value="' + l + '"></option>').join('');
+  $('currency').innerHTML = options(currencies);
+  $('status').innerHTML = options(statuses);
+  $('corrupt').innerHTML = options({ '': 'Любое', true: 'Да', false: 'Нет' });
+  const controls = ['league', 'price', 'status', 'currency', 'rarity', 'corrupt'];
+  function resetView() {
+    tab = 'all';
+    $('search').value = '';
+    $('tag').value = '';
+    $('catalog').scrollTop = 0;
+    $('selection').scrollTop = 0;
+  }
+  const coinArt =
+    '<svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="golden" x2=".85" y2="1"><stop stop-color="#f8dfa1"/><stop offset=".23" stop-color="#b7792d"/><stop offset=".45" stop-color="#ffe6aa"/><stop offset=".73" stop-color="#99591d"/><stop offset="1" stop-color="#ecc273"/></linearGradient><radialGradient id="face" cx=".28" cy=".2" r=".92"><stop stop-color="#98632c"/><stop offset="1" stop-color="#392113"/></radialGradient></defs><g transform="rotate(13 32 32)"><circle cx="32" cy="33" r="30" fill="#844918"/><circle cx="32" cy="31" r="29" fill="url(#golden)" stroke="#ffda91"/><circle cx="32" cy="31" r="25" fill="url(#face)" stroke="#482807"/><circle cx="32" cy="31" r="22.6" fill="none" stroke="#f4c578" stroke-width="1.5" stroke-dasharray="1.2 2.2"/><path fill="url(#golden)" stroke="#5a3310" stroke-width=".6" d="M32 11l5 5-2 2v5l9 1-3 5-5-2v12l-4 12-4-12V27l-5 2-3-5 9-1v-5l-2-2Z"/><path stroke="#ffdb92" fill="none" d="M32 27v18M24 42q-10-6-7-17M40 42q10-6 7-17M17 33l4-4M47 33l-4-4M21 39l1-5M43 39l-1-5"/></g></svg>';
+  $('coinArt').innerHTML = coinArt;
+  $('coins')?.insertAdjacentHTML(
+    'afterbegin',
+    '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="7" stroke-dasharray="1.6 1.5"/><path d="M12 7v10M9 10h6"/></svg>',
+  );
+  function categoryUI() {
+    const c = config();
+    document.body.classList.toggle('coin', c.icon === 'coin');
+    document.body.classList.toggle('affixes', !!c.showAffix);
+    for (const {
+      config: { id },
+    } of categories) {
+      $(id).classList.toggle('on', s.category === id);
+      $(id).setAttribute('aria-pressed', s.category === id);
+    }
+    $('search').placeholder = c.showAffix ? 'Свойство или суффикс' : 'Поиск свойств';
+    const rarities = { nonunique: 'Не уникальные', rare: 'Редкие', magic: 'Магические', '': 'Любая' };
+    $('rarity').innerHTML = options(
+      Object.fromEntries(
+        Object.entries(rarities).filter(([id]) => !id || id === 'nonunique' || c.limits[id]),
+      ),
+      s.rarity,
+    );
+    $('families').hidden = Object.keys(c.families).length < 2;
+    $('families').innerHTML = Object.entries(c.families)
+      .map(
+        ([id, l]) =>
+          '<button data-family="' +
+          esc(id) +
+          '" class="' +
+          (s.family === id ? 'on' : '') +
+          '">' +
+          esc(l) +
+          '</button>',
+      )
+      .join('');
+  }
+  function categoryChange(id) {
+    if (id === s.category) return;
+    put(draftKey(s), s);
+    const prevLeague = s.league;
+    s = draft(id);
+    if (!allRows(s).length) s.league = prevLeague;
+    resetView();
+    full();
+  }
+  for (const { config: c } of categories) $(c.id).onclick = () => categoryChange(c.id);
+  function full() {
+    categoryUI();
+    for (let k of controls) $(k).value = s[k];
+    $('more').open = !!(
+      s.rarity !== config().defaultRarity ||
+      s.corrupt ||
+      s.status !== 'available' ||
+      Object.keys(s.properties ?? {}).length
+    );
+    const properties = Object.entries(config().properties ?? {});
+    $('properties').hidden = !properties.length;
+    $('properties').innerHTML = properties
+      .map(
+        ([id, p]) =>
+          '<div class="price">' +
+          ['min', 'max']
+            .map(
+              (key) =>
+                '<label>' +
+                esc(p.label) +
+                (key === 'min' ? ' от' : ' до') +
+                '<input autocomplete="off" inputmode="decimal" data-property="' +
+                esc(id) +
+                '" data-bound="' +
+                key +
+                '" value="' +
+                esc(s.properties?.[id]?.[key] ?? '') +
+                '"></label>',
+            )
+            .join('') +
+          '</div>',
+      )
+      .join('');
+    updateTags();
+    catalog();
+    selection();
+    reveal(s.active);
+  }
+  let lang = get('language', 'en') === 'ru' ? 'ru' : 'en',
+    folded = false;
+  function updateToggle() {
+    $('toggle').setAttribute('aria-expanded', !folded);
+    $('toggle').innerHTML =
+      icon('filter') + (folded ? 'Показать запрос' : 'Скрыть запрос') + '<b>' + allRows(s).length + '</b>';
+  }
+  $('toggle').onclick = () => {
+    folded = !folded;
+    document.querySelector('.workspace').classList.toggle('folded', folded);
+    updateToggle();
+  };
+  $('language').onclick = (e) => {
+    let v = e.target.dataset.lang;
+    if (v && lang !== v) {
+      lang = v;
+      put('language', v);
+      updateTags();
+      catalog();
+      selection();
+    }
+  };
+  $('clearTag').onclick = () => {
+    $('tag').value = '';
+    catalog();
+  };
+
+  const current = () => s.groups[s.active];
+  const selectGroupOptions = () =>
+    Object.fromEntries(s.groups.map((g, i) => [i, groupLabel(g, i) + ' (' + g.rows.length + ')']));
+  function quickUI() {
+    $('destination').innerHTML = options(selectGroupOptions(), String(s.active));
+    $('jumpTo').innerHTML = $('destination').innerHTML;
+    $('jump').hidden = s.groups.length < 2;
+    $('hint').hidden = s.groups.length >= 2;
+    $('mobile').textContent = 'К запросу · ' + allRows(s).length;
+    $('amount').textContent = allRows(s).length;
+  }
+  function reveal(i, last = false) {
+    const box = $('selection'),
+      el = box.children[i];
+    if (!el) return;
+    const dy = el.getBoundingClientRect().top - box.getBoundingClientRect().top;
+    const end = dy + el.offsetHeight - box.clientHeight;
+    if (last && end > 0) box.scrollTop += end;
+    else if (dy < 0 || end > 0) box.scrollTop += Math.min(dy, Math.max(0, end));
+  }
+  function redraw(last = false) {
+    catalog(true);
+    selection();
+    reveal(s.active, last);
+  }
+  function activate(i, expand = true) {
+    s.active = i;
+    if (expand) current().collapsed = false;
+    redraw();
+  }
+  function createGroup(type) {
+    s.groups.push(group(type));
+    activate(s.groups.length - 1);
+  }
+  $('modes').innerHTML = Object.entries(modes)
+    .map(
+      ([k, v]) =>
+        '<button data-new="' +
+        k +
+        '" title="Добавить группу ' +
+        v +
+        '" aria-label="Добавить группу ' +
+        v +
+        '">' +
+        icon('plus') +
+        v +
+        '</button>',
+    )
+    .join('');
+  $('modes').onclick = (e) => {
+    const b = e.target.closest('[data-new]');
+    if (b) createGroup(b.dataset.new);
+  };
+  $('jumpTo').onchange = $('destination').onchange = (e) => activate(+e.target.value);
+  $('quickNew').onclick = () => {
+    modal('Добавить группу', $('modes').innerHTML.replaceAll('data-new', 'class="newQuick" data-new'));
+    $('modalContent').onclick = (e) => {
+      const b = e.target.closest('[data-new]');
+      if (b) {
+        closeBox();
+        createGroup(b.dataset.new);
+      }
+    };
+  };
+  function selection() {
+    quickUI();
+    $('selection').innerHTML = renderGroups(s, currentCatalog().stats, lang, balanceControls);
+    calc();
+  }
+  function calc() {
+    const a = analysis(currentCatalog(), s);
+    for (const [i, g] of s.groups.entries()) {
+      const el = $('selection').children[i],
+        info = a.info[i],
+        cap = el.querySelector('[data-cap]');
+      if (cap) cap.textContent = info.max === null ? '' : '· макс. ' + info.max;
+      if (g.type === 'weight')
+        el.querySelectorAll('.contribution').forEach((cell, j) => {
+          const r = g.rows[j],
+            bounds = rollBounds(currentCatalog(), s, r),
+            w = num(r.w);
+          if (!bounds || !Number.isFinite(w) || w === 0) {
+            cell.textContent = '—';
+            cell.title = 'Проверьте вес и границы';
+            return;
+          }
+          const [lo, hi] = bounds,
+            values = [...new Set(bounds.map((n) => scoreNumber(n * w)))];
+          cell.textContent = '→ ' + values.join('…');
+          cell.title =
+            'Вклад в сумму при значениях ' +
+            [...new Set([lo, hi])].join('–') +
+            ' и весе ' +
+            r.w +
+            '. Середина диапазона даёт ' +
+            scoreNumber(((lo + hi) * w) / 2);
+        });
+      if (el.querySelector('[data-score]')) {
+        el.querySelector('[data-score]').textContent = 'от ' + (info.min ?? '—');
+        el.querySelector('[data-pct]').textContent = g.pct + '%';
+      }
+    }
+    for (let k of ['copy', 'open', 'save']) $(k).disabled = !!a.errors.length;
+    let notes = a.notes.slice();
+    if (!store.ok) notes.push('Браузер ограничил локальное хранение. Сохраните ссылку вручную.');
+    $('messages').innerHTML =
+      [...new Set(a.errors)].map((t) => '<div class="error">' + esc(t) + '</div>').join('') +
+      [...new Set(notes)].map((t) => '<div class="warning">' + esc(t) + '</div>').join('');
+    put(draftKey(s), s);
+    put('lastCategory', s.category);
+  }
+  function moveDialog(i, j) {
+    const r = s.groups[i].rows[j],
+      m = byId.get(r.id);
+    modal(
+      'Перенести свойство',
+      '<p>' +
+        esc(m[lang]) +
+        '</p>' +
+        s.groups
+          .map((g, k) =>
+            k === i
+              ? ''
+              : '<button class="newQuick" data-dest="' +
+                k +
+                '" ' +
+                (g.rows.some((x) => x.id === r.id) || (m.min === null && g.type === 'weight')
+                  ? 'disabled'
+                  : '') +
+                '>' +
+                groupLabel(g, k) +
+                '</button>',
+          )
+          .join(''),
+    );
+    $('modalContent').onclick = (e) => {
+      const b = e.target.closest('[data-dest]');
+      if (b) {
+        closeBox();
+        addTo(+b.dataset.dest, r.id, { i, j });
+      }
+    };
+  }
+  $('selection').onclick = (e) => {
+    const el = e.target.closest('[data-g]');
+    if (!el) return;
+    const i = +el.dataset.g,
+      g = s.groups[i],
+      op = e.target.closest('[data-op]')?.dataset.op,
+      j = +e.target.closest('[data-j]')?.dataset.j;
+    if (op === 'balance' || op === 'revert') {
+      applyBalance(g, el, op === 'revert');
+      return;
+    }
+    if (op === 'remove') {
+      previousWeights.delete(g);
+      g.rows.splice(j, 1);
+      catalog(true);
+      selection();
+      return;
+    }
+    if (op === 'move') {
+      moveDialog(i, j);
+      return;
+    }
+    if (op === 'delete') {
+      const old = structuredClone(s);
+      s.groups.splice(i, 1);
+      if (!s.groups.length) s.groups.push(group('and'));
+      s.active = Math.min(s.groups.length - 1, s.active - (i < s.active ? 1 : 0));
+      redraw();
+      undo(old, 'Группа удалена');
+      return;
+    }
+    if (op === 'fold') {
+      g.collapsed = !g.collapsed;
+      selection();
+      return;
+    }
+    if (op === 'auto') {
+      const a = analysis(currentCatalog(), s).info[i];
+      if (g.auto) g.min = a.min ?? '';
+      else if (a.max > 0 && g.min !== '')
+        g.pct = Math.min(100, Math.max(0, Math.round((num(g.min) / a.max) * 100))) || 0;
+      g.auto = !g.auto;
+      selection();
+      return;
+    }
+    if (e.target.closest('input,select,label')) return;
+    if (i !== s.active || g.collapsed) activate(i);
+  };
+  $('selection').oninput = (e) => {
+    const d = e.target.dataset,
+      g = s.groups[+e.target.closest('[data-g]').dataset.g];
+    if (d.field) {
+      g.rows[+e.target.closest('[data-j]').dataset.j][d.field] = e.target.value;
+      if (d.field === 'w' && previousWeights.delete(g))
+        e.target.closest('[data-g]').querySelector('.balanceNotice').hidden = true;
+    } else if (d.param) g[d.param] = e.target.value;
+    else return;
+    calc();
+  };
+  $('selection').onchange = (e) => {
+    if (e.target.matches('[data-basis]')) {
+      s.groups[+e.target.closest('[data-g]').dataset.g].balanceBy = e.target.value;
+      calc();
+      return;
+    }
+    if (!e.target.matches('[data-type]')) return;
+    const i = +e.target.closest('[data-g]').dataset.g,
+      g = s.groups[i];
+    if (e.target.value === 'weight' && g.rows.some((r) => byId.get(r.id).min === null)) {
+      e.target.value = g.type;
+      notify('В группе есть свойства без числа. Для них нужен AND или COUNT');
+      return;
+    }
+    previousWeights.delete(g);
+    g.type = e.target.value;
+    activate(i);
+  };
+  function changeBase(base, family) {
+    const next = { ...s, base, family },
+      keep = allRows(s).filter((r) => available(byId.get(r.id), next));
+    function apply() {
+      s = { ...next, groups: s.groups.map((g) => ({ ...g, rows: g.rows.filter((r) => keep.includes(r)) })) };
+      resetView();
+      full();
+    }
+    if (keep.length === allRows(s).length) apply();
+    else
+      confirmBox(
+        'Сменить базу?',
+        'На ' +
+          baseName(next) +
+          ' недоступны выбранные свойства (' +
+          (allRows(s).length - keep.length) +
+          '). При переходе они будут убраны из запроса.',
+        'Перейти на ' + baseName(next),
+        apply,
+      );
+  }
+  $('families').onclick = (e) => {
+    const family = e.target.closest('[data-family]')?.dataset.family;
+    if (!family) return;
+    const active = config().bases.find((b) => b.id === s.base);
+    const next = active && config().bases.find((b) => b.family === family && b.icon === active.icon);
+    changeBase(next?.id ?? '', family);
+  };
+  $('bases').onclick = (e) => {
+    let b = e.target.closest('[data-base]');
+    if (b) changeBase(b.dataset.base, s.family);
+  };
+  $('bases').onchange = (e) => changeBase(e.target.value, s.family);
+  $('any').onclick = () => changeBase('', s.family);
+  $('tabs').onclick = (e) => {
+    const b = e.target.closest('[data-tab]');
+    if (!b) return;
+    tab = b.dataset.tab;
+    catalog();
+    $('catalog').scrollTop = 0;
+  };
+  for (let k of ['search', 'tag'])
+    $(k).oninput = () => {
+      catalog();
+      $('catalog').scrollTop = 0;
+    };
+  document.addEventListener('keydown', (e) => {
+    if (e.key === '/' && !$('dialog').open && !e.target.matches('input,select')) {
+      e.preventDefault();
+      $('search').focus();
+    }
+  });
+  $('catalog').onclick = (e) => {
+    if (e.target.closest('[data-clear]')) {
+      $('search').value = '';
+      $('tag').value = '';
+      catalog();
+      return;
+    }
+    const t = e.target.closest('[data-tag]');
+    if (t) {
+      $('tag').value = $('tag').value === t.dataset.tag ? '' : t.dataset.tag;
+      catalog();
+      return;
+    }
+    let b = e.target.closest('[data-add]');
+    if (!b) return;
+    const id = b.dataset.add;
+    addTo(s.active, id, null, true);
+    if (e.detail === 0)
+      $('catalog')
+        .querySelector('[data-add="' + id + '"]')
+        ?.focus({ preventScroll: true });
+  };
+  $('properties').oninput = (e) => {
+    const { property, bound } = e.target.dataset;
+    if (!property) return;
+    s.properties ??= {};
+    const limits = (s.properties[property] ??= {});
+    limits[bound] = e.target.value;
+    if (!limits.min && !limits.max) delete s.properties[property];
+    calc();
+  };
+  for (let k of controls)
+    $(k).oninput = (e) => {
+      s[k] = e.target.value;
+      calc();
+    };
+  $('league').onfocus = (e) => e.target.select();
+  $('reset').onclick = () => {
+    let old = s;
+    s = { ...blank(config()), base: s.base, family: s.family, league: s.league };
+    resetView();
+    full();
+    undo(old, 'Запрос сброшен');
+  };
+  function undo(old, t) {
+    notify(t);
+    let b = document.createElement('button');
+    b.style.cssText =
+      'display:inline;margin-left:12px;background:none;border:0;color:#3a2a19;text-decoration:underline;height:20px;padding:0';
+    b.textContent = 'Отменить';
+    b.onclick = () => {
+      s = old;
+      resetView();
+      full();
+      $('toast').className = '';
+    };
+    $('toast').append(b);
+  }
+  function modal(title, html) {
+    $('modalTitle').textContent = title;
+    $('modalContent').innerHTML = html;
+    if (!$('dialog').open) $('dialog').showModal();
+  }
+  function closeBox() {
+    $('dialog').close();
+  }
+  $('close').onclick = closeBox;
+  $('dialog').onclick = (e) => {
+    if (e.target === $('dialog')) {
+      const r = $('dialog').getBoundingClientRect();
+      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) closeBox();
+    }
+  };
+  function confirmBox(title, body, act, fn) {
+    modal(
+      title,
+      '<p>' +
+        esc(body) +
+        '</p><button id="yes" class="gold">' +
+        esc(act) +
+        '</button><button class="bare" style="margin:14px auto 0" id="no">Отмена</button>',
+    );
+    $('yes').onclick = () => {
+      closeBox();
+      fn();
+    };
+    $('no').onclick = closeBox;
+  }
+  function form(title, prompt, label, def, action, fn) {
+    modal(
+      title,
+      '<p>' +
+        prompt +
+        '</p><form class="form" id="form"><label>' +
+        label +
+        '<input autocomplete="off" id="field" required value="' +
+        esc(def) +
+        '"></label><div id="issue"></div><button class="gold">' +
+        action +
+        '</button></form>',
+    );
+    $('field').focus();
+    $('field').select();
+    $('form').onsubmit = async (e) => {
+      e.preventDefault();
+      try {
+        let v = $('field').value.trim();
+        if (!v) throw Error('Заполните поле.');
+        await fn(v);
+      } catch (err) {
+        $('issue').className = 'error';
+        $('issue').textContent = err.message;
+      }
+    };
+  }
+  $('save').onclick = () =>
+    form(
+      'Сохранить пресет',
+      'Пресеты сохраняются только в этом браузере на этом сайте.',
+      'Название',
+      baseName(s) + ' · ' + (presets.length + 1),
+      'Сохранить',
+      (v) => {
+        if (v.length > 80) throw Error('Не более 80 символов.');
+        if (presets.some((p) => p.name === v)) throw Error('Такое имя уже есть. Укажите другое.');
+        let list = [{ name: v, state: structuredClone(s) }, ...presets];
+        if (!put('saved', list)) throw Error('Хранилище недоступно. Скопируйте ссылку.');
+        presets = list;
+        closeBox();
+        notify('Пресет сохранён');
+      },
+    );
+  $('saved').onclick = function showSaved() {
+    const items = [
+      ...presets.map((p) => {
+        try {
+          return { ...p, state: migrate(categories, p.state) };
+        } catch (err) {
+          return { ...p, error: err.message };
+        }
+      }),
+      { name: 'Пример · Две группы COUNT', state: doubleCount() },
+      { name: 'Пример · Bullseye', state: coinExample() },
+      { name: 'Пример · Лучник', state: example() },
+    ];
+    modal(
+      'Пресеты',
+      items
+        .map(
+          ({ name, state, error }, i) =>
+            '<div class="saved"><button class="bare" data-load="' +
+            i +
+            '">' +
+            esc(name) +
+            '<small>' +
+            (error
+              ? esc(error)
+              : esc(baseName(state)) + ' · ' + allRows(state).length + ' св. · ' + esc(state.league)) +
+            '</small></button>' +
+            (i < presets.length
+              ? '<button class="square bare" aria-label="Удалить" data-del="' +
+                i +
+                '">' +
+                icon('trash') +
+                '</button>'
+              : '') +
+            '</div>',
+        )
+        .join(''),
+    );
+    $('modalContent').onclick = (e) => {
+      let b = e.target.closest('[data-load],[data-del]');
+      if (!b) return;
+      if (b.dataset.del !== undefined) {
+        let i = +b.dataset.del;
+        confirmBox('Удалить пресет?', presets[i].name, 'Удалить', () => {
+          presets.splice(i, 1);
+          put('saved', presets);
+          showSaved();
+        });
+        return;
+      }
+      const item = items[+b.dataset.load];
+      if (item.error) {
+        notify(item.error);
+        return;
+      }
+      const old = s;
+      s = structuredClone(item.state);
+      closeBox();
+      resetView();
+      full();
+      undo(old, 'Пресет загружен');
+    };
+  };
+  $('import').onclick = () =>
+    form(
+      'Импорт ссылки',
+      'Вставьте длинный адрес поиска PoE 2 Trade с параметрами самоцвета или монеты Просперо. Короткие ссылки с серверным ID не содержат фильтров.',
+      'Ссылка Trade',
+      '',
+      'Импортировать',
+      async (v) => {
+        let next = await decode(categories, v);
+        const old = s;
+        s = next;
+        closeBox();
+        resetView();
+        full();
+        undo(old, 'Фильтры загружены');
+      },
+    );
+  function showLink(url) {
+    modal(
+      'Готовая ссылка',
+      '<p>Скопируйте адрес или откройте его в браузере с авторизацией Path of Exile.</p><input id="url" readonly aria-label="Ссылка"><a id="follow" target="_blank" rel="noopener noreferrer" style="display:block;margin-top:16px">Открыть в Trade ↗</a>',
+    );
+    $('url').value = url;
+    $('follow').href = url;
+    $('url').select();
+  }
+  $('copy').onclick = async () => {
+    try {
+      let url = await encode(currentCatalog(), s);
+      try {
+        await navigator.clipboard.writeText(url);
+        notify('Ссылка скопирована');
+      } catch {
+        showLink(url);
+      }
+    } catch (e) {
+      notify(e.message);
+    }
+  };
+  $('open').onclick = async () => {
+    try {
+      let url = await encode(currentCatalog(), s);
+      const w = window.open(url, '_blank');
+      if (w) w.opener = null;
+      else showLink(url);
+    } catch (e) {
+      notify(e.message);
+    }
+  };
+  $('help').onclick = $('about').onclick = () =>
+    modal(
+      'Как пользоваться TradeCraft',
+      `
+<p>Нажмите на строку, чтобы выбрать свойство или убрать его. Нажатие на цветной тег фильтрует оба списка. Повторное нажатие снимает фильтр. Переключатель EN / RU меняет язык названий. В режиме «Все базы» цветные точки показывают доступные базы. <strong>P</strong> — префикс, <strong>S</strong> — суффикс. Точное описание на английском доступно при наведении. Русские подписи — краткий перевод. Клавиша <strong>/</strong> переводит фокус в поиск.</p>
+<p><strong>Группы.</strong> Нажмите + AND, + COUNT или + Weighted Sum, чтобы добавить блок. Нажмите номер нужного блока, чтобы сделать его активным. Клик по свойству в каталоге меняет только активную группу. Галочка отмечает свойства в ней, номер показывает первую из других групп, где есть свойство.</p>
+<p>Перетащите свойство из каталога в любой блок или за название из одного блока в другой. Для переноса также можно нажать стрелку в строке. В разные группы можно добавить одно свойство с разными условиями. Все непустые группы действуют одновременно. В пресетах есть пример с двумя COUNT.</p>
+<p><strong>AND</strong> требует каждое свойство. В COUNT задайте границы числа совпадений. Для ровно двух совпадений введите 2 в обоих полях. Пустое поле не ограничивает поиск. При переходе к весам заданные границы сохраняются. Пустые блоки остаются в пресете и пропускаются при создании ссылки.</p>
+<p><strong>Weighted Sum</strong> складывает значения, умноженные на веса. Например, 10% урона с весом 1 и 3% скорости с весом 3 дают 19. Порог задаётся числом или долей от максимума. Максимум учитывает AND и COUNT. Другие взвешенные суммы оцениваются отдельно. Свойства без числа доступны для AND и COUNT. На Trade для сортировки по сумме нажмите Sum.</p>
+<p><strong>Сбалансировать веса</strong> выравнивает вклад выбранных свойств одной группы. Для диапазонов 2–4 и 10–15 в режиме «По максимуму» получаются веса 3,75 и 1. Оба лучших значения дают 15 очков. «По середине» сравнивает середины диапазонов, здесь это 3 и 12,5. Коэффициенты округляются до четырёх знаков. Стрелка у веса показывает вклад от нижней до верхней границы.</p>
+<p>Расчёт учитывает поля «Мин» и «Макс» каждой строки и сохраняет знак веса. Числовые пороги остаются прежними, процент пересчитывается автоматически. После изменения состава группы или границ нажмите кнопку ещё раз. Веса можно скорректировать вручную с учётом важности свойства для билда.</p>
+<p><strong>Расчёт для самоцветов</strong> допускает до двух префиксов и двух суффиксов (по одному для магических), одно зачарование Corrupted и один аффикс Desecrated, в том числе парный. Цветные точки отражают доступность, не вероятность. При выборе всех баз расчёт берёт лучший из трёх вариантов. Trade получает категорию Jewel без ограничения разновидности.</p>
+<p>Оценка не учитывает необычные результаты крафта, изменение силы свойств, взаимодействия радиуса и дополнительные аффиксы. При прямом поиске предупреждения не мешают открыть Trade. Если выбран Time-Lost, «Малые» и «Значимые» относятся к пассивным умениям в радиусе.</p>
+<p>Настройки остаются в браузере. Вход нужен только на официальном сайте. Импорт поддерживает длинные ссылки с совместимыми группами и ценой до указанной суммы. Сортировка не импортируется.</p>
+<p>Данные <a href="https://repoe-fork.github.io/pob-data/poe2/" target="_blank" rel="noopener">Path of Building 2</a> и <a href="https://poe2db.tw/us/Prosperos_Coin" target="_blank" rel="noopener">PoE2DB</a>, патч ${esc(db.patch)}, снимок от ${esc(db.date.split('-').reverse().join('.'))}. Справочник встроен в файл. Монеты, полученные до патча 1.0.1, могут иметь прежние значения. После обновления игры значения могут измениться.</p><p>Игровые данные © Grinding Gear Games. Независимый проект, не связан с Grinding Gear Games и не одобрен компанией.</p>`,
+    );
+  $('mobile').onclick = () => document.querySelector('aside').scrollIntoView({ behavior: 'smooth' });
+  new IntersectionObserver((es) =>
+    $('mobile').classList.toggle('show', !es[0].isIntersecting && es[0].boundingClientRect.top > 0),
+  ).observe(document.querySelector('aside'));
+  bindGroupDrag();
+  full();
+}

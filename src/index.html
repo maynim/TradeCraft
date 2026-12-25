@@ -13,7 +13,7 @@
 <header><nav>
 <div class="brand"><svg viewBox="0 0 42 46" fill="none" stroke="currentColor" stroke-width="1.45" aria-hidden="true"><path d="M21 1 39 13v19L21 45 3 32V13ZM3 13l18 11 18-11M21 45V24M3 32l10-13 8-18 8 18 10 13M13 19l8 26 8-26"/><path d="m21 10 5 9-5 4-5-4Z" fill="currentColor"/></svg>TradeCraft</div>
 <span class="brandnote">POE 2</span>
-<div class="switch" id="categories" aria-label="Категория"><button id="jewels" data-icon="gem">Самоцветы</button><button id="coins">Монеты</button></div>
+<div class="switch" id="categories" aria-label="Категория"></div>
 <label class="league"><span data-icon="flag">Лига</span><input id="league" aria-label="Лига" list="leagues" maxlength="100" autocomplete="off"><datalist id="leagues"></datalist></label>
 <div class="actions"><button id="import" data-icon="link">Импорт ссылки</button><button id="saved" data-icon="book">Пресеты</button><button id="help" class="square" title="Инструкция и данные" aria-label="Инструкция и данные" data-icon="help"></button></div>
 </nav></header>
@@ -50,6 +50,7 @@
 <label>Цена до<input id="price" inputmode="decimal" autocomplete="off" placeholder="Без лимита"></label>
 <label>Валюта<select id="currency"></select></label></div>
 <details id="more"><summary>Дополнительные фильтры <span data-icon="down"></span></summary>
+<div id="properties" hidden></div>
 <label>Способ покупки<select id="status"></select></label>
 <div class="price"><label>Редкость<select id="rarity"></select></label>
 <label>Осквернение<select id="corrupt"></select></label></div></details>
@@ -58,7 +59,7 @@
 </div>
 </aside>
 </div>
-<footer>TradeCraft · {{VERSION}} <span>PoB 2 · PoE2DB · 19.12.2026</span><button class="bare" id="about">О расчёте и данных</button></footer>
+<footer>TradeCraft · {{VERSION}} <span>PoB 2 · PoE2DB · {{DATA}}</span><button class="bare" id="about">О расчёте и данных</button></footer>
 </main>
 <button id="mobile">К запросу</button>
 <dialog id="dialog"><div class="between"><h2 id="modalTitle"></h2><button class="square bare" id="close" aria-label="Закрыть" data-icon="x"></button></div><div id="modalContent"></div></dialog>

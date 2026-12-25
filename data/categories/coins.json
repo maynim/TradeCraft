@@ -1,0 +1,20 @@
+{
+  "id": "coins",
+  "title": "Монеты",
+  "icon": "coin",
+  "tradeCategory": "coin",
+  "aliases": ["assassincoin", "misc.coin"],
+  "defaultBase": "prospero",
+  "defaultRarity": "magic",
+  "limits": { "magic": { "P": 1, "S": 1 } },
+  "families": { "regular": "Обычные" },
+  "bases": [
+    { "id": "prospero", "family": "regular", "name": "Prospero's Coin", "tags": { "default": true } }
+  ],
+  "tabs": { "all": "Все", "pair": "Парные", "picked": "Выбрано" },
+  "showAffix": true,
+  "sources": [
+    { "file": "ModAssassinCoin", "kind": "explicit" },
+    { "file": "overrides/legacyCoins", "kind": "explicit", "legacy": true }
+  ]
+}

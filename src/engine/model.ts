@@ -1,0 +1,67 @@
+export type Input = number | string;
+export type Mode = 'and' | 'count' | 'weight';
+export interface Row {
+  id: string;
+  w: Input;
+  lo: Input;
+  hi: Input;
+}
+export interface Group {
+  type: Mode;
+  rows: Row[];
+  count: Input;
+  countMax: Input;
+  min: Input;
+  max: Input;
+  auto: boolean;
+  pct: Input;
+  balanceBy?: 'mid' | 'max';
+  collapsed?: boolean;
+}
+export interface Selection {
+  category: string;
+  family: string;
+  base: string;
+  rarity: string;
+  corrupt: string;
+  itemLevel?: number;
+}
+export interface State extends Selection {
+  league: string;
+  status: string;
+  price: Input;
+  currency: string;
+  groups: Group[];
+  active: number;
+  properties?: Record<string, { min?: Input; max?: Input }>;
+}
+export const num = (v?: Input | null) =>
+  v === '' || v == null ? null : Number(String(v).trim().replace(',', '.'));
+export const round = (n: number) => Math.round(n * 1e5) / 1e5;
+export const group = (type: Mode): Group => ({
+  type,
+  rows: [],
+  count: 1,
+  countMax: '',
+  min: '',
+  max: '',
+  auto: false,
+  pct: 85,
+});
+export const row = (id: string, w: Input = 1): Row => ({ id, w, lo: '', hi: '' });
+export const allRows = (s: State) => s.groups.flatMap((g) => g.rows);
+export const modes = { and: 'AND', count: 'COUNT', weight: 'Weighted Sum' };
+export const leagues = ['Conquerors of Wraeclast', 'HC Conquerors of Wraeclast', 'Standard', 'Hardcore'];
+export const currencies = {
+  divine: 'Divine Orb',
+  exalted: 'Exalted Orb',
+  chaos: 'Chaos Orb',
+  mirror: 'Mirror of Kalandra',
+};
+export const statuses = {
+  available: 'Мгновенный выкуп и онлайн',
+  securable: 'Только мгновенный выкуп',
+  online: 'Продавец онлайн',
+  onlineleague: 'Онлайн в лиге',
+  any: 'Любой статус',
+};

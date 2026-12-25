@@ -1,0 +1,31 @@
+{
+  "id": "jewels",
+  "title": "Самоцветы",
+  "icon": "gem",
+  "tradeCategory": "jewel",
+  "defaultBase": "emerald",
+  "defaultRarity": "nonunique",
+  "limits": { "magic": { "P": 1, "S": 1 }, "rare": { "P": 2, "S": 2 } },
+  "families": { "regular": "Обычные", "time-lost": "Time-Lost" },
+  "bases": [
+    { "id": "ruby", "family": "regular", "name": "Ruby", "icon": 0 },
+    { "id": "emerald", "family": "regular", "name": "Emerald", "icon": 1 },
+    { "id": "sapphire", "family": "regular", "name": "Sapphire", "icon": 2 },
+    { "id": "time-lost-ruby", "family": "time-lost", "name": "Time-Lost Ruby", "icon": 0 },
+    { "id": "time-lost-emerald", "family": "time-lost", "name": "Time-Lost Emerald", "icon": 1 },
+    { "id": "time-lost-sapphire", "family": "time-lost", "name": "Time-Lost Sapphire", "icon": 2 }
+  ],
+  "tabs": { "all": "Базовые", "D": "Desecrated", "E": "Corrupted" },
+  "sources": [
+    { "file": "ModJewel", "kind": "explicit" },
+    { "file": "ModVeiled", "kind": "desecrated", "exclusive": "Lightless", "tagContains": "jewel" },
+    {
+      "file": "ModCorrupted",
+      "kind": "enchant",
+      "exclusive": "Vaal",
+      "tagContains": "jewel",
+      "corrupted": true
+    }
+  ],
+  "baseFile": "Bases_jewel"
+}

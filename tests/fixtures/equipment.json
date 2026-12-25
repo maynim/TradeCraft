@@ -1,0 +1,418 @@
+{
+  "ring": {
+    "name": "Ruby Ring",
+    "base": {
+      "implicit": "+(20-30)% to Fire Resistance",
+      "implicitModTypes": [
+        [
+          "elemental_resistance",
+          "fire_resistance",
+          "elemental",
+          "fire",
+          "resistance"
+        ]
+      ],
+      "req": {
+        "level": 8
+      },
+      "tags": {
+        "default": true,
+        "genesis_tree_caster": true,
+        "genesis_tree_minion": true,
+        "ring": true
+      },
+      "type": "Ring"
+    },
+    "mods": {
+      "AddedColdDamage1": {
+        "1": "Adds 1 to (2-3) Cold damage to Attacks",
+        "affix": "Frosted",
+        "group": "ColdDamage",
+        "level": 1,
+        "modTags": [
+          "elemental_damage",
+          "damage",
+          "elemental",
+          "cold",
+          "attack"
+        ],
+        "statOrder": [
+          863
+        ],
+        "tradeHashes": {
+          "4067062424": [
+            "Adds 1 to (2-3) Cold damage to Attacks"
+          ]
+        },
+        "type": "Prefix",
+        "weightKey": [
+          "ring",
+          "gloves",
+          "quiver",
+          "default"
+        ],
+        "weightVal": [
+          1,
+          1,
+          1,
+          0
+        ]
+      },
+      "AddedColdDamage2": {
+        "1": "Adds (3-4) to (5-8) Cold damage to Attacks",
+        "affix": "Chilled",
+        "group": "ColdDamage",
+        "level": 8,
+        "modTags": [
+          "elemental_damage",
+          "damage",
+          "elemental",
+          "cold",
+          "attack"
+        ],
+        "statOrder": [
+          863
+        ],
+        "tradeHashes": {
+          "4067062424": [
+            "Adds (3-4) to (5-8) Cold damage to Attacks"
+          ]
+        },
+        "type": "Prefix",
+        "weightKey": [
+          "ring",
+          "gloves",
+          "quiver",
+          "default"
+        ],
+        "weightVal": [
+          1,
+          1,
+          1,
+          0
+        ]
+      },
+      "AddedColdDamage9": {
+        "1": "Adds (21-24) to (32-37) Cold damage to Attacks",
+        "affix": "Entombing",
+        "group": "ColdDamage",
+        "level": 75,
+        "modTags": [
+          "elemental_damage",
+          "damage",
+          "elemental",
+          "cold",
+          "attack"
+        ],
+        "statOrder": [
+          863
+        ],
+        "tradeHashes": {
+          "4067062424": [
+            "Adds (21-24) to (32-37) Cold damage to Attacks"
+          ]
+        },
+        "type": "Prefix",
+        "weightKey": [
+          "ring",
+          "gloves",
+          "quiver",
+          "default"
+        ],
+        "weightVal": [
+          1,
+          1,
+          0,
+          0
+        ]
+      },
+      "IncreasedLife7": {
+        "1": "+(100-119) to maximum Life",
+        "affix": "Rotund",
+        "group": "IncreasedLife",
+        "level": 46,
+        "modTags": [
+          "resource",
+          "life"
+        ],
+        "statOrder": [
+          1048
+        ],
+        "tradeHashes": {
+          "3299347043": [
+            "+(100-119) to maximum Life"
+          ]
+        },
+        "type": "Prefix",
+        "weightKey": [
+          "body_armour",
+          "shield",
+          "helmet",
+          "gloves",
+          "boots",
+          "belt",
+          "amulet",
+          "ring",
+          "default"
+        ],
+        "weightVal": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0
+        ]
+      },
+      "IncreasedLife8": {
+        "1": "+(120-139) to maximum Life",
+        "affix": "Virile",
+        "group": "IncreasedLife",
+        "level": 54,
+        "modTags": [
+          "resource",
+          "life"
+        ],
+        "statOrder": [
+          1048
+        ],
+        "tradeHashes": {
+          "3299347043": [
+            "+(120-139) to maximum Life"
+          ]
+        },
+        "type": "Prefix",
+        "weightKey": [
+          "body_armour",
+          "shield",
+          "helmet",
+          "gloves",
+          "boots",
+          "belt",
+          "amulet",
+          "ring",
+          "default"
+        ],
+        "weightVal": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    }
+  },
+  "bow": {
+    "name": "Shortbow",
+    "base": {
+      "implicitModTypes": [],
+      "quality": 20,
+      "req": {
+        "dex": 12,
+        "level": 5
+      },
+      "socketLimit": 4,
+      "tags": {
+        "bow": true,
+        "default": true,
+        "ezomyte_basetype": true,
+        "ranged": true,
+        "two_hand_weapon": true,
+        "twohand": true,
+        "weapon": true
+      },
+      "type": "Bow",
+      "weapon": {
+        "AttackRateBase": 1.25,
+        "CritChanceBase": 5,
+        "PhysicalMax": 14,
+        "PhysicalMin": 7,
+        "Range": 120
+      }
+    },
+    "mods": {
+      "LocalIncreasedPhysicalDamagePercent8": {
+        "1": "(170-179)% increased Physical Damage",
+        "affix": "Merciless",
+        "group": "LocalPhysicalDamagePercent",
+        "level": 82,
+        "modTags": [
+          "physical_damage",
+          "damage",
+          "physical",
+          "attack"
+        ],
+        "statOrder": [
+          830
+        ],
+        "tradeHashes": {
+          "1509134228": [
+            "(170-179)% increased Physical Damage"
+          ]
+        },
+        "type": "Prefix",
+        "weightKey": [
+          "weapon",
+          "default"
+        ],
+        "weightVal": [
+          1,
+          0
+        ]
+      },
+      "LocalIncreasedPhysicalDamagePercentAndAccuracyRating8": {
+        "1": "(75-79)% increased Physical Damage",
+        "2": "+(175-200) to Accuracy Rating",
+        "affix": "Dictator's",
+        "group": "LocalIncreasedPhysicalDamagePercentAndAccuracyRating",
+        "level": 81,
+        "modTags": [
+          "physical_damage",
+          "damage",
+          "physical",
+          "attack"
+        ],
+        "statOrder": [
+          830,
+          836
+        ],
+        "tradeHashes": {
+          "691932474": [
+            "+(175-200) to Accuracy Rating"
+          ],
+          "1509134228": [
+            "(75-79)% increased Physical Damage"
+          ]
+        },
+        "type": "Prefix",
+        "weightKey": [
+          "weapon",
+          "default"
+        ],
+        "weightVal": [
+          1,
+          0
+        ]
+      }
+    }
+  },
+  "body": {
+    "name": "Abyssal Cuirass",
+    "base": {
+      "armour": {
+        "Armour": 496,
+        "MovementPenalty": 0.05
+      },
+      "implicit": "Regenerate (1.5-2.5)% of maximum Life per second",
+      "implicitModTypes": [
+        [
+          "resource",
+          "life"
+        ]
+      ],
+      "quality": 20,
+      "req": {
+        "level": 73,
+        "str": 121
+      },
+      "socketLimit": 4,
+      "subType": "Armour",
+      "tags": {
+        "armour": true,
+        "body_armour": true,
+        "default": true,
+        "str_armour": true
+      },
+      "type": "Body Armour"
+    },
+    "mods": {
+      "IncreasedLife8": {
+        "1": "+(120-139) to maximum Life",
+        "affix": "Virile",
+        "group": "IncreasedLife",
+        "level": 54,
+        "modTags": [
+          "resource",
+          "life"
+        ],
+        "statOrder": [
+          1048
+        ],
+        "tradeHashes": {
+          "3299347043": [
+            "+(120-139) to maximum Life"
+          ]
+        },
+        "type": "Prefix",
+        "weightKey": [
+          "body_armour",
+          "shield",
+          "helmet",
+          "gloves",
+          "boots",
+          "belt",
+          "amulet",
+          "ring",
+          "default"
+        ],
+        "weightVal": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0
+        ]
+      },
+      "LocalIncreasedArmourAndLife6": {
+        "1": "(39-42)% increased Armour",
+        "2": "+(42-49) to maximum Life",
+        "affix": "Crocodile's",
+        "group": "LocalIncreasedArmourAndLife",
+        "level": 78,
+        "modTags": [
+          "defences",
+          "resource",
+          "life",
+          "armour"
+        ],
+        "statOrder": [
+          847,
+          1048
+        ],
+        "tradeHashes": {
+          "1062208444": [
+            "(39-42)% increased Armour"
+          ],
+          "3299347043": [
+            "+(42-49) to maximum Life"
+          ]
+        },
+        "type": "Prefix",
+        "weightKey": [
+          "boots",
+          "shield",
+          "str_armour",
+          "default"
+        ],
+        "weightVal": [
+          0,
+          0,
+          1,
+          0
+        ]
+      }
+    }
+  }
+}

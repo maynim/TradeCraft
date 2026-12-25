@@ -4,7 +4,7 @@
     "group":"DamagevsArmourBrokenEnemies",
     "level":65,
     "modTags":["unveiled_mod","amanamu_mod","damage"],
-    "statOrder":[6311],
+    "statOrder":[6318],
     "tradeHashes":{
       "2301718443":["(41-59)% increased Damage against Enemies with Fully Broken Armour"]
     },
@@ -18,7 +18,7 @@
     "group":"AdditionalFissureChance",
     "level":65,
     "modTags":["unveiled_mod","amanamu_mod","attack"],
-    "statOrder":[10486],
+    "statOrder":[10521],
     "tradeHashes":{
       "2544540062":["Skills which create Fissures have a (15-25)% chance to create an additional Fissure"]
     },
@@ -46,7 +46,7 @@
     "group":"MaceSkillSlamAftershockChance",
     "level":65,
     "modTags":["unveiled_mod","amanamu_mod","attack"],
-    "statOrder":[11225],
+    "statOrder":[11261],
     "tradeHashes":{
       "3950000557":["(14-20)% Surpassing chance for Mace Slam Skills you use yourself to cause an Aftershock"]
     },
@@ -60,7 +60,7 @@
     "group":"ExertedAttackDamage",
     "level":65,
     "modTags":["unveiled_mod","kurgal_mod","damage","attack"],
-    "statOrder":[6754],
+    "statOrder":[6762],
     "tradeHashes":{
       "1569101201":["Empowered Attacks deal (41-59)% increased Damage"]
     },
@@ -115,8 +115,8 @@
     "affix":"Amanamu's",
     "group":"AttackDamageWhileSurrounded",
     "level":65,
-    "modTags":["damage","attack"],
-    "statOrder":[4847],
+    "modTags":["unveiled_mod","amanamu_mod","damage","attack"],
+    "statOrder":[4851],
     "tradeHashes":{
       "2879725899":["(60-79)% increased Attack Damage while Surrounded"]
     },
@@ -129,8 +129,8 @@
     "affix":"Amanamu's",
     "group":"ReadiedAttackAreaOfEffect",
     "level":65,
-    "modTags":[],
-    "statOrder":[10487],
+    "modTags":["unveiled_mod","amanamu_mod"],
+    "statOrder":[10522],
     "tradeHashes":{
       "530097047":["Skills used while Readied have (7-15)% increased Area of Effect"]
     },
@@ -143,8 +143,8 @@
     "affix":"of Amanamu",
     "group":"ReadiedSkillEchoChance",
     "level":65,
-    "modTags":["attack"],
-    "statOrder":[10812],
+    "modTags":["unveiled_mod","amanamu_mod","attack"],
+    "statOrder":[10847],
     "tradeHashes":{
       "1669696904":["Sword Skills used from Ready Stance have (12-15)% chance to be Echoed"]
     },
@@ -157,8 +157,8 @@
     "affix":"of Amanamu",
     "group":"SurroundedAreaOfEffect",
     "level":65,
-    "modTags":[],
-    "statOrder":[10809],
+    "modTags":["unveiled_mod","amanamu_mod"],
+    "statOrder":[10844],
     "tradeHashes":{
       "909236563":["(10-20)% increased Surrounded Area of Effect"]
     },
@@ -171,8 +171,8 @@
     "affix":"Kurgal's",
     "group":"ChannelledSkillDamage",
     "level":65,
-    "modTags":["damage"],
-    "statOrder":[5908],
+    "modTags":["unveiled_mod","kurgal_mod","damage"],
+    "statOrder":[5914],
     "tradeHashes":{
       "2733285506":["Channelling Skills deal (60-79)% increased Damage"]
     },
@@ -185,8 +185,8 @@
     "affix":"Kurgal's",
     "group":"DamageWhileAtLeast5BuriedBladesInPresence",
     "level":65,
-    "modTags":["damage"],
-    "statOrder":[6331],
+    "modTags":["unveiled_mod","kurgal_mod","damage"],
+    "statOrder":[6338],
     "tradeHashes":{
       "2504304878":["(60-79)% increased Damage while at least 5 Buried Blades are in your Presence"]
     },
@@ -199,8 +199,8 @@
     "affix":"of Kurgal",
     "group":"BuriedBladeLimit",
     "level":65,
-    "modTags":[],
-    "statOrder":[5059],
+    "modTags":["unveiled_mod","kurgal_mod"],
+    "statOrder":[5064],
     "tradeHashes":{
       "2293903600":["+(1-3) to Buried Blade Limit"]
     },
@@ -213,8 +213,8 @@
     "affix":"of Kurgal",
     "group":"ChannelledSkillManaCostEfficiency",
     "level":65,
-    "modTags":["resource","mana"],
-    "statOrder":[5050],
+    "modTags":["resource","unveiled_mod","kurgal_mod","mana"],
+    "statOrder":[5055],
     "tradeHashes":{
       "179271999":["(7-15)% increased Mana Cost Efficiency of Channelling Skills"]
     },
@@ -227,8 +227,8 @@
     "affix":"Ulaman's",
     "group":"DamagingAilmentEffect",
     "level":65,
-    "modTags":["ailment"],
-    "statOrder":[6444],
+    "modTags":["unveiled_mod","ulaman_mod","ailment"],
+    "statOrder":[6451],
     "tradeHashes":{
       "1381474422":["(30-42)% increased Magnitude of Damaging Ailments you inflict"]
     },
@@ -241,8 +241,8 @@
     "affix":"Ulaman's",
     "group":"DamageIfSkillUsedFromReadyStanceRecently",
     "level":65,
-    "modTags":["damage","attack"],
-    "statOrder":[6319],
+    "modTags":["unveiled_mod","ulaman_mod","damage","attack"],
+    "statOrder":[6326],
     "tradeHashes":{
       "3491867636":["(60-79)% increased Damage if you have used a skill from Ready Stance Recently"]
     },
@@ -255,8 +255,8 @@
     "affix":"of Ulaman",
     "group":"DamagingAilmentDuration",
     "level":65,
-    "modTags":["ailment"],
-    "statOrder":[6440],
+    "modTags":["unveiled_mod","ulaman_mod","ailment"],
+    "statOrder":[6447],
     "tradeHashes":{
       "1829102168":["(12-22)% increased Duration of Damaging Ailments on Enemies"]
     },
@@ -269,22 +269,22 @@
     "affix":"of Ulaman",
     "group":"ReadyStanceMovementPenalty",
     "level":65,
-    "modTags":["speed"],
-    "statOrder":[9737],
+    "modTags":["unveiled_mod","ulaman_mod","speed"],
+    "statOrder":[9770],
     "tradeHashes":{
-      "227374493":["(14-22)% increased Movement Speed Penalty while Readied"]
+      "227374493":["(14-22)% reduced Movement Speed Penalty while Readied"]
     },
     "type":"Suffix",
     "weightKey":["two_hand_weapon","sword","default","ulaman_mod"],
     "weightVal":[0,1,0,1],
-    "1":"(14-22)% increased Movement Speed Penalty while Readied"
+    "1":"(14-22)% reduced Movement Speed Penalty while Readied"
   },
   "AbyssMod2HMaceAmanamuPrefixDamageAgainstFullyArmourBrokenEnemies":{
     "affix":"Amanamu's",
     "group":"DamagevsArmourBrokenEnemies",
     "level":65,
     "modTags":["unveiled_mod","amanamu_mod","damage"],
-    "statOrder":[6311],
+    "statOrder":[6318],
     "tradeHashes":{
       "2301718443":["(86-99)% increased Damage against Enemies with Fully Broken Armour"]
     },
@@ -298,7 +298,7 @@
     "group":"AdditionalFissureChance",
     "level":65,
     "modTags":["unveiled_mod","amanamu_mod","attack"],
-    "statOrder":[10486],
+    "statOrder":[10521],
     "tradeHashes":{
       "2544540062":["Skills which create Fissures have a (25-31)% chance to create an additional Fissure"]
     },
@@ -326,7 +326,7 @@
     "group":"MaceSkillSlamAftershockChance",
     "level":65,
     "modTags":["unveiled_mod","amanamu_mod","attack"],
-    "statOrder":[11225],
+    "statOrder":[11261],
     "tradeHashes":{
       "3950000557":["(20-27)% Surpassing chance for Mace Slam Skills you use yourself to cause an Aftershock"]
     },
@@ -340,7 +340,7 @@
     "group":"ExertedAttackDamage",
     "level":65,
     "modTags":["unveiled_mod","kurgal_mod","damage","attack"],
-    "statOrder":[6754],
+    "statOrder":[6762],
     "tradeHashes":{
       "1569101201":["Empowered Attacks deal (86-99)% increased Damage"]
     },
@@ -395,8 +395,8 @@
     "affix":"Amanamu's",
     "group":"AttackDamageWhileSurrounded",
     "level":65,
-    "modTags":["damage","attack"],
-    "statOrder":[4847],
+    "modTags":["unveiled_mod","amanamu_mod","damage","attack"],
+    "statOrder":[4851],
     "tradeHashes":{
       "2879725899":["(86-99)% increased Attack Damage while Surrounded"]
     },
@@ -409,8 +409,8 @@
     "affix":"Amanamu's",
     "group":"ReadiedAttackAreaOfEffect",
     "level":65,
-    "modTags":[],
-    "statOrder":[10487],
+    "modTags":["unveiled_mod","amanamu_mod"],
+    "statOrder":[10522],
     "tradeHashes":{
       "530097047":["Skills used while Readied have (10-20)% increased Area of Effect"]
     },
@@ -423,8 +423,8 @@
     "affix":"of Amanamu",
     "group":"ReadiedSkillEchoChance",
     "level":65,
-    "modTags":["attack"],
-    "statOrder":[10812],
+    "modTags":["unveiled_mod","amanamu_mod","attack"],
+    "statOrder":[10847],
     "tradeHashes":{
       "1669696904":["Sword Skills used from Ready Stance have (12-20)% chance to be Echoed"]
     },
@@ -437,8 +437,8 @@
     "affix":"of Amanamu",
     "group":"SurroundedAreaOfEffect",
     "level":65,
-    "modTags":[],
-    "statOrder":[10809],
+    "modTags":["unveiled_mod","amanamu_mod"],
+    "statOrder":[10844],
     "tradeHashes":{
       "909236563":["(15-25)% increased Surrounded Area of Effect"]
     },
@@ -451,8 +451,8 @@
     "affix":"Kurgal's",
     "group":"ChannelledSkillDamage",
     "level":65,
-    "modTags":["damage"],
-    "statOrder":[5908],
+    "modTags":["unveiled_mod","kurgal_mod","damage"],
+    "statOrder":[5914],
     "tradeHashes":{
       "2733285506":["Channelling Skills deal (86-99)% increased Damage"]
     },
@@ -465,8 +465,8 @@
     "affix":"Kurgal's",
     "group":"DamageWhileAtLeast5BuriedBladesInPresence",
     "level":65,
-    "modTags":["damage"],
-    "statOrder":[6331],
+    "modTags":["unveiled_mod","kurgal_mod","damage"],
+    "statOrder":[6338],
     "tradeHashes":{
       "2504304878":["(86-99)% increased Damage while at least 5 Buried Blades are in your Presence"]
     },
@@ -479,8 +479,8 @@
     "affix":"of Kurgal",
     "group":"BuriedBladeLimit",
     "level":65,
-    "modTags":[],
-    "statOrder":[5059],
+    "modTags":["unveiled_mod","kurgal_mod"],
+    "statOrder":[5064],
     "tradeHashes":{
       "2293903600":["+(2-4) to Buried Blade Limit"]
     },
@@ -493,8 +493,8 @@
     "affix":"of Kurgal",
     "group":"ChannelledSkillManaCostEfficiency",
     "level":65,
-    "modTags":["resource","mana"],
-    "statOrder":[5050],
+    "modTags":["resource","unveiled_mod","kurgal_mod","mana"],
+    "statOrder":[5055],
     "tradeHashes":{
       "179271999":["(10-20)% increased Mana Cost Efficiency of Channelling Skills"]
     },
@@ -507,8 +507,8 @@
     "affix":"Ulaman's",
     "group":"DamagingAilmentEffect",
     "level":65,
-    "modTags":["ailment"],
-    "statOrder":[6444],
+    "modTags":["unveiled_mod","ulaman_mod","ailment"],
+    "statOrder":[6451],
     "tradeHashes":{
       "1381474422":["(40-64)% increased Magnitude of Damaging Ailments you inflict"]
     },
@@ -521,8 +521,8 @@
     "affix":"Ulaman's",
     "group":"DamageIfSkillUsedFromReadyStanceRecently",
     "level":65,
-    "modTags":["damage","attack"],
-    "statOrder":[6319],
+    "modTags":["unveiled_mod","ulaman_mod","damage","attack"],
+    "statOrder":[6326],
     "tradeHashes":{
       "3491867636":["(86-99)% increased Damage if you have used a skill from Ready Stance Recently"]
     },
@@ -535,8 +535,8 @@
     "affix":"of Ulaman",
     "group":"DamagingAilmentDuration",
     "level":65,
-    "modTags":["ailment"],
-    "statOrder":[6440],
+    "modTags":["unveiled_mod","ulaman_mod","ailment"],
+    "statOrder":[6447],
     "tradeHashes":{
       "1829102168":["(20-30)% increased Duration of Damaging Ailments on Enemies"]
     },
@@ -549,15 +549,15 @@
     "affix":"of Ulaman",
     "group":"ReadyStanceMovementPenalty",
     "level":65,
-    "modTags":["speed"],
-    "statOrder":[9737],
+    "modTags":["unveiled_mod","ulaman_mod","speed"],
+    "statOrder":[9770],
     "tradeHashes":{
-      "227374493":["(20-30)% increased Movement Speed Penalty while Readied"]
+      "227374493":["(20-30)% reduced Movement Speed Penalty while Readied"]
     },
     "type":"Suffix",
     "weightKey":["one_hand_weapon","sword","default","ulaman_mod"],
     "weightVal":[0,1,0,1],
-    "1":"(20-30)% increased Movement Speed Penalty while Readied"
+    "1":"(20-30)% reduced Movement Speed Penalty while Readied"
   },
   "AbyssModAllMacesKurgalPrefixIncreasedPhysicalDamageReducedAttackSpeed":{
     "affix":"Kurgal's",
@@ -580,7 +580,7 @@
     "group":"AttackSkillCostEfficiency",
     "level":65,
     "modTags":["unveiled_mod","kurgal_mod","attack"],
-    "statOrder":[4977],
+    "statOrder":[4981],
     "tradeHashes":{
       "3350279336":["(8-15)% increased Cost Efficiency of Attacks"]
     },
@@ -608,7 +608,7 @@
     "group":"BodyArmourFromBodyArmour",
     "level":65,
     "modTags":["defences","unveiled_mod","amanamu_mod","armour"],
-    "statOrder":[5282],
+    "statOrder":[5288],
     "tradeHashes":{
       "1015576579":["(35-50)% increased Armour from Equipped Body Armour"]
     },
@@ -635,7 +635,7 @@
     "affix":"of Amanamu",
     "group":"AuraMagnitude",
     "level":65,
-    "modTags":["unveiled_mod","amanamu_mod"],
+    "modTags":["unveiled_mod","amanamu_mod","aura"],
     "statOrder":[2855],
     "tradeHashes":{
       "315791320":["Aura Skills have (8-16)% increased Magnitudes"]
@@ -664,7 +664,7 @@
     "group":"InvocatedSpellHalfEnergyChance",
     "level":65,
     "modTags":["unveiled_mod","kurgal_mod","caster"],
-    "statOrder":[7907],
+    "statOrder":[7919],
     "tradeHashes":{
       "3711973554":["Invocated Spells have (10-20)% chance to consume half as much Energy"]
     },
@@ -678,7 +678,7 @@
     "group":"MaximumEnergyShieldFromBodyArmour",
     "level":65,
     "modTags":["defences","unveiled_mod","kurgal_mod","energy_shield"],
-    "statOrder":[9441],
+    "statOrder":[9472],
     "tradeHashes":{
       "1195319608":["(35-50)% increased Energy Shield from Equipped Body Armour"]
     },
@@ -692,7 +692,7 @@
     "group":"MinionCooldownRecoveryRate",
     "level":65,
     "modTags":["unveiled_mod","kurgal_mod","minion"],
-    "statOrder":[9603],
+    "statOrder":[9635],
     "tradeHashes":{
       "1691403182":["Minions have (12-20)% increased Cooldown Recovery Rate"]
     },
@@ -734,7 +734,7 @@
     "group":"ChanceToRefund40PercentGlory",
     "level":65,
     "modTags":["unveiled_mod","ulaman_mod"],
-    "statOrder":[5900],
+    "statOrder":[5906],
     "tradeHashes":{
       "2749595652":["(20-30)% chance for Skills to retain 40% of Glory on use"]
     },
@@ -748,7 +748,7 @@
     "group":"EvasionRatingFromBodyArmour",
     "level":65,
     "modTags":["defences","unveiled_mod","ulaman_mod","evasion"],
-    "statOrder":[5283],
+    "statOrder":[5289],
     "tradeHashes":{
       "3509362078":["(35-50)% increased Evasion Rating from Equipped Body Armour"]
     },
@@ -762,7 +762,7 @@
     "group":"GlobalDeflectionRating",
     "level":65,
     "modTags":["defences","unveiled_mod","ulaman_mod","evasion"],
-    "statOrder":[6500],
+    "statOrder":[6507],
     "tradeHashes":{
       "3040571529":["(10-20)% increased Deflection Rating"]
     },
@@ -790,7 +790,7 @@
     "group":"HeraldReservationEfficiency",
     "level":65,
     "modTags":["unveiled_mod","ulaman_mod"],
-    "statOrder":[10339],
+    "statOrder":[10374],
     "tradeHashes":{
       "1697191405":["(10-20)% increased Reservation Efficiency of Herald Skills"]
     },
@@ -804,7 +804,7 @@
     "group":"FireAndChaosDamageResistance",
     "level":65,
     "modTags":["chaos_resistance","elemental_resistance","fire_resistance","unveiled_mod","amanamu_mod","elemental","fire","chaos","resistance"],
-    "statOrder":[7008],
+    "statOrder":[7017],
     "tradeHashes":{
       "378817135":["+(13-17)% to Fire and Chaos Resistances"]
     },
@@ -832,7 +832,7 @@
     "group":"ColdAndChaosDamageResistance",
     "level":65,
     "modTags":["chaos_resistance","cold_resistance","elemental_resistance","unveiled_mod","kurgal_mod","elemental","cold","chaos","resistance"],
-    "statOrder":[6014],
+    "statOrder":[6020],
     "tradeHashes":{
       "3393628375":["+(13-17)% to Cold and Chaos Resistances"]
     },
@@ -860,7 +860,7 @@
     "group":"LightningAndChaosDamageResistance",
     "level":65,
     "modTags":["chaos_resistance","elemental_resistance","lightning_resistance","unveiled_mod","ulaman_mod","elemental","lightning","chaos","resistance"],
-    "statOrder":[8074],
+    "statOrder":[8087],
     "tradeHashes":{
       "3465022881":["+(13-17)% to Lightning and Chaos Resistances"]
     },
@@ -888,7 +888,7 @@
     "group":"CharmChanceToNotConsumeCharges",
     "level":65,
     "modTags":["charm","unveiled_mod","amanamu_mod"],
-    "statOrder":[5973],
+    "statOrder":[5979],
     "tradeHashes":{
       "501873429":["(10-18)% chance for Charms you use to not consume Charges"]
     },
@@ -902,7 +902,7 @@
     "group":"CharmChargeGeneration",
     "level":65,
     "modTags":["charm","unveiled_mod","amanamu_mod"],
-    "statOrder":[7387],
+    "statOrder":[7397],
     "tradeHashes":{
       "185580205":["Charms gain (0.1-0.2) charges per Second"]
     },
@@ -916,7 +916,7 @@
     "group":"ThornsFirePerOneHundredLife",
     "level":65,
     "modTags":["unveiled_mod","amanamu_mod","elemental","fire"],
-    "statOrder":[10865],
+    "statOrder":[10900],
     "tradeHashes":{
       "287294012":["2 to 4 Fire Thorns damage per 100 maximum Life"]
     },
@@ -930,7 +930,7 @@
     "group":"ThornsCriticalStrikeChance",
     "level":65,
     "modTags":["unveiled_mod","amanamu_mod","damage","critical"],
-    "statOrder":[5097],
+    "statOrder":[5102],
     "tradeHashes":{
       "2715190555":["+(2-4)% to Thorns Critical Hit Chance"]
     },
@@ -958,7 +958,7 @@
     "group":"GainPercentManaAsArmour",
     "level":65,
     "modTags":["defences","resource","unveiled_mod","kurgal_mod","mana","armour"],
-    "statOrder":[8537],
+    "statOrder":[8551],
     "tradeHashes":{
       "514290151":["Gain (6-12)% of Maximum Mana as Armour"]
     },
@@ -972,7 +972,7 @@
     "group":"ManaFlaskChargeGeneration",
     "level":65,
     "modTags":["unveiled_mod","kurgal_mod"],
-    "statOrder":[7391],
+    "statOrder":[7401],
     "tradeHashes":{
       "2200293569":["Mana Flasks gain (0.1-0.2) charges per Second"]
     },
@@ -1014,7 +1014,7 @@
     "group":"LifeFlaskChargeGeneration",
     "level":65,
     "modTags":["unveiled_mod","ulaman_mod"],
-    "statOrder":[7390],
+    "statOrder":[7400],
     "tradeHashes":{
       "1102738251":["Life Flasks gain (0.1-0.2) charges per Second"]
     },
@@ -1028,7 +1028,7 @@
     "group":"LifeRegenerationRateDuringFlaskEffect",
     "level":65,
     "modTags":["life_flask","unveiled_mod","ulaman_mod"],
-    "statOrder":[8041],
+    "statOrder":[8054],
     "tradeHashes":{
       "1261076060":["(20-30)% increased Life Regeneration rate during Effect of any Life Flask"]
     },
@@ -1042,7 +1042,7 @@
     "group":"SlowEffectIfCharmedRecently",
     "level":65,
     "modTags":["charm","unveiled_mod","ulaman_mod"],
-    "statOrder":[10550],
+    "statOrder":[10585],
     "tradeHashes":{
       "3839676903":["(17-25)% reduced Slowing Potency of Debuffs on You if you've used a Charm Recently"]
     },
@@ -1056,7 +1056,7 @@
     "group":"SpiritReservationEfficiency",
     "level":65,
     "modTags":["unveiled_mod","amanamu_mod"],
-    "statOrder":[5094],
+    "statOrder":[5099],
     "tradeHashes":{
       "53386210":["(6-12)% increased Spirit Reservation Efficiency"]
     },
@@ -1084,7 +1084,7 @@
     "group":"CompanionReservationEfficiency",
     "level":65,
     "modTags":["unveiled_mod","ulaman_mod"],
-    "statOrder":[10338],
+    "statOrder":[10373],
     "tradeHashes":{
       "3413635271":["(12-18)% increased Reservation Efficiency of Companion Skills"]
     },
@@ -1098,7 +1098,7 @@
     "group":"DeflectDamageTaken",
     "level":65,
     "modTags":["unveiled_mod","ulaman_mod"],
-    "statOrder":[5007],
+    "statOrder":[5011],
     "tradeHashes":{
       "3552135623":["Prevent +(3-5)% of Damage from Deflected Hits"]
     },
@@ -1140,7 +1140,7 @@
     "group":"ArmourPercentAppliesToChaosDamage",
     "level":65,
     "modTags":["unveiled_mod","kurgal_mod"],
-    "statOrder":[4969],
+    "statOrder":[4973],
     "tradeHashes":{
       "3972229254":["+(23-31)% of Armour also applies to Chaos Damage"]
     },
@@ -1154,7 +1154,7 @@
     "group":"ElementalDamageTakenGoesToEnergyShield",
     "level":65,
     "modTags":["unveiled_mod","kurgal_mod"],
-    "statOrder":[10198],
+    "statOrder":[10233],
     "tradeHashes":{
       "2896115339":["(10-20)% of Elemental Damage taken Recouped as Energy Shield"]
     },
@@ -1196,7 +1196,7 @@
     "group":"DodgeRollDistance",
     "level":65,
     "modTags":["unveiled_mod","amanamu_mod"],
-    "statOrder":[6600],
+    "statOrder":[6607],
     "tradeHashes":{
       "258119672":["+(0.1-0.2) metres to Dodge Roll distance"]
     },
@@ -1210,7 +1210,7 @@
     "group":"SlowPotency",
     "level":65,
     "modTags":["unveiled_mod","amanamu_mod"],
-    "statOrder":[5086],
+    "statOrder":[5091],
     "tradeHashes":{
       "924253255":["(12-20)% reduced Slowing Potency of Debuffs on You"]
     },
@@ -1266,7 +1266,7 @@
     "group":"ManaCostEfficiencyIfDodgeRolledRecently",
     "level":65,
     "modTags":["resource","unveiled_mod","kurgal_mod","mana"],
-    "statOrder":[8539],
+    "statOrder":[8553],
     "tradeHashes":{
       "3396435291":["(8-12)% increased Mana Cost Efficiency if you have Dodge Rolled Recently"]
     },
@@ -1308,7 +1308,7 @@
     "group":"LifeRegenerationPlusPercentWhileMoving",
     "level":65,
     "modTags":["resource","unveiled_mod","ulaman_mod","life"],
-    "statOrder":[8065],
+    "statOrder":[8078],
     "tradeHashes":{
       "2116424886":["(40-50)% increased Life Regeneration Rate while moving"]
     },
@@ -1322,7 +1322,7 @@
     "group":"MovementVelocityPenaltyWhilePerformingAction",
     "level":65,
     "modTags":["unveiled_mod","ulaman_mod","speed"],
-    "statOrder":[9731],
+    "statOrder":[9764],
     "tradeHashes":{
       "2590797182":["(6-10)% reduced Movement Speed Penalty from using Skills while moving"]
     },
@@ -1336,7 +1336,7 @@
     "group":"QuiverModifierEffect",
     "level":65,
     "modTags":["unveiled_mod","kurgal_mod"],
-    "statOrder":[10137],
+    "statOrder":[10172],
     "tradeHashes":{
       "1200678966":["(30-40)% increased bonuses gained from Equipped Quiver"]
     },
@@ -1350,7 +1350,7 @@
     "group":"IncreasedAttackAreaOfEffect",
     "level":65,
     "modTags":["unveiled_mod","amanamu_mod","attack"],
-    "statOrder":[4818],
+    "statOrder":[4822],
     "tradeHashes":{
       "1840985759":["(12-23)% increased Area of Effect for Attacks"]
     },
@@ -1364,7 +1364,7 @@
     "group":"CompanionDamageAndDamageWithCompanion",
     "level":65,
     "modTags":["unveiled_mod","amanamu_mod"],
-    "statOrder":[6062,6333],
+    "statOrder":[6068,6340],
     "tradeHashes":{
       "234296660":["Companions deal (40-59)% increased Damage"],
       "693180608":["(40-59)% increased Damage while your Companion is in your Presence"]
@@ -1394,7 +1394,7 @@
     "group":"CompanionAndLocalAttackSpeed",
     "level":65,
     "modTags":["unveiled_mod","amanamu_mod"],
-    "statOrder":[1109,6056],
+    "statOrder":[1109,6062],
     "tradeHashes":{
       "210067635":["(12-18)% increased Attack Speed"],
       "666077204":["Companions have (12-18)% increased Attack Speed"]
@@ -1410,7 +1410,7 @@
     "group":"ChainFromTerrain",
     "level":65,
     "modTags":["unveiled_mod","kurgal_mod"],
-    "statOrder":[10072],
+    "statOrder":[10107],
     "tradeHashes":{
       "4081947835":["Projectiles have (25-35)% chance to Chain an additional time from terrain"]
     },
@@ -1424,7 +1424,7 @@
     "group":"ImmobilisationBuildup",
     "level":65,
     "modTags":["unveiled_mod","kurgal_mod"],
-    "statOrder":[7713],
+    "statOrder":[7724],
     "tradeHashes":{
       "330530785":["(25-34)% increased Immobilisation Buildup"]
     },
@@ -1438,7 +1438,7 @@
     "group":"ProjectileCriticalHitChanceFar",
     "level":65,
     "modTags":["unveiled_mod","kurgal_mod"],
-    "statOrder":[6182],
+    "statOrder":[6189],
     "tradeHashes":{
       "2706625504":["Projectiles have (25-34)% increased Critical Hit Chance against Enemies further than 6m"]
     },
@@ -1452,7 +1452,7 @@
     "group":"ProjectileDamageFar",
     "level":65,
     "modTags":["unveiled_mod","ulaman_mod"],
-    "statOrder":[10077],
+    "statOrder":[10112],
     "tradeHashes":{
       "2825946427":["Projectiles deal (60-79)% increased Damage with Hits against Enemies further than 6m"]
     },
@@ -1466,7 +1466,7 @@
     "group":"LocalAttackSpeedAndAttackSpeedWithCompanion",
     "level":65,
     "modTags":["unveiled_mod","ulaman_mod"],
-    "statOrder":[1109,4891],
+    "statOrder":[1109,4895],
     "tradeHashes":{
       "299996":["(8-13)% increased Attack Speed while your Companion is in your Presence"],
       "210067635":["(8-13)% increased Attack Speed"]
@@ -1482,7 +1482,7 @@
     "group":"ChanceAttackFiresAdditionalProjectilesWhileMoving",
     "level":65,
     "modTags":["unveiled_mod","ulaman_mod"],
-    "statOrder":[10070],
+    "statOrder":[10105],
     "tradeHashes":{
       "3932115504":["Projectile Attacks have a (10-18)% chance to fire two additional Projectiles while moving"]
     },
@@ -1496,7 +1496,7 @@
     "group":"GrenadeCooldownUse",
     "level":65,
     "modTags":["unveiled_mod","amanamu_mod"],
-    "statOrder":[7445],
+    "statOrder":[7455],
     "tradeHashes":{
       "2250681686":["Grenade Skills have +1 Cooldown Use"]
     },
@@ -1510,7 +1510,7 @@
     "group":"GrenadeDamageLongFuse",
     "level":65,
     "modTags":["unveiled_mod","amanamu_mod","damage"],
-    "statOrder":[7447,7448],
+    "statOrder":[7457,7458],
     "tradeHashes":{
       "1365232741":["(20-30)% increased Skill Effect Duration for Grenade Skills"],
       "3131442032":["(101-121)% increased Grenade Damage"]
@@ -1526,7 +1526,7 @@
     "group":"GrenadeAdditionalTriggerChance",
     "level":65,
     "modTags":["unveiled_mod","amanamu_mod"],
-    "statOrder":[7443],
+    "statOrder":[7453],
     "tradeHashes":{
       "538981065":["Grenades have (15-25)% chance to activate a second time"]
     },
@@ -1540,7 +1540,7 @@
     "group":"ProjectileDamageCloseRange",
     "level":65,
     "modTags":["unveiled_mod","kurgal_mod","damage"],
-    "statOrder":[10078],
+    "statOrder":[10113],
     "tradeHashes":{
       "2468595624":["Projectiles deal (85-109)% increased Damage with Hits against Enemies within 2m"]
     },
@@ -1610,7 +1610,7 @@
     "group":"ProjectileCriticalDamageCloseRange",
     "level":65,
     "modTags":["unveiled_mod","ulaman_mod"],
-    "statOrder":[6167],
+    "statOrder":[6174],
     "tradeHashes":{
       "2573406169":["Projectiles have (27-38)% increased Critical Damage Bonus against Enemies within 2m"]
     },
@@ -1623,7 +1623,7 @@
     "affix":"Amanamu's",
     "group":"ImpaleEffect",
     "level":65,
-    "modTags":["physical"],
+    "modTags":["unveiled_mod","amanamu_mod","physical"],
     "statOrder":[4375],
     "tradeHashes":{
       "859094198":["(15-25)% increased Impale Magnitude"]
@@ -1637,8 +1637,8 @@
     "affix":"Amanamu's",
     "group":"RemnantEffect",
     "level":65,
-    "modTags":[],
-    "statOrder":[10300],
+    "modTags":["unveiled_mod","amanamu_mod"],
+    "statOrder":[10335],
     "tradeHashes":{
       "1999910726":["Remnants you create have (10-15)% increased effect"]
     },
@@ -1651,8 +1651,8 @@
     "affix":"of Amanamu",
     "group":"ChanceForAdditionalRemnant",
     "level":65,
-    "modTags":[],
-    "statOrder":[5737],
+    "modTags":["unveiled_mod","amanamu_mod"],
+    "statOrder":[5743],
     "tradeHashes":{
       "2328443419":["(10-20)% chance to create an additional Remnant"]
     },
@@ -1665,7 +1665,7 @@
     "affix":"of Amanamu",
     "group":"AdditionalMaximumImpaleStacks",
     "level":65,
-    "modTags":[],
+    "modTags":["unveiled_mod","amanamu_mod"],
     "statOrder":[4373],
     "tradeHashes":{
       "3379340589":["You can apply +(20-30) Maximum Impales on targets"]
@@ -1679,8 +1679,8 @@
     "affix":"Kurgal's",
     "group":"DamageWithShades",
     "level":65,
-    "modTags":["damage"],
-    "statOrder":[6439],
+    "modTags":["unveiled_mod","kurgal_mod","damage"],
+    "statOrder":[6446],
     "tradeHashes":{
       "218095694":["(60-79)% increased damage with Shades"]
     },
@@ -1693,8 +1693,8 @@
     "affix":"Kurgal's",
     "group":"ShadeLife",
     "level":65,
-    "modTags":["resource","life"],
-    "statOrder":[10406],
+    "modTags":["resource","unveiled_mod","kurgal_mod","life"],
+    "statOrder":[10441],
     "tradeHashes":{
       "3725547027":["Shades have (20-30)% increased maximum Life"]
     },
@@ -1707,8 +1707,8 @@
     "affix":"of Kurgal",
     "group":"ShadeDuration",
     "level":65,
-    "modTags":[],
-    "statOrder":[10404],
+    "modTags":["unveiled_mod","kurgal_mod"],
+    "statOrder":[10439],
     "tradeHashes":{
       "2401517567":["(20-30)% increased Shade duration"]
     },
@@ -1721,8 +1721,8 @@
     "affix":"of Kurgal",
     "group":"AdditionalShadeLimit",
     "level":65,
-    "modTags":[],
-    "statOrder":[5065],
+    "modTags":["unveiled_mod","kurgal_mod"],
+    "statOrder":[5070],
     "tradeHashes":{
       "4085211790":["+1 to Shade Limit"]
     },
@@ -1735,7 +1735,7 @@
     "affix":"Ulaman's",
     "group":"AmbushDamage",
     "level":65,
-    "modTags":["damage"],
+    "modTags":["unveiled_mod","ulaman_mod","damage"],
     "statOrder":[4619],
     "tradeHashes":{
       "4245807640":["(60-79)% increased Damage with Ambushing Skills"]
@@ -1749,8 +1749,8 @@
     "affix":"Ulaman's",
     "group":"DaggerChanceToDoubleProjectiles",
     "level":65,
-    "modTags":[],
-    "statOrder":[6309],
+    "modTags":["unveiled_mod","ulaman_mod"],
+    "statOrder":[6316],
     "tradeHashes":{
       "1441405520":["Dagger Skills have (15-25)% chance to double number of Projectiles fired"]
     },
@@ -1763,8 +1763,8 @@
     "affix":"of Ulaman",
     "group":"DaggerMeleeStrikeRange",
     "level":65,
-    "modTags":["attack"],
-    "statOrder":[9511],
+    "modTags":["unveiled_mod","ulaman_mod","attack"],
+    "statOrder":[9542],
     "tradeHashes":{
       "2340699696":["+(0.1-0.3) metres to Melee Strike Range with Daggers"]
     },
@@ -1777,8 +1777,8 @@
     "affix":"of Ulaman",
     "group":"MaximumDarkness",
     "level":65,
-    "modTags":[],
-    "statOrder":[9433],
+    "modTags":["unveiled_mod","ulaman_mod"],
+    "statOrder":[9464],
     "tradeHashes":{
       "1953405407":["+(4-8) to Maximum Darkness"]
     },
@@ -1834,7 +1834,7 @@
     "group":"CurseDelay",
     "level":65,
     "modTags":["unveiled_mod","amanamu_mod","caster","curse"],
-    "statOrder":[6283],
+    "statOrder":[6290],
     "tradeHashes":{
       "1104825894":["(10-20)% faster Curse Activation"]
     },
@@ -1876,7 +1876,7 @@
     "group":"InvocationSpellDamage",
     "level":65,
     "modTags":["unveiled_mod","kurgal_mod","caster"],
-    "statOrder":[6335],
+    "statOrder":[6342],
     "tradeHashes":{
       "2880392358":["Invocated Spells deal (61-79)% increased Damage"]
     },
@@ -1890,7 +1890,7 @@
     "group":"SpellAreaOfEffectPercent",
     "level":65,
     "modTags":["unveiled_mod","kurgal_mod","caster"],
-    "statOrder":[10607],
+    "statOrder":[10642],
     "tradeHashes":{
       "1967040409":["Spell Skills have (10-20)% increased Area of Effect"]
     },
@@ -1947,7 +1947,7 @@
     "group":"SpellDamageIfWieldingMeleeWeapon",
     "level":65,
     "modTags":["unveiled_mod","ulaman_mod","caster"],
-    "statOrder":[10630],
+    "statOrder":[10665],
     "tradeHashes":{
       "4136346606":["(61-79)% increased Spell Damage while wielding a Melee Weapon"]
     },
@@ -1961,7 +1961,7 @@
     "group":"SpellChanceToFireTwoAdditionalProjectiles",
     "level":65,
     "modTags":["unveiled_mod","ulaman_mod","caster"],
-    "statOrder":[10651],
+    "statOrder":[10686],
     "tradeHashes":{
       "2910761524":["(10-16)% chance for Spell Skills to fire 2 additional Projectiles"]
     },
@@ -1975,7 +1975,7 @@
     "group":"SpellLifeCostPercent",
     "level":65,
     "modTags":["resource","unveiled_mod","ulaman_mod","life","caster"],
-    "statOrder":[10655],
+    "statOrder":[10690],
     "tradeHashes":{
       "3544050945":["(10-20)% of Spell Mana Cost Converted to Life Cost"]
     },
@@ -1989,7 +1989,7 @@
     "group":"ManaCostEfficiency",
     "level":65,
     "modTags":["resource","unveiled_mod","kurgal_mod","mana"],
-    "statOrder":[5049],
+    "statOrder":[5054],
     "tradeHashes":{
       "4101445926":["(6-10)% increased Mana Cost Efficiency"]
     },
@@ -2017,7 +2017,7 @@
     "group":"SpiritReservationEfficiency",
     "level":65,
     "modTags":["unveiled_mod","amanamu_mod"],
-    "statOrder":[5094],
+    "statOrder":[5099],
     "tradeHashes":{
       "53386210":["(5-10)% increased Spirit Reservation Efficiency"]
     },
@@ -2045,7 +2045,7 @@
     "group":"AttackSkillCostEfficiency",
     "level":65,
     "modTags":["unveiled_mod","kurgal_mod","attack"],
-    "statOrder":[4977],
+    "statOrder":[4981],
     "tradeHashes":{
       "3350279336":["(8-15)% increased Cost Efficiency of Attacks"]
     },
@@ -2073,7 +2073,7 @@
     "group":"LifeCost",
     "level":65,
     "modTags":["resource","unveiled_mod","ulaman_mod","life"],
-    "statOrder":[5081],
+    "statOrder":[5086],
     "tradeHashes":{
       "2480498143":["(15-20)% of Skill Mana Costs Converted to Life Costs"]
     },
@@ -2101,7 +2101,7 @@
     "group":"DazeBuildup",
     "level":65,
     "modTags":["unveiled_mod","amanamu_mod"],
-    "statOrder":[4995],
+    "statOrder":[4999],
     "tradeHashes":{
       "3146310524":["(10-20)% chance to Daze on Hit"]
     },
@@ -2115,7 +2115,7 @@
     "group":"ImmobilisationBuildup",
     "level":65,
     "modTags":["unveiled_mod","amanamu_mod"],
-    "statOrder":[7713],
+    "statOrder":[7724],
     "tradeHashes":{
       "330530785":["(10-20)% increased Immobilisation Buildup"]
     },
@@ -2129,7 +2129,7 @@
     "group":"PercentOfLeechIsInstant",
     "level":65,
     "modTags":["unveiled_mod","amanamu_mod"],
-    "statOrder":[7950],
+    "statOrder":[7962],
     "tradeHashes":{
       "3561837752":["(8-15)% of Leech is Instant"]
     },
@@ -2143,7 +2143,7 @@
     "group":"GainArcaneSurgeOnCrit",
     "level":65,
     "modTags":["unveiled_mod","kurgal_mod","critical"],
-    "statOrder":[7228],
+    "statOrder":[7238],
     "tradeHashes":{
       "446027070":["(10-15)% chance to Gain Arcane Surge when you deal a Critical Hit"]
     },
@@ -2199,7 +2199,7 @@
     "group":"SkillSpeedIfConsumedFrenzyChargeRecently",
     "level":65,
     "modTags":["unveiled_mod","ulaman_mod","speed"],
-    "statOrder":[10510],
+    "statOrder":[10545],
     "tradeHashes":{
       "3313255158":["(8-12)% increased Skill Speed if you've consumed a Frenzy Charge Recently"]
     },
@@ -2213,7 +2213,7 @@
     "group":"IncisionChance",
     "level":65,
     "modTags":["bleed","unveiled_mod","ulaman_mod","physical","ailment"],
-    "statOrder":[5882],
+    "statOrder":[5888],
     "tradeHashes":{
       "300723956":["(15-25)% chance for Attack Hits to apply Incision"]
     },
@@ -2227,7 +2227,7 @@
     "group":"PoisonChanceIncrease",
     "level":65,
     "modTags":["unveiled_mod","ulaman_mod"],
-    "statOrder":[10017],
+    "statOrder":[10051],
     "tradeHashes":{
       "3481083201":["(20-30)% increased chance to Poison"]
     },
@@ -2241,7 +2241,7 @@
     "group":"GloryGeneration",
     "level":65,
     "modTags":["unveiled_mod","amanamu_mod"],
-    "statOrder":[7414],
+    "statOrder":[7424],
     "tradeHashes":{
       "3143918757":["(10-20)% increased Glory generation"]
     },
@@ -2269,7 +2269,7 @@
     "group":"SpiritReservationEfficiency",
     "level":65,
     "modTags":["unveiled_mod","amanamu_mod"],
-    "statOrder":[5094],
+    "statOrder":[5099],
     "tradeHashes":{
       "53386210":["(4-8)% increased Spirit Reservation Efficiency"]
     },
@@ -2311,7 +2311,7 @@
     "group":"LifeCostEfficiency",
     "level":65,
     "modTags":["resource","unveiled_mod","ulaman_mod","life"],
-    "statOrder":[5037],
+    "statOrder":[5041],
     "tradeHashes":{
       "310945763":["(8-12)% increased Life Cost Efficiency"]
     },
@@ -2325,7 +2325,7 @@
     "group":"MarkedEnemyTakesIncreasedDamage",
     "level":65,
     "modTags":["unveiled_mod","ulaman_mod"],
-    "statOrder":[9405],
+    "statOrder":[9436],
     "tradeHashes":{
       "2083058281":["Enemies you Mark take (4-8)% increased Damage"]
     },
@@ -2433,7 +2433,7 @@
     "group":"HybridAbyssModJewelChaosDamageWitherEffect",
     "level":1,
     "modTags":["chaos_damage","unveiled_mod","damage","chaos"],
-    "statOrder":[1035,11154],
+    "statOrder":[1035,11190],
     "tradeHashes":{
       "736967255":["(4-8)% increased Chaos Damage"],
       "3973629633":["(3-6)% increased Withered Magnitude"]
@@ -2465,7 +2465,7 @@
     "group":"HybridAbyssModJewelCompanionLifeAndDamage",
     "level":1,
     "modTags":["minion_damage","resource","unveiled_mod","life","damage","minion"],
-    "statOrder":[6062,6066],
+    "statOrder":[6068,6072],
     "tradeHashes":{
       "234296660":["Companions deal (5-10)% increased Damage"],
       "1805182458":["Companions have (5-10)% increased maximum Life"]
@@ -2497,7 +2497,7 @@
     "group":"HybridAbyssModJewelElementalExposureEffect",
     "level":1,
     "modTags":["unveiled_mod","elemental","fire","cold","lightning"],
-    "statOrder":[6989],
+    "statOrder":[6998],
     "tradeHashes":{
       "2074866941":["(4-8)% increased Exposure Effect"]
     },
@@ -2621,7 +2621,7 @@
     "group":"HybridAbyssModJewelPoisonChanceAndMagnitude",
     "level":1,
     "modTags":["poison","unveiled_mod","damage","ailment"],
-    "statOrder":[10017,10027],
+    "statOrder":[10051,10061],
     "tradeHashes":{
       "2487305362":["(5-10)% increased Magnitude of Poison you inflict"],
       "3481083201":["15% increased chance to Poison"]
@@ -2685,7 +2685,7 @@
     "group":"HybridAbyssModJewelThornsDamageArmour",
     "level":1,
     "modTags":["defences","unveiled_mod","armour","damage"],
-    "statOrder":[1043,10863],
+    "statOrder":[1043,10898],
     "tradeHashes":{
       "1315743832":["(4-8)% increased Thorns damage"],
       "2866361420":["(5-10)% increased Armour"]
@@ -2701,7 +2701,7 @@
     "group":"HybridAbyssModJewelThornsDamageEnergyShield",
     "level":1,
     "modTags":["defences","unveiled_mod","energy_shield","damage"],
-    "statOrder":[1047,10863],
+    "statOrder":[1047,10898],
     "tradeHashes":{
       "1315743832":["(4-8)% increased Thorns damage"],
       "2482852589":["(5-10)% increased maximum Energy Shield"]
@@ -2717,7 +2717,7 @@
     "group":"HybridAbyssModJewelThornsDamageEvasion",
     "level":1,
     "modTags":["defences","unveiled_mod","evasion","damage"],
-    "statOrder":[1045,10863],
+    "statOrder":[1045,10898],
     "tradeHashes":{
       "1315743832":["(4-8)% increased Thorns damage"],
       "2106365538":["(5-10)% increased Evasion Rating"]
@@ -2781,7 +2781,7 @@
     "group":"HybridAbyssModJewelWarcryBuffEffectAndDamage",
     "level":1,
     "modTags":["unveiled_mod","damage"],
-    "statOrder":[11094,11097],
+    "statOrder":[11130,11133],
     "tradeHashes":{
       "1594812856":["(5-10)% increased Damage with Warcries"],
       "3037553757":["(4-8)% increased Warcry Buff Effect"]
@@ -2885,7 +2885,7 @@
     "group":"SkillUseRecoverPercentManaOnExpendingTenCombo",
     "level":65,
     "modTags":["resource","unveiled_mod","kurgal_mod","mana"],
-    "statOrder":[10261],
+    "statOrder":[10296],
     "tradeHashes":{
       "2991045011":["Recover (4-6)% of Maximum Mana when you expend at least 10 Combo"]
     },
@@ -2899,7 +2899,7 @@
     "group":"LightningDamageShockMagnitudeHybrid",
     "level":65,
     "modTags":["unveiled_mod","ulaman_mod","elemental","lightning","ailment"],
-    "statOrder":[1034,10436],
+    "statOrder":[1034,10471],
     "tradeHashes":{
       "2231156303":["(86-99)% increased Lightning Damage"],
       "2527686725":["(14-23)% increased Magnitude of Shock you inflict"]
@@ -2915,7 +2915,7 @@
     "group":"SkillUseRecoverPercentLifeOnExpendingTenCombo",
     "level":65,
     "modTags":["resource","unveiled_mod","ulaman_mod","life"],
-    "statOrder":[10258],
+    "statOrder":[10293],
     "tradeHashes":{
       "4033618138":["Recover (6-12)% of Maximum Life when you expend at least 10 Combo"]
     },
@@ -2929,7 +2929,7 @@
     "group":"ProjectileDamageCloseRange",
     "level":65,
     "modTags":["unveiled_mod","amanamu_mod","damage"],
-    "statOrder":[10078],
+    "statOrder":[10113],
     "tradeHashes":{
       "2468595624":["Projectiles deal (20-30)% increased Damage with Hits against Enemies within 2m"]
     },
@@ -2943,7 +2943,7 @@
     "group":"ProjectileCriticalDamageCloseRange",
     "level":65,
     "modTags":["unveiled_mod","amanamu_mod"],
-    "statOrder":[6167],
+    "statOrder":[6174],
     "tradeHashes":{
       "2573406169":["Projectiles have (18-26)% increased Critical Damage Bonus against Enemies within 2m"]
     },
@@ -2957,7 +2957,7 @@
     "group":"ProjectileDamageFar",
     "level":65,
     "modTags":["unveiled_mod","kurgal_mod"],
-    "statOrder":[10077],
+    "statOrder":[10112],
     "tradeHashes":{
       "2825946427":["Projectiles deal (20-30)% increased Damage with Hits against Enemies further than 6m"]
     },
@@ -2971,7 +2971,7 @@
     "group":"ProjectileCriticalHitChanceFar",
     "level":65,
     "modTags":["unveiled_mod","kurgal_mod"],
-    "statOrder":[6182],
+    "statOrder":[6189],
     "tradeHashes":{
       "2706625504":["Projectiles have (18-26)% increased Critical Hit Chance against Enemies further than 6m"]
     },
@@ -2985,7 +2985,7 @@
     "group":"IncreasesToProjectileDamageApplyToBowDamage",
     "level":65,
     "modTags":["unveiled_mod","ulaman_mod"],
-    "statOrder":[4754],
+    "statOrder":[4755],
     "tradeHashes":{
       "414821772":["Increases and Reductions to Projectile Speed also apply to Damage with Bows"]
     },
@@ -2999,7 +2999,7 @@
     "group":"LifeCost",
     "level":65,
     "modTags":["resource","unveiled_mod","ulaman_mod","life"],
-    "statOrder":[5081],
+    "statOrder":[5086],
     "tradeHashes":{
       "2480498143":["(10-14)% of Skill Mana Costs Converted to Life Costs"]
     },
@@ -3013,7 +3013,7 @@
     "group":"ChanceAttackFiresAdditionalProjectilesWhileMoving",
     "level":65,
     "modTags":["unveiled_mod","ulaman_mod"],
-    "statOrder":[10070],
+    "statOrder":[10105],
     "tradeHashes":{
       "3932115504":["Projectile Attacks have a (8-12)% chance to fire two additional Projectiles while moving"]
     },
@@ -3028,7 +3028,7 @@
     "level":1,
     "modTags":["charm","unveiled_mod"],
     "nodeType":2,
-    "statOrder":[7387],
+    "statOrder":[7397],
     "tradeHashes":{
       "1034611536":["Notable Passive Skills in Radius also grant Charms gain 0.1 charges per Second"]
     },
@@ -3103,7 +3103,7 @@
     "level":1,
     "modTags":["flask","unveiled_mod"],
     "nodeType":2,
-    "statOrder":[7390],
+    "statOrder":[7400],
     "tradeHashes":{
       "1148433552":["Notable Passive Skills in Radius also grant Life Flasks gain 0.1 charges per Second"]
     },
@@ -3118,7 +3118,7 @@
     "level":1,
     "modTags":["resource","unveiled_mod","mana"],
     "nodeType":2,
-    "statOrder":[5049],
+    "statOrder":[5054],
     "tradeHashes":{
       "4257790560":["Notable Passive Skills in Radius also grant (2-3)% increased Mana Cost Efficiency"]
     },
@@ -3133,7 +3133,7 @@
     "level":1,
     "modTags":["flask","unveiled_mod"],
     "nodeType":2,
-    "statOrder":[7391],
+    "statOrder":[7401],
     "tradeHashes":{
       "3939216292":["Notable Passive Skills in Radius also grant Mana Flasks gain 0.1 charges per Second"]
     },
@@ -3207,7 +3207,7 @@
     "group":"IgniteMagnitudeIfConsumedEnduranceChargeRecently",
     "level":65,
     "modTags":["endurance_charge","unveiled_mod","amanamu_mod","ailment"],
-    "statOrder":[7786],
+    "statOrder":[7798],
     "tradeHashes":{
       "916833363":["(20-30)% increased Magnitude of Ignite if you've consumed an Endurance Charge Recently"]
     },
@@ -3235,7 +3235,7 @@
     "group":"IncreasedMinionDamageIfYouHitEnemy",
     "level":65,
     "modTags":["minion_damage","unveiled_mod","amanamu_mod","damage","minion"],
-    "statOrder":[9616],
+    "statOrder":[9648],
     "tradeHashes":{
       "2337295272":["Minions deal (15-25)% increased Damage if you've Hit Recently"]
     },
@@ -3249,7 +3249,7 @@
     "group":"RemnantEffect",
     "level":65,
     "modTags":["unveiled_mod","amanamu_mod"],
-    "statOrder":[10300],
+    "statOrder":[10335],
     "tradeHashes":{
       "1999910726":["Remnants you create have (8-15)% increased effect"]
     },
@@ -3263,7 +3263,7 @@
     "group":"RemnantPickupRadiusIncrease",
     "level":65,
     "modTags":["unveiled_mod","amanamu_mod"],
-    "statOrder":[10302],
+    "statOrder":[10337],
     "tradeHashes":{
       "3482326075":["Remnants can be collected from (20-30)% further away"]
     },
@@ -3319,7 +3319,7 @@
     "group":"ElementalExposureEffect",
     "level":65,
     "modTags":["unveiled_mod","kurgal_mod","elemental","fire","cold","lightning"],
-    "statOrder":[6989],
+    "statOrder":[6998],
     "tradeHashes":{
       "2074866941":["(10-15)% increased Exposure Effect"]
     },
@@ -3347,7 +3347,7 @@
     "group":"AttackDamageOnLowLife",
     "level":65,
     "modTags":["unveiled_mod","ulaman_mod","damage","attack"],
-    "statOrder":[4858],
+    "statOrder":[4862],
     "tradeHashes":{
       "4246007234":["(15-25)% increased Attack Damage while on Low Life"]
     },
@@ -3417,7 +3417,7 @@
     "group":"ShockMagnitudeIfConsumedFrenzyChargeRecently",
     "level":65,
     "modTags":["frenzy_charge","unveiled_mod","ulaman_mod","ailment"],
-    "statOrder":[10437],
+    "statOrder":[10472],
     "tradeHashes":{
       "324210709":["(20-30)% increased Magnitude of Shock if you've consumed a Frenzy Charge Recently"]
     },
@@ -3445,7 +3445,7 @@
     "group":"HeavyStunDecayRate",
     "level":65,
     "modTags":["block","unveiled_mod","amanamu_mod"],
-    "statOrder":[7508],
+    "statOrder":[7519],
     "tradeHashes":{
       "886088880":["Your Heavy Stun buildup empties (30-40)% faster"]
     },
@@ -3473,7 +3473,7 @@
     "group":"EnergyShieldRechargeBlockedRecently",
     "level":65,
     "modTags":["block","defences","unveiled_mod","kurgal_mod","energy_shield"],
-    "statOrder":[6895],
+    "statOrder":[6904],
     "tradeHashes":{
       "1079292660":["(40-50)% increased Energy Shield Recharge Rate if you've Blocked Recently"]
     },
@@ -3501,7 +3501,7 @@
     "group":"PhysicalTakenAsLightningAndGlancingWhilActiveBlocking",
     "level":65,
     "modTags":["block","unveiled_mod","ulaman_mod","physical","elemental","lightning"],
-    "statOrder":[2437,5272],
+    "statOrder":[2437,5278],
     "tradeHashes":{
       "321970274":["(30-40)% of Physical damage taken as Lightning damage while Blocking"],
       "3694078435":["You take {0:+%}% of damage from Blocked Hits while Blocking"]
@@ -3531,7 +3531,7 @@
     "group":"ParryDuration",
     "level":65,
     "modTags":["unveiled_mod","ulaman_mod"],
-    "statOrder":[9908],
+    "statOrder":[9942],
     "tradeHashes":{
       "3401186585":["(25-35)% increased Parried Debuff Duration"]
     },
@@ -3545,7 +3545,7 @@
     "group":"ParryDebuffMagnitude",
     "level":65,
     "modTags":["unveiled_mod","ulaman_mod"],
-    "statOrder":[9894],
+    "statOrder":[9928],
     "tradeHashes":{
       "818877178":["(20-30)% increased Parried Debuff Magnitude"]
     },
@@ -3559,7 +3559,7 @@
     "group":"MeleeDamageIfProjectileAttackHitRecently",
     "level":65,
     "modTags":["unveiled_mod","kurgal_mod"],
-    "statOrder":[9494],
+    "statOrder":[9525],
     "tradeHashes":{
       "3028809864":["(60-79)% increased Melee Damage if you've dealt a Projectile Attack Hit in the past eight seconds"]
     },
@@ -3615,7 +3615,7 @@
     "group":"SpellDamageForSpellsCostingLife",
     "level":65,
     "modTags":["unveiled_mod","amanamu_mod"],
-    "statOrder":[10631],
+    "statOrder":[10666],
     "tradeHashes":{
       "1373860425":["(148-178)% increased Spell Damage with Spells that cost Life"]
     },
@@ -3629,7 +3629,7 @@
     "group":"ArchonDuration",
     "level":65,
     "modTags":["unveiled_mod","amanamu_mod"],
-    "statOrder":[4665],
+    "statOrder":[4666],
     "tradeHashes":{
       "2158617060":["(25-35)% increased Archon Buff duration"]
     },
@@ -3657,7 +3657,7 @@
     "group":"SpellLifeCostPercent",
     "level":65,
     "modTags":["resource","unveiled_mod","amanamu_mod","life","caster"],
-    "statOrder":[10655],
+    "statOrder":[10690],
     "tradeHashes":{
       "3544050945":["(25-35)% of Spell Mana Cost Converted to Life Cost"]
     },
@@ -3671,7 +3671,7 @@
     "group":"MaximumElementalInfusion",
     "level":65,
     "modTags":["unveiled_mod","kurgal_mod","elemental"],
-    "statOrder":[9453],
+    "statOrder":[9484],
     "tradeHashes":{
       "4097212302":["+(1-2) to maximum number of Elemental Infusions"]
     },
@@ -3685,7 +3685,7 @@
     "group":"SpellDamagePer100Mana",
     "level":65,
     "modTags":["caster_damage","resource","unveiled_mod","kurgal_mod","mana","damage","caster"],
-    "statOrder":[10637],
+    "statOrder":[10672],
     "tradeHashes":{
       "1850249186":["(4-5)% increased Spell Damage per 100 maximum Mana"]
     },
@@ -3699,7 +3699,7 @@
     "group":"ArchonDelayRecovery",
     "level":65,
     "modTags":["unveiled_mod","kurgal_mod"],
-    "statOrder":[4664],
+    "statOrder":[4665],
     "tradeHashes":{
       "2586152168":["Archon recovery period expires (25-35)% faster"]
     },
@@ -3713,7 +3713,7 @@
     "group":"CastSpeedOnFullMana",
     "level":65,
     "modTags":["caster_speed","resource","unveiled_mod","kurgal_mod","mana","caster","speed"],
-    "statOrder":[5675],
+    "statOrder":[5681],
     "tradeHashes":{
       "1914226331":["(26-36)% increased Cast Speed while on Full Mana"]
     },
@@ -3727,7 +3727,7 @@
     "group":"MaximumPuppeteerStacks",
     "level":65,
     "modTags":["unveiled_mod","kurgal_mod","minion"],
-    "statOrder":[9416],
+    "statOrder":[9447],
     "tradeHashes":{
       "1484026495":["+(3-4) maximum stacks of Puppet Master"]
     },
@@ -3741,7 +3741,7 @@
     "group":"DamagingAilmentEffect",
     "level":65,
     "modTags":["unveiled_mod","ulaman_mod","ailment"],
-    "statOrder":[6444],
+    "statOrder":[6451],
     "tradeHashes":{
       "1381474422":["(40-64)% increased Magnitude of Damaging Ailments you inflict"]
     },
@@ -3755,7 +3755,7 @@
     "group":"SpellDamagePer100Life",
     "level":65,
     "modTags":["caster_damage","resource","unveiled_mod","ulaman_mod","life","damage","caster"],
-    "statOrder":[10635],
+    "statOrder":[10670],
     "tradeHashes":{
       "3491815140":["(4-5)% increased Spell Damage per 100 Maximum Life"]
     },
@@ -3783,7 +3783,7 @@
     "group":"SpellChanceToFireTwoAdditionalProjectiles",
     "level":65,
     "modTags":["unveiled_mod","ulaman_mod","caster"],
-    "statOrder":[10651],
+    "statOrder":[10686],
     "tradeHashes":{
       "2910761524":["(25-35)% chance for Spell Skills to fire 2 additional Projectiles"]
     },
@@ -3797,7 +3797,7 @@
     "group":"IncreasedMinionDamageIfYouHitEnemy",
     "level":65,
     "modTags":["minion_damage","unveiled_mod","amanamu_mod","damage","minion"],
-    "statOrder":[9616],
+    "statOrder":[9648],
     "tradeHashes":{
       "2337295272":["Minions deal (60-79)% increased Damage if you've Hit Recently"]
     },
@@ -3811,7 +3811,7 @@
     "group":"WarcriesExertAnAdditionalAttack",
     "level":65,
     "modTags":["unveiled_mod","kurgal_mod","attack"],
-    "statOrder":[11098],
+    "statOrder":[11134],
     "tradeHashes":{
       "1434716233":["Warcries Empower an additional Attack"]
     },
@@ -3825,7 +3825,7 @@
     "group":"CriticalHitChanceAgainstMarkedEnemies",
     "level":65,
     "modTags":["unveiled_mod","kurgal_mod","critical"],
-    "statOrder":[6185],
+    "statOrder":[6192],
     "tradeHashes":{
       "1045789614":["(39-51)% increased Critical Hit Chance against Marked Enemies"]
     },
@@ -3839,7 +3839,7 @@
     "group":"RageOnHit",
     "level":65,
     "modTags":["unveiled_mod","kurgal_mod","attack"],
-    "statOrder":[7367],
+    "statOrder":[7377],
     "tradeHashes":{
       "2709367754":["Gain (3-6) Rage on Melee Hit"]
     },
@@ -3852,8 +3852,8 @@
     "affix":"Amanamu's",
     "group":"ImpaleSurpassingChanceExtraction",
     "level":65,
-    "modTags":["physical_damage","damage","physical"],
-    "statOrder":[10805],
+    "modTags":["physical_damage","unveiled_mod","amanamu_mod","damage","physical"],
+    "statOrder":[10840],
     "tradeHashes":{
       "2158964500":["(30-50)% Surpassing chance to extract an additional Impale"]
     },
@@ -3866,7 +3866,7 @@
     "affix":"Amanamu's",
     "group":"ImpaleEffect",
     "level":65,
-    "modTags":["physical"],
+    "modTags":["unveiled_mod","amanamu_mod","physical"],
     "statOrder":[4375],
     "tradeHashes":{
       "859094198":["(20-30)% increased Impale Magnitude"]
@@ -3880,7 +3880,7 @@
     "affix":"of Amanamu",
     "group":"AmbushImmobilisationBuildup",
     "level":65,
-    "modTags":["ailment"],
+    "modTags":["unveiled_mod","amanamu_mod","ailment"],
     "statOrder":[4620],
     "tradeHashes":{
       "1365966703":["(25-35)% increased Immobilisation Buildup with Ambushing Skills"]
@@ -3894,7 +3894,7 @@
     "affix":"of Amanamu",
     "group":"AdditionalMaximumImpale",
     "level":65,
-    "modTags":["physical_damage","damage","physical"],
+    "modTags":["physical_damage","unveiled_mod","amanamu_mod","damage","physical"],
     "statOrder":[4373],
     "tradeHashes":{
       "3379340589":["You can apply +(3-5) Maximum Impales on targets"]
@@ -3908,22 +3908,22 @@
     "affix":"Kurgal's",
     "group":"TrapAdditionalCooldown",
     "level":65,
-    "modTags":[],
-    "statOrder":[10920],
+    "modTags":["unveiled_mod","kurgal_mod"],
+    "statOrder":[10956],
     "tradeHashes":{
-      "4001105802":["Skills which Throw Traps have +1 Cooldown Use"]
+      "4001105802":["Skills which Throw Traps have +1 Cooldown use"]
     },
     "type":"Prefix",
     "weightKey":["trap","default","kurgal_mod"],
     "weightVal":[1,0,1],
-    "1":"Skills which Throw Traps have +1 Cooldown Use"
+    "1":"Skills which Throw Traps have +1 Cooldown use"
   },
   "AbyssModTrapKurgalPrefixHazardAreaOfEffect":{
     "affix":"Kurgal's",
     "group":"HazardAreaOfEffect",
     "level":65,
-    "modTags":[],
-    "statOrder":[7491],
+    "modTags":["unveiled_mod","kurgal_mod"],
+    "statOrder":[7502],
     "tradeHashes":{
       "2880337602":["(10-20)% increased Hazard Area of Effect"]
     },
@@ -3936,8 +3936,8 @@
     "affix":"of Kurgal",
     "group":"HazardImmobilisationBuildup",
     "level":65,
-    "modTags":["ailment"],
-    "statOrder":[7497],
+    "modTags":["unveiled_mod","kurgal_mod","ailment"],
+    "statOrder":[7508],
     "tradeHashes":{
       "4122972282":["(20-30)% increased Hazard Immobilisation buildup"]
     },
@@ -3950,7 +3950,7 @@
     "affix":"of Kurgal",
     "group":"TrapCooldownRecoveryAndDuration",
     "level":65,
-    "modTags":[],
+    "modTags":["unveiled_mod","kurgal_mod"],
     "statOrder":[3426],
     "tradeHashes":{
       "2001530951":[""],
@@ -3965,8 +3965,8 @@
     "affix":"Ulaman's",
     "group":"DamagingAilmentEffect",
     "level":65,
-    "modTags":["ailment"],
-    "statOrder":[6444],
+    "modTags":["unveiled_mod","ulaman_mod","ailment"],
+    "statOrder":[6451],
     "tradeHashes":{
       "1381474422":["(40-64)% increased Magnitude of Damaging Ailments you inflict"]
     },
@@ -3979,8 +3979,8 @@
     "affix":"Ulaman's",
     "group":"TrapRearmChance",
     "level":65,
-    "modTags":[],
-    "statOrder":[10919],
+    "modTags":["unveiled_mod","ulaman_mod"],
+    "statOrder":[10955],
     "tradeHashes":{
       "138409382":["Traps have (15-25)% Surpassing Chance to Rearm"]
     },
@@ -3993,7 +3993,7 @@
     "affix":"of Ulaman",
     "group":"IncreasedCriticalStrikeChanceForAmbushingHits",
     "level":65,
-    "modTags":["critical"],
+    "modTags":["unveiled_mod","ulaman_mod","critical"],
     "statOrder":[4617],
     "tradeHashes":{
       "2069915863":["(30-40)% increased Critical Hit chance with Ambushing Skills"]
@@ -4007,7 +4007,7 @@
     "affix":"of Ulaman",
     "group":"TrapGlobalLimit",
     "level":65,
-    "modTags":[],
+    "modTags":["unveiled_mod","ulaman_mod"],
     "statOrder":[2203],
     "tradeHashes":{
       "1010044143":["+1 to Trap Limit"]
@@ -4082,7 +4082,7 @@
     "group":"SpellDamageForSpellsCostingLife",
     "level":65,
     "modTags":["unveiled_mod","amanamu_mod"],
-    "statOrder":[10631],
+    "statOrder":[10666],
     "tradeHashes":{
       "1373860425":["(74-89)% increased Spell Damage with Spells that cost Life"]
     },
@@ -4096,7 +4096,7 @@
     "group":"HinderedEnemiesTakeIncreasedElementalDamage",
     "level":65,
     "modTags":["unveiled_mod","amanamu_mod"],
-    "statOrder":[7706],
+    "statOrder":[7717],
     "tradeHashes":{
       "212649958":["Enemies Hindered by you take (4-7)% increased Elemental Damage"]
     },
@@ -4110,7 +4110,7 @@
     "group":"SpellAreaOfEffectPercent",
     "level":65,
     "modTags":["unveiled_mod","amanamu_mod","caster"],
-    "statOrder":[10607],
+    "statOrder":[10642],
     "tradeHashes":{
       "1967040409":["Spell Skills have (8-16)% increased Area of Effect"]
     },
@@ -4124,7 +4124,7 @@
     "group":"SpellLifeCostPercentAndSkillCostEfficiency",
     "level":65,
     "modTags":["resource","unveiled_mod","amanamu_mod","life","caster"],
-    "statOrder":[5080,10655],
+    "statOrder":[5085,10690],
     "tradeHashes":{
       "263495202":["(5-10)% increased Cost Efficiency"],
       "3544050945":["(15-25)% of Spell Mana Cost Converted to Life Cost"]
@@ -4154,7 +4154,7 @@
     "group":"InvocationSpellDamage",
     "level":65,
     "modTags":["unveiled_mod","kurgal_mod","caster"],
-    "statOrder":[6335],
+    "statOrder":[6342],
     "tradeHashes":{
       "2880392358":["Invocated Spells deal (75-89)% increased Damage"]
     },
@@ -4168,7 +4168,7 @@
     "group":"CastSpeedPerDifferentSpellCastRecently",
     "level":65,
     "modTags":["unveiled_mod","kurgal_mod"],
-    "statOrder":[5662],
+    "statOrder":[5668],
     "tradeHashes":{
       "1518586897":["(3-5)% increased Cast Speed for each different Non-Instant Spell you've Cast Recently"]
     },
@@ -4182,7 +4182,7 @@
     "group":"HinderedEnemiesTakeIncreasedChaosDamage",
     "level":65,
     "modTags":["unveiled_mod","kurgal_mod"],
-    "statOrder":[7705],
+    "statOrder":[7716],
     "tradeHashes":{
       "1746561819":["Enemies Hindered by you take (4-7)% increased Chaos Damage"]
     },
@@ -4252,7 +4252,7 @@
     "group":"HinderedEnemiesTakeIncreasedPhysicalDamage",
     "level":65,
     "modTags":["unveiled_mod","ulaman_mod"],
-    "statOrder":[7707],
+    "statOrder":[7718],
     "tradeHashes":{
       "359357545":["Enemies Hindered by you take (4-7)% increased Physical Damage"]
     },
@@ -4282,7 +4282,7 @@
     "group":"AdditionalMaximumSeals",
     "level":1,
     "modTags":[],
-    "statOrder":[5060],
+    "statOrder":[5065],
     "tradeHashes":{
       "4147510958":["Sealed Skills have +1 to maximum Seals"]
     },
@@ -4324,7 +4324,7 @@
     "group":"ArchonDuration",
     "level":1,
     "modTags":[],
-    "statOrder":[4665],
+    "statOrder":[4666],
     "tradeHashes":{
       "2158617060":["(40-50)% increased Archon Buff duration"]
     },
@@ -4338,7 +4338,7 @@
     "group":"ArchonEffect",
     "level":1,
     "modTags":[],
-    "statOrder":[4666],
+    "statOrder":[4667],
     "tradeHashes":{
       "1180552088":["(20-39)% increased effect of Archon Buffs on you"]
     },
@@ -4352,7 +4352,7 @@
     "group":"ArchonUndeathOnOfferingUse",
     "level":1,
     "modTags":["minion"],
-    "statOrder":[5727],
+    "statOrder":[5733],
     "tradeHashes":{
       "933355817":["(35-50)% chance to gain Archon of Undeath when you create an Offering"]
     },
@@ -4366,7 +4366,7 @@
     "group":"ChanceToNotConsumeInfusionIfLostArchonPast6Seconds",
     "level":1,
     "modTags":["elemental","fire","cold","lightning"],
-    "statOrder":[5894],
+    "statOrder":[5900],
     "tradeHashes":{
       "2150661403":["Skills have (40-50)% chance to not remove Elemental Infusions but still count as consuming them if you've lost an Archon Buff in the past 6 seconds"]
     },
@@ -4380,7 +4380,7 @@
     "group":"ColdDamageIfColdInfusionCollectedLast8Seconds",
     "level":1,
     "modTags":["elemental","cold"],
-    "statOrder":[6016],
+    "statOrder":[6022],
     "tradeHashes":{
       "1002535626":["(41-59)% increased Cold Damage if you've collected a Cold Infusion in the past 8 seconds"]
     },
@@ -4394,7 +4394,7 @@
     "group":"DamageRemovedFromSpectres",
     "level":1,
     "modTags":["minion"],
-    "statOrder":[6409],
+    "statOrder":[6416],
     "tradeHashes":{
       "54812069":["5% of Damage from Hits is taken from your Spectres' Life before you"]
     },
@@ -4408,7 +4408,7 @@
     "group":"FireDamageIfFireInfusionCollectedLast8Seconds",
     "level":1,
     "modTags":["elemental","fire"],
-    "statOrder":[7018],
+    "statOrder":[7027],
     "tradeHashes":{
       "3858572996":["(41-59)% increased Fire Damage if you've collected a Fire Infusion in the past 8 seconds"]
     },
@@ -4422,7 +4422,7 @@
     "group":"LightningDamageIfLightningInfusionCollectedLast8Seconds",
     "level":1,
     "modTags":["elemental","lightning"],
-    "statOrder":[8080],
+    "statOrder":[8093],
     "tradeHashes":{
       "797289402":["(41-59)% increased Lightning Damage if you've collected a Lightning Infusion in the past 8 seconds"]
     },
@@ -4436,7 +4436,7 @@
     "group":"MinionAdditionalProjectileChance",
     "level":1,
     "modTags":["minion"],
-    "statOrder":[9594],
+    "statOrder":[9626],
     "tradeHashes":{
       "1797815732":["Minions have +(50-100)% Surpassing chance to fire an additional Projectile"]
     },
@@ -4450,7 +4450,7 @@
     "group":"MinionDamagePerDifferentCommandSkillUsedLast15Seconds",
     "level":1,
     "modTags":["minion_damage","damage","minion"],
-    "statOrder":[9611],
+    "statOrder":[9643],
     "tradeHashes":{
       "3526763442":["(7-12)% increased Minion Damage per different Command Skill used in the past 15 seconds"]
     },
@@ -4464,7 +4464,7 @@
     "group":"MinionDuration",
     "level":1,
     "modTags":["minion"],
-    "statOrder":[5061],
+    "statOrder":[5066],
     "tradeHashes":{
       "999511066":["(35-49)% increased Minion Duration"]
     },
@@ -4478,7 +4478,7 @@
     "group":"MinionMeleeSplash",
     "level":1,
     "modTags":[],
-    "statOrder":[9644],
+    "statOrder":[9677],
     "tradeHashes":{
       "3249412463":["Minions' Strikes have Melee Splash"]
     },
@@ -4492,7 +4492,7 @@
     "group":"MinionReservationEfficiency",
     "level":1,
     "modTags":[],
-    "statOrder":[10341],
+    "statOrder":[10376],
     "tradeHashes":{
       "1805633363":["(7-10)% increased Reservation Efficiency of Minion Skills"]
     },
@@ -4506,7 +4506,7 @@
     "group":"MinionsGiganticRevivedRecently",
     "level":1,
     "modTags":["minion"],
-    "statOrder":[9676],
+    "statOrder":[9709],
     "tradeHashes":{
       "1265767008":["Your Minions are Gigantic if they have Revived Recently"]
     },
@@ -4520,7 +4520,7 @@
     "group":"SealGainFrequency",
     "level":1,
     "modTags":[],
-    "statOrder":[10383],
+    "statOrder":[10418],
     "tradeHashes":{
       "3384867265":["Sealed Skills have (21-35)% increased Seal gain frequency"]
     },
@@ -4534,7 +4534,7 @@
     "group":"SpellElementalAilmentMagnitude",
     "level":1,
     "modTags":["elemental","fire","cold","lightning","caster"],
-    "statOrder":[10645],
+    "statOrder":[10680],
     "tradeHashes":{
       "3621874554":["(30-40)% increased Magnitude of Elemental Ailments you inflict with Spells"]
     },
@@ -4548,7 +4548,7 @@
     "group":"FireSpellBaseCriticalChance",
     "level":1,
     "modTags":["caster_critical","elemental","fire","caster","critical"],
-    "statOrder":[7051],
+    "statOrder":[7060],
     "tradeHashes":{
       "3399401168":["+(4-5)% to Fire Spell Critical Hit Chance"]
     },
@@ -4562,7 +4562,7 @@
     "group":"MinionCommandSkillSpeed",
     "level":1,
     "modTags":["minion_speed","speed","minion"],
-    "statOrder":[9599],
+    "statOrder":[9631],
     "tradeHashes":{
       "73032170":["Minions have (20-30)% increased Skill Speed with Command Skills"]
     },
@@ -4590,7 +4590,7 @@
     "group":"ElementalExposureEffect",
     "level":1,
     "modTags":["elemental","fire","cold","lightning"],
-    "statOrder":[6989],
+    "statOrder":[6998],
     "tradeHashes":{
       "2074866941":["(25-35)% increased Exposure Effect"]
     },
@@ -4604,7 +4604,7 @@
     "group":"MaximumElementalInfusion",
     "level":1,
     "modTags":["elemental"],
-    "statOrder":[9453],
+    "statOrder":[9484],
     "tradeHashes":{
       "4097212302":["+1 to maximum number of Elemental Infusions"]
     },
@@ -4618,7 +4618,7 @@
     "group":"InvocationMaximumEnergy",
     "level":1,
     "modTags":[],
-    "statOrder":[7906],
+    "statOrder":[7918],
     "tradeHashes":{
       "1615901249":["Invocated skills have (25-35)% increased Maximum Energy"]
     },
@@ -4632,7 +4632,7 @@
     "group":"MinionDamagingAilments",
     "level":1,
     "modTags":["minion"],
-    "statOrder":[9587],
+    "statOrder":[9618],
     "tradeHashes":{
       "953593695":["Minions have (35-45)% increased Magnitude of Damaging Ailments"]
     },
@@ -4646,7 +4646,7 @@
     "group":"MinionArmourBreak",
     "level":1,
     "modTags":["physical","minion"],
-    "statOrder":[9575],
+    "statOrder":[9606],
     "tradeHashes":{
       "195270549":["Minions Break Armour equal to (2-4)% of Physical damage dealt"]
     },
@@ -4660,7 +4660,7 @@
     "group":"MinionCooldownRecoveryRate",
     "level":1,
     "modTags":["minion"],
-    "statOrder":[9603],
+    "statOrder":[9635],
     "tradeHashes":{
       "1691403182":["Minions have (21-29)% increased Cooldown Recovery Rate"]
     },
@@ -4674,7 +4674,7 @@
     "group":"MinionGainPuppetMasterOnCommand",
     "level":1,
     "modTags":["minion"],
-    "statOrder":[10806],
+    "statOrder":[10841],
     "tradeHashes":{
       "2840930496":["(40-50)% Surpassing Chance to gain a Puppet Master stack whenever you use a Command Skill"]
     },
@@ -4786,7 +4786,7 @@
     "group":"HistoricAbyssJewelAttributesGrantExtraAllAttributes",
     "level":1,
     "modTags":["unveiled_mod","historic_abyss_jewel_1","attribute"],
-    "statOrder":[8256],
+    "statOrder":[8269],
     "tradeHashes":{
       "2552484522":["Conquered Attribute Passive Skills also grant +(2-3) to all Attributes"]
     },
@@ -4799,7 +4799,7 @@
     "group":"HistoricAbyssJewelAttributesGrantExtraDexterity",
     "level":1,
     "modTags":["unveiled_mod","historic_abyss_jewel_1","attribute"],
-    "statOrder":[8257],
+    "statOrder":[8270],
     "tradeHashes":{
       "1938221597":["Conquered Attribute Passive Skills also grant +(4-8) to Dexterity"]
     },
@@ -4812,7 +4812,7 @@
     "group":"HistoricAbyssJewelAttributesGrantExtraIntelligence",
     "level":1,
     "modTags":["unveiled_mod","historic_abyss_jewel_1","attribute"],
-    "statOrder":[8258],
+    "statOrder":[8271],
     "tradeHashes":{
       "3116427713":["Conquered Attribute Passive Skills also grant +(4-8) to Intelligence"]
     },
@@ -4825,7 +4825,7 @@
     "group":"HistoricAbyssJewelAttributesGrantExtraStrength",
     "level":1,
     "modTags":["unveiled_mod","historic_abyss_jewel_1","attribute"],
-    "statOrder":[8259],
+    "statOrder":[8272],
     "tradeHashes":{
       "3871530702":["Conquered Attribute Passive Skills also grant +(4-8) to Strength"]
     },
@@ -4838,7 +4838,7 @@
     "group":"HistoricAbyssJewelAttributesGrantExtraTribute",
     "level":1,
     "modTags":["unveiled_mod","historic_abyss_jewel_1"],
-    "statOrder":[8260],
+    "statOrder":[8273],
     "tradeHashes":{
       "1119086588":["Conquered Attribute Passive Skills also grant +(2-5) to Tribute"]
     },
@@ -4851,7 +4851,7 @@
     "group":"HistoricAbyssJewelSmallGrantArmourIncrease",
     "level":1,
     "modTags":["defences","unveiled_mod","historic_abyss_jewel_2","armour"],
-    "statOrder":[8262],
+    "statOrder":[8275],
     "tradeHashes":{
       "970480050":["Conquered Small Passive Skills also grant (2-4)% increased Armour"]
     },
@@ -4864,7 +4864,7 @@
     "group":"HistoricAbyssJewelSmallGrantAttackDamageIncrease",
     "level":1,
     "modTags":["unveiled_mod","historic_abyss_jewel_2","damage","attack"],
-    "statOrder":[8263],
+    "statOrder":[8276],
     "tradeHashes":{
       "8816597":["Conquered Small Passive Skills also grant (3-5)% increased Attack damage"]
     },
@@ -4877,7 +4877,7 @@
     "group":"HistoricAbyssJewelSmallGrantChaosDamageIncrease",
     "level":1,
     "modTags":["chaos_damage","unveiled_mod","historic_abyss_jewel_2","damage","chaos"],
-    "statOrder":[8264],
+    "statOrder":[8277],
     "tradeHashes":{
       "2601021356":["Conquered Small Passive Skills also grant (3-5)% increased Chaos damage"]
     },
@@ -4890,7 +4890,7 @@
     "group":"HistoricAbyssJewelSmallGrantElementalAilmentThresholdIncrease",
     "level":1,
     "modTags":["unveiled_mod","historic_abyss_jewel_2","elemental","fire","cold","lightning","ailment"],
-    "statOrder":[8261],
+    "statOrder":[8274],
     "tradeHashes":{
       "1283490138":["Conquered Small Passive Skills also grant (3-6)% increased Elemental Ailment Threshold"]
     },
@@ -4903,7 +4903,7 @@
     "group":"HistoricAbyssJewelSmallGrantElementalDamageIncrease",
     "level":1,
     "modTags":["elemental_damage","unveiled_mod","historic_abyss_jewel_2","damage","elemental","fire","cold","lightning"],
-    "statOrder":[8265],
+    "statOrder":[8278],
     "tradeHashes":{
       "4240116297":["Conquered Small Passive Skills also grant (3-5)% increased Elemental Damage"]
     },
@@ -4916,7 +4916,7 @@
     "group":"HistoricAbyssJewelSmallGrantEnergyShieldIncrease",
     "level":1,
     "modTags":["defences","unveiled_mod","historic_abyss_jewel_2","energy_shield"],
-    "statOrder":[8266],
+    "statOrder":[8279],
     "tradeHashes":{
       "2780670304":["Conquered Small Passive Skills also grant (2-4)% increased Energy Shield"]
     },
@@ -4929,7 +4929,7 @@
     "group":"HistoricAbyssJewelSmallGrantEvasionRatingIncrease",
     "level":1,
     "modTags":["defences","unveiled_mod","historic_abyss_jewel_2","evasion"],
-    "statOrder":[8267],
+    "statOrder":[8280],
     "tradeHashes":{
       "468694293":["Conquered Small Passive Skills also grant (2-4)% increased Evasion Rating"]
     },
@@ -4942,7 +4942,7 @@
     "group":"HistoricAbyssJewelSmallGrantLifeRegenerationRateIncrease",
     "level":1,
     "modTags":["resource","unveiled_mod","historic_abyss_jewel_2","life"],
-    "statOrder":[8268],
+    "statOrder":[8281],
     "tradeHashes":{
       "4264952559":["Conquered Small Passive Skills also grant (2-3)% increased Life Regeneration rate"]
     },
@@ -4955,7 +4955,7 @@
     "group":"HistoricAbyssJewelSmallGrantManaRegenerationRateIncrease",
     "level":1,
     "modTags":["resource","unveiled_mod","historic_abyss_jewel_2","mana"],
-    "statOrder":[8269],
+    "statOrder":[8282],
     "tradeHashes":{
       "1818915622":["Conquered Small Passive Skills also grant (2-3)% increased Mana Regeneration rate"]
     },
@@ -4968,7 +4968,7 @@
     "group":"HistoricAbyssJewelSmallGrantMinionDamageIncrease",
     "level":1,
     "modTags":["minion_damage","unveiled_mod","historic_abyss_jewel_2","damage","minion"],
-    "statOrder":[8270],
+    "statOrder":[8283],
     "tradeHashes":{
       "3343033032":["Conquered Small Passive Skills also grant Minions deal (3-5)% increased damage"]
     },
@@ -4981,7 +4981,7 @@
     "group":"HistoricAbyssJewelSmallGrantPhysicalDamageIncrease",
     "level":1,
     "modTags":["physical_damage","unveiled_mod","historic_abyss_jewel_2","damage","physical"],
-    "statOrder":[8271],
+    "statOrder":[8284],
     "tradeHashes":{
       "1829333149":["Conquered Small Passive Skills also grant (3-5)% increased Physical damage"]
     },
@@ -4994,7 +4994,7 @@
     "group":"HistoricAbyssJewelSmallGrantSpellDamageIncrease",
     "level":1,
     "modTags":["caster_damage","unveiled_mod","historic_abyss_jewel_2","damage","caster"],
-    "statOrder":[8272],
+    "statOrder":[8285],
     "tradeHashes":{
       "3038857426":["Conquered Small Passive Skills also grant (3-5)% increased Spell damage"]
     },
@@ -5007,7 +5007,7 @@
     "group":"HistoricAbyssJewelSmallGrantStunThresholdIncrease",
     "level":1,
     "modTags":["unveiled_mod","historic_abyss_jewel_2"],
-    "statOrder":[8273],
+    "statOrder":[8286],
     "tradeHashes":{
       "2475870935":["Conquered Small Passive Skills also grant (3-6)% increased Stun Threshold"]
     },
@@ -5033,7 +5033,7 @@
     "group":"AttackSpeedPercentIfRareOrUniqueEnemyNearby",
     "level":1,
     "modTags":["unveiled_mod","heart_unique_jewel_prefix","attack","speed"],
-    "statOrder":[4902],
+    "statOrder":[4906],
     "tradeHashes":{
       "314741699":["(5-8)% increased Attack Speed while a Rare or Unique Enemy is in your Presence"]
     },
@@ -5046,7 +5046,7 @@
     "group":"BodyArmourFromBodyArmour",
     "level":1,
     "modTags":["defences","unveiled_mod","heart_unique_jewel_prefix","armour"],
-    "statOrder":[5282],
+    "statOrder":[5288],
     "tradeHashes":{
       "1015576579":["(40-60)% increased Armour from Equipped Body Armour"]
     },
@@ -5072,7 +5072,7 @@
     "group":"CharmChanceToUseOtherCharm",
     "level":1,
     "modTags":["charm","unveiled_mod","heart_unique_jewel_prefix"],
-    "statOrder":[5972],
+    "statOrder":[5978],
     "tradeHashes":{
       "1949851472":["(10-15)% chance when a Charm is used to use another Charm without consuming Charges"]
     },
@@ -5085,7 +5085,7 @@
     "group":"CharmEffect",
     "level":1,
     "modTags":["charm","unveiled_mod","heart_unique_jewel_prefix"],
-    "statOrder":[5947],
+    "statOrder":[5953],
     "tradeHashes":{
       "3480095574":["Charms applied to you have (15-25)% increased Effect"]
     },
@@ -5098,7 +5098,7 @@
     "group":"CharmRecoverManaOnUse",
     "level":1,
     "modTags":["charm","resource","unveiled_mod","heart_unique_jewel_prefix","mana"],
-    "statOrder":[10259],
+    "statOrder":[10294],
     "tradeHashes":{
       "4121454694":["Recover (5-10)% of maximum Mana when a Charm is used"]
     },
@@ -5111,7 +5111,7 @@
     "group":"CullingStrikeThreshold",
     "level":1,
     "modTags":["unveiled_mod","heart_unique_jewel_prefix"],
-    "statOrder":[6273],
+    "statOrder":[6280],
     "tradeHashes":{
       "2830644599":["(15-25)% increased Culling Strike Threshold"]
     },
@@ -5176,7 +5176,7 @@
     "group":"DamageWhileInPresenceOfCompanion",
     "level":1,
     "modTags":["minion_damage","unveiled_mod","heart_unique_jewel_prefix","damage","minion"],
-    "statOrder":[6333],
+    "statOrder":[6340],
     "tradeHashes":{
       "693180608":["(15-25)% increased Damage while your Companion is in your Presence"]
     },
@@ -5189,7 +5189,7 @@
     "group":"ElementalExposureEffect",
     "level":1,
     "modTags":["unveiled_mod","heart_unique_jewel_prefix","elemental","fire","cold","lightning"],
-    "statOrder":[6989],
+    "statOrder":[6998],
     "tradeHashes":{
       "2074866941":["(15-25)% increased Exposure Effect"]
     },
@@ -5202,7 +5202,7 @@
     "group":"EvasionRatingFromBodyArmour",
     "level":1,
     "modTags":["defences","unveiled_mod","heart_unique_jewel_prefix","evasion"],
-    "statOrder":[5283],
+    "statOrder":[5289],
     "tradeHashes":{
       "3509362078":["(40-60)% increased Evasion Rating from Equipped Body Armour"]
     },
@@ -5215,7 +5215,7 @@
     "group":"FlaskLifeRegenForXSeconds",
     "level":1,
     "modTags":["flask","resource","unveiled_mod","heart_unique_jewel_prefix","life"],
-    "statOrder":[8054],
+    "statOrder":[8067],
     "tradeHashes":{
       "3161573445":["Regenerate (1-1.5)% of maximum Life per Second if you've used a Life Flask in the past 10 seconds"]
     },
@@ -5241,7 +5241,7 @@
     "group":"IceCrystalMaximumLife",
     "level":1,
     "modTags":["unveiled_mod","heart_unique_jewel_prefix"],
-    "statOrder":[7760],
+    "statOrder":[7772],
     "tradeHashes":{
       "3274422940":["(40-60)% increased Ice Crystal Life"]
     },
@@ -5267,7 +5267,7 @@
     "group":"LuckyLightningDamageChancePercent",
     "level":1,
     "modTags":["elemental_damage","unveiled_mod","heart_unique_jewel_prefix","damage","elemental","lightning"],
-    "statOrder":[5732],
+    "statOrder":[5738],
     "tradeHashes":{
       "2466011626":["(15-25)% chance for Lightning Damage with Hits to be Lucky"]
     },
@@ -5280,7 +5280,7 @@
     "group":"ManaCostEfficiency",
     "level":1,
     "modTags":["resource","unveiled_mod","heart_unique_jewel_prefix","mana"],
-    "statOrder":[5049],
+    "statOrder":[5054],
     "tradeHashes":{
       "4101445926":["(8-16)% increased Mana Cost Efficiency"]
     },
@@ -5293,7 +5293,7 @@
     "group":"ManaRegenerationRateWhileMoving",
     "level":1,
     "modTags":["resource","unveiled_mod","heart_unique_jewel_prefix","mana"],
-    "statOrder":[8601],
+    "statOrder":[8615],
     "tradeHashes":{
       "1327522346":["(20-30)% increased Mana Regeneration Rate while moving"]
     },
@@ -5319,7 +5319,7 @@
     "group":"MaximumEnergyShieldFromBodyArmour",
     "level":1,
     "modTags":["defences","unveiled_mod","heart_unique_jewel_prefix","energy_shield"],
-    "statOrder":[9441],
+    "statOrder":[9472],
     "tradeHashes":{
       "1195319608":["(40-60)% increased Energy Shield from Equipped Body Armour"]
     },
@@ -5358,7 +5358,7 @@
     "group":"MinionReviveSpeed",
     "level":1,
     "modTags":["unveiled_mod","heart_unique_jewel_prefix","minion"],
-    "statOrder":[9664],
+    "statOrder":[9697],
     "tradeHashes":{
       "2639966148":["Minions Revive (5-10)% faster"]
     },
@@ -5371,7 +5371,7 @@
     "group":"PercentOfLeechIsInstant",
     "level":1,
     "modTags":["unveiled_mod","heart_unique_jewel_prefix"],
-    "statOrder":[7950],
+    "statOrder":[7962],
     "tradeHashes":{
       "3561837752":["(8-15)% of Leech is Instant"]
     },
@@ -5384,7 +5384,7 @@
     "group":"PhysicalDamagePreventedRecoup",
     "level":1,
     "modTags":["resource","unveiled_mod","heart_unique_jewel_prefix","life","physical"],
-    "statOrder":[9968],
+    "statOrder":[10002],
     "tradeHashes":{
       "1374654984":["(5-10)% of Physical Damage prevented Recouped as Life"]
     },
@@ -5397,7 +5397,7 @@
     "group":"RecoupSpeed",
     "level":1,
     "modTags":["unveiled_mod","heart_unique_jewel_prefix"],
-    "statOrder":[10205],
+    "statOrder":[10240],
     "tradeHashes":{
       "2363593824":["(8-14)% increased speed of Recoup Effects"]
     },
@@ -5410,7 +5410,7 @@
     "group":"RecoverLifeOnKillingPoisonedEnemy",
     "level":1,
     "modTags":["resource","unveiled_mod","heart_unique_jewel_prefix","life"],
-    "statOrder":[10257],
+    "statOrder":[10292],
     "tradeHashes":{
       "1781372024":["Recover (2-4)% of maximum Life on Killing a Poisoned Enemy"]
     },
@@ -5436,7 +5436,7 @@
     "group":"ThornsCriticalStrikeChance",
     "level":1,
     "modTags":["unveiled_mod","heart_unique_jewel_prefix","damage","critical"],
-    "statOrder":[5097],
+    "statOrder":[5102],
     "tradeHashes":{
       "2715190555":["+(2-4)% to Thorns Critical Hit Chance"]
     },
@@ -5449,7 +5449,7 @@
     "group":"ThornsFromPercentBodyArmour",
     "level":1,
     "modTags":["unveiled_mod","heart_unique_jewel_prefix","damage"],
-    "statOrder":[4989],
+    "statOrder":[4993],
     "tradeHashes":{
       "1793740180":["Gain Physical Thorns damage equal to (4-6)% of Item Armour on Equipped Body Armour"]
     },
@@ -5462,7 +5462,7 @@
     "group":"TriggersRefundEnergySpent",
     "level":1,
     "modTags":["unveiled_mod","heart_unique_jewel_prefix"],
-    "statOrder":[10932],
+    "statOrder":[10968],
     "tradeHashes":{
       "599320227":["(6-12)% chance for Trigger skills to refund half of Energy Spent"]
     },
@@ -5566,7 +5566,7 @@
     "group":"DebuffTimePassed",
     "level":1,
     "modTags":["unveiled_mod","heart_unique_jewel_suffix"],
-    "statOrder":[6475],
+    "statOrder":[6482],
     "tradeHashes":{
       "1238227257":["Debuffs on you expire (4-8)% faster"]
     },
@@ -5605,7 +5605,7 @@
     "group":"GainRageWhenHit",
     "level":1,
     "modTags":["unveiled_mod","heart_unique_jewel_suffix"],
-    "statOrder":[7371],
+    "statOrder":[7381],
     "tradeHashes":{
       "3292710273":["Gain (1-2) Rage when Hit by an Enemy"]
     },
@@ -5670,7 +5670,7 @@
     "group":"IncreasedFlaskChargesGained",
     "level":1,
     "modTags":["flask","unveiled_mod","heart_unique_jewel_suffix"],
-    "statOrder":[7096],
+    "statOrder":[7105],
     "tradeHashes":{
       "1836676211":["(4-8)% increased Flask Charges gained"]
     },
@@ -5696,7 +5696,7 @@
     "group":"LifeCost",
     "level":1,
     "modTags":["resource","unveiled_mod","heart_unique_jewel_suffix","life"],
-    "statOrder":[5081],
+    "statOrder":[5086],
     "tradeHashes":{
       "2480498143":["(2-3)% of Skill Mana Costs Converted to Life Costs"]
     },
@@ -5813,7 +5813,7 @@
     "group":"MinionAttackSpeedAndCastSpeed",
     "level":1,
     "modTags":["caster_speed","minion_speed","unveiled_mod","heart_unique_jewel_suffix","attack","caster","speed","minion"],
-    "statOrder":[9578],
+    "statOrder":[9609],
     "tradeHashes":{
       "3091578504":["Minions have (2-3)% increased Attack and Cast Speed"]
     },
@@ -5826,7 +5826,7 @@
     "group":"MinionCriticalStrikeChanceIncrease",
     "level":1,
     "modTags":["unveiled_mod","heart_unique_jewel_suffix","minion","critical"],
-    "statOrder":[9606],
+    "statOrder":[9638],
     "tradeHashes":{
       "491450213":["Minions have (6-12)% increased Critical Hit Chance"]
     },
@@ -5878,7 +5878,7 @@
     "group":"RageOnHit",
     "level":1,
     "modTags":["unveiled_mod","heart_unique_jewel_suffix","attack"],
-    "statOrder":[7367],
+    "statOrder":[7377],
     "tradeHashes":{
       "2709367754":["Gain 1 Rage on Melee Hit"]
     },
@@ -5904,7 +5904,7 @@
     "group":"SlowPotency",
     "level":1,
     "modTags":["unveiled_mod","heart_unique_jewel_suffix"],
-    "statOrder":[5086],
+    "statOrder":[5091],
     "tradeHashes":{
       "924253255":["(5-10)% reduced Slowing Potency of Debuffs on You"]
     },
@@ -6017,7 +6017,7 @@
     "group":"UniqueSpellPhysicalAndBleedChance",
     "level":1,
     "modTags":["physical_damage","unveiled_mod","kulemak_abyss_special_prefix","damage","physical"],
-    "statOrder":[1037,7715],
+    "statOrder":[1037,7726],
     "tradeHashes":{
       "2768835289":["(100-160)% increased Spell Physical Damage"],
       "3473929743":["(40-50)% increased Pin Buildup"]
@@ -6033,7 +6033,7 @@
     "group":"UniqueSpiritAndSpiritReservationEfficiency",
     "level":1,
     "modTags":["unveiled_mod","kulemak_abyss_special_prefix"],
-    "statOrder":[1058,5094],
+    "statOrder":[1058,5099],
     "tradeHashes":{
       "53386210":["(6-10)% increased Spirit Reservation Efficiency"],
       "3981240776":["+(40-60) to Spirit"]
@@ -6049,7 +6049,7 @@
     "group":"UniqueUnholyMightAndMagnitude",
     "level":1,
     "modTags":["unveiled_mod","kulemak_abyss_special_prefix"],
-    "statOrder":[5101,7490],
+    "statOrder":[5106,7501],
     "tradeHashes":{
       "2725205297":["(28-56)% increased Magnitude of Unholy Might buffs you grant"],
       "3007552094":["You have Unholy Might"]
@@ -6149,7 +6149,7 @@
     "group":"UniqueManaCostEfficiency",
     "level":1,
     "modTags":["resource","unveiled_mod","watcher_abyss_suffix","mana"],
-    "statOrder":[5049],
+    "statOrder":[5054],
     "tradeHashes":{
       "4101445926":["(12-16)% increased Mana Cost Efficiency"]
     },
@@ -6205,7 +6205,7 @@
     "group":"UniqueSpiritReservationEfficiency",
     "level":1,
     "modTags":["unveiled_mod","watcher_abyss_suffix"],
-    "statOrder":[5094],
+    "statOrder":[5099],
     "tradeHashes":{
       "53386210":["(12-16)% increased Spirit Reservation Efficiency"]
     },
