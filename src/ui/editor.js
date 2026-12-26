@@ -51,6 +51,7 @@ export function renderGroups(s, catalog, lang, balanceControls) {
       groupName(m) +
       (m.average ? 'Средний урон · ' : '') +
       esc(m.slot === 'R' ? (lang === 'ru' ? catalog.config.tabs[m.sourceLabel] : m.affix) : m[lang]) +
+      (m.min === null && m[lang].includes('#') ? ' · только наличие' : '') +
       '</span></div>' +
       (m.min === null
         ? ''

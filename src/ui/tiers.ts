@@ -15,7 +15,9 @@ import {
   commonRequirements,
   limitsFor,
   matchesRequirements,
-  tierApplies,
+  mapBounds,
+  validMapBounds,
+  visibleTier,
   variantRu,
 } from '../catalog/availability';
 import { esc, options } from './dom';
@@ -260,6 +262,25 @@ export function baseSelector(c: Catalog, s: State, lang: Language, list: Base[])
       return v.P !== caps.P || v.S !== caps.S;
     });
   const slots = `<span class="slotLimits">${varies ? 'Обычно ' : ''}<span class="badge P">P</span>${caps.P}<span class="badge S">S</span>${caps.S}</span>`;
+  if (c.config.tradeCategory === 'map.waystone') {
+    const [min, max] = mapBounds(s);
+    const valid = validMapBounds(s);
+    const buttons = [
+      [1, 16],
+      [1, 5],
+      [6, 10],
+      [11, 15],
+      [15, 15],
+      [16, 16],
+    ].map(([lo, hi], i) => {
+      const on = valid && lo === min && hi === max;
+      const label = i ? 'T' + spanValue([lo, hi]) : 'Все';
+      return `<button class="${on ? 'on' : ''}" aria-pressed="${on}" data-tiers-min="${lo}" data-tiers-max="${hi}">${label}</button>`;
+    });
+    const range = valid ? 'T' + spanValue([min, max]) : 'Проверьте тир';
+    return `<div class="switch mapBands" role="group" aria-label="Тир путевого камня">${buttons.join('')}</div>
+      <div class="baseInfo">${slots}<span class="baseSummary">${range}${valid ? ' · ' + (lang === 'ru' ? 'Уровень области ' : 'Area level ') + spanValue([min + 64, max + 64]) : ''}</span></div>`;
+  }
   if (c.config.groupByRequirements)
     return requirementSelector(matching, list, s, lang, selected, slots, c.config.allBases);
   const choice = baseSelect(c, s, lang, list);
@@ -302,9 +323,13 @@ export function baseSelector(c: Catalog, s: State, lang: Language, list: Base[])
         ? (implicit.every((m) => m.sourceLabel === 'skills')
             ? 'Одно умение из '
             : 'Варианты собственного свойства · ') + implicit.length
-        : selected.armour
-          ? defenceSummary([selected], lang)
-          : 'Особые лимиты аффиксов';
+        : c.config.tradeCategory === 'map.tablet'
+          ? lang === 'ru'
+            ? 'Общие свойства и свойства выбранной таблички'
+            : 'Shared and tablet-specific modifiers'
+          : selected.armour
+            ? defenceSummary([selected], lang)
+            : 'Особые лимиты аффиксов';
   return (
     choice +
     '<div class="baseInfo">' +
@@ -349,13 +374,16 @@ function tierRange(tiers: Tier[], id: string, template: string, bold = false) {
 }
 
 export function tierView(c: Catalog, s: State, m: DisplayRow, lang: Language) {
-  const tiers = c.modifiers[m.modifierIndex!].tiers.filter((t) => tierApplies(t, s.base, s.rarity));
+  const tiers = c.modifiers[m.modifierIndex!].tiers.filter((t) => visibleTier(c, s, t));
   const cap = levelCap(s);
   const allowed = tiers.filter((t) => t.itemLevel <= cap);
   const active = allowed.length ? allowed : tiers;
   const line = tierRange(active, m.id, m[lang], true);
   const names =
-    (m.slot === 'I' || (c.config.weaponHands && !s.base && m.baseIds.length === 1)) &&
+    (m.slot === 'I' ||
+      ((c.config.weaponHands || c.config.tradeCategory === 'map.tablet') &&
+        !s.base &&
+        m.baseIds.length === 1)) &&
     m.baseIds.length < c.config.bases.length
       ? [
           ...new Set(
@@ -384,7 +412,9 @@ export function tierView(c: Catalog, s: State, m: DisplayRow, lang: Language) {
       : (c.config.groupByRequirements || names.length > 2) && names.length > 1
         ? names[0] + ' и ещё ' + (names.length - 1)
         : baseNames;
-  const prefix = shortName || pairedEffect(c, m, active[0], lang);
+  const start = tiers[0].mapTiers?.[0];
+  const mapHint = start && start > 1 && mapBounds(s)[0] < start ? 'T' + start + '+' : '';
+  const prefix = shortName || mapHint || pairedEffect(c, m, active[0], lang);
   const description = [prefix, tierRange(active, m.id, m[lang])].filter(Boolean).join(' · ');
   const label = prefix ? '<span class="tierHint">' + esc(prefix) + '</span> ' : '';
   const annotations: string[] = [];
@@ -399,7 +429,10 @@ export function tierView(c: Catalog, s: State, m: DisplayRow, lang: Language) {
     annotations.push('Только наличие');
   const hint = [m.en, ...annotations].join(' · ');
   const level = active[active.length - 1].itemLevel;
-  if (tiers.length === 1) {
+  // Some map bands have individual records but give exactly the same Trade rolls.
+  const identical =
+    m.rewards && tiers.every((t) => JSON.stringify(t.effects) === JSON.stringify(tiers[0].effects));
+  if (tiers.length === 1 || identical) {
     const average = m.average
       ? damageLabel(tiers[0].effects.find((e) => e.statId === m.id)!.rolls, lang)
       : '';
@@ -425,8 +458,8 @@ export function tierView(c: Catalog, s: State, m: DisplayRow, lang: Language) {
         (t.itemLevel > cap ? ' excluded' : '') +
         '"><span>' +
         esc(t.affix || baseNames || '—') +
-        '</span><span>iLvl ' +
-        t.itemLevel +
+        '</span><span>' +
+        (t.mapTiers ? 'T' + spanValue(t.mapTiers) : 'iLvl ' + t.itemLevel) +
         '</span><span>' +
         values +
         '</span></div>'

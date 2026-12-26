@@ -1,0 +1,3026 @@
+{
+  "MapMonsterDamageAsFire1": {
+    "group": "MapMonsterFireDamage",
+    "type": "Prefix",
+    "affix": "Infernal",
+    "level": 1,
+    "weightKey": [
+      "map"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [
+      "map_monster_potency"
+    ],
+    "mapTiers": [
+      1,
+      5
+    ],
+    "rewards": {
+      "map_bonus": 15,
+      "map_monster_potency": 16
+    },
+    "tradeHashes": {
+      "92381065": [
+        "Monsters deal (5-9)% of Damage as Extra Fire"
+      ]
+    }
+  },
+  "MapMonsterDamageAsFire2": {
+    "group": "MapMonsterFireDamage",
+    "type": "Prefix",
+    "affix": "Infernal",
+    "level": 1,
+    "weightKey": [
+      "map"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [
+      "map_monster_potency"
+    ],
+    "mapTiers": [
+      6,
+      10
+    ],
+    "rewards": {
+      "map_bonus": 15,
+      "map_monster_potency": 16
+    },
+    "tradeHashes": {
+      "92381065": [
+        "Monsters deal (10-14)% of Damage as Extra Fire"
+      ]
+    }
+  },
+  "MapMonsterDamageAsFire3": {
+    "group": "MapMonsterFireDamage",
+    "type": "Prefix",
+    "affix": "Infernal",
+    "level": 1,
+    "weightKey": [
+      "map"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [
+      "map_monster_potency"
+    ],
+    "mapTiers": [
+      11,
+      15
+    ],
+    "rewards": {
+      "map_bonus": 15,
+      "map_monster_potency": 16
+    },
+    "tradeHashes": {
+      "92381065": [
+        "Monsters deal (15-19)% of Damage as Extra Fire"
+      ]
+    }
+  },
+  "MapMonsterDamageAsFire4": {
+    "group": "MapMonsterFireDamage",
+    "type": "Prefix",
+    "affix": "Infernal",
+    "level": 1,
+    "weightKey": [
+      "map"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [
+      "map_monster_potency"
+    ],
+    "mapTiers": [
+      16,
+      16
+    ],
+    "rewards": {
+      "map_bonus": 15,
+      "map_monster_potency": 16
+    },
+    "tradeHashes": {
+      "92381065": [
+        "Monsters deal (20-24)% of Damage as Extra Fire"
+      ]
+    }
+  },
+  "MapMonsterDamageAsCold1": {
+    "group": "MapMonsterColdDamage",
+    "type": "Prefix",
+    "affix": "Frostbitten",
+    "level": 1,
+    "weightKey": [
+      "map"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [
+      "map_item_rarity"
+    ],
+    "mapTiers": [
+      1,
+      5
+    ],
+    "rewards": {
+      "map_bonus": 15,
+      "map_item_rarity": 14
+    },
+    "tradeHashes": {
+      "211727": [
+        "Monsters deal (5-9)% of Damage as Extra Cold"
+      ]
+    }
+  },
+  "MapMonsterDamageAsCold2": {
+    "group": "MapMonsterColdDamage",
+    "type": "Prefix",
+    "affix": "Frostbitten",
+    "level": 1,
+    "weightKey": [
+      "map"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [
+      "map_item_rarity"
+    ],
+    "mapTiers": [
+      6,
+      10
+    ],
+    "rewards": {
+      "map_bonus": 15,
+      "map_item_rarity": 14
+    },
+    "tradeHashes": {
+      "211727": [
+        "Monsters deal (10-14)% of Damage as Extra Cold"
+      ]
+    }
+  },
+  "MapMonsterDamageAsCold3": {
+    "group": "MapMonsterColdDamage",
+    "type": "Prefix",
+    "affix": "Frostbitten",
+    "level": 1,
+    "weightKey": [
+      "map"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [
+      "map_item_rarity"
+    ],
+    "mapTiers": [
+      11,
+      15
+    ],
+    "rewards": {
+      "map_bonus": 15,
+      "map_item_rarity": 14
+    },
+    "tradeHashes": {
+      "211727": [
+        "Monsters deal (15-19)% of Damage as Extra Cold"
+      ]
+    }
+  },
+  "MapMonsterDamageAsCold4": {
+    "group": "MapMonsterColdDamage",
+    "type": "Prefix",
+    "affix": "Frostbitten",
+    "level": 1,
+    "weightKey": [
+      "map"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [
+      "map_item_rarity"
+    ],
+    "mapTiers": [
+      16,
+      16
+    ],
+    "rewards": {
+      "map_bonus": 15,
+      "map_item_rarity": 14
+    },
+    "tradeHashes": {
+      "211727": [
+        "Monsters deal (20-24)% of Damage as Extra Cold"
+      ]
+    }
+  },
+  "MapMonsterDamageAsLightning1": {
+    "group": "MapMonsterLightningDamage",
+    "type": "Prefix",
+    "affix": "Thunderous",
+    "level": 1,
+    "weightKey": [
+      "map"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [
+      "map_pack_size"
+    ],
+    "mapTiers": [
+      1,
+      5
+    ],
+    "rewards": {
+      "map_bonus": 15,
+      "map_pack_size": 8
+    },
+    "tradeHashes": {
+      "512071314": [
+        "Monsters deal (5-9)% of Damage as Extra Lightning"
+      ]
+    }
+  },
+  "MapMonsterDamageAsLightning2": {
+    "group": "MapMonsterLightningDamage",
+    "type": "Prefix",
+    "affix": "Thunderous",
+    "level": 1,
+    "weightKey": [
+      "map"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [
+      "map_pack_size"
+    ],
+    "mapTiers": [
+      6,
+      10
+    ],
+    "rewards": {
+      "map_bonus": 15,
+      "map_pack_size": 8
+    },
+    "tradeHashes": {
+      "512071314": [
+        "Monsters deal (10-14)% of Damage as Extra Lightning"
+      ]
+    }
+  },
+  "MapMonsterDamageAsLightning3": {
+    "group": "MapMonsterLightningDamage",
+    "type": "Prefix",
+    "affix": "Thunderous",
+    "level": 1,
+    "weightKey": [
+      "map"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [
+      "map_pack_size"
+    ],
+    "mapTiers": [
+      11,
+      15
+    ],
+    "rewards": {
+      "map_bonus": 15,
+      "map_pack_size": 8
+    },
+    "tradeHashes": {
+      "512071314": [
+        "Monsters deal (15-19)% of Damage as Extra Lightning"
+      ]
+    }
+  },
+  "MapMonsterDamageAsLightning4": {
+    "group": "MapMonsterLightningDamage",
+    "type": "Prefix",
+    "affix": "Thunderous",
+    "level": 1,
+    "weightKey": [
+      "map"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [
+      "map_pack_size"
+    ],
+    "mapTiers": [
+      16,
+      16
+    ],
+    "rewards": {
+      "map_bonus": 15,
+      "map_pack_size": 8
+    },
+    "tradeHashes": {
+      "512071314": [
+        "Monsters deal (20-24)% of Damage as Extra Lightning"
+      ]
+    }
+  },
+  "MapMonsterDamageIncrease1": {
+    "group": "MapMonsterDamage",
+    "type": "Prefix",
+    "affix": "Painful",
+    "level": 1,
+    "weightKey": [
+      "map"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [
+      "map_monster_rarity"
+    ],
+    "mapTiers": [
+      1,
+      5
+    ],
+    "rewards": {
+      "map_bonus": 20,
+      "map_monster_rarity": 25
+    },
+    "tradeHashes": {
+      "1890519597": [
+        "(5-9)% increased Monster Damage"
+      ]
+    }
+  },
+  "MapMonsterDamageIncrease2": {
+    "group": "MapMonsterDamage",
+    "type": "Prefix",
+    "affix": "Painful",
+    "level": 1,
+    "weightKey": [
+      "map"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [
+      "map_monster_rarity"
+    ],
+    "mapTiers": [
+      6,
+      10
+    ],
+    "rewards": {
+      "map_bonus": 20,
+      "map_monster_rarity": 25
+    },
+    "tradeHashes": {
+      "1890519597": [
+        "(10-14)% increased Monster Damage"
+      ]
+    }
+  },
+  "MapMonsterDamageIncrease3": {
+    "group": "MapMonsterDamage",
+    "type": "Prefix",
+    "affix": "Painful",
+    "level": 1,
+    "weightKey": [
+      "map"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [
+      "map_monster_rarity"
+    ],
+    "mapTiers": [
+      11,
+      15
+    ],
+    "rewards": {
+      "map_bonus": 20,
+      "map_monster_rarity": 25
+    },
+    "tradeHashes": {
+      "1890519597": [
+        "(15-19)% increased Monster Damage"
+      ]
+    }
+  },
+  "MapMonsterDamageIncrease4": {
+    "group": "MapMonsterDamage",
+    "type": "Prefix",
+    "affix": "Painful",
+    "level": 1,
+    "weightKey": [
+      "map"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [
+      "map_monster_rarity"
+    ],
+    "mapTiers": [
+      16,
+      16
+    ],
+    "rewards": {
+      "map_bonus": 20,
+      "map_monster_rarity": 25
+    },
+    "tradeHashes": {
+      "1890519597": [
+        "(20-24)% increased Monster Damage"
+      ]
+    }
+  },
+  "MapMonsterSpeedIncrease3": {
+    "group": "MapMonsterFast",
+    "type": "Prefix",
+    "affix": "Fleeting",
+    "level": 1,
+    "weightKey": [
+      "map"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [
+      "map_pack_size"
+    ],
+    "mapTiers": [
+      11,
+      15
+    ],
+    "rewards": {
+      "map_bonus": 25,
+      "map_pack_size": 9
+    },
+    "tradeHashes": {
+      "3909654181": [
+        "Monsters have (10-15)% increased Attack, Cast and Movement Speed"
+      ]
+    }
+  },
+  "MapMonsterSpeedIncrease4": {
+    "group": "MapMonsterFast",
+    "type": "Prefix",
+    "affix": "Fleeting",
+    "level": 1,
+    "weightKey": [
+      "map"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [
+      "map_pack_size"
+    ],
+    "mapTiers": [
+      16,
+      16
+    ],
+    "rewards": {
+      "map_bonus": 25,
+      "map_pack_size": 9
+    },
+    "tradeHashes": {
+      "3909654181": [
+        "Monsters have (10-15)% increased Attack, Cast and Movement Speed"
+      ]
+    }
+  },
+  "MapMonsterCritIncrease1": {
+    "group": "MapMonsterCriticalStrikesAndDamage",
+    "type": "Prefix",
+    "affix": "Destructive",
+    "level": 1,
+    "weightKey": [
+      "map"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [
+      "map_pack_size"
+    ],
+    "mapTiers": [
+      1,
+      5
+    ],
+    "rewards": {
+      "map_bonus": 15,
+      "map_pack_size": 9
+    },
+    "tradeHashes": {
+      "57326096": [
+        "Monsters have +(11-15)% Critical Damage Bonus"
+      ],
+      "2753083623": [
+        "Monsters have (80-120)% increased Critical Hit Chance"
+      ]
+    }
+  },
+  "MapMonsterCritIncrease2": {
+    "group": "MapMonsterCriticalStrikesAndDamage",
+    "type": "Prefix",
+    "affix": "Destructive",
+    "level": 1,
+    "weightKey": [
+      "map"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [
+      "map_pack_size"
+    ],
+    "mapTiers": [
+      6,
+      10
+    ],
+    "rewards": {
+      "map_bonus": 15,
+      "map_pack_size": 9
+    },
+    "tradeHashes": {
+      "57326096": [
+        "Monsters have +(16-20)% Critical Damage Bonus"
+      ],
+      "2753083623": [
+        "Monsters have (140-180)% increased Critical Hit Chance"
+      ]
+    }
+  },
+  "MapMonsterCritIncrease3": {
+    "group": "MapMonsterCriticalStrikesAndDamage",
+    "type": "Prefix",
+    "affix": "Destructive",
+    "level": 1,
+    "weightKey": [
+      "map"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [
+      "map_pack_size"
+    ],
+    "mapTiers": [
+      11,
+      15
+    ],
+    "rewards": {
+      "map_bonus": 15,
+      "map_pack_size": 9
+    },
+    "tradeHashes": {
+      "57326096": [
+        "Monsters have +(21-25)% Critical Damage Bonus"
+      ],
+      "2753083623": [
+        "Monsters have (200-240)% increased Critical Hit Chance"
+      ]
+    }
+  },
+  "MapMonsterCritIncrease4": {
+    "group": "MapMonsterCriticalStrikesAndDamage",
+    "type": "Prefix",
+    "affix": "Destructive",
+    "level": 1,
+    "weightKey": [
+      "map"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [
+      "map_pack_size"
+    ],
+    "mapTiers": [
+      16,
+      16
+    ],
+    "rewards": {
+      "map_bonus": 15,
+      "map_pack_size": 9
+    },
+    "tradeHashes": {
+      "57326096": [
+        "Monsters have +(26-30)% Critical Damage Bonus"
+      ],
+      "2753083623": [
+        "Monsters have (260-300)% increased Critical Hit Chance"
+      ]
+    }
+  },
+  "MapMonsterLifeIncrease1": {
+    "group": "MapMonsterLife",
+    "type": "Prefix",
+    "affix": "Tough",
+    "level": 1,
+    "weightKey": [
+      "map"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [
+      "map_monster_rarity"
+    ],
+    "mapTiers": [
+      1,
+      5
+    ],
+    "rewards": {
+      "map_bonus": 15,
+      "map_monster_rarity": 23
+    },
+    "tradeHashes": {
+      "95249895": [
+        "(10-14)% more Monster Life"
+      ]
+    }
+  },
+  "MapMonsterLifeIncrease2": {
+    "group": "MapMonsterLife",
+    "type": "Prefix",
+    "affix": "Tough",
+    "level": 1,
+    "weightKey": [
+      "map"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [
+      "map_monster_rarity"
+    ],
+    "mapTiers": [
+      6,
+      10
+    ],
+    "rewards": {
+      "map_bonus": 15,
+      "map_monster_rarity": 23
+    },
+    "tradeHashes": {
+      "95249895": [
+        "(15-19)% more Monster Life"
+      ]
+    }
+  },
+  "MapMonsterLifeIncrease3": {
+    "group": "MapMonsterLife",
+    "type": "Prefix",
+    "affix": "Tough",
+    "level": 1,
+    "weightKey": [
+      "map"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [
+      "map_monster_rarity"
+    ],
+    "mapTiers": [
+      11,
+      15
+    ],
+    "rewards": {
+      "map_bonus": 15,
+      "map_monster_rarity": 23
+    },
+    "tradeHashes": {
+      "95249895": [
+        "(20-25)% more Monster Life"
+      ]
+    }
+  },
+  "MapMonsterLifeIncrease4": {
+    "group": "MapMonsterLife",
+    "type": "Prefix",
+    "affix": "Tough",
+    "level": 1,
+    "weightKey": [
+      "map"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [
+      "map_monster_rarity"
+    ],
+    "mapTiers": [
+      16,
+      16
+    ],
+    "rewards": {
+      "map_bonus": 15,
+      "map_monster_rarity": 23
+    },
+    "tradeHashes": {
+      "95249895": [
+        "(26-30)% more Monster Life"
+      ]
+    }
+  },
+  "MapMonsterElementalResistances1": {
+    "group": "MapMonstersAllResistances",
+    "type": "Suffix",
+    "affix": "of the Prism",
+    "level": 1,
+    "weightKey": [
+      "map"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [
+      "map_item_rarity"
+    ],
+    "mapTiers": [
+      1,
+      5
+    ],
+    "rewards": {
+      "map_bonus": 10,
+      "map_item_rarity": 14
+    },
+    "tradeHashes": {
+      "1054098949": [
+        "+(20-24)% Monster Elemental Resistances"
+      ]
+    }
+  },
+  "MapMonsterElementalResistances2": {
+    "group": "MapMonstersAllResistances",
+    "type": "Suffix",
+    "affix": "of the Prism",
+    "level": 1,
+    "weightKey": [
+      "map"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [
+      "map_item_rarity"
+    ],
+    "mapTiers": [
+      6,
+      10
+    ],
+    "rewards": {
+      "map_bonus": 10,
+      "map_item_rarity": 14
+    },
+    "tradeHashes": {
+      "1054098949": [
+        "+(25-29)% Monster Elemental Resistances"
+      ]
+    }
+  },
+  "MapMonsterElementalResistances3": {
+    "group": "MapMonstersAllResistances",
+    "type": "Suffix",
+    "affix": "of the Prism",
+    "level": 1,
+    "weightKey": [
+      "map"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [
+      "map_item_rarity"
+    ],
+    "mapTiers": [
+      11,
+      15
+    ],
+    "rewards": {
+      "map_bonus": 10,
+      "map_item_rarity": 14
+    },
+    "tradeHashes": {
+      "1054098949": [
+        "+(30-34)% Monster Elemental Resistances"
+      ]
+    }
+  },
+  "MapMonsterElementalResistances4": {
+    "group": "MapMonstersAllResistances",
+    "type": "Suffix",
+    "affix": "of the Prism",
+    "level": 1,
+    "weightKey": [
+      "map"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [
+      "map_item_rarity"
+    ],
+    "mapTiers": [
+      16,
+      16
+    ],
+    "rewards": {
+      "map_bonus": 10,
+      "map_item_rarity": 14
+    },
+    "tradeHashes": {
+      "1054098949": [
+        "+(35-40)% Monster Elemental Resistances"
+      ]
+    }
+  },
+  "MapMonsterArmoured1": {
+    "group": "MapMonstersArmoured",
+    "type": "Suffix",
+    "affix": "of Enduring",
+    "level": 1,
+    "weightKey": [
+      "map"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [
+      "map_monster_rarity"
+    ],
+    "rewards": {
+      "map_bonus": 15,
+      "map_monster_rarity": 18
+    },
+    "tradeHashes": {
+      "2539290279": [
+        "Monsters are Armoured"
+      ]
+    }
+  },
+  "MapMonsterEvasive1": {
+    "group": "MapMonstersEvasive",
+    "type": "Suffix",
+    "affix": "of Evasion",
+    "level": 1,
+    "weightKey": [
+      "map"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [
+      "map_pack_size"
+    ],
+    "rewards": {
+      "map_bonus": 15,
+      "map_pack_size": 6
+    },
+    "tradeHashes": {
+      "2570249991": [
+        "Monsters are Evasive"
+      ]
+    }
+  },
+  "MapMonsterEnergyShield1": {
+    "group": "MapMonstersEnergyShield",
+    "type": "Suffix",
+    "affix": "of Buffering",
+    "level": 1,
+    "weightKey": [
+      "map"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [
+      "map_item_rarity"
+    ],
+    "rewards": {
+      "map_bonus": 15,
+      "map_item_rarity": 13
+    },
+    "tradeHashes": {
+      "2887760183": [
+        "Monsters gain (12-25)% of maximum Life as Extra maximum Energy Shield"
+      ]
+    }
+  },
+  "MapMonsterPoisoning1": {
+    "group": "MapPoisoning",
+    "type": "Prefix",
+    "affix": "Venomous",
+    "level": 1,
+    "weightKey": [
+      "map"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [
+      "map_pack_size"
+    ],
+    "mapTiers": [
+      1,
+      5
+    ],
+    "rewards": {
+      "map_bonus": 10,
+      "map_pack_size": 7
+    },
+    "tradeHashes": {
+      "95221307": [
+        "Monsters have (13-19)% chance to Poison on Hit"
+      ]
+    }
+  },
+  "MapMonsterPoisoning2": {
+    "group": "MapPoisoning",
+    "type": "Prefix",
+    "affix": "Venomous",
+    "level": 1,
+    "weightKey": [
+      "map"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [
+      "map_pack_size"
+    ],
+    "mapTiers": [
+      6,
+      10
+    ],
+    "rewards": {
+      "map_bonus": 10,
+      "map_pack_size": 7
+    },
+    "tradeHashes": {
+      "95221307": [
+        "Monsters have (20-26)% chance to Poison on Hit"
+      ]
+    }
+  },
+  "MapMonsterPoisoning3": {
+    "group": "MapPoisoning",
+    "type": "Prefix",
+    "affix": "Venomous",
+    "level": 1,
+    "weightKey": [
+      "map"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [
+      "map_pack_size"
+    ],
+    "mapTiers": [
+      11,
+      15
+    ],
+    "rewards": {
+      "map_bonus": 10,
+      "map_pack_size": 7
+    },
+    "tradeHashes": {
+      "95221307": [
+        "Monsters have (27-33)% chance to Poison on Hit"
+      ]
+    }
+  },
+  "MapMonsterPoisoning4": {
+    "group": "MapPoisoning",
+    "type": "Prefix",
+    "affix": "Venomous",
+    "level": 1,
+    "weightKey": [
+      "map"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [
+      "map_pack_size"
+    ],
+    "mapTiers": [
+      16,
+      16
+    ],
+    "rewards": {
+      "map_bonus": 10,
+      "map_pack_size": 7
+    },
+    "tradeHashes": {
+      "95221307": [
+        "Monsters have (34-40)% chance to Poison on Hit"
+      ]
+    }
+  },
+  "MapMonsterBleeding1": {
+    "group": "MapBleeding",
+    "type": "Prefix",
+    "affix": "Puncturing",
+    "level": 1,
+    "weightKey": [
+      "map"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [
+      "map_monster_potency"
+    ],
+    "mapTiers": [
+      1,
+      5
+    ],
+    "rewards": {
+      "map_bonus": 10,
+      "map_monster_potency": 13
+    },
+    "tradeHashes": {
+      "2506820610": [
+        "Monsters have (5-10)% chance to inflict Bleeding on Hit"
+      ]
+    }
+  },
+  "MapMonsterBleeding2": {
+    "group": "MapBleeding",
+    "type": "Prefix",
+    "affix": "Puncturing",
+    "level": 1,
+    "weightKey": [
+      "map"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [
+      "map_monster_potency"
+    ],
+    "mapTiers": [
+      6,
+      10
+    ],
+    "rewards": {
+      "map_bonus": 10,
+      "map_monster_potency": 13
+    },
+    "tradeHashes": {
+      "2506820610": [
+        "Monsters have (10-15)% chance to inflict Bleeding on Hit"
+      ]
+    }
+  },
+  "MapMonsterBleeding3": {
+    "group": "MapBleeding",
+    "type": "Prefix",
+    "affix": "Puncturing",
+    "level": 1,
+    "weightKey": [
+      "map"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [
+      "map_monster_potency"
+    ],
+    "mapTiers": [
+      11,
+      15
+    ],
+    "rewards": {
+      "map_bonus": 10,
+      "map_monster_potency": 13
+    },
+    "tradeHashes": {
+      "2506820610": [
+        "Monsters have (15-20)% chance to inflict Bleeding on Hit"
+      ]
+    }
+  },
+  "MapMonsterBleeding4": {
+    "group": "MapBleeding",
+    "type": "Prefix",
+    "affix": "Puncturing",
+    "level": 1,
+    "weightKey": [
+      "map"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [
+      "map_monster_potency"
+    ],
+    "mapTiers": [
+      16,
+      16
+    ],
+    "rewards": {
+      "map_bonus": 10,
+      "map_monster_potency": 13
+    },
+    "tradeHashes": {
+      "2506820610": [
+        "Monsters have (20-25)% chance to inflict Bleeding on Hit"
+      ]
+    }
+  },
+  "MapMonsterStunAilmentThreshold1": {
+    "group": "MapMonstersStunAndAilmentThreshold",
+    "type": "Suffix",
+    "affix": "of the Unwavering",
+    "level": 1,
+    "weightKey": [
+      "map"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [
+      "map_monster_potency"
+    ],
+    "mapTiers": [
+      1,
+      5
+    ],
+    "rewards": {
+      "map_bonus": 10,
+      "map_monster_potency": 13
+    },
+    "tradeHashes": {
+      "1994551050": [
+        "Monsters have (30-39)% increased Ailment Threshold"
+      ],
+      "4101943684": [
+        "Monsters have (30-39)% increased Stun Threshold"
+      ]
+    }
+  },
+  "MapMonsterStunAilmentThreshold2": {
+    "group": "MapMonstersStunAndAilmentThreshold",
+    "type": "Suffix",
+    "affix": "of the Unwavering",
+    "level": 1,
+    "weightKey": [
+      "map"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [
+      "map_monster_potency"
+    ],
+    "mapTiers": [
+      6,
+      10
+    ],
+    "rewards": {
+      "map_bonus": 10,
+      "map_monster_potency": 13
+    },
+    "tradeHashes": {
+      "1994551050": [
+        "Monsters have (50-59)% increased Ailment Threshold"
+      ],
+      "4101943684": [
+        "Monsters have (40-49)% increased Stun Threshold"
+      ]
+    }
+  },
+  "MapMonsterStunAilmentThreshold3": {
+    "group": "MapMonstersStunAndAilmentThreshold",
+    "type": "Suffix",
+    "affix": "of the Unwavering",
+    "level": 1,
+    "weightKey": [
+      "map"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [
+      "map_monster_potency"
+    ],
+    "mapTiers": [
+      11,
+      15
+    ],
+    "rewards": {
+      "map_bonus": 10,
+      "map_monster_potency": 13
+    },
+    "tradeHashes": {
+      "1994551050": [
+        "Monsters have (70-79)% increased Ailment Threshold"
+      ],
+      "4101943684": [
+        "Monsters have (60-69)% increased Stun Threshold"
+      ]
+    }
+  },
+  "MapMonsterStunAilmentThreshold4": {
+    "group": "MapMonstersStunAndAilmentThreshold",
+    "type": "Suffix",
+    "affix": "of the Unwavering",
+    "level": 1,
+    "weightKey": [
+      "map"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [
+      "map_monster_potency"
+    ],
+    "mapTiers": [
+      16,
+      16
+    ],
+    "rewards": {
+      "map_bonus": 10,
+      "map_monster_potency": 13
+    },
+    "tradeHashes": {
+      "1994551050": [
+        "Monsters have (70-79)% increased Ailment Threshold"
+      ],
+      "4101943684": [
+        "Monsters have (70-79)% increased Stun Threshold"
+      ]
+    }
+  },
+  "MapMonsterArmourBreak1": {
+    "group": "MapMonstersArmourBreak",
+    "type": "Prefix",
+    "affix": "Shattering",
+    "level": 1,
+    "weightKey": [
+      "map"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [
+      "map_monster_rarity"
+    ],
+    "mapTiers": [
+      1,
+      5
+    ],
+    "rewards": {
+      "map_bonus": 10,
+      "map_monster_rarity": 19
+    },
+    "tradeHashes": {
+      "1879340377": [
+        "Monsters Break Armour equal to (15-20)% of Physical Damage dealt"
+      ]
+    }
+  },
+  "MapMonsterArmourBreak2": {
+    "group": "MapMonstersArmourBreak",
+    "type": "Prefix",
+    "affix": "Shattering",
+    "level": 1,
+    "weightKey": [
+      "map"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [
+      "map_monster_rarity"
+    ],
+    "mapTiers": [
+      6,
+      10
+    ],
+    "rewards": {
+      "map_bonus": 10,
+      "map_monster_rarity": 19
+    },
+    "tradeHashes": {
+      "1879340377": [
+        "Monsters Break Armour equal to (20-25)% of Physical Damage dealt"
+      ]
+    }
+  },
+  "MapMonsterArmourBreak3": {
+    "group": "MapMonstersArmourBreak",
+    "type": "Prefix",
+    "affix": "Shattering",
+    "level": 1,
+    "weightKey": [
+      "map"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [
+      "map_monster_rarity"
+    ],
+    "mapTiers": [
+      11,
+      15
+    ],
+    "rewards": {
+      "map_bonus": 10,
+      "map_monster_rarity": 19
+    },
+    "tradeHashes": {
+      "1879340377": [
+        "Monsters Break Armour equal to (25-30)% of Physical Damage dealt"
+      ]
+    }
+  },
+  "MapMonsterArmourBreak4": {
+    "group": "MapMonstersArmourBreak",
+    "type": "Prefix",
+    "affix": "Shattering",
+    "level": 1,
+    "weightKey": [
+      "map"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [
+      "map_monster_rarity"
+    ],
+    "mapTiers": [
+      16,
+      16
+    ],
+    "rewards": {
+      "map_bonus": 10,
+      "map_monster_rarity": 19
+    },
+    "tradeHashes": {
+      "1879340377": [
+        "Monsters Break Armour equal to (30-45)% of Physical Damage dealt"
+      ]
+    }
+  },
+  "MapMonsterAccuracy1": {
+    "group": "MapMonstersAccuracy",
+    "type": "Prefix",
+    "affix": "Precise",
+    "level": 1,
+    "weightKey": [
+      "map"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [
+      "map_pack_size"
+    ],
+    "mapTiers": [
+      1,
+      5
+    ],
+    "rewards": {
+      "map_bonus": 10,
+      "map_pack_size": 7
+    },
+    "tradeHashes": {
+      "1588049749": [
+        "Monsters have (10-20)% increased Accuracy Rating"
+      ]
+    }
+  },
+  "MapMonsterAccuracy2": {
+    "group": "MapMonstersAccuracy",
+    "type": "Prefix",
+    "affix": "Precise",
+    "level": 1,
+    "weightKey": [
+      "map"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [
+      "map_pack_size"
+    ],
+    "mapTiers": [
+      6,
+      10
+    ],
+    "rewards": {
+      "map_bonus": 10,
+      "map_pack_size": 7
+    },
+    "tradeHashes": {
+      "1588049749": [
+        "Monsters have (20-30)% increased Accuracy Rating"
+      ]
+    }
+  },
+  "MapMonsterAccuracy3": {
+    "group": "MapMonstersAccuracy",
+    "type": "Prefix",
+    "affix": "Precise",
+    "level": 1,
+    "weightKey": [
+      "map"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [
+      "map_pack_size"
+    ],
+    "mapTiers": [
+      11,
+      15
+    ],
+    "rewards": {
+      "map_bonus": 10,
+      "map_pack_size": 7
+    },
+    "tradeHashes": {
+      "1588049749": [
+        "Monsters have (30-40)% increased Accuracy Rating"
+      ]
+    }
+  },
+  "MapMonsterAccuracy4": {
+    "group": "MapMonstersAccuracy",
+    "type": "Prefix",
+    "affix": "Precise",
+    "level": 1,
+    "weightKey": [
+      "map"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [
+      "map_pack_size"
+    ],
+    "mapTiers": [
+      16,
+      16
+    ],
+    "rewards": {
+      "map_bonus": 10,
+      "map_pack_size": 7
+    },
+    "tradeHashes": {
+      "1588049749": [
+        "Monsters have (40-50)% increased Accuracy Rating"
+      ]
+    }
+  },
+  "MapMonsterDamageAsChaos1": {
+    "group": "MapMonsterChaosDamage",
+    "type": "Prefix",
+    "affix": "Profane",
+    "level": 1,
+    "weightKey": [
+      "map"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [
+      "map_item_rarity"
+    ],
+    "mapTiers": [
+      1,
+      5
+    ],
+    "rewards": {
+      "map_bonus": 15,
+      "map_item_rarity": 15
+    },
+    "tradeHashes": {
+      "2200661314": [
+        "Monsters deal (5-9)% of Damage as Extra Chaos"
+      ]
+    }
+  },
+  "MapMonsterDamageAsChaos2": {
+    "group": "MapMonsterChaosDamage",
+    "type": "Prefix",
+    "affix": "Profane",
+    "level": 1,
+    "weightKey": [
+      "map"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [
+      "map_item_rarity"
+    ],
+    "mapTiers": [
+      6,
+      10
+    ],
+    "rewards": {
+      "map_bonus": 15,
+      "map_item_rarity": 15
+    },
+    "tradeHashes": {
+      "2200661314": [
+        "Monsters deal (10-14)% of Damage as Extra Chaos"
+      ]
+    }
+  },
+  "MapMonsterDamageAsChaos3": {
+    "group": "MapMonsterChaosDamage",
+    "type": "Prefix",
+    "affix": "Profane",
+    "level": 1,
+    "weightKey": [
+      "map"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [
+      "map_item_rarity"
+    ],
+    "mapTiers": [
+      11,
+      15
+    ],
+    "rewards": {
+      "map_bonus": 15,
+      "map_item_rarity": 15
+    },
+    "tradeHashes": {
+      "2200661314": [
+        "Monsters deal (15-19)% of Damage as Extra Chaos"
+      ]
+    }
+  },
+  "MapMonsterDamageAsChaos4": {
+    "group": "MapMonsterChaosDamage",
+    "type": "Prefix",
+    "affix": "Profane",
+    "level": 1,
+    "weightKey": [
+      "map"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [
+      "map_item_rarity"
+    ],
+    "mapTiers": [
+      16,
+      16
+    ],
+    "rewards": {
+      "map_bonus": 15,
+      "map_item_rarity": 15
+    },
+    "tradeHashes": {
+      "2200661314": [
+        "Monsters deal (20-24)% of Damage as Extra Chaos"
+      ]
+    }
+  },
+  "MapMonsterStunBuildup1": {
+    "group": "MapMonstersStunBuildup",
+    "type": "Prefix",
+    "affix": "Impacting",
+    "level": 1,
+    "weightKey": [
+      "map"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [
+      "map_monster_potency"
+    ],
+    "mapTiers": [
+      1,
+      5
+    ],
+    "rewards": {
+      "map_bonus": 15,
+      "map_monster_potency": 13
+    },
+    "tradeHashes": {
+      "115425161": [
+        "Monsters have (50-60)% increased Stun Buildup"
+      ]
+    }
+  },
+  "MapMonsterStunBuildup2": {
+    "group": "MapMonstersStunBuildup",
+    "type": "Prefix",
+    "affix": "Impacting",
+    "level": 1,
+    "weightKey": [
+      "map"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [
+      "map_monster_potency"
+    ],
+    "mapTiers": [
+      6,
+      10
+    ],
+    "rewards": {
+      "map_bonus": 15,
+      "map_monster_potency": 13
+    },
+    "tradeHashes": {
+      "115425161": [
+        "Monsters have (70-80)% increased Stun Buildup"
+      ]
+    }
+  },
+  "MapMonsterStunBuildup3": {
+    "group": "MapMonstersStunBuildup",
+    "type": "Prefix",
+    "affix": "Impacting",
+    "level": 1,
+    "weightKey": [
+      "map"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [
+      "map_monster_potency"
+    ],
+    "mapTiers": [
+      11,
+      15
+    ],
+    "rewards": {
+      "map_bonus": 15,
+      "map_monster_potency": 13
+    },
+    "tradeHashes": {
+      "115425161": [
+        "Monsters have (90-100)% increased Stun Buildup"
+      ]
+    }
+  },
+  "MapMonsterStunBuildup4": {
+    "group": "MapMonstersStunBuildup",
+    "type": "Prefix",
+    "affix": "Impacting",
+    "level": 1,
+    "weightKey": [
+      "map"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [
+      "map_monster_potency"
+    ],
+    "mapTiers": [
+      16,
+      16
+    ],
+    "rewards": {
+      "map_bonus": 15,
+      "map_monster_potency": 13
+    },
+    "tradeHashes": {
+      "115425161": [
+        "Monsters have (100-110)% increased Stun Buildup"
+      ]
+    }
+  },
+  "MapMonsterElementAilmentChance1": {
+    "group": "MapMonstersAilmentChance",
+    "type": "Suffix",
+    "affix": "of Overpowering",
+    "level": 1,
+    "weightKey": [
+      "map"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [
+      "map_item_rarity"
+    ],
+    "mapTiers": [
+      1,
+      5
+    ],
+    "rewards": {
+      "map_bonus": 15,
+      "map_item_rarity": 11
+    },
+    "tradeHashes": {
+      "3877264671": [
+        "Monster have (60-79)% increased Elemental Ailment Application"
+      ]
+    }
+  },
+  "MapMonsterElementAilmentChance2": {
+    "group": "MapMonstersAilmentChance",
+    "type": "Suffix",
+    "affix": "of Overpowering",
+    "level": 1,
+    "weightKey": [
+      "map"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [
+      "map_item_rarity"
+    ],
+    "mapTiers": [
+      6,
+      10
+    ],
+    "rewards": {
+      "map_bonus": 15,
+      "map_item_rarity": 11
+    },
+    "tradeHashes": {
+      "3877264671": [
+        "Monster have (80-99)% increased Elemental Ailment Application"
+      ]
+    }
+  },
+  "MapMonsterElementAilmentChance3": {
+    "group": "MapMonstersAilmentChance",
+    "type": "Suffix",
+    "affix": "of Overpowering",
+    "level": 1,
+    "weightKey": [
+      "map"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [
+      "map_item_rarity"
+    ],
+    "mapTiers": [
+      11,
+      15
+    ],
+    "rewards": {
+      "map_bonus": 15,
+      "map_item_rarity": 11
+    },
+    "tradeHashes": {
+      "3877264671": [
+        "Monster have (100-119)% increased Elemental Ailment Application"
+      ]
+    }
+  },
+  "MapMonsterElementAilmentChance4": {
+    "group": "MapMonstersAilmentChance",
+    "type": "Suffix",
+    "affix": "of Overpowering",
+    "level": 1,
+    "weightKey": [
+      "map"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [
+      "map_item_rarity"
+    ],
+    "mapTiers": [
+      16,
+      16
+    ],
+    "rewards": {
+      "map_bonus": 15,
+      "map_item_rarity": 11
+    },
+    "tradeHashes": {
+      "3877264671": [
+        "Monster have (120-130)% increased Elemental Ailment Application"
+      ]
+    }
+  },
+  "MapPlayerEnfeeble1": {
+    "group": "MapPlayerEnfeeblement",
+    "type": "Suffix",
+    "affix": "of Enfeebling",
+    "level": 1,
+    "weightKey": [
+      "map"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [
+      "map_monster_potency"
+    ],
+    "rewards": {
+      "map_bonus": 20,
+      "map_monster_potency": 16
+    },
+    "tradeHashes": {
+      "2029171424": [
+        "Players are periodically Cursed with Enfeeble"
+      ]
+    }
+  },
+  "MapPlayerTemporalChains1": {
+    "group": "MapPlayerTemporalChains",
+    "type": "Suffix",
+    "affix": "of Slowing",
+    "level": 1,
+    "weightKey": [
+      "map"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [
+      "map_pack_size"
+    ],
+    "rewards": {
+      "map_bonus": 20,
+      "map_pack_size": 8
+    },
+    "tradeHashes": {
+      "1629357380": [
+        "Players are periodically Cursed with Temporal Chains"
+      ]
+    }
+  },
+  "MapPlayerElementalWeakness1": {
+    "group": "MapPlayerElementalWeakness",
+    "type": "Suffix",
+    "affix": "of Erosion",
+    "level": 1,
+    "weightKey": [
+      "map"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [
+      "map_item_rarity"
+    ],
+    "rewards": {
+      "map_bonus": 20,
+      "map_item_rarity": 13
+    },
+    "tradeHashes": {
+      "554690751": [
+        "Players are periodically Cursed with Elemental Weakness"
+      ]
+    }
+  },
+  "MapSpreadBurningGround1": {
+    "group": "MapSpreadGroundEffect",
+    "type": "Suffix",
+    "affix": "of Flames",
+    "level": 1,
+    "weightKey": [
+      "map"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [
+      "map_monster_potency"
+    ],
+    "mapTiers": [
+      1,
+      5
+    ],
+    "rewards": {
+      "map_bonus": 15,
+      "map_monster_potency": 15
+    },
+    "tradeHashes": {
+      "133340941": [
+        "Area has patches of Ignited Ground"
+      ]
+    }
+  },
+  "MapSpreadBurningGround2": {
+    "group": "MapSpreadGroundEffect",
+    "type": "Suffix",
+    "affix": "of Flames",
+    "level": 1,
+    "weightKey": [
+      "map"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [
+      "map_monster_potency"
+    ],
+    "mapTiers": [
+      6,
+      10
+    ],
+    "rewards": {
+      "map_bonus": 15,
+      "map_monster_potency": 15
+    },
+    "tradeHashes": {
+      "133340941": [
+        "Area has patches of Ignited Ground"
+      ]
+    }
+  },
+  "MapSpreadBurningGround3": {
+    "group": "MapSpreadGroundEffect",
+    "type": "Suffix",
+    "affix": "of Flames",
+    "level": 1,
+    "weightKey": [
+      "map"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [
+      "map_monster_potency"
+    ],
+    "mapTiers": [
+      11,
+      15
+    ],
+    "rewards": {
+      "map_bonus": 15,
+      "map_monster_potency": 15
+    },
+    "tradeHashes": {
+      "133340941": [
+        "Area has patches of Ignited Ground"
+      ]
+    }
+  },
+  "MapSpreadBurningGround4": {
+    "group": "MapSpreadGroundEffect",
+    "type": "Suffix",
+    "affix": "of Flames",
+    "level": 1,
+    "weightKey": [
+      "map"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [
+      "map_monster_potency"
+    ],
+    "mapTiers": [
+      16,
+      16
+    ],
+    "rewards": {
+      "map_bonus": 15,
+      "map_monster_potency": 15
+    },
+    "tradeHashes": {
+      "133340941": [
+        "Area has patches of Ignited Ground"
+      ]
+    }
+  },
+  "MapSpreadChilledGround1": {
+    "group": "MapSpreadGroundEffect",
+    "type": "Suffix",
+    "affix": "of Sleet",
+    "level": 1,
+    "weightKey": [
+      "map"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [
+      "map_item_rarity"
+    ],
+    "mapTiers": [
+      1,
+      5
+    ],
+    "rewards": {
+      "map_bonus": 15,
+      "map_item_rarity": 12
+    },
+    "tradeHashes": {
+      "349586058": [
+        "Area has patches of Chilled Ground"
+      ]
+    }
+  },
+  "MapSpreadChilledGround2": {
+    "group": "MapSpreadGroundEffect",
+    "type": "Suffix",
+    "affix": "of Sleet",
+    "level": 1,
+    "weightKey": [
+      "map"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [
+      "map_item_rarity"
+    ],
+    "mapTiers": [
+      6,
+      10
+    ],
+    "rewards": {
+      "map_bonus": 15,
+      "map_item_rarity": 12
+    },
+    "tradeHashes": {
+      "349586058": [
+        "Area has patches of Chilled Ground"
+      ]
+    }
+  },
+  "MapSpreadChilledGround3": {
+    "group": "MapSpreadGroundEffect",
+    "type": "Suffix",
+    "affix": "of Sleet",
+    "level": 1,
+    "weightKey": [
+      "map"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [
+      "map_item_rarity"
+    ],
+    "mapTiers": [
+      11,
+      15
+    ],
+    "rewards": {
+      "map_bonus": 15,
+      "map_item_rarity": 12
+    },
+    "tradeHashes": {
+      "349586058": [
+        "Area has patches of Chilled Ground"
+      ]
+    }
+  },
+  "MapSpreadChilledGround4": {
+    "group": "MapSpreadGroundEffect",
+    "type": "Suffix",
+    "affix": "of Sleet",
+    "level": 1,
+    "weightKey": [
+      "map"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [
+      "map_item_rarity"
+    ],
+    "mapTiers": [
+      16,
+      16
+    ],
+    "rewards": {
+      "map_bonus": 15,
+      "map_item_rarity": 12
+    },
+    "tradeHashes": {
+      "349586058": [
+        "Area has patches of Chilled Ground"
+      ]
+    }
+  },
+  "MapSpreadShockedGround1": {
+    "group": "MapSpreadGroundEffect",
+    "type": "Suffix",
+    "affix": "of Shocking",
+    "level": 1,
+    "weightKey": [
+      "map"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [
+      "map_pack_size"
+    ],
+    "mapTiers": [
+      1,
+      5
+    ],
+    "rewards": {
+      "map_bonus": 15,
+      "map_pack_size": 7
+    },
+    "tradeHashes": {
+      "3477720557": [
+        "Area has patches of Shocked Ground"
+      ]
+    }
+  },
+  "MapSpreadShockedGround2": {
+    "group": "MapSpreadGroundEffect",
+    "type": "Suffix",
+    "affix": "of Shocking",
+    "level": 1,
+    "weightKey": [
+      "map"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [
+      "map_pack_size"
+    ],
+    "mapTiers": [
+      6,
+      10
+    ],
+    "rewards": {
+      "map_bonus": 15,
+      "map_pack_size": 7
+    },
+    "tradeHashes": {
+      "3477720557": [
+        "Area has patches of Shocked Ground"
+      ]
+    }
+  },
+  "MapSpreadShockedGround3": {
+    "group": "MapSpreadGroundEffect",
+    "type": "Suffix",
+    "affix": "of Shocking",
+    "level": 1,
+    "weightKey": [
+      "map"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [
+      "map_pack_size"
+    ],
+    "mapTiers": [
+      11,
+      15
+    ],
+    "rewards": {
+      "map_bonus": 15,
+      "map_pack_size": 7
+    },
+    "tradeHashes": {
+      "3477720557": [
+        "Area has patches of Shocked Ground"
+      ]
+    }
+  },
+  "MapSpreadShockedGround4": {
+    "group": "MapSpreadGroundEffect",
+    "type": "Suffix",
+    "affix": "of Shocking",
+    "level": 1,
+    "weightKey": [
+      "map"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [
+      "map_pack_size"
+    ],
+    "mapTiers": [
+      16,
+      16
+    ],
+    "rewards": {
+      "map_bonus": 15,
+      "map_pack_size": 7
+    },
+    "tradeHashes": {
+      "3477720557": [
+        "Area has patches of Shocked Ground"
+      ]
+    }
+  },
+  "MapMonstersElementalPenetration1": {
+    "group": "MapMonstersElementalPenetration",
+    "type": "Prefix",
+    "affix": "Penetrating",
+    "level": 1,
+    "weightKey": [
+      "map"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [
+      "map_item_rarity"
+    ],
+    "mapTiers": [
+      1,
+      5
+    ],
+    "rewards": {
+      "map_bonus": 20,
+      "map_item_rarity": 16
+    },
+    "tradeHashes": {
+      "1898978455": [
+        "Monster Damage Penetrates (6-8)% Elemental Resistances"
+      ]
+    }
+  },
+  "MapMonstersElementalPenetration2": {
+    "group": "MapMonstersElementalPenetration",
+    "type": "Prefix",
+    "affix": "Penetrating",
+    "level": 1,
+    "weightKey": [
+      "map"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [
+      "map_item_rarity"
+    ],
+    "mapTiers": [
+      6,
+      10
+    ],
+    "rewards": {
+      "map_bonus": 20,
+      "map_item_rarity": 16
+    },
+    "tradeHashes": {
+      "1898978455": [
+        "Monster Damage Penetrates (9-11)% Elemental Resistances"
+      ]
+    }
+  },
+  "MapMonstersElementalPenetration3": {
+    "group": "MapMonstersElementalPenetration",
+    "type": "Prefix",
+    "affix": "Penetrating",
+    "level": 1,
+    "weightKey": [
+      "map"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [
+      "map_item_rarity"
+    ],
+    "mapTiers": [
+      11,
+      15
+    ],
+    "rewards": {
+      "map_bonus": 20,
+      "map_item_rarity": 16
+    },
+    "tradeHashes": {
+      "1898978455": [
+        "Monster Damage Penetrates (12-14)% Elemental Resistances"
+      ]
+    }
+  },
+  "MapMonstersElementalPenetration4": {
+    "group": "MapMonstersElementalPenetration",
+    "type": "Prefix",
+    "affix": "Penetrating",
+    "level": 1,
+    "weightKey": [
+      "map"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [
+      "map_item_rarity"
+    ],
+    "mapTiers": [
+      16,
+      16
+    ],
+    "rewards": {
+      "map_bonus": 20,
+      "map_item_rarity": 16
+    },
+    "tradeHashes": {
+      "1898978455": [
+        "Monster Damage Penetrates (14-16)% Elemental Resistances"
+      ]
+    }
+  },
+  "MapPlayerMaximumResists1": {
+    "group": "MapPlayerMaxResists",
+    "type": "Suffix",
+    "affix": "of Exposure",
+    "level": 1,
+    "weightKey": [
+      "map"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [
+      "map_pack_size"
+    ],
+    "mapTiers": [
+      1,
+      5
+    ],
+    "rewards": {
+      "map_bonus": 25,
+      "map_pack_size": 10
+    },
+    "tradeHashes": {
+      "3376488707": [
+        "-(4-3)% maximum Player Resistances"
+      ]
+    }
+  },
+  "MapPlayerMaximumResists2": {
+    "group": "MapPlayerMaxResists",
+    "type": "Suffix",
+    "affix": "of Exposure",
+    "level": 1,
+    "weightKey": [
+      "map"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [
+      "map_pack_size"
+    ],
+    "mapTiers": [
+      6,
+      10
+    ],
+    "rewards": {
+      "map_bonus": 25,
+      "map_pack_size": 10
+    },
+    "tradeHashes": {
+      "3376488707": [
+        "-(6-4)% maximum Player Resistances"
+      ]
+    }
+  },
+  "MapPlayerMaximumResists3": {
+    "group": "MapPlayerMaxResists",
+    "type": "Suffix",
+    "affix": "of Exposure",
+    "level": 1,
+    "weightKey": [
+      "map"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [
+      "map_pack_size"
+    ],
+    "mapTiers": [
+      11,
+      15
+    ],
+    "rewards": {
+      "map_bonus": 25,
+      "map_pack_size": 10
+    },
+    "tradeHashes": {
+      "3376488707": [
+        "-(8-6)% maximum Player Resistances"
+      ]
+    }
+  },
+  "MapPlayerMaximumResists4": {
+    "group": "MapPlayerMaxResists",
+    "type": "Suffix",
+    "affix": "of Exposure",
+    "level": 1,
+    "weightKey": [
+      "map"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [
+      "map_pack_size"
+    ],
+    "mapTiers": [
+      16,
+      16
+    ],
+    "rewards": {
+      "map_bonus": 25,
+      "map_pack_size": 10
+    },
+    "tradeHashes": {
+      "3376488707": [
+        "-(10-8)% maximum Player Resistances"
+      ]
+    }
+  },
+  "MapPlayerFlaskChargeGain1": {
+    "group": "MapPlayersGainReducedFlaskCharges",
+    "type": "Suffix",
+    "affix": "of Drought",
+    "level": 1,
+    "weightKey": [
+      "map"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [
+      "map_pack_size"
+    ],
+    "mapTiers": [
+      1,
+      5
+    ],
+    "rewards": {
+      "map_bonus": 15,
+      "map_pack_size": 7
+    },
+    "tradeHashes": {
+      "2549889921": [
+        "Players gain (20-24)% reduced Flask Charges"
+      ]
+    }
+  },
+  "MapPlayerFlaskChargeGain2": {
+    "group": "MapPlayersGainReducedFlaskCharges",
+    "type": "Suffix",
+    "affix": "of Drought",
+    "level": 1,
+    "weightKey": [
+      "map"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [
+      "map_pack_size"
+    ],
+    "mapTiers": [
+      6,
+      10
+    ],
+    "rewards": {
+      "map_bonus": 15,
+      "map_pack_size": 7
+    },
+    "tradeHashes": {
+      "2549889921": [
+        "Players gain (25-29)% reduced Flask Charges"
+      ]
+    }
+  },
+  "MapPlayerFlaskChargeGain3": {
+    "group": "MapPlayersGainReducedFlaskCharges",
+    "type": "Suffix",
+    "affix": "of Drought",
+    "level": 1,
+    "weightKey": [
+      "map"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [
+      "map_pack_size"
+    ],
+    "mapTiers": [
+      11,
+      15
+    ],
+    "rewards": {
+      "map_bonus": 15,
+      "map_pack_size": 7
+    },
+    "tradeHashes": {
+      "2549889921": [
+        "Players gain (30-35)% reduced Flask Charges"
+      ]
+    }
+  },
+  "MapPlayerFlaskChargeGain4": {
+    "group": "MapPlayersGainReducedFlaskCharges",
+    "type": "Suffix",
+    "affix": "of Drought",
+    "level": 1,
+    "weightKey": [
+      "map"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [
+      "map_pack_size"
+    ],
+    "mapTiers": [
+      16,
+      16
+    ],
+    "rewards": {
+      "map_bonus": 15,
+      "map_pack_size": 7
+    },
+    "tradeHashes": {
+      "2549889921": [
+        "Players gain (30-35)% reduced Flask Charges"
+      ]
+    }
+  },
+  "MapPlayerRecoveryRate1": {
+    "group": "MapPlayerReducedRegen",
+    "type": "Suffix",
+    "affix": "of Smothering",
+    "level": 1,
+    "weightKey": [
+      "map"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [
+      "map_item_rarity"
+    ],
+    "mapTiers": [
+      1,
+      5
+    ],
+    "rewards": {
+      "map_bonus": 20,
+      "map_item_rarity": 15
+    },
+    "tradeHashes": {
+      "4181072906": [
+        "Players have (20-29)% less Recovery Rate of Life and Energy Shield"
+      ]
+    }
+  },
+  "MapPlayerRecoveryRate2": {
+    "group": "MapPlayerReducedRegen",
+    "type": "Suffix",
+    "affix": "of Smothering",
+    "level": 1,
+    "weightKey": [
+      "map"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [
+      "map_item_rarity"
+    ],
+    "mapTiers": [
+      6,
+      10
+    ],
+    "rewards": {
+      "map_bonus": 20,
+      "map_item_rarity": 15
+    },
+    "tradeHashes": {
+      "4181072906": [
+        "Players have (30-35)% less Recovery Rate of Life and Energy Shield"
+      ]
+    }
+  },
+  "MapPlayerRecoveryRate3": {
+    "group": "MapPlayerReducedRegen",
+    "type": "Suffix",
+    "affix": "of Smothering",
+    "level": 1,
+    "weightKey": [
+      "map"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [
+      "map_item_rarity"
+    ],
+    "mapTiers": [
+      11,
+      15
+    ],
+    "rewards": {
+      "map_bonus": 20,
+      "map_item_rarity": 15
+    },
+    "tradeHashes": {
+      "4181072906": [
+        "Players have (36-40)% less Recovery Rate of Life and Energy Shield"
+      ]
+    }
+  },
+  "MapPlayerRecoveryRate4": {
+    "group": "MapPlayerReducedRegen",
+    "type": "Suffix",
+    "affix": "of Smothering",
+    "level": 1,
+    "weightKey": [
+      "map"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [
+      "map_item_rarity"
+    ],
+    "mapTiers": [
+      16,
+      16
+    ],
+    "rewards": {
+      "map_bonus": 20,
+      "map_item_rarity": 15
+    },
+    "tradeHashes": {
+      "4181072906": [
+        "Players have (36-40)% less Recovery Rate of Life and Energy Shield"
+      ]
+    }
+  },
+  "MapPlayerCooldownRecovery1": {
+    "group": "MapPlayerCooldownRecovery",
+    "type": "Suffix",
+    "affix": "of Fatigue",
+    "level": 1,
+    "weightKey": [
+      "map"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [
+      "map_item_rarity"
+    ],
+    "mapTiers": [
+      1,
+      5
+    ],
+    "rewards": {
+      "map_bonus": 15,
+      "map_item_rarity": 12
+    },
+    "tradeHashes": {
+      "941368244": [
+        "Players have (15-20)% less Cooldown Recovery Rate"
+      ]
+    }
+  },
+  "MapPlayerCooldownRecovery2": {
+    "group": "MapPlayerCooldownRecovery",
+    "type": "Suffix",
+    "affix": "of Fatigue",
+    "level": 1,
+    "weightKey": [
+      "map"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [
+      "map_item_rarity"
+    ],
+    "mapTiers": [
+      6,
+      10
+    ],
+    "rewards": {
+      "map_bonus": 15,
+      "map_item_rarity": 12
+    },
+    "tradeHashes": {
+      "941368244": [
+        "Players have (20-25)% less Cooldown Recovery Rate"
+      ]
+    }
+  },
+  "MapPlayerCooldownRecovery3": {
+    "group": "MapPlayerCooldownRecovery",
+    "type": "Suffix",
+    "affix": "of Fatigue",
+    "level": 1,
+    "weightKey": [
+      "map"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [
+      "map_item_rarity"
+    ],
+    "mapTiers": [
+      11,
+      15
+    ],
+    "rewards": {
+      "map_bonus": 15,
+      "map_item_rarity": 12
+    },
+    "tradeHashes": {
+      "941368244": [
+        "Players have (25-30)% less Cooldown Recovery Rate"
+      ]
+    }
+  },
+  "MapPlayerCooldownRecovery4": {
+    "group": "MapPlayerCooldownRecovery",
+    "type": "Suffix",
+    "affix": "of Fatigue",
+    "level": 1,
+    "weightKey": [
+      "map"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [
+      "map_item_rarity"
+    ],
+    "mapTiers": [
+      16,
+      16
+    ],
+    "rewards": {
+      "map_bonus": 15,
+      "map_item_rarity": 12
+    },
+    "tradeHashes": {
+      "941368244": [
+        "Players have (25-30)% less Cooldown Recovery Rate"
+      ]
+    }
+  },
+  "MapMonstersBaseSelfCriticalMultiplier1": {
+    "group": "MapMonstersBaseSelfCriticalMultiplier",
+    "type": "Suffix",
+    "affix": "of Obstruction",
+    "level": 1,
+    "weightKey": [
+      "map"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [
+      "map_monster_rarity"
+    ],
+    "mapTiers": [
+      1,
+      5
+    ],
+    "rewards": {
+      "map_bonus": 10,
+      "map_monster_rarity": 18
+    },
+    "tradeHashes": {
+      "337935900": [
+        "Monsters take (15-19)% reduced Extra Damage from Critical Hits"
+      ]
+    }
+  },
+  "MapMonstersBaseSelfCriticalMultiplier2": {
+    "group": "MapMonstersBaseSelfCriticalMultiplier",
+    "type": "Suffix",
+    "affix": "of Obstruction",
+    "level": 1,
+    "weightKey": [
+      "map"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [
+      "map_monster_rarity"
+    ],
+    "mapTiers": [
+      6,
+      10
+    ],
+    "rewards": {
+      "map_bonus": 10,
+      "map_monster_rarity": 18
+    },
+    "tradeHashes": {
+      "337935900": [
+        "Monsters take (20-25)% reduced Extra Damage from Critical Hits"
+      ]
+    }
+  },
+  "MapMonstersBaseSelfCriticalMultiplier3": {
+    "group": "MapMonstersBaseSelfCriticalMultiplier",
+    "type": "Suffix",
+    "affix": "of Obstruction",
+    "level": 1,
+    "weightKey": [
+      "map"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [
+      "map_monster_rarity"
+    ],
+    "mapTiers": [
+      11,
+      15
+    ],
+    "rewards": {
+      "map_bonus": 10,
+      "map_monster_rarity": 18
+    },
+    "tradeHashes": {
+      "337935900": [
+        "Monsters take (26-30)% reduced Extra Damage from Critical Hits"
+      ]
+    }
+  },
+  "MapMonstersBaseSelfCriticalMultiplier4": {
+    "group": "MapMonstersBaseSelfCriticalMultiplier",
+    "type": "Suffix",
+    "affix": "of Obstruction",
+    "level": 1,
+    "weightKey": [
+      "map"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [
+      "map_monster_rarity"
+    ],
+    "mapTiers": [
+      16,
+      16
+    ],
+    "rewards": {
+      "map_bonus": 10,
+      "map_monster_rarity": 18
+    },
+    "tradeHashes": {
+      "337935900": [
+        "Monsters take (26-30)% reduced Extra Damage from Critical Hits"
+      ]
+    }
+  },
+  "MapMonstersCurseEffectOnSelf1": {
+    "group": "MapMonstersCurseEffectOnSelfFinal",
+    "type": "Suffix",
+    "affix": "of Hexwarding",
+    "level": 1,
+    "weightKey": [
+      "map"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [
+      "map_item_rarity"
+    ],
+    "mapTiers": [
+      1,
+      5
+    ],
+    "rewards": {
+      "map_bonus": 10,
+      "map_item_rarity": 10
+    },
+    "tradeHashes": {
+      "3796523155": [
+        "(20-30)% less effect of Curses on Monsters"
+      ]
+    }
+  },
+  "MapMonstersCurseEffectOnSelf2": {
+    "group": "MapMonstersCurseEffectOnSelfFinal",
+    "type": "Suffix",
+    "affix": "of Hexwarding",
+    "level": 1,
+    "weightKey": [
+      "map"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [
+      "map_item_rarity"
+    ],
+    "mapTiers": [
+      6,
+      10
+    ],
+    "rewards": {
+      "map_bonus": 10,
+      "map_item_rarity": 10
+    },
+    "tradeHashes": {
+      "3796523155": [
+        "(30-40)% less effect of Curses on Monsters"
+      ]
+    }
+  },
+  "MapMonstersCurseEffectOnSelf3": {
+    "group": "MapMonstersCurseEffectOnSelfFinal",
+    "type": "Suffix",
+    "affix": "of Hexwarding",
+    "level": 1,
+    "weightKey": [
+      "map"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [
+      "map_item_rarity"
+    ],
+    "mapTiers": [
+      11,
+      15
+    ],
+    "rewards": {
+      "map_bonus": 10,
+      "map_item_rarity": 10
+    },
+    "tradeHashes": {
+      "3796523155": [
+        "(40-50)% less effect of Curses on Monsters"
+      ]
+    }
+  },
+  "MapMonstersCurseEffectOnSelf4": {
+    "group": "MapMonstersCurseEffectOnSelfFinal",
+    "type": "Suffix",
+    "affix": "of Hexwarding",
+    "level": 1,
+    "weightKey": [
+      "map"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [
+      "map_item_rarity"
+    ],
+    "mapTiers": [
+      16,
+      16
+    ],
+    "rewards": {
+      "map_bonus": 10,
+      "map_item_rarity": 10
+    },
+    "tradeHashes": {
+      "3796523155": [
+        "(40-50)% less effect of Curses on Monsters"
+      ]
+    }
+  }
+}

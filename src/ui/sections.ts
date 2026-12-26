@@ -37,13 +37,19 @@ export function renderPanel({
   const name = title ? title + ' · ' + kind : kind[0].toUpperCase() + kind.slice(1);
   const caption = title ? '<strong>' + esc(title) + '</strong> ' + kind : '<strong>' + name + '</strong>';
   const level = tiered ? 'Уровень предмета для верхнего доступного тира' : 'Минимальный уровень предмета';
+  const map = !!rows[0].rewards;
+  const bonus = map
+    ? '<span title="Бонус свойства">Бонус</span><span title="Выпадение путевых камней">' +
+      icon('waystone') +
+      '</span>'
+    : '';
   return `<details class="modpanel ${slot}${tiered ? '' : ' modlist'}" data-section="${esc(id)}" data-source="${esc(sourceKey)}" ${closed.has(id) ? '' : 'open'}>
     <summary class="modhead" aria-label="${esc(name)}">
       ${icon('down')}<span class="badge ${slot}">${slot === 'E' ? '✧' : slot}</span>
       <span class="sectionName">${caption}</span>
       <span class="nmods">${rows.length}</span>
       ${count ? '<span class="picked" title="Выбрано">' + icon('check') + count + '</span>' : ''}
-      <span class="tierHead" aria-hidden="true"><span title="${tiered ? 'Количество тиров' : 'Количество вариантов свойства'}">Tier</span><span title="${level}">iLvl</span></span>
+      <span class="tierHead" aria-hidden="true">${bonus}<span title="${tiered ? 'Количество тиров' : 'Количество вариантов свойства'}">Tier</span>${map ? '' : '<span title="' + level + '">iLvl</span>'}</span>
     </summary>
     <div class="sectionRows" role="region" aria-label="${esc(name)}">${rows.map(render).join('')}</div>
   </details>`;

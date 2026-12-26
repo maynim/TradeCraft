@@ -1,0 +1,138 @@
+{
+  "id": "tablets",
+  "title": "Таблички",
+  "icon": "tablet",
+  "tradeCategory": "map.tablet",
+  "allBases": "Все таблички",
+  "defaultBase": "",
+  "defaultRarity": "nonunique",
+  "limits": {
+    "magic": {
+      "P": 1,
+      "S": 1
+    },
+    "rare": {
+      "P": 2,
+      "S": 2
+    }
+  },
+  "families": {
+    "regular": "Таблички"
+  },
+  "bases": [
+    {
+      "id": "abyss",
+      "name": "Abyss Tablet",
+      "ru": "Плитка Бездны",
+      "family": "regular",
+      "tags": {
+        "tablet": true,
+        "Abyss Tablet": true
+      }
+    },
+    {
+      "id": "breach",
+      "name": "Breach Tablet",
+      "ru": "Плитка Разлома",
+      "family": "regular",
+      "tags": {
+        "tablet": true,
+        "Breach Tablet": true
+      }
+    },
+    {
+      "id": "delirium",
+      "name": "Delirium Tablet",
+      "ru": "Плитка Делириума",
+      "family": "regular",
+      "tags": {
+        "tablet": true,
+        "Delirium Tablet": true
+      }
+    },
+    {
+      "id": "expedition",
+      "name": "Expedition Tablet",
+      "ru": "Плитка Экспедиции",
+      "family": "regular",
+      "tags": {
+        "tablet": true,
+        "Expedition Tablet": true
+      }
+    },
+    {
+      "id": "irradiated",
+      "name": "Irradiated Tablet",
+      "ru": "Заражённая плитка",
+      "family": "regular",
+      "tags": {
+        "tablet": true,
+        "Irradiated Tablet": true
+      }
+    },
+    {
+      "id": "temple",
+      "name": "Temple Tablet",
+      "ru": "Плитка Храма",
+      "family": "regular",
+      "tags": {
+        "tablet": true,
+        "Temple Tablet": true
+      }
+    },
+    {
+      "id": "overseer",
+      "name": "Overseer Tablet",
+      "ru": "Плитка Смотрителя",
+      "family": "regular",
+      "tags": {
+        "tablet": true,
+        "Overseer Tablet": true
+      }
+    },
+    {
+      "id": "ritual",
+      "name": "Ritual Tablet",
+      "ru": "Плитка Ритуала",
+      "family": "regular",
+      "tags": {
+        "tablet": true,
+        "Ritual Tablet": true
+      }
+    }
+  ],
+  "properties": {
+    "uses": {
+      "section": "stats",
+      "key": "pseudo.pseudo_number_of_uses_remaining",
+      "label": "Осталось применений"
+    },
+    "itemLevel": {
+      "section": "type_filters",
+      "key": "ilvl",
+      "label": "Уровень предмета"
+    }
+  },
+  "tabs": {
+    "all": "Все источники",
+    "base": "Общие",
+    "specific": "По типу таблички"
+  },
+  "tiered": true,
+  "sources": [
+    {
+      "file": "AtlasTablets",
+      "kind": "explicit",
+      "tagLabels": {
+        "Abyss Tablet": "specific",
+        "Breach Tablet": "specific",
+        "Delirium Tablet": "specific",
+        "Expedition Tablet": "specific",
+        "Irradiated Tablet": "specific",
+        "Temple Tablet": "specific",
+        "Overseer Tablet": "specific",
+        "Ritual Tablet": "specific"
+      }
+    }
+  ]
+}

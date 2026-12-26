@@ -9,7 +9,7 @@ import {
   type Tier,
 } from './model';
 import type { Requirements, Selection, State } from '../engine/model';
-import { group, leagues } from '../engine/model';
+import { group, leagues, num } from '../engine/model';
 
 export function blank(config: Category): State {
   const base = config.bases.find((b) => b.id === config.defaultBase) ?? config.bases[0];
@@ -44,6 +44,16 @@ export function matchesRequirements(base: Base, rules: Requirements) {
   return attributes.every((k) => !rules[k] || base.requirements?.includes(k) === (rules[k] === 'required'));
 }
 
+export function mapBounds(s: Selection): [number, number] {
+  const range = s.properties?.mapTier;
+  return [num(range?.min) ?? 1, num(range?.max) ?? 16];
+}
+
+export function validMapBounds(s: Selection) {
+  const [lo, hi] = mapBounds(s);
+  return Number.isInteger(lo) && Number.isInteger(hi) && lo >= 1 && hi <= 16 && lo <= hi;
+}
+
 export function candidates({ config }: Catalog, s: Selection) {
   const rules = s.requirements;
   if (
@@ -58,9 +68,11 @@ export function candidates({ config }: Catalog, s: Selection) {
   )
     return [];
   const type = config.groupByRequirements && s.base && config.bases.find((b) => b.id === s.base)?.name;
+  const bounds = s.properties?.mapTier && validMapBounds(s) ? mapBounds(s) : undefined;
   return config.bases.filter(
     (b) =>
       s.category === config.id &&
+      (!bounds || !b.mapTier || (bounds[0] <= b.mapTier && b.mapTier <= bounds[1])) &&
       (b.family === s.family || (config.tradeFamilies && s.family === 'regular')) &&
       (!s.base || b.id === s.base || b.name === type) &&
       (!rules || matchesRequirements(b, rules)) &&
@@ -73,6 +85,10 @@ export function available(c: Catalog, m: DisplayRow, s: Selection) {
 }
 export function tierApplies(tier: Tier, baseId: string, rarity: string) {
   return !tier.excludeBases?.includes(baseId) && !(tier.rareOnly && rarity === 'magic');
+}
+export function visibleTier(c: Catalog, s: Selection, tier: Tier) {
+  if (!tier.mapTiers) return tierApplies(tier, s.base, s.rarity);
+  return candidates(c, s).some((b) => tierApplies(tier, b.id, s.rarity));
 }
 export function limitsFor(c: Catalog, base: Base, rarity: string) {
   const limits = base.limits ?? c.config.limits;

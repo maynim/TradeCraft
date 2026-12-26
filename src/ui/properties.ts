@@ -12,8 +12,9 @@ function rangeFields(id: string, p: Property, s: State) {
     return `<input aria-label="${esc(p.label)} ${hint}" placeholder="${hint}" autocomplete="off"
       inputmode="${total && !p.decimal ? 'numeric' : 'decimal'}" data-property="${esc(id)}" data-bound="${key}" value="${value}">`;
   });
-  return `<div class="propertyRange" data-key="${esc(p.key)}">
-    <span>${total ? icon(p.key) : ''}${esc(p.label)}</span>${fields.join('')}</div>`;
+  const key = p.section === 'stats' ? id : p.key;
+  return `<div class="propertyRange" data-key="${esc(key)}">
+    <span>${total ? icon(key) : ''}${esc(p.label)}</span>${fields.join('')}</div>`;
 }
 
 export function renderProperties(c: Category, s: State) {
@@ -52,7 +53,8 @@ export function updateTotals(c: Category, s: State, invalid: Set<string>) {
       hi = max != null && max !== '';
     if (!lo && !hi) continue;
     const value = lo && hi ? min + '–' + max : lo ? '≥ ' + min : '≤ ' + max;
-    summary.push(`<span data-key="${esc(p.key)}">${icon(p.key)}${esc(p.label)} ${esc(value)}</span>`);
+    const key = p.section === 'stats' ? id : p.key;
+    summary.push(`<span data-key="${esc(key)}">${icon(key)}${esc(p.label)} ${esc(value)}</span>`);
   }
   for (const field of document.querySelectorAll<HTMLInputElement>('[data-property]')) {
     field.setAttribute('aria-invalid', String(invalid.has(field.dataset.property!)));

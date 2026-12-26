@@ -59,8 +59,13 @@ export function query(catalog: Catalog, s: State) {
     const min = num(value.min),
       max = num(value.max);
     if (min === null && max === null) continue;
-    const section = (q.filters[spec.section] ??= { filters: {} });
-    section.filters[spec.key] = { ...(min !== null && { min }), ...(max !== null && { max }) };
+    const bounds = { ...(min !== null && { min }), ...(max !== null && { max }) };
+    if (spec.section === 'stats') {
+      q.stats.push({ type: 'and', filters: [{ id: spec.key, value: bounds, disabled: false }] });
+    } else {
+      const section = (q.filters[spec.section] ??= { filters: {} });
+      section.filters[spec.key] = bounds;
+    }
   }
   for (const [i, g] of s.groups.entries()) {
     const type = g.type;
@@ -203,6 +208,7 @@ export async function decode(catalogs: Catalog[], url: string) {
     }
   }
   for (const [id, { section, key }] of properties) {
+    if (section === 'stats') continue;
     (sections[section] ??= []).push(key);
     const value = f[section]?.filters?.[key];
     if (!value) continue;
@@ -212,6 +218,16 @@ export async function decode(catalogs: Catalog[], url: string) {
       'нечисловые значения',
     );
     (s.properties ??= {})[id] = value;
+  }
+  // Trade can express a single Waystone tier as either a type or a range.
+  if (base?.mapTier) {
+    const { min, max } = s.properties?.mapTier ?? {};
+    check(
+      (num(min) ?? -Infinity) <= base.mapTier && (num(max) ?? Infinity) >= base.mapTier,
+      'конфликт тира и базы карты',
+    );
+    s.base = '';
+    (s.properties ??= {}).mapTier = { min: base.mapTier, max: base.mapTier };
   }
   keys(f, Object.keys(sections));
   for (const [section, allowed] of Object.entries(sections)) keys(f[section]?.filters, allowed);
@@ -234,7 +250,6 @@ export async function decode(catalogs: Catalog[], url: string) {
     check(!g.disabled && Object.hasOwn(modes, g.type), 'эту комбинацию групп');
     const used = new Set(),
       part = group(g.type);
-    s.groups.push(part);
     keys(g.value, g.type === 'and' ? [] : ['min', 'max']);
     if (g.type === 'count') {
       part.count = readVal(g.value?.min);
@@ -246,6 +261,17 @@ export async function decode(catalogs: Catalog[], url: string) {
       part.max = readVal(g.value?.max);
     }
     for (let x of g.filters) {
+      const property = properties.find(([, p]) => p.section === 'stats' && p.key === x.id);
+      if (property) {
+        const [id] = property;
+        check(g.type === 'and' && !x.disabled && !s.properties?.[id], 'комбинацию фильтров Атласа');
+        keys(x.value, ['min', 'max']);
+        const min = readVal(x.value?.min),
+          max = readVal(x.value?.max);
+        check(min !== '' || max !== '', 'фильтр без границ');
+        (s.properties ??= {})[id] = { ...(min !== '' && { min }), ...(max !== '' && { max }) };
+        continue;
+      }
       const m = Object.hasOwn(catalog.stats, x.id) ? catalog.stats[x.id] : undefined;
       check(
         m && !m.blocked && !x.disabled && !used.has(x.id),
@@ -264,6 +290,7 @@ export async function decode(catalogs: Catalog[], url: string) {
       }
       part.rows.push(r);
     }
+    if (part.rows.length) s.groups.push(part);
   }
   if (!s.groups.length) s.groups.push(group('and'));
   if (!s.base && !config.tradeFamilies) {

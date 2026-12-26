@@ -1,6 +1,6 @@
 import type { Catalog } from '../catalog/model';
 import { isTotal } from '../catalog/equipment';
-import { available, calculationBases, range, supportsRarity } from '../catalog/availability';
+import { available, calculationBases, range, supportsRarity, validMapBounds } from '../catalog/availability';
 import { best } from './optimizer';
 import { levelCap, num, round, allRows, type Input, type Mode, type State } from './model';
 import { rollBounds } from './variants';
@@ -29,6 +29,11 @@ export function analysis(catalog: Catalog, s: State) {
     }
     const lo = num(value.min),
       hi = num(value.max);
+    if (id === 'mapTier' && !validMapBounds(s)) {
+      invalidProperties.add(id);
+      errors.push('Укажите тир карты от 1 до 16. Нижняя граница не может быть выше верхней.');
+      continue;
+    }
     const invalid = [lo, hi].some(
       (v) =>
         v !== null &&
@@ -96,7 +101,12 @@ export function analysis(catalog: Catalog, s: State) {
       }
       if (m.rareOnly && s.rarity === 'magic')
         errors.push(key + m.en + ' доступно только на редких предметах.');
-      else if (!available(catalog, m, s)) errors.push(key + m.en + ' недоступно на этой базе.');
+      else if (!available(catalog, m, s))
+        errors.push(
+          key +
+            m.en +
+            (s.properties?.mapTier ? ' недоступно для выбранных тиров карт.' : ' недоступно на этой базе.'),
+        );
       if (!valid(r.lo) || !valid(r.hi) || (r.lo !== '' && r.hi !== '' && num(r.lo)! > num(r.hi)!))
         errors.push(key + m.en + ' — проверьте границы.');
       if (g.type === 'weight' && (m.min === null || !valid(r.w) || !num(r.w)))

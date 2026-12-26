@@ -1,0 +1,243 @@
+{
+  "id": "waystones",
+  "title": "Путевые камни",
+  "icon": "waystone",
+  "tradeCategory": "map.waystone",
+  "allBases": "Все тиры",
+  "defaultBase": "",
+  "defaultRarity": "nonunique",
+  "limits": {
+    "magic": {
+      "P": 1,
+      "S": 1
+    },
+    "rare": {
+      "P": 3,
+      "S": 3
+    }
+  },
+  "families": {
+    "regular": "Путевые камни"
+  },
+  "bases": [
+    {
+      "id": "t1",
+      "name": "Waystone (Tier 1)",
+      "ru": "Путевой камень (Ур. 1)",
+      "mapTier": 1,
+      "family": "regular",
+      "tags": {
+        "map": true
+      }
+    },
+    {
+      "id": "t2",
+      "name": "Waystone (Tier 2)",
+      "ru": "Путевой камень (Ур. 2)",
+      "mapTier": 2,
+      "family": "regular",
+      "tags": {
+        "map": true
+      }
+    },
+    {
+      "id": "t3",
+      "name": "Waystone (Tier 3)",
+      "ru": "Путевой камень (Ур. 3)",
+      "mapTier": 3,
+      "family": "regular",
+      "tags": {
+        "map": true
+      }
+    },
+    {
+      "id": "t4",
+      "name": "Waystone (Tier 4)",
+      "ru": "Путевой камень (Ур. 4)",
+      "mapTier": 4,
+      "family": "regular",
+      "tags": {
+        "map": true
+      }
+    },
+    {
+      "id": "t5",
+      "name": "Waystone (Tier 5)",
+      "ru": "Путевой камень (Ур. 5)",
+      "mapTier": 5,
+      "family": "regular",
+      "tags": {
+        "map": true
+      }
+    },
+    {
+      "id": "t6",
+      "name": "Waystone (Tier 6)",
+      "ru": "Путевой камень (Ур. 6)",
+      "mapTier": 6,
+      "family": "regular",
+      "tags": {
+        "map": true
+      }
+    },
+    {
+      "id": "t7",
+      "name": "Waystone (Tier 7)",
+      "ru": "Путевой камень (Ур. 7)",
+      "mapTier": 7,
+      "family": "regular",
+      "tags": {
+        "map": true
+      }
+    },
+    {
+      "id": "t8",
+      "name": "Waystone (Tier 8)",
+      "ru": "Путевой камень (Ур. 8)",
+      "mapTier": 8,
+      "family": "regular",
+      "tags": {
+        "map": true
+      }
+    },
+    {
+      "id": "t9",
+      "name": "Waystone (Tier 9)",
+      "ru": "Путевой камень (Ур. 9)",
+      "mapTier": 9,
+      "family": "regular",
+      "tags": {
+        "map": true
+      }
+    },
+    {
+      "id": "t10",
+      "name": "Waystone (Tier 10)",
+      "ru": "Путевой камень (Ур. 10)",
+      "mapTier": 10,
+      "family": "regular",
+      "tags": {
+        "map": true
+      }
+    },
+    {
+      "id": "t11",
+      "name": "Waystone (Tier 11)",
+      "ru": "Путевой камень (Ур. 11)",
+      "mapTier": 11,
+      "family": "regular",
+      "tags": {
+        "map": true
+      }
+    },
+    {
+      "id": "t12",
+      "name": "Waystone (Tier 12)",
+      "ru": "Путевой камень (Ур. 12)",
+      "mapTier": 12,
+      "family": "regular",
+      "tags": {
+        "map": true
+      }
+    },
+    {
+      "id": "t13",
+      "name": "Waystone (Tier 13)",
+      "ru": "Путевой камень (Ур. 13)",
+      "mapTier": 13,
+      "family": "regular",
+      "tags": {
+        "map": true
+      }
+    },
+    {
+      "id": "t14",
+      "name": "Waystone (Tier 14)",
+      "ru": "Путевой камень (Ур. 14)",
+      "mapTier": 14,
+      "family": "regular",
+      "tags": {
+        "map": true
+      }
+    },
+    {
+      "id": "t15",
+      "name": "Waystone (Tier 15)",
+      "ru": "Путевой камень (Ур. 15)",
+      "mapTier": 15,
+      "family": "regular",
+      "tags": {
+        "map": true
+      }
+    },
+    {
+      "id": "t16",
+      "name": "Waystone (Tier 16)",
+      "ru": "Путевой камень (Ур. 16)",
+      "mapTier": 16,
+      "family": "regular",
+      "tags": {
+        "map": true
+      }
+    }
+  ],
+  "properties": {
+    "mapTier": {
+      "section": "map_filters",
+      "key": "map_tier",
+      "label": "Тир карты"
+    },
+    "packSize": {
+      "section": "map_filters",
+      "key": "map_packsize",
+      "label": "Размер групп, %"
+    },
+    "itemRarity": {
+      "section": "map_filters",
+      "key": "map_iir",
+      "label": "Редкость предметов, %"
+    },
+    "monsterRarity": {
+      "section": "map_filters",
+      "key": "map_rare_monsters",
+      "label": "Редкость монстров, %"
+    },
+    "monsterEffectiveness": {
+      "section": "map_filters",
+      "key": "map_magic_monsters",
+      "label": "Эффективность монстров, %"
+    },
+    "waystoneChance": {
+      "section": "map_filters",
+      "key": "map_bonus",
+      "label": "Выпадение камней, %"
+    },
+    "revives": {
+      "section": "map_filters",
+      "key": "map_revives",
+      "label": "Возрождения"
+    },
+    "delirious": {
+      "section": "stats",
+      "key": "enchant.stat_1715784068",
+      "label": "Безумие, %"
+    }
+  },
+  "tabs": {
+    "all": "Все источники",
+    "base": "Базовые",
+    "D": "Desecrated"
+  },
+  "tiered": true,
+  "sources": [
+    {
+      "file": "AtlasWaystones",
+      "kind": "explicit"
+    },
+    {
+      "file": "AtlasDesecrated",
+      "kind": "desecrated",
+      "exclusive": "Desecrated"
+    }
+  ]
+}

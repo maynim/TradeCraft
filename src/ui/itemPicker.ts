@@ -5,10 +5,12 @@ import { $, esc } from './dom';
 const groups = {
   gear: { title: 'Экипировка', icon: 'ar' },
   tree: { title: 'Дерево пассивок', icon: 'tree' },
+  atlas: { title: 'Атлас', icon: 'atlas' },
   weapons: { title: 'Оружие', icon: 'dps' },
 };
 
 function groupOf(c: Category) {
+  if (c.tradeCategory.startsWith('map.')) return 'atlas';
   if (c.tradeCategory === 'jewel' || c.tradeCategory === 'coin') return 'tree';
   if (c.equipment === 'damage' || c.weaponHands || c.offHand || c.tradeCategory.startsWith('weapon.'))
     return 'weapons';
@@ -37,6 +39,8 @@ const synonyms: Record<string, string> = {
   shields: 'щит ростовой ростовые гербовый гербовые тарджет круглый tower shield crest shield targe',
   bucklers: 'баклер buckler',
   foci: 'фокус focus focuses',
+  waystones: 'путевой камень карты карта мапы мапа maps waystone atlas',
+  tablets: 'табличка плитка плитки предтечи precursor tablet atlas',
 };
 const normalize = (s: string) => s.toLowerCase().replaceAll('ё', 'е').trim();
 const shortTitle = (c: Category) =>
@@ -101,6 +105,7 @@ export function itemPicker(configs: Category[], change: (id: string) => void) {
   list.innerHTML =
     itemGroup('gear', [...gear.filter(armour), ...gear.filter((c) => !armour(c))]) +
     itemGroup('tree', items('tree')) +
+    itemGroup('atlas', items('atlas')) +
     itemGroup('weapons', items('weapons'));
 
   const buttons = configs.map((c) => {

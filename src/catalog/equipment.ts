@@ -32,7 +32,8 @@ export function equipmentProperties(
   };
 }
 
-export const isTotal = (p: Property) => p.section === 'equipment_filters';
+export const isTotal = (p: Property) =>
+  p.section === 'equipment_filters' || p.section === 'map_filters' || p.section === 'stats';
 
 export function familyDefences(c: Category, s: Selection): readonly string[] | undefined {
   if (!c.tradeFamilies) return;

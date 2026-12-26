@@ -10,6 +10,7 @@ import {
   available as supports,
   blank,
   candidates,
+  mapBounds,
   commonRequirements,
 } from '../catalog/availability';
 import { allRows, group, modes, statuses, currencies, leagues, num } from '../engine/model';
@@ -46,6 +47,8 @@ export function mount(db) {
     shieldExample,
     bucklerExample,
     focusExample,
+    waystoneExample,
+    tabletExample,
   } = examples(categories);
   const store = storage(() => localStorage),
     { get, put } = store;
@@ -81,6 +84,14 @@ export function mount(db) {
   });
   function baseName(state) {
     const { config: c } = category(categories, state.category);
+    if (c.properties?.mapTier) {
+      const [min, max] = mapBounds(state);
+      return (
+        c.title +
+        ' · ' +
+        (state.properties?.mapTier ? 'T' + (min === max ? min : min + '–' + max) : c.allBases)
+      );
+    }
     if (state.requirements) return c.title + ' · ' + requirementLabel(state.requirements);
     if (state.base) {
       const base = c.bases.find((b) => b.id === state.base);
@@ -138,6 +149,8 @@ export function mount(db) {
     const c = config();
     document.body.classList.toggle('coin', c.icon === 'coin');
     document.body.classList.toggle('tiered', !!c.tiered);
+    $('catalog').classList.toggle('waystoneList', c.tradeCategory === 'map.waystone');
+    $('catalog').classList.toggle('tabletList', c.tradeCategory === 'map.tablet');
     selectItem(items.get(itemId(s)));
     $('search').placeholder = c.showAffix ? 'Свойство или суффикс' : 'Поиск свойств';
     const rarities = { nonunique: 'Не уникальные', rare: 'Редкие', magic: 'Магические', '': 'Любая' };
@@ -486,6 +499,19 @@ export function mount(db) {
     changeBase(next?.id ?? '', family);
   };
   $('bases').onclick = (e) => {
+    const band = e.target.closest('[data-tiers-min]');
+    if (band) {
+      const min = Number(band.dataset.tiersMin),
+        max = Number(band.dataset.tiersMax);
+      s.properties ??= {};
+      if (min === 1 && max === 16) delete s.properties.mapTier;
+      else s.properties.mapTier = { min, max };
+      renderProperties(config(), s);
+      updateTags();
+      redraw();
+      $('bases').querySelector('[aria-pressed="true"]')?.focus({ preventScroll: true });
+      return;
+    }
     if (e.target.closest('[data-clear-rules]')) return changeBase('', s.family);
     const option = e.target.closest('[data-attribute]');
     if (option) {
@@ -582,6 +608,10 @@ export function mount(db) {
     for (const [id, p] of Object.entries(config().properties)) if (isTotal(p)) delete s.properties[id];
     for (const el of $('totalFields').querySelectorAll('input')) el.value = '';
     setTotalsOpen(true);
+    if (config().properties.mapTier) {
+      updateTags();
+      return redraw();
+    }
     calc();
   };
   $('properties').oninput = $('totalFields').oninput = (e) => {
@@ -591,7 +621,8 @@ export function mount(db) {
     const limits = (s.properties[property] ??= {});
     limits[bound] = e.target.value;
     if ([limits.min, limits.max].every((v) => v == null || v === '')) delete s.properties[property];
-    if (property === 'itemLevel' && bound === 'max') {
+    if (property === 'mapTier') updateTags();
+    if (property === 'mapTier' || (property === 'itemLevel' && bound === 'max')) {
       catalog(true);
       selection();
     } else calc();
@@ -760,6 +791,14 @@ export function mount(db) {
         name: 'Пример · Фокус с +1 к уровню чар, скоростью сотворения от 20% и энергощитом от 140',
         state: focusExample(),
       },
+      {
+        name: 'Пример · Карты T15–16 с размером групп от 15% без штрафов к макс. сопротивлениям и восстановлению',
+        state: waystoneExample(),
+      },
+      {
+        name: 'Пример · Табличка Ритуала на 10 применений с обновлениями наград и данью от 25%',
+        state: tabletExample(),
+      },
     ];
     modal(
       'Пресеты',
@@ -869,6 +908,7 @@ export function mount(db) {
       'Как пользоваться TradeCraft',
       `
 <p>Нажмите на название предмета вверху, чтобы сменить тип. В меню можно искать по русскому или английскому названию. Для каждого типа сохраняется свой черновик запроса.</p>
+<p><strong>Атлас.</strong> Для карт выберите тир кнопками или введите границы в «Вашем запросе». В раскрытом свойстве указан тир карты для каждого диапазона. Чтобы исключить опасные свойства, добавьте их в отдельную группу COUNT и задайте обе границы 0. Для табличек выберите тип и укажите, сколько применений должно оставаться. Для поиска всех типов оставьте «Все таблички».</p>
 <p>Нажмите на строку, чтобы выбрать свойство или убрать его. Нажатие на цветной тег фильтрует оба списка. Повторное нажатие снимает фильтр. Переключатель EN / RU меняет язык названий. В режиме «Все базы» цветные точки показывают доступные базы. <strong>P</strong> — префикс, <strong>S</strong> — суффикс. Точное описание на английском доступно при наведении. Русские подписи — краткий перевод. Клавиша <strong>/</strong> переводит фокус в поиск.</p>
 <p>Нажмите на заголовок, чтобы свернуть список. В столбце Tier указано число тиров или вариантов свойства. Если их несколько, нажмите на число со стрелкой, чтобы увидеть названия аффиксов и точные диапазоны. У самоцветов и монет iLvl показывает минимальный уровень предмета. Цепочка отмечает свойства с парным эффектом. На вкладке «Парные» показаны только варианты монет с таким эффектом.</p>
 <p><strong>Группы.</strong> Нажмите + AND, + COUNT или + Weighted Sum, чтобы добавить блок. Нажмите номер нужного блока, чтобы сделать его активным. Клик по свойству в каталоге меняет только активную группу. Галочка отмечает свойства в ней, номер показывает первую из других групп, где есть свойство.</p>

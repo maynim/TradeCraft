@@ -1,0 +1,1550 @@
+{
+  "TowerMonsterEffectiveness1": {
+    "group": "MapMonsterEffectiveness",
+    "type": "Prefix",
+    "affix": "Challenger's",
+    "level": 1,
+    "weightKey": [
+      "tablet"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [],
+    "tradeHashes": {
+      "2065500219": [
+        "Monsters have (10-15)% increased Effectiveness"
+      ]
+    }
+  },
+  "TowerDroppedItemRarityIncrease1": {
+    "group": "MapDroppedItemRarityIncrease",
+    "type": "Prefix",
+    "affix": "Collector's",
+    "level": 1,
+    "weightKey": [
+      "tablet"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [],
+    "tradeHashes": {
+      "2306002879": [
+        "(8-12)% increased Rarity of Items found in Map"
+      ]
+    }
+  },
+  "TowerPackSizeIncrease1": {
+    "group": "MapPackSizeIncrease",
+    "type": "Prefix",
+    "affix": "Breeding",
+    "level": 1,
+    "weightKey": [
+      "tablet"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [],
+    "tradeHashes": {
+      "2017682521": [
+        "(5-7)% increased Pack Size in Map"
+      ]
+    }
+  },
+  "TowerMagicPackIncrease1": {
+    "group": "MapMagicPackIncrease",
+    "type": "Prefix",
+    "affix": "Teeming",
+    "level": 1,
+    "weightKey": [
+      "tablet"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [],
+    "tradeHashes": {
+      "3873704640": [
+        "Map has (30-40)% increased Magic Monsters"
+      ]
+    }
+  },
+  "TowerRarePackIncrease1": {
+    "group": "MapRarePackIncrease",
+    "type": "Prefix",
+    "affix": "Brimming",
+    "level": 1,
+    "weightKey": [
+      "tablet"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [],
+    "tradeHashes": {
+      "3793155082": [
+        "Map has (25-35)% increased number of Rare Monsters"
+      ]
+    }
+  },
+  "TowerMonsterRarityIncrease1": {
+    "group": "MapMonsterRarityIncrease",
+    "type": "Prefix",
+    "affix": "Abounding",
+    "level": 1,
+    "weightKey": [
+      "tablet"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [],
+    "tradeHashes": {
+      "4142653832": [
+        "Map has (15-20)% increased Monster Rarity"
+      ]
+    }
+  },
+  "TowerDroppedGoldIncrease1": {
+    "group": "MapDroppedGoldIncrease",
+    "type": "Prefix",
+    "affix": "Bountiful",
+    "level": 1,
+    "weightKey": [
+      "tablet"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [],
+    "tradeHashes": {
+      "1276056105": [
+        "(25-35)% increased Gold found in Map"
+      ]
+    }
+  },
+  "TowerExperienceGainIncrease1": {
+    "group": "MapExperienceGainIncrease",
+    "type": "Prefix",
+    "affix": "Elevated",
+    "level": 1,
+    "weightKey": [
+      "tablet"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [],
+    "tradeHashes": {
+      "57434274": [
+        "(12-18)% increased Experience gain in Map"
+      ]
+    }
+  },
+  "TowerRareChestCount1": {
+    "group": "MapAdditionalChests",
+    "type": "Prefix",
+    "affix": "Treasurer's",
+    "level": 1,
+    "weightKey": [
+      "tablet"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [],
+    "tradeHashes": {
+      "231864447": [
+        "Map contains (2-3) additional Rare Chests"
+      ]
+    }
+  },
+  "TowerMapDroppedMapsIncrease": {
+    "group": "MapDroppedMapsIncrease",
+    "type": "Suffix",
+    "affix": "of the Cartographer",
+    "level": 1,
+    "weightKey": [
+      "tablet"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [],
+    "tradeHashes": {
+      "2777224821": [
+        "(30-40)% increased Quantity of Waystones found in Map"
+      ]
+    }
+  },
+  "TowerAdditionalShrineChance": {
+    "group": "MapAdditionalShrine",
+    "type": "Suffix",
+    "affix": "of Shrines",
+    "level": 1,
+    "weightKey": [
+      "tablet"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [],
+    "tradeHashes": {
+      "689816330": [
+        "Map has (70-100)% increased chance to contain Shrines"
+      ]
+    }
+  },
+  "TowerAdditionalShrine1": {
+    "group": "MapAdditionalShrine",
+    "type": "Suffix",
+    "affix": "of the Devoted",
+    "level": 1,
+    "weightKey": [
+      "tablet"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [],
+    "tradeHashes": {
+      "1468737867": [
+        "Map contains an additional Shrine"
+      ]
+    }
+  },
+  "TowerAdditionalStrongboxChance": {
+    "group": "MapAdditionalStrongbox",
+    "type": "Suffix",
+    "affix": "of Strongboxes",
+    "level": 1,
+    "weightKey": [
+      "tablet"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [],
+    "tradeHashes": {
+      "4279535856": [
+        "Map has (70-100)% increased chance to contain Strongboxes"
+      ]
+    }
+  },
+  "TowerAdditionalStrongbox1": {
+    "group": "MapAdditionalStrongbox",
+    "type": "Suffix",
+    "affix": "of the Antiquarian",
+    "level": 1,
+    "weightKey": [
+      "tablet"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [],
+    "tradeHashes": {
+      "3240183538": [
+        "Map contains an additional Strongbox"
+      ]
+    }
+  },
+  "TowerAdditionalEssenceChance": {
+    "group": "MapAdditionalEssence",
+    "type": "Suffix",
+    "affix": "of the Essence",
+    "level": 1,
+    "weightKey": [
+      "tablet"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [],
+    "tradeHashes": {
+      "1825943485": [
+        "Map has (70-100)% increased chance to contain Essences"
+      ]
+    }
+  },
+  "TowerAdditionalEssence1": {
+    "group": "MapAdditionalEssence",
+    "type": "Prefix",
+    "affix": "Crystallised",
+    "level": 1,
+    "weightKey": [
+      "tablet"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [],
+    "tradeHashes": {
+      "395808938": [
+        "Map contains an additional Essence"
+      ]
+    }
+  },
+  "TowerAdditionalSpiritChance": {
+    "group": "MapAdditionalSpirit",
+    "type": "Suffix",
+    "affix": "of Spirits",
+    "level": 1,
+    "weightKey": [
+      "tablet"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [],
+    "tradeHashes": {
+      "3815617979": [
+        "Map has (70-100)% increased chance to contain Azmeri Spirits"
+      ]
+    }
+  },
+  "TowerAdditionalAzmeriWisp1": {
+    "group": "MapAdditionalAzmeriWisp",
+    "type": "Prefix",
+    "affix": "Azmeri's",
+    "level": 1,
+    "weightKey": [
+      "tablet"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [],
+    "tradeHashes": {
+      "358129101": [
+        "Map contains 1 additional Azmeri Spirit"
+      ]
+    }
+  },
+  "TowerAdditionalExileChance": {
+    "group": "MapAdditionalExile",
+    "type": "Suffix",
+    "affix": "of the Exile",
+    "level": 1,
+    "weightKey": [
+      "tablet"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [],
+    "tradeHashes": {
+      "1352729973": [
+        "Map has (70-100)% increased chance to contain Rogue Exiles"
+      ]
+    }
+  },
+  "TowerAdditionalExile1": {
+    "group": "MapAdditionalExile",
+    "type": "Prefix",
+    "affix": "Exiled",
+    "level": 1,
+    "weightKey": [
+      "tablet"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [],
+    "tradeHashes": {
+      "3550168289": [
+        "Map is inhabited by 1 additional Rogue Exile"
+      ]
+    }
+  },
+  "TowerAdditionalStoneCircle": {
+    "group": "MapAdditionalStoneCircle",
+    "type": "Prefix",
+    "affix": "Summoner's",
+    "level": 1,
+    "weightKey": [
+      "tablet"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [],
+    "tradeHashes": {
+      "2839545956": [
+        "Map contains an additional Summoning Circle"
+      ]
+    }
+  },
+  "TowerStoneCircleChance": {
+    "group": "MapAdditionalStoneCircle",
+    "type": "Suffix",
+    "affix": "of the Summoning",
+    "level": 1,
+    "weightKey": [
+      "tablet"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [],
+    "tradeHashes": {
+      "267210597": [
+        "Map has (70-100)% increased chance to contain a Summoning Circle"
+      ]
+    }
+  },
+  "TowerMapAdditionalModifier": {
+    "group": "MapAdditionalModifier",
+    "type": "Suffix",
+    "affix": "of Undertaking",
+    "level": 1,
+    "weightKey": [
+      "tablet"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [],
+    "tradeHashes": {
+      "588512487": [
+        "Map has 1 additional random Modifier"
+      ]
+    }
+  },
+  "TowerMapAdditionalUniqueMonsterModifier": {
+    "group": "MapAdditionalUniqueMonsterModifier",
+    "type": "Suffix",
+    "affix": "of Contest",
+    "level": 1,
+    "weightKey": [
+      "tablet"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [],
+    "tradeHashes": {
+      "3371085671": [
+        "Unique Monsters have 1 additional Rare Modifier"
+      ]
+    }
+  },
+  "TowerBreachHivebloodQuantity": {
+    "group": "BreachHivebloodQuantity",
+    "type": "Suffix",
+    "affix": "of the Flow",
+    "level": 1,
+    "weightKey": [
+      "Breach Tablet"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [],
+    "tradeHashes": {
+      "2778285247": [
+        "(30-60)% increased Quantity of Hiveblood found in Map"
+      ]
+    }
+  },
+  "TowerBreachWombgiftQuantity": {
+    "group": "BreachWombgiftQuantity",
+    "type": "Suffix",
+    "affix": "of the Form",
+    "level": 1,
+    "weightKey": [
+      "Breach Tablet"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [],
+    "tradeHashes": {
+      "472809816": [
+        "(30-60)% increased Quantity of Wombgifts found in Map"
+      ]
+    }
+  },
+  "TowerBreachWombgiftLevelChance": {
+    "group": "BreachWombgiftLevelChance",
+    "type": "Suffix",
+    "affix": "of the Flesh",
+    "level": 1,
+    "weightKey": [
+      "Breach Tablet"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [],
+    "tradeHashes": {
+      "2889272422": [
+        "Wombgifts have (10-30)% chance to drop one Level higher in Map"
+      ]
+    }
+  },
+  "TowerBreachBossChance": {
+    "group": "BreachBossChance",
+    "type": "Suffix",
+    "affix": "of the Commander",
+    "level": 1,
+    "weightKey": [
+      "Breach Tablet"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [],
+    "tradeHashes": {
+      "2433436306": [
+        "Unstable Breaches in Map have (20-50)% increased chance to contain Vruun, Marshal of Xesht"
+      ]
+    }
+  },
+  "TowerBreachAdditionalRares": {
+    "group": "BreachAdditionalRares",
+    "type": "Suffix",
+    "affix": "of the Invasion",
+    "level": 1,
+    "weightKey": [
+      "Breach Tablet"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [],
+    "tradeHashes": {
+      "3762913035": [
+        "Unstable Breaches in Map spawn (1-2) additional Rare Monsters when Stabilised"
+      ]
+    }
+  },
+  "TowerBreachRareMonsterPotency": {
+    "group": "BreachRareMonsterPotency",
+    "type": "Suffix",
+    "affix": "of the Hand",
+    "level": 1,
+    "weightKey": [
+      "Breach Tablet"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [],
+    "tradeHashes": {
+      "2895378479": [
+        "(5-20)% increased Effectiveness of Rare Breach Monsters in Map"
+      ]
+    }
+  },
+  "TowerBreachMonsterQuantity": {
+    "group": "BreachMonsterQuantity",
+    "type": "Suffix",
+    "affix": "of the Horde",
+    "level": 1,
+    "weightKey": [
+      "Breach Tablet"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [],
+    "tradeHashes": {
+      "1210760818": [
+        "Breaches in Map have (5-15)% increased Pack Size"
+      ]
+    }
+  },
+  "TowerExpeditionExplosionRadius": {
+    "group": "ExpeditionExplosionRadius",
+    "type": "Suffix",
+    "affix": "of the Demolition",
+    "level": 1,
+    "weightKey": [
+      "Expedition Tablet"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [],
+    "tradeHashes": {
+      "3039133122": [
+        "(5-10)% increased Expedition Explosive Area of Effect in Map"
+      ]
+    }
+  },
+  "TowerExpeditionLogbookIncrease": {
+    "group": "ExpeditionLogbookIncrease",
+    "type": "Suffix",
+    "affix": "of Knowledge",
+    "level": 1,
+    "weightKey": [
+      "Expedition Tablet"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [],
+    "tradeHashes": {
+      "1083387327": [
+        "(15-25)% increased Quantity of Expedition Logbooks dropped by Runic Monsters in Map"
+      ]
+    }
+  },
+  "TowerExpeditionRunicMonsters": {
+    "group": "ExpeditionRunicMonsters",
+    "type": "Suffix",
+    "affix": "of Runes",
+    "level": 1,
+    "weightKey": [
+      "Expedition Tablet"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [],
+    "tradeHashes": {
+      "1640965354": [
+        "Map contains (15-25)% increased number of Runic Monster Markers"
+      ]
+    }
+  },
+  "TowerExpeditionIncreasedVerisium": {
+    "group": "ExpeditionIncreasedVerisium",
+    "type": "Suffix",
+    "affix": "of Verisium",
+    "level": 1,
+    "weightKey": [
+      "Expedition Tablet"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [],
+    "tradeHashes": {
+      "3520418269": [
+        "Monsters from Verisium Remnants drop (15-25)% increased Verisium"
+      ]
+    }
+  },
+  "TowerExpeditionUnearthedRares": {
+    "group": "ExpeditionUnearthedRares",
+    "type": "Suffix",
+    "affix": "of Ancient Evil",
+    "level": 1,
+    "weightKey": [
+      "Expedition Tablet"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [],
+    "tradeHashes": {
+      "3963944561": [
+        "The first (1-2) unearthed Runic Monsters will be Rare Monsters in Map"
+      ]
+    }
+  },
+  "TowerExpeditionAdditionalSentinels": {
+    "group": "ExpeditionAdditionalSentinels",
+    "type": "Suffix",
+    "affix": "of Sentinels",
+    "level": 1,
+    "weightKey": [
+      "Expedition Tablet"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [],
+    "tradeHashes": {
+      "1109460697": [
+        "Expeditions contain (1-2) Additional Verisium Sentries in Map"
+      ]
+    }
+  },
+  "TowerExpeditionIncreasedMonsterRarity": {
+    "group": "ExpeditionIncreasedMonsterRarity",
+    "type": "Suffix",
+    "affix": "of Power",
+    "level": 1,
+    "weightKey": [
+      "Expedition Tablet"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [],
+    "tradeHashes": {
+      "2905096233": [
+        "(15-25)% increased Expedition Monster Rarity in Map"
+      ]
+    }
+  },
+  "TowerExpeditionFrozenBosses": {
+    "group": "ExpeditionFrozenBosses",
+    "type": "Suffix",
+    "affix": "of Preservation",
+    "level": 1,
+    "weightKey": [
+      "Expedition Tablet"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [],
+    "tradeHashes": {
+      "1183698646": [
+        "Expeditions contain 1 Additional Boss encased in ice in Map"
+      ]
+    }
+  },
+  "TowerExpeditionBuriedStrongboxes": {
+    "group": "ExpeditionBuriedStrongboxes",
+    "type": "Suffix",
+    "affix": "of Treasure",
+    "level": 1,
+    "weightKey": [
+      "Expedition Tablet"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [],
+    "tradeHashes": {
+      "181823691": [
+        "Expeditions contain (1-2) buried Strongboxes in Map"
+      ]
+    }
+  },
+  "TowerExpeditionVaalRemnants": {
+    "group": "ExpeditionVaalRemnants",
+    "type": "Suffix",
+    "affix": "of the Past",
+    "level": 1,
+    "weightKey": [
+      "Expedition Tablet"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [],
+    "tradeHashes": {
+      "2852112245": [
+        "Expeditions contain (1-2) Vaal Relics in Map"
+      ]
+    }
+  },
+  "TowerExpeditionChanceForVerisiumRemnant": {
+    "group": "ExpeditionChanceForVerisiumRemnant",
+    "type": "Suffix",
+    "affix": "of Remnants",
+    "level": 1,
+    "weightKey": [
+      "Expedition Tablet"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [],
+    "tradeHashes": {
+      "3653794255": [
+        "Expeditions have +(30-40)% Surpassing chance to contain an additional Verisium Remnant"
+      ]
+    }
+  },
+  "TowerExpeditionChanceForTwinnedElites": {
+    "group": "ExpeditionChanceForTwinnedElites",
+    "type": "Suffix",
+    "affix": "of Twins",
+    "level": 1,
+    "weightKey": [
+      "Expedition Tablet"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [],
+    "tradeHashes": {
+      "779964546": [
+        "Expeditions have +(30-40)% Surpassing chance to Duplicate Runic Monsters in Map"
+      ]
+    }
+  },
+  "TowerExpedition2RunicModPassoverChance": {
+    "group": "Expedition2RunicModPassoverChance",
+    "type": "Suffix",
+    "affix": "of Ancient Fiends",
+    "level": 1,
+    "weightKey": [
+      "Expedition Tablet"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [],
+    "tradeHashes": {
+      "3871299443": [
+        "Verisium Remnants have +(25-35)% chance to add an additional Runic Modifier in Map"
+      ]
+    }
+  },
+  "TowerDeliriumMonsterSplinterIncrease": {
+    "group": "DeliriumMonsterSplinterIncrease",
+    "type": "Suffix",
+    "affix": "of the Simulacrum",
+    "level": 1,
+    "weightKey": [
+      "Delirium Tablet"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [],
+    "tradeHashes": {
+      "3836551197": [
+        "(15-30)% increased Stack size of Simulacrum Splinters found in Map"
+      ]
+    }
+  },
+  "TowerDeliriumFogDissipationDelayNew": {
+    "group": "DeliriumFogDissipationDelay",
+    "type": "Suffix",
+    "affix": "of Eternity",
+    "level": 1,
+    "weightKey": [
+      "Delirium Tablet"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [],
+    "tradeHashes": {
+      "1174954559": [
+        "Delirium Fog in Map lasts (6-12) additional seconds before dissipating"
+      ]
+    }
+  },
+  "TowerDeliriumFogPersistence": {
+    "group": "DeliriumFogPersistence",
+    "type": "Suffix",
+    "affix": "of the Unending",
+    "level": 1,
+    "weightKey": [
+      "Delirium Tablet"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [],
+    "tradeHashes": {
+      "3350944114": [
+        "Delirium Fog in Map dissipates (20-30)% slower"
+      ]
+    }
+  },
+  "TowerDeliriumDifficultyIncrease": {
+    "group": "DeliriumDifficultyIncrease",
+    "type": "Suffix",
+    "affix": "of Madness",
+    "level": 1,
+    "weightKey": [
+      "Delirium Tablet"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [],
+    "tradeHashes": {
+      "1769611692": [
+        "Delirium Fog in Map applies (15-30)% increased Deliriousness to Players"
+      ]
+    }
+  },
+  "TowerDeliriumPackSizeIncrease": {
+    "group": "DeliriumPackSizeIncrease",
+    "type": "Suffix",
+    "affix": "of Persecution",
+    "level": 1,
+    "weightKey": [
+      "Delirium Tablet"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [],
+    "tradeHashes": {
+      "3465791711": [
+        "Delirium Monsters in Map have (15-30)% increased Pack Size"
+      ]
+    }
+  },
+  "TowerDeliriumDoodadsIncrease": {
+    "group": "DeliriumDoodadsIncrease",
+    "type": "Suffix",
+    "affix": "of Mirrors",
+    "level": 1,
+    "weightKey": [
+      "Delirium Tablet"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [],
+    "tradeHashes": {
+      "551040294": [
+        "Delirium Fog in Map spawns (15-30)% increased Fracturing Mirrors"
+      ]
+    }
+  },
+  "TowerDeliriumRareMonsterPause": {
+    "group": "DeliriumRareMonsterPause",
+    "type": "Suffix",
+    "affix": "of Freeze Time",
+    "level": 1,
+    "weightKey": [
+      "Delirium Tablet"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [],
+    "tradeHashes": {
+      "2323782229": [
+        "Slaying Rare Monsters in Map pauses the Delirium Mirror Timer for (3-5) seconds"
+      ]
+    }
+  },
+  "TowerDeliriumBossChance": {
+    "group": "DeliriumBossChance",
+    "type": "Suffix",
+    "affix": "of Phobia",
+    "level": 1,
+    "weightKey": [
+      "Delirium Tablet"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [],
+    "tradeHashes": {
+      "3962960008": [
+        "Delirium Encounters in Map are (15-30)% more likely to spawn Unique Bosses"
+      ]
+    }
+  },
+  "TowerDeliriumAdditionalShardsChance": {
+    "group": "DeliriumAdditionalShardsChance",
+    "type": "Suffix",
+    "affix": "of Shattering",
+    "level": 1,
+    "weightKey": [
+      "Delirium Tablet"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [],
+    "tradeHashes": {
+      "900933517": [
+        "Delirium Fog in Map spawns (12-26)% increased Mirror Shards"
+      ]
+    }
+  },
+  "TowerRitualTributeIncrease": {
+    "group": "RitualTributeIncrease",
+    "type": "Suffix",
+    "affix": "of Sacrifice",
+    "level": 1,
+    "weightKey": [
+      "Ritual Tablet"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [],
+    "tradeHashes": {
+      "159726667": [
+        "Monsters Sacrificed at Ritual Altars in Map grant (18-30)% increased Tribute"
+      ]
+    }
+  },
+  "TowerRitualRerollCostIncrease": {
+    "group": "RitualRerollCostIncrease",
+    "type": "Suffix",
+    "affix": "of the Dogma",
+    "level": 1,
+    "weightKey": [
+      "Ritual Tablet"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [],
+    "tradeHashes": {
+      "2282052746": [
+        "Rerolling Favours at Ritual Altars in Map costs (20-30)% reduced Tribute"
+      ]
+    }
+  },
+  "TowerRitualDeferCostIncrease": {
+    "group": "RitualDeferCostIncrease",
+    "type": "Suffix",
+    "affix": "of Devotion",
+    "level": 1,
+    "weightKey": [
+      "Ritual Tablet"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [],
+    "tradeHashes": {
+      "1345835998": [
+        "Deferring Favours at Ritual Altars in Map costs (20-30)% reduced Tribute"
+      ]
+    }
+  },
+  "TowerRitualDeferSpeed": {
+    "group": "RitualDeferSpeed",
+    "type": "Suffix",
+    "affix": "of the Appeal",
+    "level": 1,
+    "weightKey": [
+      "Ritual Tablet"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [],
+    "tradeHashes": {
+      "28208665": [
+        "Favours Deferred at Ritual Altars in Map reappear (25-40)% sooner"
+      ]
+    }
+  },
+  "TowerRitualAdditionalReroll": {
+    "group": "RitualAdditionalReroll",
+    "type": "Suffix",
+    "affix": "of Prayers",
+    "level": 1,
+    "weightKey": [
+      "Ritual Tablet"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [],
+    "tradeHashes": {
+      "120737942": [
+        "Ritual Altars in Map allow rerolling Favours (1-3) additional times"
+      ]
+    }
+  },
+  "TowerRitualChanceForNoCost": {
+    "group": "RitualChanceForNoCost",
+    "type": "Suffix",
+    "affix": "of the Occult",
+    "level": 1,
+    "weightKey": [
+      "Ritual Tablet"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [],
+    "tradeHashes": {
+      "937291386": [
+        "Favours Rerolled at Ritual Altars in Map have (3-6)% chance to cost no Tribute"
+      ]
+    }
+  },
+  "TowerRitualRareMonsters": {
+    "group": "RitualRareMonsters",
+    "type": "Suffix",
+    "affix": "of the Foundling",
+    "level": 1,
+    "weightKey": [
+      "Ritual Tablet"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [],
+    "tradeHashes": {
+      "1031644647": [
+        "Revived Monsters from Ritual Altars in Map have (35-70)% increased chance to be Magic"
+      ]
+    }
+  },
+  "TowerRitualMagicMonsters": {
+    "group": "RitualMagicMonsters",
+    "type": "Suffix",
+    "affix": "of the Cult",
+    "level": 1,
+    "weightKey": [
+      "Ritual Tablet"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [],
+    "tradeHashes": {
+      "3979184174": [
+        "Revived Monsters from Ritual Altars in Map have (25-40)% increased chance to be Rare"
+      ]
+    }
+  },
+  "TowerRitualOmenChance": {
+    "group": "RitualOmenChance",
+    "type": "Suffix",
+    "affix": "of Omens",
+    "level": 1,
+    "weightKey": [
+      "Ritual Tablet"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [],
+    "tradeHashes": {
+      "4219853180": [
+        "Ritual Favours in Map have (35-70)% increased chance to be Omens"
+      ]
+    }
+  },
+  "TowerMapBossAdditionalStrongbox": {
+    "group": "MapBossAdditionalStrongbox",
+    "type": "Suffix",
+    "affix": "of Compartments",
+    "level": 1,
+    "weightKey": [
+      "Overseer Tablet"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [],
+    "tradeHashes": {
+      "3040603554": [
+        "Map contains (1-2) additional Strongboxes"
+      ]
+    }
+  },
+  "TowerMapBossAdditionalShrine": {
+    "group": "MapBossAdditionalShrine",
+    "type": "Suffix",
+    "affix": "of Worship",
+    "level": 1,
+    "weightKey": [
+      "Overseer Tablet"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [],
+    "tradeHashes": {
+      "3042527515": [
+        "Map contains (1-2) additional Shrines"
+      ]
+    }
+  },
+  "TowerMapBossAdditionalEssence": {
+    "group": "MapBossAdditionalEssence",
+    "type": "Suffix",
+    "affix": "of Crystals",
+    "level": 1,
+    "weightKey": [
+      "Overseer Tablet"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [],
+    "tradeHashes": {
+      "2162684861": [
+        "Map contains (1-2) additional Essences"
+      ]
+    }
+  },
+  "TowerMapBossAdditionalSpirit": {
+    "group": "MapBossAdditionalSpirit",
+    "type": "Suffix",
+    "affix": "of Wisps",
+    "level": 1,
+    "weightKey": [
+      "Overseer Tablet"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [],
+    "tradeHashes": {
+      "775597083": [
+        "Map contains (1-2) additional Azmeri Spirits"
+      ]
+    }
+  },
+  "TowerMapBossWaystoneChance": {
+    "group": "MapBossWaystoneChance",
+    "type": "Suffix",
+    "affix": "of Pathways",
+    "level": 1,
+    "weightKey": [
+      "Overseer Tablet"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [],
+    "tradeHashes": {
+      "1457896329": [
+        "(18-30)% increased Quantity of Waystones dropped by Map Bosses"
+      ]
+    }
+  },
+  "TowerMapBossExperience": {
+    "group": "MapBossExperience",
+    "type": "Suffix",
+    "affix": "of Conquering",
+    "level": 1,
+    "weightKey": [
+      "Overseer Tablet"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [],
+    "tradeHashes": {
+      "3860150265": [
+        "Map Bosses grant (40-80)% increased Experience"
+      ]
+    }
+  },
+  "TowerMapBossRarity": {
+    "group": "MapBossRarity",
+    "type": "Suffix",
+    "affix": "of Treasure",
+    "level": 1,
+    "weightKey": [
+      "Overseer Tablet"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [],
+    "tradeHashes": {
+      "4255069232": [
+        "(35-60)% increased Rarity of Items dropped by Map Bosses"
+      ]
+    }
+  },
+  "TowerMapBossQuantity": {
+    "group": "MapBossQuantity",
+    "type": "Suffix",
+    "affix": "of Hoards",
+    "level": 1,
+    "weightKey": [
+      "Overseer Tablet"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [],
+    "tradeHashes": {
+      "3119172063": [
+        "(13-20)% increased Quantity of Items dropped by Map Bosses"
+      ]
+    }
+  },
+  "TowerAbyssMonsterIncrease": {
+    "group": "AbyssMonsterIncrease",
+    "type": "Suffix",
+    "affix": "of the Horde",
+    "level": 1,
+    "weightKey": [
+      "Abyss Tablet"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [],
+    "tradeHashes": {
+      "944630113": [
+        "Abysses in Map spawn (20-30)% increased Monsters"
+      ]
+    }
+  },
+  "TowerAbyssRareMonsterIncrease": {
+    "group": "AbyssRareMonsterIncrease",
+    "type": "Suffix",
+    "affix": "of Champions",
+    "level": 1,
+    "weightKey": [
+      "Abyss Tablet"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [],
+    "tradeHashes": {
+      "243380454": [
+        "(2-3) additional Rare Monsters are spawned from Abysses in Map"
+      ]
+    }
+  },
+  "TowerAbyssEffectivenessPerChasm": {
+    "group": "AbyssEnhancedMonstersPerChasm",
+    "type": "Suffix",
+    "affix": "of Escalation",
+    "level": 1,
+    "weightKey": [
+      "Abyss Tablet"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [],
+    "tradeHashes": {
+      "664606484": [
+        "Abyssal Monsters have (8-12)% increased Effectiveness for each closed Pit, up to 100%"
+      ]
+    }
+  },
+  "TowerAbyssDepthsChance": {
+    "group": "AbyssDepthsChance",
+    "type": "Suffix",
+    "affix": "of the Depths",
+    "level": 1,
+    "weightKey": [
+      "Abyss Tablet"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [],
+    "tradeHashes": {
+      "2722831300": [
+        "Abysses in Map have (10-20)% increased chance to lead to an Abyssal Depths"
+      ]
+    }
+  },
+  "TowerAbyssAdditionalChance": {
+    "group": "AbyssAdditionalChance",
+    "type": "Suffix",
+    "affix": "of Hollows",
+    "level": 1,
+    "weightKey": [
+      "Abyss Tablet"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [],
+    "tradeHashes": {
+      "1070816711": [
+        "Map contains an additional Abyss"
+      ]
+    }
+  },
+  "TowerAbyssIncreasedRewards": {
+    "group": "AbyssIncreasedRewards",
+    "type": "Suffix",
+    "affix": "of Treasures",
+    "level": 1,
+    "weightKey": [
+      "Abyss Tablet"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [],
+    "tradeHashes": {
+      "4256531808": [
+        "Abyss Pits in Map are twice as likely to have Rewards"
+      ]
+    }
+  },
+  "TowerAbyss4AdditionalChance": {
+    "group": "Abyss4AdditionalChance",
+    "type": "Suffix",
+    "affix": "of Schisms",
+    "level": 1,
+    "weightKey": [
+      "Abyss Tablet"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [],
+    "tradeHashes": {
+      "2890355696": [
+        "Map has (20-40)% chance to contain four additional Abysses"
+      ]
+    }
+  },
+  "TowerAbyssExtraModifiers": {
+    "group": "AbyssExtraModifiers",
+    "type": "Suffix",
+    "affix": "of Dark Power",
+    "level": 1,
+    "weightKey": [
+      "Abyss Tablet"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [],
+    "tradeHashes": {
+      "2789248444": [
+        "(20-30)% increased chance for Abyssal monsters in Map to have Abyssal Modifiers"
+      ]
+    }
+  },
+  "TowerAbyssExtraTickets": {
+    "group": "AbyssExtraTickets",
+    "type": "Suffix",
+    "affix": "of Ossification",
+    "level": 1,
+    "weightKey": [
+      "Abyss Tablet"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [],
+    "tradeHashes": {
+      "1710200734": [
+        "(20-30)% increased chance for Desecrated Currency from Abysses in Map"
+      ]
+    }
+  },
+  "TowerIncursionPackSize": {
+    "group": "IncursionPackSize",
+    "type": "Suffix",
+    "affix": "",
+    "level": 1,
+    "weightKey": [
+      "Temple Tablet"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [],
+    "tradeHashes": {
+      "890040946": [
+        "(10-30)% increased Pack Size for Monsters around Vaal Beacons in Map"
+      ]
+    }
+  },
+  "TowerIncursionExtraPacks": {
+    "group": "IncursionExtraPacks",
+    "type": "Suffix",
+    "affix": "",
+    "level": 1,
+    "weightKey": [
+      "Temple Tablet"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [],
+    "tradeHashes": {
+      "3294218801": [
+        "1 extra pack of Monsters around Vaal Beacons in Map"
+      ]
+    }
+  },
+  "TowerIncursionExtraPacksChance": {
+    "group": "IncursionExtraPacks",
+    "type": "Suffix",
+    "affix": "",
+    "level": 1,
+    "weightKey": [
+      "Temple Tablet"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [],
+    "tradeHashes": {
+      "1359775981": [
+        "(30-60)% chance for an extra packs of Monsters around Vaal Beacons in Map"
+      ]
+    }
+  },
+  "TowerIncursionSecondaryEncounters": {
+    "group": "IncursionSecondaryEncounters",
+    "type": "Suffix",
+    "affix": "",
+    "level": 1,
+    "weightKey": [
+      "Temple Tablet"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [],
+    "tradeHashes": {
+      "632698321": [
+        "(25-50)% increased chance Vaal Beacons summon additional Monsters in Map"
+      ]
+    }
+  },
+  "TowerIncursionTokenChance": {
+    "group": "IncursionTokenChance",
+    "type": "Suffix",
+    "affix": "",
+    "level": 1,
+    "weightKey": [
+      "Temple Tablet"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [],
+    "tradeHashes": {
+      "1940774881": [
+        "(5-10)% chance to gain an additional Crystal from Vaal Beacons in Map"
+      ]
+    }
+  },
+  "TowerIncursionBossChance": {
+    "group": "IncursionBossChance",
+    "type": "Suffix",
+    "affix": "",
+    "level": 1,
+    "weightKey": [
+      "Temple Tablet"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [],
+    "tradeHashes": {
+      "3937291366": [
+        "(10-25)% chance to add a Vaal Beacon Unique Monster to the Map"
+      ]
+    }
+  },
+  "TowerIncursionRareChestChance": {
+    "group": "IncursionRareChestChance",
+    "type": "Suffix",
+    "affix": "",
+    "level": 1,
+    "weightKey": [
+      "Temple Tablet"
+    ],
+    "weightVal": [
+      1
+    ],
+    "modTags": [],
+    "tradeHashes": {
+      "2514439422": [
+        "(30-60)% increased chance Vaal Beacon Chests are Rare in Map"
+      ]
+    }
+  }
+}

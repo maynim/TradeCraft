@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { isDeepStrictEqual } from 'node:util';
 import { pathToFileURL } from 'node:url';
+import { atlasSources } from './atlas.mjs';
 
 const read = (file) =>
   JSON.parse(readFileSync(new URL('../data/' + file + '.json', import.meta.url), 'utf8'));
@@ -32,6 +33,26 @@ async function check() {
     const response = await fetch(new URL(path, manifest.source), { signal: AbortSignal.timeout(30000) });
     if (!response.ok) throw Error(path + ' HTTP ' + response.status);
     const diff = changes(read('raw/' + file), await response.json());
+    console.log(file + ' · ' + diff.length);
+    for (const entry of diff) console.log('  ' + entry);
+    count += diff.length;
+  }
+  const gameData = async (name) => {
+    const response = await fetch(new URL(name + '.json', manifest.atlas.source), {
+      signal: AbortSignal.timeout(60000),
+    });
+    if (!response.ok) throw Error(name + ' HTTP ' + response.status);
+    return response.json();
+  };
+  const { files, names } = atlasSources(
+    await gameData('base_items'),
+    await gameData('mods'),
+    read('overrides/atlas'),
+  );
+  const known = ['waystones', 'tablets'].flatMap((id) => read('categories/' + id).bases.map((b) => b.name));
+  if (!isDeepStrictEqual(known.sort(), names.sort())) throw Error('Изменились базы Атласа.');
+  for (const file of manifest.atlas.files) {
+    const diff = changes(read('raw/' + file), files[file]);
     console.log(file + ' · ' + diff.length);
     for (const entry of diff) console.log('  ' + entry);
     count += diff.length;

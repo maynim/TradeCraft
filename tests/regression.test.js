@@ -357,12 +357,13 @@ it('retains the scalar limits and balancing of every stat', () => {
       const base = c.config.bases.find((b) => b.id === m.baseIds[0]);
       const s = { ...state(c.config), family: base.family, base: base.id };
       // Base implicits and combinations of hybrid prefixes can vary by base.
-      // Trade's "Any Shield" spans subcategories with different caps.
-      const scope = c.config.tradeFamilies
-        ? state(c.config)
-        : m.slot === 'I' || m.shared
-          ? { ...s, base: '' }
-          : s;
+      // Shield subtypes and Waystone tiers can have different caps.
+      const scope =
+        c.config.tradeFamilies || c.config.properties?.mapTier
+          ? state(c.config)
+          : m.slot === 'I' || m.shared
+            ? { ...s, base: '' }
+            : s;
       assert.deepEqual(rollBounds(c, scope, row(m.id)), [m.min, m.max], m.id);
       const other = Object.values(c.stats).find(
         (t) => t.id !== m.id && t.baseIds.includes(s.base) && !t.blocked && t.min > 0,

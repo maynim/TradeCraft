@@ -16,6 +16,7 @@ export interface Base {
   requirements?: Attribute[];
   ru?: string;
   family: string;
+  mapTier?: number;
   icon?: number;
   tags?: Record<string, boolean>;
   limits?: Record<string, Limits>;
@@ -74,7 +75,7 @@ export interface Category {
   defenceStats?: DefenceStat[];
   weaponHands?: 1 | 2;
   offHand?: boolean;
-  // Trade filter sections outside stat groups, e.g. weapon or armour properties.
+  // Standalone ranges, including numeric stats like remaining tablet uses.
   properties?: Record<string, Property>;
 }
 export interface Property {
@@ -89,6 +90,7 @@ export interface Effect {
 }
 export interface Tier {
   id: string;
+  mapTiers?: Span;
   itemLevel: number;
   rareOnly?: boolean;
   excludeBases?: string[];
@@ -107,6 +109,7 @@ export interface Modifier {
 // Rows describe individual affixes. A stat aggregates all sources of one Trade filter within a category.
 export interface DisplayRow {
   group: string;
+  rewards?: Record<string, number>;
   id: string;
   baseIds: string[];
   en: string;

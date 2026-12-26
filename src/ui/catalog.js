@@ -2,10 +2,27 @@ import { renderPanel, renderSections } from './sections';
 import { icon, jewel } from '../gems';
 import { allRows, levelCap } from '../engine/model';
 import { baseSelector, tierView, variantView } from './tiers';
-import { available, candidates, tierApplies } from '../catalog/availability';
+import { available, candidates, visibleTier } from '../catalog/availability';
 import { standard, desecrated, groupName, special } from './labels';
 import { $, esc, options } from './dom';
 const tagNames = {
+  map_item_rarity: 'Редкость предметов',
+  map_monster_rarity: 'Редкость монстров',
+  map_monster_potency: 'Эффективность',
+  map_pack_size: 'Размер групп',
+  map_rare: 'Редкие монстры',
+  map_magic: 'Волшебные монстры',
+  map_bonus: 'Выпадение камней',
+  abyss: 'Бездна',
+  breach: 'Разлом',
+  delirium: 'Делириум',
+  expedition: 'Экспедиция',
+  ritual: 'Ритуал',
+  overseer: 'Смотритель',
+  temple: 'Храм',
+  encounters: 'Встречи',
+  rewards: 'Награды',
+  monsters: 'Монстры',
   damage: 'Урон',
   attack: 'Атаки',
   critical: 'Критические удары',
@@ -56,6 +73,12 @@ const tagNames = {
   notable: 'Значимые умения',
 };
 const palettes = {
+  map_item_rarity: '#f5cb83',
+  map_monster_rarity: '#ceacff',
+  map_monster_potency: '#ff9c89',
+  map_pack_size: '#81dbb4',
+  map_magic: '#89baff',
+  map_rare: '#f5cb83',
   damage: '#ff8888',
   block: '#f0ce84',
   parry: '#a1debe',
@@ -100,6 +123,13 @@ const palettes = {
 };
 const enTag = (t) =>
   ({
+    map_item_rarity: 'Item rarity',
+    map_monster_rarity: 'Monster rarity',
+    map_monster_potency: 'Effectiveness',
+    map_pack_size: 'Pack size',
+    map_rare: 'Rare monsters',
+    map_magic: 'Magic monsters',
+    map_bonus: 'Waystone drop',
     energy_shield: 'Energy Shield',
     runic_ward: 'Runic Ward',
     power_charge: 'Power Charges',
@@ -163,7 +193,10 @@ export function prepareSearch(catalog) {
       catalog.config.tabs[m.baseHint],
       ...(rune ? [rune.en, rune.ru, 'rune руна руны'] : []),
       ...tiers.map((t) => t.affix),
-      ...(m.slot === 'I' || m.baseHint || (catalog.config.weaponHands && m.baseIds.length === 1)
+      ...(m.slot === 'I' ||
+      m.baseHint ||
+      ((catalog.config.weaponHands || catalog.config.tradeCategory === 'map.tablet') &&
+        m.baseIds.length === 1)
         ? catalog.config.bases.filter((b) => m.baseIds.includes(b.id)).flatMap((b) => [b.name, b.ru])
         : []),
       m.group,
@@ -178,11 +211,24 @@ export function prepareSearch(catalog) {
   }
   for (let m of mods) {
     m.tags = m.modTags.filter((k) => Object.hasOwn(tagNames, k));
+    if (m.rewards) m.tags = Object.keys(m.rewards).filter((t) => t !== 'map_bonus');
+    if (catalog.config.tradeCategory === 'map.tablet') {
+      m.tags = [
+        m.baseIds.length === 1
+          ? m.baseIds[0]
+          : /Monsters?|Pack Size/.test(m.en)
+            ? 'monsters'
+            : /Rarity|Chests?|Experience|Gold|Waystones/.test(m.en)
+              ? 'rewards'
+              : 'encounters',
+      ];
+    }
     if (!m.tags.length) m.tags = Object.keys(topics).filter((t) => topics[t].test(m.en));
     if (/\brage\b/i.test(m.en)) m.tags.push('rage');
     if (/\bwarcr(y|ies)\b/i.test(m.en)) m.tags.push('warcry');
     if (/\bglory\b/i.test(m.en)) m.tags.push('glory');
-    if (/\bspirit\b/i.test(m.en) && !m.tags.includes('spirit')) m.tags.push('spirit');
+    if (/\bspirit\b/i.test(m.en) && !m.en.includes('Azmeri') && !m.tags.includes('spirit'))
+      m.tags.push('spirit');
     if (/\bfrenzy charge\b/i.test(m.en) && !m.tags.includes('frenzy_charge')) m.tags.push('frenzy_charge');
     if (catalog.config.offHand) {
       if (/\bblock(?:ed|ing)?\b/i.test(m.en) && !m.tags.includes('block')) m.tags.push('block');
@@ -219,12 +265,30 @@ export function updateTags(c, s, lang) {
     .sort((a, b) => a[1].localeCompare(b[1], lang));
   $('tag').innerHTML = options({ '': 'Все теги', ...Object.fromEntries(list) }, before);
 }
+const rewardIcons = {
+  map_monster_potency: 'map_magic_monsters',
+  map_monster_rarity: 'map_rare_monsters',
+  map_item_rarity: 'map_iir',
+  map_pack_size: 'map_packsize',
+  map_magic: 'map_packsize',
+  map_rare: 'map_packsize',
+};
+function rewardColumns(rewards, lang, tag) {
+  const bonuses = Object.entries(rewards)
+    .filter(([id]) => id !== 'map_bonus')
+    .map(([id, value]) => {
+      const title = (lang === 'ru' ? tagNames[id] : enTag(id)) + ' +' + value + '%';
+      return `<button class="mapReward" style="--ink:${palettes[id]}" data-tag="${id}" title="${title}" aria-label="${title}" aria-pressed="${tag === id}">${icon(rewardIcons[id])}${value}%</button>`;
+    });
+  return `<span class="mapRewards">${bonuses.join('')}</span><span class="mapDrop">${rewards.map_bonus}%</span>`;
+}
 export function renderCatalog(c, s, tab, lang, preserve) {
   function bases() {
     if (c.config.icon === 'coin') return;
     $('any').classList.toggle('on', !s.base);
     const list = candidates(c, { ...s, base: '', requirements: undefined });
-    const useSelect = c.config.groupByRequirements || list.length > 6;
+    const useSelect =
+      c.config.groupByRequirements || c.config.tradeCategory === 'map.waystone' || list.length > 6;
     $('any').hidden = useSelect;
     if (useSelect) {
       $('bases').innerHTML = c.config.tiered
@@ -267,7 +331,7 @@ export function renderCatalog(c, s, tab, lang, preserve) {
   function affixRow(m, chosen, tag) {
     const on = s.groups[s.active].rows.some((r) => r.id === m.id);
     const used = chosen ? s.groups.flatMap((g, i) => (g.rows.some((r) => r.id === m.id) ? [i + 1] : [])) : [];
-    const tags = m.tags
+    const tags = (m.rewards || m.sourceLabel === 'specific' ? [] : m.tags)
       .map((t) => {
         const name = lang === 'ru' ? tagNames[t] : enTag(t);
         return (
@@ -297,6 +361,9 @@ export function renderCatalog(c, s, tab, lang, preserve) {
     const hint = [
       used.length ? 'В группах ' + used.join(', ') : '',
       view.hint,
+      ...Object.entries(m.rewards ?? {}).map(
+        ([t, value]) => (lang === 'ru' ? tagNames[t] : enTag(t)) + ' +' + value + '%',
+      ),
       view.ru ?? m.ru,
       m.affix,
       m.tags.map((t) => (lang === 'ru' ? tagNames[t] : enTag(t))).join(' · '),
@@ -327,7 +394,7 @@ export function renderCatalog(c, s, tab, lang, preserve) {
           data-add="${esc(m.id)}" aria-label="${esc((c.config.showAffix ? m.affix + ' ' : '') + groupName(m) + view.description)}">
           ${status}${pair}${view.label}<span class="desc">${view.line}</span>${view.average ?? ''}${dots}<span class="mark">${m.blocked ? '!' : on ? icon('check') : chosen ? '№' + used[0] : icon('plus')}</span>
         </button>
-        <span class="tierTags">${tags}</span>
+        ${m.rewards ? rewardColumns(m.rewards, lang, tag) : tags ? '<span class="tierTags">' + tags + '</span>' : ''}
       </div>
       ${view.details}
     </div>`;
@@ -388,7 +455,7 @@ export function renderCatalog(c, s, tab, lang, preserve) {
       return c.modifiers[m.modifierIndex].tiers.some(
         (tier) =>
           tier.itemLevel <= cap &&
-          tierApplies(tier, s.base, s.rarity) &&
+          visibleTier(c, s, tier) &&
           tier.effects.some(
             (e) => e.statId === m.id && e.rolls.some(([lo, hi]) => lo <= value && value <= hi),
           ),
@@ -405,7 +472,13 @@ export function renderCatalog(c, s, tab, lang, preserve) {
     if (c.config.tiered) {
       const sortText = (m) => m[lang].replace(/^\+?#%? (?:increased |to |к )?/, '');
       const collator = new Intl.Collator(lang, { ignorePunctuation: true, numeric: true });
-      pool.sort((a, b) => collator.compare(sortText(a), sortText(b)));
+      pool.sort((a, b) => {
+        const type = collator.compare(
+          a.sourceLabel === 'specific' ? a.baseIds[0] : '',
+          b.sourceLabel === 'specific' ? b.baseIds[0] : '',
+        );
+        return type || collator.compare(sortText(a), sortText(b));
+      });
       const noImplicit = tab === 'I' && !words[0] && !tag && !pool.some((m) => m.slot === 'I');
       const empty =
         '<div class="empty">' +

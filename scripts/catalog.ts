@@ -34,6 +34,8 @@ interface RawBase {
 }
 interface RawMod {
   group: string;
+  mapTiers?: Span;
+  rewards?: Record<string, number>;
   type: string;
   weightKey: string[];
   weightVal: number[];
@@ -219,6 +221,10 @@ export function compile(
     )
       throw Error('Invalid trade families ' + config.id);
   }
+  for (const p of Object.values(config.properties ?? {})) {
+    if (p.section === 'stats' && trade.get(p.key)?.split('#').length !== 2)
+      throw Error('Expected numeric Trade property ' + p.key);
+  }
   for (const rules of [config.limits, ...config.bases.map((b) => b.limits ?? config.limits)]) {
     if (
       !(rules.rare || rules.magic) ||
@@ -383,7 +389,9 @@ export function compile(
               ? template.replace('increased', 'reduced')
               : less
                 ? template.replace('more', 'less')
-                : template
+                : full.includes('slower') && !signedSlower
+                  ? template.replace('faster', 'slower')
+                  : template
           : config.showAffix
             ? full
             : full
@@ -409,6 +417,7 @@ export function compile(
           .join(' ');
         const item: DisplayRow = {
           group: m.group,
+          ...(m.rewards && { rewards: m.rewards }),
           id,
           baseIds: bases,
           en,
@@ -448,6 +457,8 @@ export function compile(
             : id;
         const prev = rows.get(displayKey);
         if (prev) {
+          if (m.rewards && JSON.stringify(prev.rewards) !== JSON.stringify(m.rewards))
+            throw Error('Review tier-specific rewards on ' + key);
           // A single Trade filter can represent several rolls with different paired effects.
           if (!config.tiered) (prev.variants ??= [variant(prev)]).push(variant(item));
           combine(prev, item);
@@ -507,7 +518,12 @@ export function compile(
         affix,
         effects,
         ...(rareOnly && { rareOnly: true }),
-        excludeBases: shared?.excludeBases,
+        ...(m.mapTiers && { mapTiers: m.mapTiers }),
+        excludeBases: m.mapTiers
+          ? config.bases
+              .filter((b) => !b.mapTier || b.mapTier < m.mapTiers![0] || b.mapTier > m.mapTiers![1])
+              .map((b) => b.id)
+          : shared?.excludeBases,
       });
       for (const r of tierRows) r.modifierIndex = index;
     }
@@ -622,6 +638,15 @@ export function compile(
   for (const m of modifiers)
     if (m.affixGroup && sourcesByAffix.get(m.affixGroup)!.size === 1) delete m.affixGroup;
   for (const mod of catalog.modifiers) mod.tiers.sort((a, b) => a.itemLevel - b.itemLevel);
+  // The tier of a Waystone determines both the roll and whether the affix exists.
+  if (config.tradeCategory === 'map.waystone') {
+    for (const r of catalog.rows) {
+      const mod = modifiers[r.modifierIndex!];
+      r.baseIds = mod.bases.filter((id) => mod.tiers.some((t) => !t.excludeBases?.includes(id)));
+    }
+    for (const stat of Object.values(stats))
+      stat.baseIds = [...new Set(catalog.rows.filter((r) => r.id === stat.id).flatMap((r) => r.baseIds))];
+  }
   if (!catalog.rows.length) throw Error('Empty catalog ' + config.id);
   for (const m of catalog.rows) if (stats[m.id].shared) m.shared = true;
   for (const m of Object.values(stats))
@@ -651,7 +676,8 @@ export function loadDatabase(): Database {
       .flatMap((src) => (src.upgradeFile ? [src.file, src.upgradeFile] : [src.file]));
     if (config.baseFile) sources.push(config.baseFile);
     for (const file of sources)
-      if (!manifest.files.includes(file)) throw Error('Missing source in manifest ' + file);
+      if (!manifest.files.includes(file) && !manifest.atlas.files.includes(file))
+        throw Error('Missing source in manifest ' + file);
     const files: Record<string, RawFile> = {};
     for (const src of config.sources) {
       files[src.file] = source(src.legacy ? src.file : 'raw/' + src.file);

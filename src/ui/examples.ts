@@ -211,5 +211,16 @@ export function examples(catalogs: Catalog[]) {
       properties: { energyShield: { min: 140 } },
       groups: [{ ...group('and'), rows: [stat(124131830), { ...stat(2891184298), lo: 20 }] }],
     }),
+    waystoneExample: () => ({
+      ...blank(category(catalogs, 'waystones').config),
+      properties: { mapTier: { min: 15 }, packSize: { min: 15 } },
+      groups: [{ ...group('count'), count: 0, countMax: 0, rows: [stat(3376488707), stat(4181072906)] }],
+    }),
+    tabletExample: () => ({
+      ...blank(category(catalogs, 'tablets').config),
+      base: 'ritual',
+      properties: { uses: { min: 10 } },
+      groups: [{ ...group('and'), rows: [stat(120737942), { ...stat(159726667), lo: 25 }] }],
+    }),
   };
 }

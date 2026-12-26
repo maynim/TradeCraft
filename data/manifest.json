@@ -2,6 +2,10 @@
   "date": "2026-12-25",
   "patch": "1.0.1",
   "source": "https://repoe-fork.github.io/pob-data/poe2/",
+  "atlas": {
+    "source": "https://repoe-fork.github.io/poe2/",
+    "files": ["AtlasWaystones", "AtlasDesecrated", "AtlasTablets"]
+  },
   "files": [
     "Bases_jewel",
     "Bases_ring",

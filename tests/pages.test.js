@@ -90,7 +90,13 @@ it('chooses a type by group or search and leaves the active query alone on dismi
     expect(stored('draft:coins')).toEqual(coin);
     click('#itemPicker');
     expect(find('#itemSearch').value).toBe('');
-    expect(visible()).toHaveLength(27);
+    expect(visible()).toHaveLength(29);
+    input('#itemSearch', 'Атлас');
+    expect(visible()).toEqual(['waystones', 'tablets']);
+    input('#itemSearch', 'карты');
+    expect(visible()).toEqual(['waystones']);
+    input('#itemSearch', 'плитка');
+    expect(visible()).toEqual(['tablets']);
     input('#itemSearch', 'bow');
     expect(visible()).toEqual(['bows', 'crossbows']);
     input('#itemSearch', 'арбалет');
@@ -1101,6 +1107,56 @@ it('keeps quivers next to bows with independent drafts, tiers and sources', asyn
     window.close();
   }
 });
+it('filters Atlas rewards, narrows tiers and keeps independent tablet and Waystone drafts', async () => {
+  const { window, find, click, input, stored, errors } = openApp();
+  const field = (id, bound = 'min') => '[data-property="' + id + '"][data-bound="' + bound + '"]';
+  const fire = () => find('[data-add="explicit.stat_92381065"]').closest('.modrow');
+  try {
+    click('#waystones');
+    expect(find('#itemPicker small').textContent).toBe('Атлас');
+    click('#saved');
+    expect(find('#modalContent').textContent).toContain('Путевые камни · T15–16');
+    click('#close');
+    expect(fire().querySelectorAll('.tierLine')).toHaveLength(4);
+    expect(
+      find('[data-add="explicit.stat_349586058"]').closest('.modrow').querySelector('.tiers'),
+    ).toBeNull();
+    expect(fire().querySelector('.tierLine').textContent).toContain('T16');
+    fire().querySelector('.mapReward').click();
+    expect(find('#tag').value).toBe('map_monster_potency');
+    expect(find('[data-add="explicit.stat_211727"]')).toBeNull();
+    click('#clearTag');
+    click('[data-tiers-max="5"]');
+    expect(find(field('mapTier', 'max')).value).toBe('5');
+    expect(fire().querySelector('.tierLine')).toBeNull();
+    expect(find('[data-add="explicit.stat_3909654181"]')).toBeNull();
+    input(field('mapTier', 'max'), '17');
+    expect(find('#open').disabled).toBe(true);
+    click('#clearTotals');
+    expect(fire().querySelectorAll('.tierLine')).toHaveLength(4);
+    input(field('mapTier'), '15');
+    expect(fire().querySelectorAll('.tierLine')).toHaveLength(2);
+    click('[data-tiers-min="16"]');
+    expect(fire().querySelector('.desc').textContent).toContain('20–24%');
+    click('#tablets');
+    expect(find('#bases select').options).toHaveLength(9);
+    const select = find('#bases select');
+    select.value = 'ritual';
+    select.dispatchEvent(new window.Event('change', { bubbles: true }));
+    input(field('uses'), '10');
+    expect(find('[data-section="specific-S"]').querySelectorAll('.modrow')).toHaveLength(9);
+    click('[data-add="explicit.stat_120737942"]');
+    expect(find('#selection .bounds')).toBeNull();
+    expect(find('#open').disabled).toBe(false);
+    click('#waystones');
+    expect(find(field('mapTier')).value).toBe('16');
+    expect(stored('draft:tablets').properties.uses.min).toBe('10');
+    expect(errors).toEqual([]);
+  } finally {
+    window.close();
+  }
+});
+
 it('keeps shield subtypes, bucklers and foci separate across switching, cancellation and import', async () => {
   const { window, find, click, input, stored, errors } = openApp();
   const choose = (value) => {

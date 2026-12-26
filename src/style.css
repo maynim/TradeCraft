@@ -286,6 +286,7 @@ footer{flex-wrap:wrap}#bottom .square{width:40px}
 .itemGroup{min-width:0}
 .itemGroup h3{display:flex;gap:7px;align-items:center;margin:0 0 10px 2px;font-size:13px;font-weight:600;color:var(--gold)}
 .itemGroup.tree h3{color:#8edbc0}
+.itemGroup.atlas h3{color:#caaaf1}
 .itemGroup.weapons{grid-area:1/2/3/3;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 8px;align-items:start}
 .itemGroup.weapons h3{grid-column:1/-1;margin-bottom:0;color:#b9c9ed}
 .itemSet{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(135px,100%),1fr));gap:6px}
@@ -304,14 +305,15 @@ footer{flex-wrap:wrap}#bottom .square{width:40px}
 #itemGroups:has(+ #noItems:not([hidden])){display:none}
 #noItems{padding:22px;text-align:center;color:var(--muted)}
 @media(min-width:651px){
-  #itemGroups:not(:has(.itemGroup[hidden])){grid-template-columns:1fr 1fr 1.06fr 1.06fr;grid-template-rows:auto auto 1fr auto;gap:10px 8px}
+  #itemGroups:not(:has(.itemGroup[hidden])){grid-template-columns:1fr 1fr 1.06fr 1.06fr;grid-template-rows:auto auto auto auto auto;gap:10px 8px}
   #itemGroups:not(:has(.itemGroup[hidden])) .weapons{display:contents}
   #itemGroups .gear{grid-area:1/1/3/3}
   #itemGroups .tree{grid-area:3/1/4/3}
+  #itemGroups .atlas{grid-area:4/1/5/3;margin-right:10px}
   #itemGroups:not(:has(.itemGroup[hidden])) .weapons h3{grid-area:1/3/2/5}
-  #itemGroups [data-hand="1"]{grid-area:2/3/5/4}
-  #itemGroups [data-hand="2"]{grid-area:2/4/5/5}
-  #itemGroups [data-hand="off"]{grid-area:4/1/5/3}
+  #itemGroups [data-hand="1"]{grid-area:2/3/6/4}
+  #itemGroups [data-hand="2"]{grid-area:2/4/6/5}
+  #itemGroups [data-hand="off"]{grid-area:5/1/6/3}
   #itemGroups:has(.itemGroup[hidden]) .itemSet[data-hand]{grid-area:auto}
   #itemGroups:has(.itemGroup[hidden]) .itemSet[data-hand="off"]{grid-column:1/-1}
   #itemGroups .gear,#itemGroups .tree,#itemGroups [data-hand="off"]{margin-right:10px}
@@ -478,6 +480,15 @@ footer{flex-wrap:wrap}#bottom .square{width:40px}
 .baseChoice .icon{position:absolute;left:13px;width:23px;height:23px;color:var(--accent);pointer-events:none}
 .baseChoice select{padding-left:45px;height:46px;color:var(--gold);font-weight:600;background-color:var(--panel);border-color:#65523e;text-overflow:ellipsis}
 .baseInfo{font-size:13px;min-width:0}
+.mapBands button{padding:0 12px;font-variant-numeric:tabular-nums}
+.mapBands button.on{color:var(--accent);border-color:#735838;background:#392f25}
+@media(max-width:850px){
+  .mapBands{flex:1 1 360px}
+  .mapBands button{padding:0 4px;font-size:12px}
+}
+@media(max-width:390px){
+  .mapBands button{padding:0 2px;font-size:11px}
+}
 .slotLimits{gap:6px;flex-shrink:0;color:var(--muted)}
 .slotLimits .badge{width:21px;height:21px}
 .slotLimits .S{margin-left:4px}
@@ -513,6 +524,8 @@ footer{flex-wrap:wrap}#bottom .square{width:40px}
 .sourceRow{grid-column:1/-1;display:grid;grid-template-columns:inherit;gap:inherit;align-items:start}
 .sourceRow>.S,.sourceRow>.E{grid-column:-2}
 .sourceRow>[data-source="skills"]{grid-column:1/-1}
+.sourceRow>[data-source="specific"]{grid-column:1/-1}
+[data-source="specific"] .sectionName strong{color:#caaaf1}
 .badge.R{color:#f3cb8a;background:#493829}
 [data-source="marksman"] .sectionName strong{color:#86dcb7}
 [data-source="decay"] .sectionName strong{color:#c6a4ed}
@@ -549,6 +562,26 @@ span.tierMetrics{cursor:default}
 .tiers[open]>summary{margin:0}
 .tierCount{display:flex;align-items:center;gap:2px;font-weight:600;color:#dddff1}
 .tierCount .icon{width:11px;height:11px;color:#929db4}
+#catalog.waystoneList{--metrics:116px}
+.waystoneList .tierHead{grid-template-columns:48px 36px 32px}
+.waystoneList .tierHead .icon{width:14px;height:14px;color:#b5c5df}
+.waystoneList .tierMetrics{grid-template-columns:32px;width:32px}
+.waystoneList .tierLevel,.tabletList .tierMetrics,.tabletList .tierHead{display:none}
+#catalog.tabletList{--metrics:0px}
+.mapRewards,.mapDrop{position:absolute;top:0;height:calc(var(--row) - 1px);display:grid;place-items:center;line-height:1;font-size:11px;font-variant-numeric:tabular-nums}
+.mapDrop{right:calc(var(--action) + 32px);width:36px;color:#adbed8}
+.mapRewards{right:calc(var(--action) + 68px);width:48px;z-index:2}
+.mapRewards:has(button + button){height:auto;gap:2px;top:2px}
+.tierMain:has(.mapReward + .mapReward){min-height:46px}
+.mapReward{background:color-mix(in srgb,var(--ink) 8%,#131621);padding:0 2px;color:var(--ink);border:1px solid transparent;border-radius:4px;width:100%;height:20px;gap:3px;font-size:11px}
+.mapReward:hover,.mapReward[aria-pressed=true]{border-color:var(--ink);color:var(--ink)}
+.mapReward .icon{width:13px;height:13px}
+@container(max-width:365px){
+  .waystoneList .tierHead{grid-template-columns:48px 32px;width:80px}
+  .waystoneList .tierMain{padding-right:calc(83px + var(--action))}
+  .waystoneList .tierHead span:nth-child(2),.mapDrop{display:none}
+  .mapRewards{right:calc(var(--action) + 32px)}
+}
 .tiers summary:hover,.tiers[open] summary{background:#ffffff0b}
 .tiers summary:hover .tierCount,.tiers[open] .tierCount{color:var(--accent)}
 .tierBody{position:relative;z-index:2;padding:0 10px;background:#11141c}
@@ -684,6 +717,13 @@ span.tierMetrics{cursor:default}
 #totals [data-key=es],#totals [data-key=edps]{--ink:#89baff}
 #totals [data-key=ward],#totals [data-key=crit]{--ink:#c6a0fa}
 #totals [data-key=dps],#totals [data-key=block]{--ink:#f2c079}
+#totals [data-key=map_tier],#totals [data-key=map_iir],#totals [data-key=uses]{--ink:#f2c079}
+#totals [data-key=map_packsize],#totals [data-key=map_revives]{--ink:#81dbb4}
+#totals [data-key=map_rare_monsters],#totals [data-key=delirious]{--ink:#ceacff}
+#totals [data-key=map_magic_monsters]{--ink:#ff9c89}
+#totals [data-key=map_bonus]{--ink:#89baff}
+#totals:has([data-key=map_tier]) .propertyRange{grid-template-columns:minmax(0,2.7fr) 1fr 1fr;line-height:1.15}
+#totals:has([data-key=map_tier]) input{height:26px}
 #totals input{background:#0d1017;text-align:center;border-radius:5px;font-size:13px}
 #totals input:not(:placeholder-shown){color:var(--ink);border-color:color-mix(in srgb,var(--ink) 45%,#20212a)}
 #totals input[aria-invalid=true],#properties input[aria-invalid=true]{border-color:#ed797d;color:#ff9797}
