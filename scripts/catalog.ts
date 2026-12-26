@@ -188,7 +188,7 @@ export function compile(
   config = {
     ...config,
     ...(config.equipment && {
-      properties: { ...equipmentProperties(config.equipment), ...config.properties },
+      properties: { ...equipmentProperties(config.equipment, config.defenceStats), ...config.properties },
     }),
     bases: config.bases.map((b) => {
       const { armour, weapon, req, spirit } = rawBase(b) ?? {};
@@ -209,6 +209,16 @@ export function compile(
     (config.defaultBase !== '' && !config.bases.some((b) => b.id === config.defaultBase))
   )
     throw Error('Invalid bases ' + config.id);
+  if (config.tradeFamilies) {
+    const subtypes = Object.values(config.tradeFamilies);
+    if (
+      !config.families.regular ||
+      new Set(subtypes.map((f) => f.category)).size !== subtypes.length ||
+      config.bases.some((b) => !Object.hasOwn(config.tradeFamilies!, b.family)) ||
+      subtypes.some((f) => !f.category || f.defenceStats?.some((id) => !config.properties?.[id]))
+    )
+      throw Error('Invalid trade families ' + config.id);
+  }
   for (const rules of [config.limits, ...config.bases.map((b) => b.limits ?? config.limits)]) {
     if (
       !(rules.rare || rules.magic) ||
@@ -321,7 +331,10 @@ export function compile(
         if (!tradeText) throw Error('Unknown Trade filter ' + id + ' in ' + key);
         // Some tiers have numerical rolls even though Trade can only test for presence.
         const template = lookup(overrides.displayOnlyRolls, id) || tradeText;
-        const full = strings.join(' '),
+        const rawText = strings.join(' ');
+        const repair = (overrides.rollText as Record<string, { from: string; to: string }>)[binding];
+        if (repair && rawText !== repair.from) throw Error('Review roll text ' + binding);
+        const full = repair?.to ?? rawText,
           arity = (tradeText.match(/#/g) || []).length,
           rollCount = (template.match(/#/g) || []).length;
         if (arity && template !== tradeText) throw Error('Review display-only override for ' + id);
@@ -598,13 +611,16 @@ export function compile(
   }
   const catalog = { config, modifiers, rows: [...rows.values()], stats };
   // Keep the extra incompatibility only when two distinct sources share a natural affix group.
-  const exclusiveGroups = new Set(
-    modifiers.filter((m) => m.affixGroup && m.group !== m.affixGroup).map((m) => m.affixGroup),
-  );
-  const regularGroups = new Set(modifiers.filter((m) => m.group === m.affixGroup).map((m) => m.group));
+  // Two exclusive sources can also collide without a natural tier, e.g.
+  // maximum block chance from either Bloodmark or Desecrated.
+  const sourcesByAffix = new Map<string, Set<string>>();
+  for (const { affixGroup, group } of modifiers) {
+    if (!affixGroup) continue;
+    if (!sourcesByAffix.has(affixGroup)) sourcesByAffix.set(affixGroup, new Set());
+    sourcesByAffix.get(affixGroup)!.add(group);
+  }
   for (const m of modifiers)
-    if (!m.affixGroup || !exclusiveGroups.has(m.affixGroup) || !regularGroups.has(m.affixGroup))
-      delete m.affixGroup;
+    if (m.affixGroup && sourcesByAffix.get(m.affixGroup)!.size === 1) delete m.affixGroup;
   for (const mod of catalog.modifiers) mod.tiers.sort((a, b) => a.itemLevel - b.itemLevel);
   if (!catalog.rows.length) throw Error('Empty catalog ' + config.id);
   for (const m of catalog.rows) if (stats[m.id].shared) m.shared = true;

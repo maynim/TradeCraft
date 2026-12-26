@@ -5,6 +5,7 @@ import { group, row } from '../engine/model';
 export function examples(catalogs: Catalog[]) {
   const jewels = () => blank(category(catalogs, 'jewels').config);
   const coins = () => blank(category(catalogs, 'coins').config);
+  const shields = () => blank(category(catalogs, 'shields').config);
   const stat = (hash: number, w = 1) => row('explicit.stat_' + hash, w);
   const count = (count: number, ids: number[], lo: number | '' = '') => ({
     ...group('count'),
@@ -192,6 +193,23 @@ export function examples(catalogs: Catalog[]) {
           ],
         },
       ],
+    }),
+    shieldExample: () => ({
+      ...shields(),
+      family: 'tower',
+      properties: { blockChance: { min: 30 }, armour: { min: 300 } },
+      groups: [{ ...group('and'), rows: [{ ...stat(3299347043), lo: 120 }] }],
+    }),
+    bucklerExample: () => ({
+      ...shields(),
+      family: 'bucklers',
+      properties: { blockChance: { min: 24 }, evasion: { min: 250 } },
+      groups: [{ ...group('and'), rows: [row('desecrated.stat_3401186585')] }],
+    }),
+    focusExample: () => ({
+      ...blank(category(catalogs, 'foci').config),
+      properties: { energyShield: { min: 140 } },
+      groups: [{ ...group('and'), rows: [stat(124131830), { ...stat(2891184298), lo: 20 }] }],
     }),
   };
 }

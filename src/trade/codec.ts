@@ -36,7 +36,10 @@ export function query(catalog: Catalog, s: State) {
   const q: TradeQuery = { status: { option: s.status }, stats: [], filters: {} };
   const tf: Record<string, Value> = {};
   if (s.base) q.type = candidates(catalog, s)[0].name;
-  else tf.category = { option: catalog.config.tradeCategory };
+  else
+    tf.category = {
+      option: catalog.config.tradeFamilies?.[s.family]?.category ?? catalog.config.tradeCategory,
+    };
   if (s.rarity) tf.rarity = { option: s.rarity };
   if (Object.keys(tf).length) q.filters.type_filters = { filters: tf };
   if (s.requirements) {
@@ -151,7 +154,12 @@ export async function decode(catalogs: Catalog[], url: string) {
   const name = q.type?.option || q.type;
   const matches = catalogs.filter(
     ({ config }) =>
-      (!t.category || [config.tradeCategory, ...(config.aliases ?? [])].includes(t.category.option)) &&
+      (!t.category ||
+        [
+          config.tradeCategory,
+          ...(config.aliases ?? []),
+          ...Object.values(config.tradeFamilies ?? {}).map((f) => f.category),
+        ].includes(t.category.option)) &&
       (name ? config.bases.some((b) => b.name === name) : !!t.category),
   );
   check(matches.length === 1, 'эту категорию или базу предмета');
@@ -161,8 +169,12 @@ export async function decode(catalogs: Catalog[], url: string) {
   s.groups = [];
   s.league = league;
   const base = config.bases.find((b) => b.name === name);
+  const subtype = Object.entries(config.tradeFamilies ?? {}).find(
+    ([, v]) => v.category === t.category?.option,
+  )?.[0];
+  check(!base || !subtype || base.family === subtype, 'сочетание базы и категории');
   s.base = base?.id ?? '';
-  s.family = base?.family ?? s.family;
+  s.family = base?.family ?? subtype ?? s.family;
   s.status = q.status?.option || 'available';
   check(Object.hasOwn(statuses, s.status), 'этот статус');
   const properties = Object.entries(config.properties ?? {});
@@ -254,7 +266,7 @@ export async function decode(catalogs: Catalog[], url: string) {
     }
   }
   if (!s.groups.length) s.groups.push(group('and'));
-  if (!s.base) {
+  if (!s.base && !config.tradeFamilies) {
     const family = Object.keys(config.families).find((family) =>
       allRows(s).every((r) => available(catalog, catalog.stats[r.id], { ...s, family })),
     );

@@ -25,13 +25,14 @@ type Language = 'ru' | 'en';
 const name = (base: { name: string; ru?: string }, lang: Language) => (lang === 'ru' && base.ru) || base.name;
 
 const defences = {
+  BlockChance: { ru: 'Блок', en: 'Block' },
   Armour: { ru: 'Броня', en: 'Armour' },
   Evasion: { ru: 'Уклонение', en: 'Evasion' },
   EnergyShield: { ru: 'Энерг. щит', en: 'Energy Shield' },
   Ward: { ru: 'Рунический барьер', en: 'Runic Ward' },
 };
 const defenceKeys = Object.keys(defences) as (keyof typeof defences)[];
-const shortDefence = { Armour: 'AR', Evasion: 'EV', EnergyShield: 'ES', Ward: 'Ward' };
+const shortDefence = { BlockChance: 'Блок', Armour: 'AR', Evasion: 'EV', EnergyShield: 'ES', Ward: 'Ward' };
 
 const attributeNames = { str: 'Сила', dex: 'Ловкость', int: 'Интеллект' };
 const ruleLabels = { excluded: 'Исключить', any: 'Неважно', required: 'Обязательно' };
@@ -80,7 +81,7 @@ function defenceSummary(bases: Base[], lang: Language) {
     if (max > 0) {
       const label = defences[k][lang];
       parts.push(
-        `<span class="defenceValue" title="${label}" data-short="${shortDefence[k]}"><span>${label}</span> <b>${spanValue([Math.min(...values), max])}</b></span>`,
+        `<span class="defenceValue" title="${label}" data-short="${k === 'BlockChance' ? label : shortDefence[k]}"><span>${label}</span> <b>${spanValue([Math.min(...values), max])}${k === 'BlockChance' ? '%' : ''}</b></span>`,
       );
     }
   }
@@ -88,12 +89,24 @@ function defenceSummary(bases: Base[], lang: Language) {
 }
 
 function baseSelect(c: Catalog, s: State, lang: Language, list: Base[]) {
-  const items: Record<string, string> = { '': c.config.allBases ?? 'Все базы' };
+  const { tradeFamilies, families } = c.config;
+  const family = tradeFamilies?.[s.family];
+  const all = family ? 'Все ' + families[s.family].toLowerCase() : (c.config.allBases ?? 'Все базы');
   const collator = new Intl.Collator(lang);
-  for (const b of [...list].sort((a, b) => collator.compare(name(a, lang), name(b, lang))))
-    items[b.id] = name(b, lang);
-  return `<div class="baseChoice">${icon(c.config.icon)}
-    <select aria-label="База предмета" title="${esc(items[s.base])}">${options(items, s.base)}</select></div>`;
+  const sorted = [...list].sort((a, b) => collator.compare(name(a, lang), name(b, lang)));
+  const choices = (bs: Base[]) => options(Object.fromEntries(bs.map((b) => [b.id, name(b, lang)])), s.base);
+  const groups =
+    tradeFamilies && !family
+      ? Object.keys(tradeFamilies)
+          .map(
+            (key) =>
+              `<optgroup label="${esc(families[key])}">${choices(sorted.filter((b) => b.family === key))}</optgroup>`,
+          )
+          .join('')
+      : choices(sorted);
+  const selected = list.find((b) => b.id === s.base);
+  return `<div class="baseChoice">${icon(family?.shortcutIcon ?? c.config.icon)}
+    <select aria-label="База предмета" title="${esc(selected ? name(selected, lang) : all)}">${options({ '': all }, s.base)}${groups}</select></div>`;
 }
 
 function weaponSummary(weapon: NonNullable<Base['weapon']>, lang: Language) {
@@ -250,6 +263,27 @@ export function baseSelector(c: Catalog, s: State, lang: Language, list: Base[])
   if (c.config.groupByRequirements)
     return requirementSelector(matching, list, s, lang, selected, slots, c.config.allBases);
   const choice = baseSelect(c, s, lang, list);
+  if (c.config.offHand && c.config.equipment === 'defence') {
+    const stats = defenceSummary(matching, lang);
+    const bonus = implicit
+      .filter((m) => m.sourceLabel !== 'skills')
+      .map((m) => tierView(c, s, m, lang).line)
+      .join(' · ');
+    const skills = innate.filter(
+      (m) => m.sourceLabel === 'skills' && matching.every((b) => m.baseIds.includes(b.id)),
+    );
+    const details = [
+      !selected && baseCount(matching.length),
+      ...skills.map((m) => tierView(c, s, m, lang).line),
+      bonus,
+    ]
+      .filter(Boolean)
+      .join(' · ');
+    return (
+      choice +
+      `<div class="baseInfo">${slots}<div class="baseSummary offHandStats"><div title="Базовая защита без качества и модификаторов">${stats}</div>${details ? `<div>${details}</div>` : ''}</div></div>`
+    );
+  }
   if (selected?.weapon) {
     const bonuses = [...common, ...implicit].map((m) => tierView(c, s, m, lang).line).join(' · ');
     return (
@@ -332,10 +366,24 @@ export function tierView(c: Catalog, s: State, m: DisplayRow, lang: Language) {
         ]
       : [];
   const baseNames = names.join(', ');
+  const families =
+    c.config.tradeFamilies &&
+    !s.base &&
+    s.family === 'regular' &&
+    m.baseIds.length > 1 &&
+    m.baseIds.length < c.config.bases.length
+      ? [
+          ...new Set(
+            c.config.bases.filter((b) => m.baseIds.includes(b.id)).map((b) => c.config.families[b.family]),
+          ),
+        ]
+      : [];
   const shortName =
-    (c.config.groupByRequirements || names.length > 2) && names.length > 1
-      ? names[0] + ' и ещё ' + (names.length - 1)
-      : baseNames;
+    families.length && families.length <= 2
+      ? families.join(' / ')
+      : (c.config.groupByRequirements || names.length > 2) && names.length > 1
+        ? names[0] + ' и ещё ' + (names.length - 1)
+        : baseNames;
   const prefix = shortName || pairedEffect(c, m, active[0], lang);
   const description = [prefix, tierRange(active, m.id, m[lang])].filter(Boolean).join(' · ');
   const label = prefix ? '<span class="tierHint">' + esc(prefix) + '</span> ' : '';

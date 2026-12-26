@@ -16,6 +16,12 @@
     "JewelRadiusLargeSize:3891355829": "|2",
     "JewelRadiusMediumSize:3891355829": "|1"
   },
+  "rollText": {
+    "AbyssModShieldUlamanSuffixLightningTakenAsPhysAndGlancingWhileActiveBlocking:3694078435": {
+      "from": "You take {0:+%}% of damage from Blocked Hits while Blocking",
+      "to": "You take +(8-15)% of damage from Blocked Hits while Blocking"
+    }
+  },
   "fixedRolls": {
     "DaggerImplicitBleedFromStealth1:1811733220": 100,
     "QuarterstaffImplicitCurseLimit1:30642521": 1,

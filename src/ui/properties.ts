@@ -1,4 +1,4 @@
-import { isTotal } from '../catalog/equipment';
+import { familyDefences, isTotal } from '../catalog/equipment';
 import type { Category, Property } from '../catalog/model';
 import type { State } from '../engine/model';
 import { icon } from '../gems';
@@ -19,7 +19,11 @@ function rangeFields(id: string, p: Property, s: State) {
 export function renderProperties(c: Category, s: State) {
   const entries = Object.entries(c.properties ?? {});
   const extra = entries.filter(([, p]) => !isTotal(p));
-  const totals = entries.filter(([, p]) => isTotal(p));
+  const allowed = familyDefences(c, s);
+  // Imported searches may contain additional totals. Never hide an active filter.
+  const totals = entries.filter(
+    ([id, p]) => isTotal(p) && (!allowed || allowed.includes(id) || s.properties?.[id]),
+  );
   ($('more') as HTMLDetailsElement).open = !!(
     s.rarity !== c.defaultRarity ||
     s.corrupt ||

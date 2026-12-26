@@ -90,7 +90,7 @@ it('chooses a type by group or search and leaves the active query alone on dismi
     expect(stored('draft:coins')).toEqual(coin);
     click('#itemPicker');
     expect(find('#itemSearch').value).toBe('');
-    expect(visible()).toHaveLength(24);
+    expect(visible()).toHaveLength(27);
     input('#itemSearch', 'bow');
     expect(visible()).toEqual(['bows', 'crossbows']);
     input('#itemSearch', 'арбалет');
@@ -100,11 +100,24 @@ it('chooses a type by group or search and leaves the active query alone on dismi
     input('#itemSearch', 'меч 2h');
     expect(visible()).toEqual(['twoHandSwords']);
     input('#itemSearch', 'Оружие');
-    expect(visible()).toHaveLength(15);
+    expect(visible()).toHaveLength(18);
     expect(visible()).toContain('quivers');
-    for (const term of ['колчан', 'quiver', 'Левая рука', 'offhand']) {
+    for (const term of ['колчан', 'quiver']) {
       input('#itemSearch', term);
       expect(visible()).toEqual(['quivers']);
+    }
+    for (const term of ['Левая рука', 'offhand']) {
+      input('#itemSearch', term);
+      expect(visible()).toEqual(['quivers', 'shields', 'bucklers', 'foci']);
+    }
+    for (const [term, id] of [
+      ['тарджет', 'shields'],
+      ['crest shield', 'shields'],
+      ['баклер', 'bucklers'],
+      ['focus', 'foci'],
+    ]) {
+      input('#itemSearch', term);
+      expect(visible()).toEqual([id]);
     }
     input('#itemSearch', 'Кольцо');
     expect(visible()).toEqual(['rings']);
@@ -1088,6 +1101,75 @@ it('keeps quivers next to bows with independent drafts, tiers and sources', asyn
     window.close();
   }
 });
+it('keeps shield subtypes, bucklers and foci separate across switching, cancellation and import', async () => {
+  const { window, find, click, input, stored, errors } = openApp();
+  const choose = (value) => {
+    const el = find('#bases select');
+    el.value = value;
+    el.dispatchEvent(new window.Event('change', { bubbles: true }));
+  };
+  const min = (id) => '[data-property="' + id + '"][data-bound="min"]';
+  try {
+    click('#shields');
+    click('[data-lang="ru"]');
+    expect(find('#bases select').options).toHaveLength(163);
+    expect(find('#bases select').querySelectorAll('optgroup')).toHaveLength(4);
+    expect(find('[data-family="regular"]').getAttribute('aria-pressed')).toBe('true');
+    click('[data-family="crest"]');
+    expect(find('[data-add="skill.shield_block"]')).toBeTruthy();
+    expect(find('[data-add="skill.parry"]')).toBeNull();
+    expect(find(min('evasion'))).toBeNull();
+    input(min('energyShield'), '110');
+    input(min('blockChance'), '28');
+    click('[data-family="targe"]');
+    click('#no');
+    expect(find(min('energyShield')).value).toBe('110');
+    click('[data-family="targe"]');
+    click('#yes');
+    expect(find(min('energyShield'))).toBeNull();
+    expect(find(min('blockChance')).value).toBe('28');
+    expect(find('[data-add="skill.shield_block"]')).toBeNull();
+    choose('runeforged-soaring-targe');
+    expect(find('.baseSummary').textContent).toContain('Парирование');
+    expect(find('.baseSummary').textContent).toContain('наизготовку');
+    expect(find('.baseSummary').textContent).toContain('25%');
+    click('#bucklers');
+    expect(find('#itemPicker b').textContent).toBe('Баклеры');
+    expect(find('#families').hidden).toBe(true);
+    expect(find('#bases select').options).toHaveLength(42);
+    expect(find(min('armour'))).toBeNull();
+    expect(find(min('blockChance')).value).toBe('');
+    choose('ornate-buckler');
+    expect(find('.baseSummary').textContent).toContain('124–148');
+    choose('');
+    input(min('blockChance'), '24');
+    click('[data-add="desecrated.stat_3401186585"]');
+    await find('#copy').onclick();
+    const url = find('#url').value;
+    click('#close');
+    click('#foci');
+    expect(find(min('blockChance'))).toBeNull();
+    expect(find('#totalFields').querySelectorAll('[data-property]')).toHaveLength(4);
+    input(min('energyShield'), '140');
+    click('[data-add="explicit.stat_124131830"]');
+    click('#shields');
+    expect(find('#bases select').value).toBe('runeforged-soaring-targe');
+    expect(find(min('blockChance')).value).toBe('28');
+    click('#import');
+    find('#field').value = url;
+    await find('#form').onsubmit({ preventDefault() {} });
+    expect(find('#itemPicker b').textContent).toBe('Баклеры');
+    expect(find(min('blockChance')).value).toBe('24');
+    expect(stored('lastCategory')).toBe('bucklers');
+    expect(stored('draft:bucklers').family).toBe('bucklers');
+    expect(stored('draft:shields').family).toBe('targe');
+    expect(stored('draft:foci').properties.energyShield.min).toBe('140');
+    expect(errors).toEqual([]);
+  } finally {
+    window.close();
+  }
+});
+
 it('runs the distributed script, switches bases, edits weights and remembers separate drafts', () => {
   const { window, click, find, input, stored, errors } = openApp();
   try {

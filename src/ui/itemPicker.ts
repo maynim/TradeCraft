@@ -34,6 +34,9 @@ const synonyms: Record<string, string> = {
   staves: 'посох для чар staff',
   spears: 'копье',
   traps: 'ловушка',
+  shields: 'щит ростовой ростовые гербовый гербовые тарджет круглый tower shield crest shield targe',
+  bucklers: 'баклер buckler',
+  foci: 'фокус focus focuses',
 };
 const normalize = (s: string) => s.toLowerCase().replaceAll('ё', 'е').trim();
 const shortTitle = (c: Category) =>
@@ -41,7 +44,7 @@ const shortTitle = (c: Category) =>
 
 function itemSet(items: Category[], label = '') {
   if (!items.length) return '';
-  return `<div class="itemSet" data-hand="${items[0].weaponHands ?? ''}">${label ? `<strong>${label}</strong>` : ''}
+  return `<div class="itemSet" data-hand="${items[0].offHand ? 'off' : (items[0].weaponHands ?? '')}">${label ? `<strong>${label}</strong>` : ''}
     ${items.map((c) => `<button id="${esc(c.id)}" aria-label="${esc(c.title)}">${itemIcon(c)}<span>${esc(shortTitle(c))}</span>${icon('check')}</button>`).join('')}
   </div>`;
 }
@@ -66,13 +69,32 @@ function itemGroup(key: keyof typeof groups, items: Category[]) {
   </div>`;
 }
 
-export function itemPicker(categories: Catalog[], change: (id: string) => void) {
+// A family with its own picker entry uses the parent's pool and keeps its own draft.
+export function pickerEntries(categories: Catalog[]) {
+  return categories.flatMap(({ config }) => [
+    { item: config, category: config.id, family: '' },
+    ...Object.entries(config.tradeFamilies ?? {})
+      .filter(([, f]) => f.shortcutIcon)
+      .map(([family, f]) => ({
+        item: {
+          ...config,
+          id: family,
+          title: config.families[family],
+          icon: f.shortcutIcon,
+          tradeCategory: f.category,
+        },
+        category: config.id,
+        family,
+      })),
+  ]);
+}
+
+export function itemPicker(configs: Category[], change: (id: string) => void) {
   const root = $('categories')!;
   const trigger = $('itemPicker') as HTMLButtonElement;
   const menu = $('itemMenu')!;
   const search = $('itemSearch') as HTMLInputElement;
   const list = $('itemGroups')!;
-  const configs = categories.map((c) => c.config);
   const items = (key: keyof typeof groups) => configs.filter((c) => groupOf(c) === key);
   const gear = items('gear');
   const armour = (c: Category) => c.tradeCategory.startsWith('armour.');

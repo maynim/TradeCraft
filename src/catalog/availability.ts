@@ -16,7 +16,7 @@ export function blank(config: Category): State {
   return {
     category: config.id,
     base: config.defaultBase,
-    family: base.family,
+    family: config.tradeFamilies && !config.defaultBase ? 'regular' : base.family,
     rarity: config.defaultRarity,
     league: leagues[0],
     status: 'available',
@@ -61,7 +61,7 @@ export function candidates({ config }: Catalog, s: Selection) {
   return config.bases.filter(
     (b) =>
       s.category === config.id &&
-      b.family === s.family &&
+      (b.family === s.family || (config.tradeFamilies && s.family === 'regular')) &&
       (!s.base || b.id === s.base || b.name === type) &&
       (!rules || matchesRequirements(b, rules)) &&
       (!s.rarity || s.rarity === 'nonunique' || Object.hasOwn(b.limits ?? config.limits, s.rarity)),

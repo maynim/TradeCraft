@@ -290,7 +290,8 @@ footer{flex-wrap:wrap}#bottom .square{width:40px}
 .itemGroup.weapons h3{grid-column:1/-1;margin-bottom:0;color:#b9c9ed}
 .itemSet{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(135px,100%),1fr));gap:6px}
 .weapons .itemSet{min-width:0;grid-template-columns:minmax(0,1fr)}
-.weapons [data-hand="2"]{grid-row:span 2}
+.weapons [data-hand="off"]{grid-column:1/-1;grid-template-columns:repeat(2,minmax(0,1fr))}
+.weapons [data-hand="off"] strong{color:#b9c9ed;font-size:13px;font-weight:600}
 .weapons:not(:has(.itemSet:not([hidden]) ~ .itemSet:not([hidden]))) .itemSet{grid-column:1/-1;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr))}
 .itemSet strong{grid-column:1/-1;color:var(--muted);font-size:12px;font-weight:500}
 .itemSet button{padding:4px 9px;justify-content:start;gap:8px;height:auto;min-height:39px;text-align:left;white-space:normal;overflow-wrap:anywhere;font-size:13px;font-weight:500;background:#202430;border-color:#333846;scroll-margin-top:65px}
@@ -302,6 +303,19 @@ footer{flex-wrap:wrap}#bottom .square{width:40px}
 #itemGroups:has(.itemGroup[hidden]){display:flex;flex-direction:column;align-items:stretch}
 #itemGroups:has(+ #noItems:not([hidden])){display:none}
 #noItems{padding:22px;text-align:center;color:var(--muted)}
+@media(min-width:651px){
+  #itemGroups:not(:has(.itemGroup[hidden])){grid-template-columns:1fr 1fr 1.06fr 1.06fr;grid-template-rows:auto auto 1fr auto;gap:10px 8px}
+  #itemGroups:not(:has(.itemGroup[hidden])) .weapons{display:contents}
+  #itemGroups .gear{grid-area:1/1/3/3}
+  #itemGroups .tree{grid-area:3/1/4/3}
+  #itemGroups:not(:has(.itemGroup[hidden])) .weapons h3{grid-area:1/3/2/5}
+  #itemGroups [data-hand="1"]{grid-area:2/3/5/4}
+  #itemGroups [data-hand="2"]{grid-area:2/4/5/5}
+  #itemGroups [data-hand="off"]{grid-area:4/1/5/3}
+  #itemGroups:has(.itemGroup[hidden]) .itemSet[data-hand]{grid-area:auto}
+  #itemGroups:has(.itemGroup[hidden]) .itemSet[data-hand="off"]{grid-column:1/-1}
+  #itemGroups .gear,#itemGroups .tree,#itemGroups [data-hand="off"]{margin-right:10px}
+}
 @media(max-width:1250px){
   .brandnote{display:none}
   #categories{width:202px;margin-left:8px}
@@ -469,6 +483,25 @@ footer{flex-wrap:wrap}#bottom .square{width:40px}
 .slotLimits .S{margin-left:4px}
 .baseSummary{padding-left:14px;border-left:1px solid #414454;color:#c3ceff}
 .baseSummary b{color:#fafbff}
+.offHandStats{font-size:12px;line-height:1.45}
+.offHandStats>div+div{color:#b1b8c9}
+.tradeFamilies button{padding-inline:10px}
+@media(max-width:1230px){
+  .tradeFamilies button{padding-inline:7px;font-size:12px}
+  .basebar:has(.tradeFamilies:not([hidden])) .baseChoice{flex-basis:clamp(170px,20vw,245px)}
+  .offHandStats .defenceValue>span{display:none}
+  .offHandStats .defenceValue:before{content:attr(data-short)}
+}
+@media(max-width:1000px){
+  .basebar:has(.tradeFamilies:not([hidden])){flex-wrap:wrap}
+  .basebar:has(.tradeFamilies:not([hidden])) #bases{flex:1 0 100%;order:3}
+  .basebar:has(.tradeFamilies:not([hidden])) .baseChoice{flex:1 1 235px}
+}
+@media(max-width:520px){
+  .tradeFamilies{width:100%;padding:3px}
+  .tradeFamilies button{padding-inline:3px;font-size:clamp(10px,3vw,12px)}
+  .offHandStats{font-size:11px}
+}
 .weaponStats{display:flex;flex-wrap:wrap;gap:2px 13px;color:#c5cad7;font-variant-numeric:tabular-nums}
 .weaponStats span{white-space:nowrap}
 .weaponStats .chaos b{color:#ceacff}
@@ -650,7 +683,7 @@ span.tierMetrics{cursor:default}
 #totals [data-key=ev],#totals [data-key=aps]{--ink:#7ae1ad}
 #totals [data-key=es],#totals [data-key=edps]{--ink:#89baff}
 #totals [data-key=ward],#totals [data-key=crit]{--ink:#c6a0fa}
-#totals [data-key=dps]{--ink:#f2c079}
+#totals [data-key=dps],#totals [data-key=block]{--ink:#f2c079}
 #totals input{background:#0d1017;text-align:center;border-radius:5px;font-size:13px}
 #totals input:not(:placeholder-shown){color:var(--ink);border-color:color-mix(in srgb,var(--ink) 45%,#20212a)}
 #totals input[aria-invalid=true],#properties input[aria-invalid=true]{border-color:#ed797d;color:#ff9797}

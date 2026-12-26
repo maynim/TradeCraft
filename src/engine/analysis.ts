@@ -130,7 +130,7 @@ export function analysis(catalog: Catalog, s: State) {
     notes.push(
       'Максимум каждой суммы рассчитан отдельно. Один предмет может не достигнуть всех порогов сразу.',
     );
-  if (!s.base && Object.keys(config.families).length > 1)
+  if (!s.base && !config.tradeFamilies && Object.keys(config.families).length > 1)
     notes.push('Поиск по категории ' + config.title + '. В выдаче возможны другие разновидности предметов.');
   const first = (t: Mode) => info[s.groups.findIndex((g) => g.type === t && g.rows.length)];
   return {

@@ -20,6 +20,8 @@ const tagNames = {
   evasion: 'Уклонение',
   energy_shield: 'Энерг. щит',
   block: 'Блок',
+  parry: 'Парирование',
+  runic_ward: 'Рунический барьер',
   fire: 'Огонь',
   cold: 'Холод',
   lightning: 'Молния',
@@ -55,6 +57,9 @@ const tagNames = {
 };
 const palettes = {
   damage: '#ff8888',
+  block: '#f0ce84',
+  parry: '#a1debe',
+  runic_ward: '#c6a0fa',
   attack: '#ffbb63',
   speed: '#62e5cd',
   ailment: '#80d985',
@@ -96,6 +101,7 @@ const palettes = {
 const enTag = (t) =>
   ({
     energy_shield: 'Energy Shield',
+    runic_ward: 'Runic Ward',
     power_charge: 'Power Charges',
     frenzy_charge: 'Frenzy Charges',
     small: 'Small',
@@ -178,7 +184,12 @@ export function prepareSearch(catalog) {
     if (/\bglory\b/i.test(m.en)) m.tags.push('glory');
     if (/\bspirit\b/i.test(m.en) && !m.tags.includes('spirit')) m.tags.push('spirit');
     if (/\bfrenzy charge\b/i.test(m.en) && !m.tags.includes('frenzy_charge')) m.tags.push('frenzy_charge');
-    if (catalog.config.weaponHands) {
+    if (catalog.config.offHand) {
+      if (/\bblock(?:ed|ing)?\b/i.test(m.en) && !m.tags.includes('block')) m.tags.push('block');
+      if (/\bparr(y|ied)\b/i.test(m.en) && !m.tags.includes('parry')) m.tags.push('parry');
+      if (/runic ward/i.test(m.en) && !m.tags.includes('runic_ward')) m.tags.push('runic_ward');
+    }
+    if (catalog.config.weaponHands || catalog.config.offHand) {
       for (const [key, pattern] of Object.entries(weaponTopics)) {
         if (pattern.test(m.en) && !m.tags.includes(key)) m.tags.push(key);
       }
@@ -278,7 +289,11 @@ export function renderCatalog(c, s, tab, lang, preserve) {
       .join(' ');
     const view =
       m.modifierIndex === undefined ? variantView(c, m, lang, tab === 'pair') : tierView(c, s, m, lang);
-    const bs = c.config.bases.filter((b) => m.baseIds.includes(b.id) && b.family === s.family);
+    const bs = c.config.bases.filter(
+      (b) =>
+        m.baseIds.includes(b.id) &&
+        (b.family === s.family || (c.config.tradeFamilies && s.family === 'regular')),
+    );
     const hint = [
       used.length ? 'В группах ' + used.join(', ') : '',
       view.hint,

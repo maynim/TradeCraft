@@ -1,7 +1,7 @@
 import { prepareSearch, renderCatalog, updateTags as renderTags } from './catalog';
 import { updateFoldButton } from './sections';
 import { requirementLabel } from './tiers';
-import { isTotal } from '../catalog/equipment';
+import { familyDefences, isTotal } from '../catalog/equipment';
 import { renderProperties, setTotalsOpen, updateTotals } from './properties';
 import { groupLabel, renderGroups } from './editor';
 import { $, esc, options } from './dom';
@@ -20,7 +20,7 @@ import { storage, migrate } from '../storage/state';
 import { examples } from './examples';
 import { icon } from '../gems';
 import { groupControls, scoreNumber } from './groups';
-import { itemPicker } from './itemPicker';
+import { itemPicker, pickerEntries } from './itemPicker';
 
 export function mount(db) {
   const { categories } = db;
@@ -43,6 +43,9 @@ export function mount(db) {
     physicalBowExample,
     projectileBowExample,
     quiverExample,
+    shieldExample,
+    bucklerExample,
+    focusExample,
   } = examples(categories);
   const store = storage(() => localStorage),
     { get, put } = store;
@@ -57,8 +60,11 @@ export function mount(db) {
   function updateTags() {
     renderTags(currentCatalog(), s, lang);
   }
-  const draftKey = (s) => 'draft:' + s.category;
-  const fresh = (id) => (id === 'jewels' ? example() : blank(category(categories, id).config));
+  const entries = pickerEntries(categories);
+  const items = new Map(entries.map(({ item }) => [item.id, item]));
+  const itemId = (state) =>
+    items.get(state.category).tradeFamilies?.[state.family]?.shortcutIcon ? state.family : state.category;
+  const draftKey = (s) => 'draft:' + itemId(s);
   let notifyTimer;
   let s,
     tab = 'all',
@@ -80,6 +86,7 @@ export function mount(db) {
       const base = c.bases.find((b) => b.id === state.base);
       return (lang === 'ru' && base.ru) || base.name;
     }
+    if (c.tradeFamilies?.[state.family]) return c.families[state.family];
     return c.allBases ?? (state.family === 'regular' ? 'Все базы' : 'Все ' + c.families[state.family]);
   }
   function notify(t) {
@@ -89,7 +96,9 @@ export function mount(db) {
     notifyTimer = setTimeout(() => ($('toast').className = ''), 3000);
   }
   function draft(id) {
-    const initial = fresh(id);
+    const { category: parent, family } = entries.find(({ item }) => item.id === id);
+    const initial = parent === 'jewels' ? example() : blank(items.get(parent));
+    if (family) initial.family = family;
     try {
       return migrate(categories, get(draftKey(initial), initial));
     } catch (err) {
@@ -98,8 +107,8 @@ export function mount(db) {
     }
   }
   const last = get('lastCategory', 'coins');
-  s = draft(categories.some((c) => c.config.id === last) ? last : categories[0].config.id);
-  const selectItem = itemPicker(categories, categoryChange);
+  s = draft(items.has(last) ? last : categories[0].config.id);
+  const selectItem = itemPicker([...items.values()], categoryChange);
   for (let e of document.querySelectorAll('[data-icon]'))
     e.insertAdjacentHTML('afterbegin', icon(e.dataset.icon));
   $('leagues').innerHTML = leagues.map((l) => '<option value="' + l + '"></option>').join('');
@@ -129,7 +138,7 @@ export function mount(db) {
     const c = config();
     document.body.classList.toggle('coin', c.icon === 'coin');
     document.body.classList.toggle('tiered', !!c.tiered);
-    selectItem(c);
+    selectItem(items.get(itemId(s)));
     $('search').placeholder = c.showAffix ? 'Свойство или суффикс' : 'Поиск свойств';
     const rarities = { nonunique: 'Не уникальные', rare: 'Редкие', magic: 'Магические', '': 'Любая' };
     $('rarity').innerHTML = options(
@@ -138,12 +147,16 @@ export function mount(db) {
       ),
       s.rarity,
     );
-    $('families').hidden = Object.keys(c.families).length < 2;
+    $('families').hidden = Object.keys(c.families).length < 2 || itemId(s) !== s.category;
+    $('families').classList.toggle('tradeFamilies', !!c.tradeFamilies);
     $('families').innerHTML = Object.entries(c.families)
+      .filter(([id]) => !c.tradeFamilies?.[id]?.shortcutIcon)
       .map(
         ([id, l]) =>
           '<button data-family="' +
           esc(id) +
+          '" aria-pressed="' +
+          (s.family === id) +
           '" class="' +
           (s.family === id ? 'on' : '') +
           '">' +
@@ -153,7 +166,7 @@ export function mount(db) {
       .join('');
   }
   function categoryChange(id) {
-    if (id === s.category) return;
+    if (id === itemId(s)) return;
     put(draftKey(s), s);
     const prevLeague = s.league;
     s = draft(id);
@@ -308,7 +321,7 @@ export function mount(db) {
       [...new Set(a.errors)].map((t) => '<div class="error">' + esc(t) + '</div>').join('') +
       [...new Set(notes)].map((t) => '<div class="warning">' + esc(t) + '</div>').join('');
     put(draftKey(s), s);
-    put('lastCategory', s.category);
+    put('lastCategory', itemId(s));
   }
   function moveDialog(i, j) {
     const r = s.groups[i].rows[j],
@@ -422,7 +435,16 @@ export function mount(db) {
   function changeBase(base, family, requirements, focus) {
     const next = { ...s, base, family, requirements },
       keep = allRows(s).filter((r) => available(byId.get(r.id), next));
+    const allowed = familyDefences(config(), next);
+    const lostTotals = Object.keys(s.properties ?? {}).filter(
+      (id) => allowed && isTotal(config().properties[id]) && !allowed.includes(id),
+    );
+    const lostRows = allRows(s).length - keep.length;
     function apply() {
+      if (lostTotals.length) {
+        next.properties = { ...s.properties };
+        for (const id of lostTotals) delete next.properties[id];
+      }
       s = { ...next, groups: s.groups.map((g) => ({ ...g, rows: g.rows.filter((r) => keep.includes(r)) })) };
       if (config().groupByRequirements) {
         updateTags();
@@ -434,15 +456,23 @@ export function mount(db) {
       resetView();
       full();
     }
-    if (keep.length === allRows(s).length) apply();
+    if (!lostRows && !lostTotals.length) apply();
     else
       confirmBox(
         config().groupByRequirements ? 'Сменить требования?' : 'Сменить базу?',
-        'Для варианта «' +
-          baseName(next) +
-          '» недоступны выбранные свойства (' +
-          (allRows(s).length - keep.length) +
-          '). При переходе они будут убраны из запроса.',
+        lostTotals.length
+          ? 'При переходе на «' +
+              baseName(next) +
+              '» будут убраны фильтры итоговых характеристик (' +
+              lostTotals.map((id) => config().properties[id].label).join(', ') +
+              ')' +
+              (lostRows ? ' и недоступные свойства (' + lostRows + ')' : '') +
+              '.'
+          : 'Для варианта «' +
+              baseName(next) +
+              '» недоступны выбранные свойства (' +
+              (allRows(s).length - keep.length) +
+              '). При переходе они будут убраны из запроса.',
         config().groupByRequirements ? 'Применить требования' : 'Перейти на ' + baseName(next),
         apply,
       );
@@ -450,6 +480,7 @@ export function mount(db) {
   $('families').onclick = (e) => {
     const family = e.target.closest('[data-family]')?.dataset.family;
     if (!family) return;
+    if (config().tradeFamilies) return changeBase('', family);
     const active = config().bases.find((b) => b.id === s.base);
     const next = active && config().bases.find((b) => b.family === family && b.icon === active.icon);
     changeBase(next?.id ?? '', family);
@@ -717,6 +748,18 @@ export function mount(db) {
         name: 'Пример · Колчан с +1 к уровню умений снарядов, уроном умениями лука и скоростью атаки',
         state: quiverExample(),
       },
+      {
+        name: 'Пример · Ростовой щит с блоком от 30%, бронёй от 300 и здоровьем от 120',
+        state: shieldExample(),
+      },
+      {
+        name: 'Пример · Баклер с блоком от 24%, уклонением от 250 и длительностью парирования',
+        state: bucklerExample(),
+      },
+      {
+        name: 'Пример · Фокус с +1 к уровню чар, скоростью сотворения от 20% и энергощитом от 140',
+        state: focusExample(),
+      },
     ];
     modal(
       'Пресеты',
@@ -845,6 +888,7 @@ export function mount(db) {
 <p><strong>Броня.</strong> В блоке Implicit можно искать собственные свойства доспехов по названию базы. Например, у наряда призывателя есть свой бонус к духу. Его можно совместить с обычным префиксом на дух и процентным бонусом от руны «Присмотр Медведя».</p>
 <p><strong>Луки.</strong> Выберите «Оружие» → «Двуручное» → «Луки». Рядом с конкретной базой показаны урон, скорость и шанс критического удара без качества и модификаторов. В «Итоговых характеристиках» задайте DPS, атаки в секунду и шанс крита готового лука. Для +4 к уровню умений снарядов нужен iLvl 81. Шанс дополнительного снаряда от базы и от суффикса задаётся отдельно. Свойства Разрушения открывает руна «Сила Трада».</p>
 <p><strong>Колчаны.</strong> Выберите «Оружие» → «Левая рука» → «Колчаны». У лука и колчана отдельные запросы. Колчан боевых стрел даёт 7–10% скорости атаки от базы. Чтобы найти ещё и суффикс до 16%, добавьте скорость атаки из «Базовых». У колчанов бонус к уровню умений снарядов равен +1. Для шанса дополнительного снаряда от 41% нужен iLvl 80.</p>
+<p><strong>Щиты, баклеры и фокусы.</strong> В «Левой руке» выберите «Щиты» для общего поиска или уточните тип кнопками «Ростовые», «Гербовые» и «Тарджеты». Кнопка «Баклеры» открывает отдельный запрос. Итоговый шанс блока задаётся в характеристиках. Префикс увеличения блока и бонус к максимальному шансу блока выбираются отдельно в каталоге. У фокусов можно указать итоговый энергетический щит и рунический барьер.</p>
 <p><strong>Цепкая кольчуга.</strong> Выберите её в списке источников в разделе «Особые базы» или введите название в поиск. Для поиска всех её вариантов добавьте «Может иметь свойства колец» из Implicit в группу AND. Чтобы добавить здоровье или другие обычные свойства, вернитесь к «Общим свойствам». Выбор источника меняет только список, все условия запроса сохраняются.</p>
 <p>У экипировки iLvl показывает уровень предмета для верхнего доступного тира. Поле «Уровень предмета до» в дополнительных фильтрах ограничивает доступные тиры. Средний урон указан отдельно для каждого тира. Например, урон от 1 до 30 даёт 15,5.</p>
 <p>Для редких колец и амулетов расчёт учитывает лимиты выбранной базы, для магических принимает по одному префиксу и суффиксу. При поиске по всем базам берётся лучший результат. Свойства Genesis Tree и Bloodmark отмечены в списке. Допускается по одному свойству Bloodmark, Desecrated и Corrupted. Условия их получения и усиление катализаторами в расчёт не входят.</p>

@@ -1,0 +1,1363 @@
+{
+  "id": "shields",
+  "title": "Щиты",
+  "icon": "shield",
+  "tradeCategory": "armour.shield",
+  "offHand": true,
+  "defaultBase": "",
+  "allBases": "Все щиты",
+  "defaultRarity": "rare",
+  "limits": {
+    "rare": {
+      "P": 3,
+      "S": 3
+    },
+    "magic": {
+      "P": 1,
+      "S": 1
+    }
+  },
+  "families": {
+    "regular": "Все",
+    "tower": "Ростовые",
+    "crest": "Гербовые",
+    "targe": "Тарджеты",
+    "bucklers": "Баклеры"
+  },
+  "tradeFamilies": {
+    "tower": {
+      "category": "armour.towershield",
+      "defenceStats": ["blockChance", "armour", "ward"]
+    },
+    "crest": {
+      "category": "armour.crestshield",
+      "defenceStats": ["blockChance", "armour", "energyShield", "ward"]
+    },
+    "targe": {
+      "category": "armour.targe",
+      "defenceStats": ["blockChance", "armour", "evasion", "ward"]
+    },
+    "bucklers": {
+      "category": "armour.buckler",
+      "defenceStats": ["blockChance", "evasion", "ward"],
+      "shortcutIcon": "buckler"
+    }
+  },
+  "baseFile": "Bases_shield",
+  "equipment": "defence",
+  "defenceStats": ["blockChance", "armour", "evasion", "energyShield", "ward"],
+  "bases": [
+    {
+      "id": "splintered-tower-shield",
+      "name": "Splintered Tower Shield",
+      "ru": "Обшарпанный ростовой щит",
+      "family": "tower",
+      "grantedSkills": ["skill.shield_block"]
+    },
+    {
+      "id": "painted-tower-shield",
+      "name": "Painted Tower Shield",
+      "ru": "Расписной ростовой щит",
+      "family": "tower",
+      "grantedSkills": ["skill.shield_block"]
+    },
+    {
+      "id": "braced-tower-shield",
+      "name": "Braced Tower Shield",
+      "ru": "Окованный ростовой щит",
+      "family": "tower",
+      "grantedSkills": ["skill.shield_block"]
+    },
+    {
+      "id": "barricade-tower-shield",
+      "name": "Barricade Tower Shield",
+      "ru": "Баррикадный ростовой щит",
+      "family": "tower",
+      "grantedSkills": ["skill.shield_block"]
+    },
+    {
+      "id": "effigial-tower-shield",
+      "name": "Effigial Tower Shield",
+      "ru": "Тотемный ростовой щит",
+      "family": "tower",
+      "grantedSkills": ["skill.shield_block"]
+    },
+    {
+      "id": "rampart-tower-shield",
+      "name": "Rampart Tower Shield",
+      "ru": "Бастионный ростовой щит",
+      "family": "tower",
+      "grantedSkills": ["skill.shield_block"]
+    },
+    {
+      "id": "heraldric-tower-shield",
+      "name": "Heraldric Tower Shield",
+      "ru": "Геральдический ростовой щит",
+      "family": "tower",
+      "grantedSkills": ["skill.shield_block"]
+    },
+    {
+      "id": "stone-tower-shield",
+      "name": "Stone Tower Shield",
+      "ru": "Каменный ростовой щит",
+      "family": "tower",
+      "grantedSkills": ["skill.shield_block"]
+    },
+    {
+      "id": "crucible-tower-shield",
+      "name": "Crucible Tower Shield",
+      "ru": "Закалённый ростовой щит",
+      "family": "tower",
+      "grantedSkills": ["skill.shield_block"]
+    },
+    {
+      "id": "ancestor-tower-shield",
+      "name": "Ancestor Tower Shield",
+      "ru": "Ростовой щит предков",
+      "family": "tower",
+      "grantedSkills": ["skill.shield_block"]
+    },
+    {
+      "id": "phalanx-tower-shield",
+      "name": "Phalanx Tower Shield",
+      "ru": "Ростовой щит фаланги",
+      "family": "tower",
+      "armour": {
+        "BlockChance": 26,
+        "Armour": 171
+      },
+      "grantedSkills": ["skill.shield_block"]
+    },
+    {
+      "id": "defiant-tower-shield",
+      "name": "Defiant Tower Shield",
+      "ru": "Непокорный ростовой щит",
+      "family": "tower",
+      "grantedSkills": ["skill.shield_block"]
+    },
+    {
+      "id": "blacksteel-tower-shield",
+      "name": "Blacksteel Tower Shield",
+      "ru": "Ростовой щит из чёрной стали",
+      "family": "tower",
+      "armour": {
+        "BlockChance": 26,
+        "Armour": 192
+      },
+      "grantedSkills": ["skill.shield_block"]
+    },
+    {
+      "id": "aged-tower-shield",
+      "name": "Aged Tower Shield",
+      "ru": "Старый ростовой щит",
+      "family": "tower",
+      "grantedSkills": ["skill.shield_block"]
+    },
+    {
+      "id": "metalworked-tower-shield",
+      "name": "Metalworked Tower Shield",
+      "ru": "Обитый металлом ростовой щит",
+      "family": "tower",
+      "grantedSkills": ["skill.shield_block"]
+    },
+    {
+      "id": "cultist-tower-shield",
+      "name": "Cultist Tower Shield",
+      "ru": "Культовый ростовой щит",
+      "family": "tower",
+      "grantedSkills": ["skill.shield_block"]
+    },
+    {
+      "id": "bulwark-tower-shield",
+      "name": "Bulwark Tower Shield",
+      "ru": "Фортовый ростовой щит",
+      "family": "tower",
+      "grantedSkills": ["skill.shield_block"]
+    },
+    {
+      "id": "noble-tower-shield",
+      "name": "Noble Tower Shield",
+      "ru": "Ростовой щит дворянина",
+      "family": "tower",
+      "grantedSkills": ["skill.shield_block"]
+    },
+    {
+      "id": "goldworked-tower-shield",
+      "name": "Goldworked Tower Shield",
+      "ru": "Покрытый золотом ростовой щит",
+      "family": "tower",
+      "grantedSkills": ["skill.shield_block"]
+    },
+    {
+      "id": "royal-tower-shield",
+      "name": "Royal Tower Shield",
+      "ru": "Царский ростовой щит",
+      "family": "tower",
+      "grantedSkills": ["skill.shield_block"]
+    },
+    {
+      "id": "fortress-tower-shield",
+      "name": "Fortress Tower Shield",
+      "ru": "Крепостной ростовой щит",
+      "family": "tower",
+      "grantedSkills": ["skill.shield_block"]
+    },
+    {
+      "id": "vaal-tower-shield",
+      "name": "Vaal Tower Shield",
+      "ru": "Ростовой щит ваал",
+      "family": "tower",
+      "grantedSkills": ["skill.shield_block"]
+    },
+    {
+      "id": "tawhoan-tower-shield",
+      "name": "Tawhoan Tower Shield",
+      "ru": "Ростовой щит Тахоа",
+      "family": "tower",
+      "grantedSkills": ["skill.shield_block"]
+    },
+    {
+      "id": "runeforged-splintered-tower-shield",
+      "name": "Runeforged Splintered Tower Shield",
+      "ru": "Руннокованый обшарпанный ростовой щит",
+      "family": "tower",
+      "grantedSkills": ["skill.shield_block"]
+    },
+    {
+      "id": "runeforged-painted-tower-shield",
+      "name": "Runeforged Painted Tower Shield",
+      "ru": "Руннокованый расписной ростовой щит",
+      "family": "tower",
+      "grantedSkills": ["skill.shield_block"]
+    },
+    {
+      "id": "runeforged-braced-tower-shield",
+      "name": "Runeforged Braced Tower Shield",
+      "ru": "Руннокованый окованный ростовой щит",
+      "family": "tower",
+      "grantedSkills": ["skill.shield_block"]
+    },
+    {
+      "id": "runeforged-barricade-tower-shield",
+      "name": "Runeforged Barricade Tower Shield",
+      "ru": "Руннокованый баррикадный ростовой щит",
+      "family": "tower",
+      "grantedSkills": ["skill.shield_block"]
+    },
+    {
+      "id": "runeforged-effigial-tower-shield",
+      "name": "Runeforged Effigial Tower Shield",
+      "ru": "Руннокованый тотемный ростовой щит",
+      "family": "tower",
+      "grantedSkills": ["skill.shield_block"]
+    },
+    {
+      "id": "runeforged-rampart-tower-shield",
+      "name": "Runeforged Rampart Tower Shield",
+      "ru": "Руннокованый бастионный ростовой щит",
+      "family": "tower",
+      "grantedSkills": ["skill.shield_block"]
+    },
+    {
+      "id": "runeforged-heraldric-tower-shield",
+      "name": "Runeforged Heraldric Tower Shield",
+      "ru": "Руннокованый геральдический ростовой щит",
+      "family": "tower",
+      "grantedSkills": ["skill.shield_block"]
+    },
+    {
+      "id": "runeforged-stone-tower-shield",
+      "name": "Runeforged Stone Tower Shield",
+      "ru": "Руннокованый каменный ростовой щит",
+      "family": "tower",
+      "grantedSkills": ["skill.shield_block"]
+    },
+    {
+      "id": "runeforged-crucible-tower-shield",
+      "name": "Runeforged Crucible Tower Shield",
+      "ru": "Руннокованый закалённый ростовой щит",
+      "family": "tower",
+      "grantedSkills": ["skill.shield_block"]
+    },
+    {
+      "id": "runeforged-ancestor-tower-shield",
+      "name": "Runeforged Ancestor Tower Shield",
+      "ru": "Руннокованый ростовой щит предков",
+      "family": "tower",
+      "armour": {
+        "BlockChance": 26,
+        "Armour": 160,
+        "Ward": 42
+      },
+      "grantedSkills": ["skill.shield_block"]
+    },
+    {
+      "id": "runeforged-phalanx-tower-shield",
+      "name": "Runeforged Phalanx Tower Shield",
+      "ru": "Руннокованый ростовой щит фаланги",
+      "family": "tower",
+      "armour": {
+        "BlockChance": 26,
+        "Armour": 171,
+        "Ward": 42
+      },
+      "grantedSkills": ["skill.shield_block"]
+    },
+    {
+      "id": "runeforged-defiant-tower-shield",
+      "name": "Runeforged Defiant Tower Shield",
+      "ru": "Руннокованый непокорный ростовой щит",
+      "family": "tower",
+      "armour": {
+        "BlockChance": 26,
+        "Armour": 165,
+        "Ward": 64
+      },
+      "grantedSkills": ["skill.shield_block"]
+    },
+    {
+      "id": "runeforged-blacksteel-tower-shield",
+      "name": "Runeforged Blacksteel Tower Shield",
+      "ru": "Руннокованый ростовой щит из чёрной стали",
+      "family": "tower",
+      "armour": {
+        "BlockChance": 26,
+        "Armour": 153,
+        "Ward": 83
+      },
+      "grantedSkills": ["skill.shield_block"]
+    },
+    {
+      "id": "runeforged-bulwark-tower-shield",
+      "name": "Runeforged Bulwark Tower Shield",
+      "ru": "Руннокованый фортовый ростовой щит",
+      "family": "tower",
+      "grantedSkills": ["skill.shield_block"]
+    },
+    {
+      "id": "runeforged-noble-tower-shield",
+      "name": "Runeforged Noble Tower Shield",
+      "ru": "Руннокованый ростовой щит дворянина",
+      "family": "tower",
+      "grantedSkills": ["skill.shield_block"]
+    },
+    {
+      "id": "runeforged-goldworked-tower-shield",
+      "name": "Runeforged Goldworked Tower Shield",
+      "ru": "Руннокованый покрытый золотом ростовой щит",
+      "family": "tower",
+      "grantedSkills": ["skill.shield_block"]
+    },
+    {
+      "id": "runeforged-royal-tower-shield",
+      "name": "Runeforged Royal Tower Shield",
+      "ru": "Руннокованый царский ростовой щит",
+      "family": "tower",
+      "grantedSkills": ["skill.shield_block"]
+    },
+    {
+      "id": "runeforged-fortress-tower-shield",
+      "name": "Runeforged Fortress Tower Shield",
+      "ru": "Руннокованый крепостной ростовой щит",
+      "family": "tower",
+      "grantedSkills": ["skill.shield_block"]
+    },
+    {
+      "id": "runeforged-vaal-tower-shield",
+      "name": "Runeforged Vaal Tower Shield",
+      "ru": "Руннокованый ростовой щит ваал",
+      "family": "tower",
+      "grantedSkills": ["skill.shield_block"]
+    },
+    {
+      "id": "runeforged-tawhoan-tower-shield",
+      "name": "Runeforged Tawhoan Tower Shield",
+      "ru": "Руннокованый ростовой щит Тахоа",
+      "family": "tower",
+      "grantedSkills": ["skill.shield_block"]
+    },
+    {
+      "id": "blazon-crest-shield",
+      "name": "Blazon Crest Shield",
+      "ru": "Гербовый щит",
+      "family": "crest",
+      "grantedSkills": ["skill.shield_block"]
+    },
+    {
+      "id": "sigil-crest-shield",
+      "name": "Sigil Crest Shield",
+      "ru": "Гербовый щит с символикой",
+      "family": "crest",
+      "grantedSkills": ["skill.shield_block"]
+    },
+    {
+      "id": "emblem-crest-shield",
+      "name": "Emblem Crest Shield",
+      "ru": "Гербовый щит с эмблемой",
+      "family": "crest",
+      "grantedSkills": ["skill.shield_block"]
+    },
+    {
+      "id": "jingling-crest-shield",
+      "name": "Jingling Crest Shield",
+      "ru": "Звенящий гербовый щит",
+      "family": "crest",
+      "grantedSkills": ["skill.shield_block"]
+    },
+    {
+      "id": "sectarian-crest-shield",
+      "name": "Sectarian Crest Shield",
+      "ru": "Гербовый щит сектанта",
+      "family": "crest",
+      "grantedSkills": ["skill.shield_block"]
+    },
+    {
+      "id": "omen-crest-shield",
+      "name": "Omen Crest Shield",
+      "ru": "Гербовый щит знамения",
+      "family": "crest",
+      "grantedSkills": ["skill.shield_block"]
+    },
+    {
+      "id": "wayward-crest-shield",
+      "name": "Wayward Crest Shield",
+      "ru": "Неуступчивый гербовый щит",
+      "family": "crest",
+      "grantedSkills": ["skill.shield_block"]
+    },
+    {
+      "id": "seer-crest-shield",
+      "name": "Seer Crest Shield",
+      "ru": "Гербовый щит провидца",
+      "family": "crest",
+      "grantedSkills": ["skill.shield_block"]
+    },
+    {
+      "id": "stoic-crest-shield",
+      "name": "Stoic Crest Shield",
+      "ru": "Гербовый щит стоика",
+      "family": "crest",
+      "armour": {
+        "BlockChance": 25,
+        "Armour": 94,
+        "EnergyShield": 27
+      },
+      "grantedSkills": ["skill.shield_block"]
+    },
+    {
+      "id": "empyreal-crest-shield",
+      "name": "Empyreal Crest Shield",
+      "ru": "Небесный гербовый щит",
+      "family": "crest",
+      "grantedSkills": ["skill.shield_block"]
+    },
+    {
+      "id": "deified-crest-shield",
+      "name": "Deified Crest Shield",
+      "ru": "Гербовый щит божества",
+      "family": "crest",
+      "armour": {
+        "BlockChance": 25,
+        "Armour": 105,
+        "EnergyShield": 29
+      },
+      "grantedSkills": ["skill.shield_block"]
+    },
+    {
+      "id": "painted-crest-shield",
+      "name": "Painted Crest Shield",
+      "ru": "Крашеный гербовый щит",
+      "family": "crest",
+      "grantedSkills": ["skill.shield_block"]
+    },
+    {
+      "id": "engraved-crest-shield",
+      "name": "Engraved Crest Shield",
+      "ru": "Гербовый щит с гравировкой",
+      "family": "crest",
+      "grantedSkills": ["skill.shield_block"]
+    },
+    {
+      "id": "descry-crest-shield",
+      "name": "Descry Crest Shield",
+      "ru": "Гербовый щит со знаком различия",
+      "family": "crest",
+      "grantedSkills": ["skill.shield_block"]
+    },
+    {
+      "id": "dekharan-crest-shield",
+      "name": "Dekharan Crest Shield",
+      "ru": "Гербовый щит дехара",
+      "family": "crest",
+      "grantedSkills": ["skill.shield_block"]
+    },
+    {
+      "id": "quartered-crest-shield",
+      "name": "Quartered Crest Shield",
+      "ru": "Расчетверённый гербовый щит",
+      "family": "crest",
+      "grantedSkills": ["skill.shield_block"]
+    },
+    {
+      "id": "glowering-crest-shield",
+      "name": "Glowering Crest Shield",
+      "ru": "Угрожающий гербовый щит",
+      "family": "crest",
+      "grantedSkills": ["skill.shield_block"]
+    },
+    {
+      "id": "intricate-crest-shield",
+      "name": "Intricate Crest Shield",
+      "ru": "Затейливый гербовый щит",
+      "family": "crest",
+      "grantedSkills": ["skill.shield_block"]
+    },
+    {
+      "id": "sekheman-crest-shield",
+      "name": "Sekheman Crest Shield",
+      "ru": "Гербовый щит Сехемы",
+      "family": "crest",
+      "grantedSkills": ["skill.shield_block"]
+    },
+    {
+      "id": "vaal-crest-shield",
+      "name": "Vaal Crest Shield",
+      "ru": "Гербовый щит ваал",
+      "family": "crest",
+      "grantedSkills": ["skill.shield_block"]
+    },
+    {
+      "id": "blacksteel-crest-shield",
+      "name": "Blacksteel Crest Shield",
+      "ru": "Гербовый щит из чёрной стали",
+      "family": "crest",
+      "grantedSkills": ["skill.shield_block"]
+    },
+    {
+      "id": "runeforged-blazon-crest-shield",
+      "name": "Runeforged Blazon Crest Shield",
+      "ru": "Руннокованый гербовый щит",
+      "family": "crest",
+      "grantedSkills": ["skill.shield_block"]
+    },
+    {
+      "id": "runeforged-sigil-crest-shield",
+      "name": "Runeforged Sigil Crest Shield",
+      "ru": "Руннокованый гербовый щит с символикой",
+      "family": "crest",
+      "grantedSkills": ["skill.shield_block"]
+    },
+    {
+      "id": "runeforged-emblem-crest-shield",
+      "name": "Runeforged Emblem Crest Shield",
+      "ru": "Руннокованый гербовый щит с эмблемой",
+      "family": "crest",
+      "grantedSkills": ["skill.shield_block"]
+    },
+    {
+      "id": "runeforged-jingling-crest-shield",
+      "name": "Runeforged Jingling Crest Shield",
+      "ru": "Руннокованый звенящий гербовый щит",
+      "family": "crest",
+      "grantedSkills": ["skill.shield_block"]
+    },
+    {
+      "id": "runeforged-sectarian-crest-shield",
+      "name": "Runeforged Sectarian Crest Shield",
+      "ru": "Руннокованый гербовый щит сектанта",
+      "family": "crest",
+      "grantedSkills": ["skill.shield_block"]
+    },
+    {
+      "id": "runeforged-omen-crest-shield",
+      "name": "Runeforged Omen Crest Shield",
+      "ru": "Руннокованый гербовый щит знамения",
+      "family": "crest",
+      "grantedSkills": ["skill.shield_block"]
+    },
+    {
+      "id": "runeforged-wayward-crest-shield",
+      "name": "Runeforged Wayward Crest Shield",
+      "ru": "Руннокованый неуступчивый гербовый щит",
+      "family": "crest",
+      "grantedSkills": ["skill.shield_block"]
+    },
+    {
+      "id": "runeforged-seer-crest-shield",
+      "name": "Runeforged Seer Crest Shield",
+      "ru": "Руннокованый гербовый щит провидца",
+      "family": "crest",
+      "grantedSkills": ["skill.shield_block"]
+    },
+    {
+      "id": "runeforged-stoic-crest-shield",
+      "name": "Runeforged Stoic Crest Shield",
+      "ru": "Руннокованый гербовый щит стоика",
+      "family": "crest",
+      "armour": {
+        "BlockChance": 25,
+        "Armour": 94,
+        "EnergyShield": 27,
+        "Ward": 42
+      },
+      "grantedSkills": ["skill.shield_block"]
+    },
+    {
+      "id": "runeforged-empyreal-crest-shield",
+      "name": "Runeforged Empyreal Crest Shield",
+      "ru": "Руннокованый небесный гербовый щит",
+      "family": "crest",
+      "armour": {
+        "BlockChance": 25,
+        "Armour": 89,
+        "EnergyShield": 25,
+        "Ward": 63
+      },
+      "grantedSkills": ["skill.shield_block"]
+    },
+    {
+      "id": "runeforged-deified-crest-shield",
+      "name": "Runeforged Deified Crest Shield",
+      "ru": "Руннокованый гербовый щит божества",
+      "family": "crest",
+      "armour": {
+        "BlockChance": 25,
+        "Armour": 84,
+        "EnergyShield": 24,
+        "Ward": 83
+      },
+      "grantedSkills": ["skill.shield_block"]
+    },
+    {
+      "id": "runeforged-dekharan-crest-shield",
+      "name": "Runeforged Dekharan Crest Shield",
+      "ru": "Руннокованый гербовый щит дехара",
+      "family": "crest",
+      "grantedSkills": ["skill.shield_block"]
+    },
+    {
+      "id": "runeforged-quartered-crest-shield",
+      "name": "Runeforged Quartered Crest Shield",
+      "ru": "Руннокованый расчетверённый гербовый щит",
+      "family": "crest",
+      "grantedSkills": ["skill.shield_block"]
+    },
+    {
+      "id": "runeforged-glowering-crest-shield",
+      "name": "Runeforged Glowering Crest Shield",
+      "ru": "Руннокованый угрожающий гербовый щит",
+      "family": "crest",
+      "grantedSkills": ["skill.shield_block"]
+    },
+    {
+      "id": "runeforged-intricate-crest-shield",
+      "name": "Runeforged Intricate Crest Shield",
+      "ru": "Руннокованый затейливый гербовый щит",
+      "family": "crest",
+      "grantedSkills": ["skill.shield_block"]
+    },
+    {
+      "id": "runeforged-sekheman-crest-shield",
+      "name": "Runeforged Sekheman Crest Shield",
+      "ru": "Руннокованый гербовый щит Сехемы",
+      "family": "crest",
+      "grantedSkills": ["skill.shield_block"]
+    },
+    {
+      "id": "runeforged-vaal-crest-shield",
+      "name": "Runeforged Vaal Crest Shield",
+      "ru": "Руннокованый гербовый щит ваал",
+      "family": "crest",
+      "grantedSkills": ["skill.shield_block"]
+    },
+    {
+      "id": "runeforged-blacksteel-crest-shield",
+      "name": "Runeforged Blacksteel Crest Shield",
+      "ru": "Руннокованый гербовый щит из чёрной стали",
+      "family": "crest",
+      "grantedSkills": ["skill.shield_block"]
+    },
+    {
+      "id": "hardwood-targe",
+      "name": "Hardwood Targe",
+      "ru": "Тарджет из твёрдой древесины",
+      "family": "targe",
+      "grantedSkills": ["skill.parry"]
+    },
+    {
+      "id": "pelage-targe",
+      "name": "Pelage Targe",
+      "ru": "Отделанный мехом тарджет",
+      "family": "targe",
+      "grantedSkills": ["skill.parry"]
+    },
+    {
+      "id": "studded-targe",
+      "name": "Studded Targe",
+      "ru": "Тарджет с заклёпками",
+      "family": "targe",
+      "grantedSkills": ["skill.parry"]
+    },
+    {
+      "id": "crescent-targe",
+      "name": "Crescent Targe",
+      "ru": "Тарджет с полумесяцем",
+      "family": "targe",
+      "grantedSkills": ["skill.parry"]
+    },
+    {
+      "id": "chiseled-targe",
+      "name": "Chiseled Targe",
+      "ru": "Рельефный тарджет",
+      "family": "targe",
+      "grantedSkills": ["skill.parry"]
+    },
+    {
+      "id": "feathered-targe",
+      "name": "Feathered Targe",
+      "ru": "Украшенный перьями тарджет",
+      "family": "targe",
+      "grantedSkills": ["skill.parry"]
+    },
+    {
+      "id": "stratified-targe",
+      "name": "Stratified Targe",
+      "ru": "Многослойный тарджет",
+      "family": "targe",
+      "armour": {
+        "BlockChance": 25,
+        "Armour": 80,
+        "Evasion": 72
+      },
+      "grantedSkills": ["skill.parry"]
+    },
+    {
+      "id": "carved-targe",
+      "name": "Carved Targe",
+      "ru": "Резной тарджет",
+      "family": "targe",
+      "grantedSkills": ["skill.parry"]
+    },
+    {
+      "id": "mosaic-targe",
+      "name": "Mosaic Targe",
+      "ru": "Мозаичный тарджет",
+      "family": "targe",
+      "armour": {
+        "BlockChance": 25,
+        "Armour": 94,
+        "Evasion": 85
+      },
+      "grantedSkills": ["skill.parry"]
+    },
+    {
+      "id": "aureate-targe",
+      "name": "Aureate Targe",
+      "ru": "Золочёный тарджет",
+      "family": "targe",
+      "grantedSkills": ["skill.parry"]
+    },
+    {
+      "id": "grand-targe",
+      "name": "Grand Targe",
+      "ru": "Великолепный тарджет",
+      "family": "targe",
+      "armour": {
+        "BlockChance": 25,
+        "Armour": 105,
+        "Evasion": 96
+      },
+      "grantedSkills": ["skill.parry"]
+    },
+    {
+      "id": "ironwood-targe",
+      "name": "Ironwood Targe",
+      "ru": "Тарджет из железного дерева",
+      "family": "targe",
+      "grantedSkills": ["skill.parry"]
+    },
+    {
+      "id": "fur-lined-targe",
+      "name": "Fur-lined Targe",
+      "ru": "Подбитый мехом тарджет",
+      "family": "targe",
+      "grantedSkills": ["skill.parry"]
+    },
+    {
+      "id": "mercenary-targe",
+      "name": "Mercenary Targe",
+      "ru": "Тарджет наёмника",
+      "family": "targe",
+      "grantedSkills": ["skill.parry"]
+    },
+    {
+      "id": "polished-targe",
+      "name": "Polished Targe",
+      "ru": "Полированный тарджет",
+      "family": "targe",
+      "grantedSkills": ["skill.parry"]
+    },
+    {
+      "id": "stone-targe",
+      "name": "Stone Targe",
+      "ru": "Каменный тарджет",
+      "family": "targe",
+      "grantedSkills": ["skill.parry"]
+    },
+    {
+      "id": "avian-targe",
+      "name": "Avian Targe",
+      "ru": "Оперённый тарджет",
+      "family": "targe",
+      "grantedSkills": ["skill.parry"]
+    },
+    {
+      "id": "mammoth-targe",
+      "name": "Mammoth Targe",
+      "ru": "Тарджет на меху мамонта",
+      "family": "targe",
+      "grantedSkills": ["skill.parry"]
+    },
+    {
+      "id": "baroque-targe",
+      "name": "Baroque Targe",
+      "ru": "Барочный тарджет",
+      "family": "targe",
+      "grantedSkills": ["skill.parry"]
+    },
+    {
+      "id": "soaring-targe",
+      "name": "Soaring Targe",
+      "ru": "Парящий тарджет",
+      "family": "targe",
+      "grantedSkills": ["skill.parry"]
+    },
+    {
+      "id": "golden-targe",
+      "name": "Golden Targe",
+      "ru": "Золотой тарджет",
+      "family": "targe",
+      "grantedSkills": ["skill.parry"]
+    },
+    {
+      "id": "runeforged-hardwood-targe",
+      "name": "Runeforged Hardwood Targe",
+      "ru": "Руннокованый тарджет из твёрдой древесины",
+      "family": "targe",
+      "grantedSkills": ["skill.parry"]
+    },
+    {
+      "id": "runeforged-pelage-targe",
+      "name": "Runeforged Pelage Targe",
+      "ru": "Руннокованый отделанный мехом тарджет",
+      "family": "targe",
+      "grantedSkills": ["skill.parry"]
+    },
+    {
+      "id": "runeforged-studded-targe",
+      "name": "Runeforged Studded Targe",
+      "ru": "Руннокованый тарджет с заклёпками",
+      "family": "targe",
+      "grantedSkills": ["skill.parry"]
+    },
+    {
+      "id": "runeforged-crescent-targe",
+      "name": "Runeforged Crescent Targe",
+      "ru": "Руннокованый тарджет с полумесяцем",
+      "family": "targe",
+      "grantedSkills": ["skill.parry"]
+    },
+    {
+      "id": "runeforged-chiseled-targe",
+      "name": "Runeforged Chiseled Targe",
+      "ru": "Руннокованый рельефный тарджет",
+      "family": "targe",
+      "grantedSkills": ["skill.parry"]
+    },
+    {
+      "id": "runeforged-feathered-targe",
+      "name": "Runeforged Feathered Targe",
+      "ru": "Руннокованый украшенный перьями тарджет",
+      "family": "targe",
+      "grantedSkills": ["skill.parry"]
+    },
+    {
+      "id": "runeforged-stratified-targe",
+      "name": "Runeforged Stratified Targe",
+      "ru": "Руннокованый многослойный тарджет",
+      "family": "targe",
+      "grantedSkills": ["skill.parry"]
+    },
+    {
+      "id": "runeforged-carved-targe",
+      "name": "Runeforged Carved Targe",
+      "ru": "Руннокованый резной тарджет",
+      "family": "targe",
+      "grantedSkills": ["skill.parry"]
+    },
+    {
+      "id": "runeforged-mosaic-targe",
+      "name": "Runeforged Mosaic Targe",
+      "ru": "Руннокованый мозаичный тарджет",
+      "family": "targe",
+      "armour": {
+        "BlockChance": 25,
+        "Armour": 94,
+        "Evasion": 85,
+        "Ward": 42
+      },
+      "grantedSkills": ["skill.parry"]
+    },
+    {
+      "id": "runeforged-aureate-targe",
+      "name": "Runeforged Aureate Targe",
+      "ru": "Руннокованый золочёный тарджет",
+      "family": "targe",
+      "armour": {
+        "BlockChance": 25,
+        "Armour": 89,
+        "Evasion": 81,
+        "Ward": 63
+      },
+      "grantedSkills": ["skill.parry"]
+    },
+    {
+      "id": "runeforged-grand-targe",
+      "name": "Runeforged Grand Targe",
+      "ru": "Руннокованый великолепный тарджет",
+      "family": "targe",
+      "armour": {
+        "BlockChance": 25,
+        "Armour": 84,
+        "Evasion": 77,
+        "Ward": 83
+      },
+      "grantedSkills": ["skill.parry"]
+    },
+    {
+      "id": "runeforged-polished-targe",
+      "name": "Runeforged Polished Targe",
+      "ru": "Руннокованый полированный тарджет",
+      "family": "targe",
+      "grantedSkills": ["skill.parry"]
+    },
+    {
+      "id": "runeforged-stone-targe",
+      "name": "Runeforged Stone Targe",
+      "ru": "Руннокованый каменный тарджет",
+      "family": "targe",
+      "grantedSkills": ["skill.parry"]
+    },
+    {
+      "id": "runeforged-avian-targe",
+      "name": "Runeforged Avian Targe",
+      "ru": "Руннокованый оперённый тарджет",
+      "family": "targe",
+      "grantedSkills": ["skill.parry"]
+    },
+    {
+      "id": "runeforged-mammoth-targe",
+      "name": "Runeforged Mammoth Targe",
+      "ru": "Руннокованый тарджет на меху мамонта",
+      "family": "targe",
+      "grantedSkills": ["skill.parry"]
+    },
+    {
+      "id": "runeforged-baroque-targe",
+      "name": "Runeforged Baroque Targe",
+      "ru": "Руннокованый барочный тарджет",
+      "family": "targe",
+      "grantedSkills": ["skill.parry"]
+    },
+    {
+      "id": "runeforged-soaring-targe",
+      "name": "Runeforged Soaring Targe",
+      "ru": "Руннокованый парящий тарджет",
+      "family": "targe",
+      "grantedSkills": ["skill.parry"],
+      "implicitMods": ["TargeImplicitRemainReadiedVerisium1"]
+    },
+    {
+      "id": "runeforged-golden-targe",
+      "name": "Runeforged Golden Targe",
+      "ru": "Руннокованый золотой тарджет",
+      "family": "targe",
+      "grantedSkills": ["skill.parry"]
+    },
+    {
+      "id": "leather-buckler",
+      "name": "Leather Buckler",
+      "ru": "Кожаный баклер",
+      "family": "bucklers",
+      "grantedSkills": ["skill.parry"]
+    },
+    {
+      "id": "wooden-buckler",
+      "name": "Wooden Buckler",
+      "ru": "Деревянный баклер",
+      "family": "bucklers",
+      "grantedSkills": ["skill.parry"]
+    },
+    {
+      "id": "plated-buckler",
+      "name": "Plated Buckler",
+      "ru": "Облицованный баклер",
+      "family": "bucklers",
+      "grantedSkills": ["skill.parry"]
+    },
+    {
+      "id": "iron-buckler",
+      "name": "Iron Buckler",
+      "ru": "Железный баклер",
+      "family": "bucklers",
+      "grantedSkills": ["skill.parry"]
+    },
+    {
+      "id": "ridged-buckler",
+      "name": "Ridged Buckler",
+      "ru": "Ребристый баклер",
+      "family": "bucklers",
+      "grantedSkills": ["skill.parry"]
+    },
+    {
+      "id": "spiked-buckler",
+      "name": "Spiked Buckler",
+      "ru": "Баклер с шипом",
+      "family": "bucklers",
+      "grantedSkills": ["skill.parry"]
+    },
+    {
+      "id": "ringed-buckler",
+      "name": "Ringed Buckler",
+      "ru": "Баклер с кольцами",
+      "family": "bucklers",
+      "grantedSkills": ["skill.parry"]
+    },
+    {
+      "id": "edged-buckler",
+      "name": "Edged Buckler",
+      "ru": "Баклер с остриём",
+      "family": "bucklers",
+      "grantedSkills": ["skill.parry"]
+    },
+    {
+      "id": "laminate-buckler",
+      "name": "Laminate Buckler",
+      "ru": "Витой баклер",
+      "family": "bucklers",
+      "grantedSkills": ["skill.parry"]
+    },
+    {
+      "id": "pearl-buckler",
+      "name": "Pearl Buckler",
+      "ru": "Перламутровый баклер",
+      "family": "bucklers",
+      "grantedSkills": ["skill.parry"]
+    },
+    {
+      "id": "ornate-buckler",
+      "name": "Ornate Buckler",
+      "ru": "Украшенный баклер",
+      "family": "bucklers",
+      "armour": {
+        "BlockChance": 20,
+        "Evasion": 124
+      },
+      "grantedSkills": ["skill.parry"],
+      "alternateArmour": {
+        "BlockChance": 20,
+        "Evasion": 148
+      }
+    },
+    {
+      "id": "array-buckler",
+      "name": "Array Buckler",
+      "ru": "Колющий баклер",
+      "family": "bucklers",
+      "armour": {
+        "BlockChance": 20,
+        "Evasion": 135
+      },
+      "grantedSkills": ["skill.parry"]
+    },
+    {
+      "id": "aegis-buckler",
+      "name": "Aegis Buckler",
+      "ru": "Баклер эгиды",
+      "family": "bucklers",
+      "armour": {
+        "BlockChance": 20,
+        "Evasion": 139
+      },
+      "grantedSkills": ["skill.parry"]
+    },
+    {
+      "id": "oak-buckler",
+      "name": "Oak Buckler",
+      "ru": "Дубовый баклер",
+      "family": "bucklers",
+      "grantedSkills": ["skill.parry"]
+    },
+    {
+      "id": "painted-buckler",
+      "name": "Painted Buckler",
+      "ru": "Расписной баклер",
+      "family": "bucklers",
+      "grantedSkills": ["skill.parry"]
+    },
+    {
+      "id": "coiled-buckler",
+      "name": "Coiled Buckler",
+      "ru": "Кручёный баклер",
+      "family": "bucklers",
+      "grantedSkills": ["skill.parry"]
+    },
+    {
+      "id": "spikeward-buckler",
+      "name": "Spikeward Buckler",
+      "ru": "Баклер с колющим шипом",
+      "family": "bucklers",
+      "grantedSkills": ["skill.parry"]
+    },
+    {
+      "id": "jingling-buckler",
+      "name": "Jingling Buckler",
+      "ru": "Звенящий баклер",
+      "family": "bucklers",
+      "grantedSkills": ["skill.parry"]
+    },
+    {
+      "id": "bladeguard-buckler",
+      "name": "Bladeguard Buckler",
+      "ru": "Баклер с наконечником",
+      "family": "bucklers",
+      "grantedSkills": ["skill.parry"]
+    },
+    {
+      "id": "gutspike-buckler",
+      "name": "Gutspike Buckler",
+      "ru": "Баклер с заострённым шипом",
+      "family": "bucklers",
+      "grantedSkills": ["skill.parry"]
+    },
+    {
+      "id": "ancient-buckler",
+      "name": "Ancient Buckler",
+      "ru": "Древний баклер",
+      "family": "bucklers",
+      "grantedSkills": ["skill.parry"]
+    },
+    {
+      "id": "desert-buckler",
+      "name": "Desert Buckler",
+      "ru": "Баклер пустыни",
+      "family": "bucklers",
+      "grantedSkills": ["skill.parry"]
+    },
+    {
+      "id": "runeforged-leather-buckler",
+      "name": "Runeforged Leather Buckler",
+      "ru": "Руннокованый кожаный баклер",
+      "family": "bucklers",
+      "grantedSkills": ["skill.parry"]
+    },
+    {
+      "id": "runeforged-wooden-buckler",
+      "name": "Runeforged Wooden Buckler",
+      "ru": "Руннокованый деревянный баклер",
+      "family": "bucklers",
+      "grantedSkills": ["skill.parry"]
+    },
+    {
+      "id": "runeforged-plated-buckler",
+      "name": "Runeforged Plated Buckler",
+      "ru": "Руннокованый облицованный баклер",
+      "family": "bucklers",
+      "grantedSkills": ["skill.parry"]
+    },
+    {
+      "id": "runeforged-iron-buckler",
+      "name": "Runeforged Iron Buckler",
+      "ru": "Руннокованый железный баклер",
+      "family": "bucklers",
+      "grantedSkills": ["skill.parry"]
+    },
+    {
+      "id": "runeforged-ridged-buckler",
+      "name": "Runeforged Ridged Buckler",
+      "ru": "Руннокованый ребристый баклер",
+      "family": "bucklers",
+      "grantedSkills": ["skill.parry"]
+    },
+    {
+      "id": "runeforged-spiked-buckler",
+      "name": "Runeforged Spiked Buckler",
+      "ru": "Руннокованый баклер с шипом",
+      "family": "bucklers",
+      "grantedSkills": ["skill.parry"]
+    },
+    {
+      "id": "runeforged-ringed-buckler",
+      "name": "Runeforged Ringed Buckler",
+      "ru": "Руннокованый баклер с кольцами",
+      "family": "bucklers",
+      "grantedSkills": ["skill.parry"]
+    },
+    {
+      "id": "runeforged-edged-buckler",
+      "name": "Runeforged Edged Buckler",
+      "ru": "Руннокованый баклер с остриём",
+      "family": "bucklers",
+      "grantedSkills": ["skill.parry"]
+    },
+    {
+      "id": "runeforged-laminate-buckler",
+      "name": "Runeforged Laminate Buckler",
+      "ru": "Руннокованый витой баклер",
+      "family": "bucklers",
+      "grantedSkills": ["skill.parry"]
+    },
+    {
+      "id": "runeforged-pearl-buckler",
+      "name": "Runeforged Pearl Buckler",
+      "ru": "Руннокованый перламутровый баклер",
+      "family": "bucklers",
+      "grantedSkills": ["skill.parry"]
+    },
+    {
+      "id": "runeforged-ornate-buckler",
+      "name": "Runeforged Ornate Buckler",
+      "ru": "Руннокованый украшенный баклер",
+      "family": "bucklers",
+      "armour": {
+        "BlockChance": 20,
+        "Evasion": 124,
+        "Ward": 34
+      },
+      "grantedSkills": ["skill.parry"],
+      "alternateArmour": {
+        "BlockChance": 20,
+        "Evasion": 141,
+        "Ward": 35
+      }
+    },
+    {
+      "id": "runeforged-array-buckler",
+      "name": "Runeforged Array Buckler",
+      "ru": "Руннокованый колющий баклер",
+      "family": "bucklers",
+      "armour": {
+        "BlockChance": 20,
+        "Evasion": 122,
+        "Ward": 52
+      },
+      "grantedSkills": ["skill.parry"]
+    },
+    {
+      "id": "runeforged-aegis-buckler",
+      "name": "Runeforged Aegis Buckler",
+      "ru": "Руннокованый баклер эгиды",
+      "family": "bucklers",
+      "armour": {
+        "BlockChance": 20,
+        "Evasion": 111,
+        "Ward": 67
+      },
+      "grantedSkills": ["skill.parry"]
+    },
+    {
+      "id": "runeforged-spikeward-buckler",
+      "name": "Runeforged Spikeward Buckler",
+      "ru": "Руннокованый баклер с колющим шипом",
+      "family": "bucklers",
+      "grantedSkills": ["skill.parry"]
+    },
+    {
+      "id": "runeforged-jingling-buckler",
+      "name": "Runeforged Jingling Buckler",
+      "ru": "Руннокованый звенящий баклер",
+      "family": "bucklers",
+      "grantedSkills": ["skill.parry"]
+    },
+    {
+      "id": "runeforged-bladeguard-buckler",
+      "name": "Runeforged Bladeguard Buckler",
+      "ru": "Руннокованый баклер с наконечником",
+      "family": "bucklers",
+      "grantedSkills": ["skill.parry"]
+    },
+    {
+      "id": "runeforged-gutspike-buckler",
+      "name": "Runeforged Gutspike Buckler",
+      "ru": "Руннокованый баклер с заострённым шипом",
+      "family": "bucklers",
+      "grantedSkills": ["skill.parry"]
+    },
+    {
+      "id": "runeforged-ancient-buckler",
+      "name": "Runeforged Ancient Buckler",
+      "ru": "Руннокованый древний баклер",
+      "family": "bucklers",
+      "grantedSkills": ["skill.parry"]
+    },
+    {
+      "id": "runeforged-desert-buckler",
+      "name": "Runeforged Desert Buckler",
+      "ru": "Руннокованый баклер пустыни",
+      "family": "bucklers",
+      "grantedSkills": ["skill.parry"]
+    }
+  ],
+  "tiered": true,
+  "averageRolls": ["explicit.stat_2881298780"],
+  "tabs": {
+    "all": "Все источники",
+    "base": "Базовые",
+    "D": "Desecrated",
+    "Bloodmark": "Bloodmark",
+    "I": "Implicit",
+    "E": "Corrupted",
+    "skills": "Умения",
+    "essence": "Сущности",
+    "alloy": "Сплавы"
+  },
+  "sources": [
+    {
+      "file": "ModItem",
+      "kind": "explicit",
+      "rareCrafts": {
+        "EssenceAbyssPrefix": "essence",
+        "EssenceAbyssSuffix": "essence",
+        "AlloyRunicWardOnBlock1": "alloy",
+        "AlloyTotemPlacementSpeed1": "alloy",
+        "AlloyLocalWardIncreasePercent1": "alloy"
+      },
+      "groups": {
+        "MaximumResistances": ["MaximumElementalResistance"]
+      }
+    },
+    {
+      "file": "ModBloodmarked",
+      "kind": "explicit",
+      "exclusive": "Bloodmark",
+      "label": "Bloodmark"
+    },
+    {
+      "file": "ModVeiled",
+      "kind": "desecrated",
+      "exclusive": "Lightless",
+      "rareOnly": true
+    },
+    {
+      "file": "ModItemExclusive",
+      "kind": "implicit"
+    },
+    {
+      "file": "ModCorrupted",
+      "upgradeFile": "ModItemExclusive",
+      "kind": "enchant",
+      "exclusive": "Vaal",
+      "corrupted": true
+    }
+  ]
+}

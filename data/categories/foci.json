@@ -1,0 +1,357 @@
+{
+  "id": "foci",
+  "title": "Фокусы",
+  "icon": "focus",
+  "tradeCategory": "armour.focus",
+  "offHand": true,
+  "defaultBase": "",
+  "allBases": "Все фокусы",
+  "defaultRarity": "rare",
+  "limits": {
+    "rare": {
+      "P": 3,
+      "S": 3
+    },
+    "magic": {
+      "P": 1,
+      "S": 1
+    }
+  },
+  "families": {
+    "regular": "Фокусы"
+  },
+  "baseFile": "Bases_focus",
+  "equipment": "defence",
+  "defenceStats": ["energyShield", "ward"],
+  "bases": [
+    {
+      "id": "twig-focus",
+      "name": "Twig Focus",
+      "ru": "Фокус из веток",
+      "family": "regular"
+    },
+    {
+      "id": "woven-focus",
+      "name": "Woven Focus",
+      "ru": "Плетёный фокус",
+      "family": "regular"
+    },
+    {
+      "id": "antler-focus",
+      "name": "Antler Focus",
+      "ru": "Фокус из рогов",
+      "family": "regular"
+    },
+    {
+      "id": "engraved-focus",
+      "name": "Engraved Focus",
+      "ru": "Резной фокус",
+      "family": "regular"
+    },
+    {
+      "id": "tonal-focus",
+      "name": "Tonal Focus",
+      "ru": "Мелодичный фокус",
+      "family": "regular"
+    },
+    {
+      "id": "crystal-focus",
+      "name": "Crystal Focus",
+      "ru": "Кристальный фокус",
+      "family": "regular"
+    },
+    {
+      "id": "voodoo-focus",
+      "name": "Voodoo Focus",
+      "ru": "Фокус вуду",
+      "family": "regular"
+    },
+    {
+      "id": "plumed-focus",
+      "name": "Plumed Focus",
+      "ru": "Павлиний фокус",
+      "family": "regular"
+    },
+    {
+      "id": "runed-focus",
+      "name": "Runed Focus",
+      "ru": "Рунический фокус",
+      "family": "regular"
+    },
+    {
+      "id": "whorl-focus",
+      "name": "Whorl Focus",
+      "ru": "Витой фокус",
+      "family": "regular"
+    },
+    {
+      "id": "attuned-focus",
+      "name": "Attuned Focus",
+      "ru": "Гармоничный фокус",
+      "family": "regular",
+      "armour": {
+        "EnergyShield": 49
+      }
+    },
+    {
+      "id": "radiant-focus",
+      "name": "Radiant Focus",
+      "ru": "Сияющий фокус",
+      "family": "regular",
+      "sourceName": "Attuned Focus"
+    },
+    {
+      "id": "oracular-focus",
+      "name": "Oracular Focus",
+      "ru": "Фокус оракула",
+      "family": "regular",
+      "sourceName": "Magus Focus",
+      "armour": {
+        "EnergyShield": 54
+      }
+    },
+    {
+      "id": "wreath-focus",
+      "name": "Wreath Focus",
+      "ru": "Вязаный фокус",
+      "family": "regular"
+    },
+    {
+      "id": "staghorn-focus",
+      "name": "Staghorn Focus",
+      "ru": "Фокус из оленьего рога",
+      "family": "regular"
+    },
+    {
+      "id": "jingling-focus",
+      "name": "Jingling Focus",
+      "ru": "Звенящий фокус",
+      "family": "regular"
+    },
+    {
+      "id": "arrayed-focus",
+      "name": "Arrayed Focus",
+      "ru": "Узорный фокус",
+      "family": "regular"
+    },
+    {
+      "id": "cultist-focus",
+      "name": "Cultist Focus",
+      "ru": "Фокус культиста",
+      "family": "regular"
+    },
+    {
+      "id": "hallowed-focus",
+      "name": "Hallowed Focus",
+      "ru": "Освящённый фокус",
+      "family": "regular"
+    },
+    {
+      "id": "druidic-focus",
+      "name": "Druidic Focus",
+      "ru": "Друидский фокус",
+      "family": "regular"
+    },
+    {
+      "id": "leyline-focus",
+      "name": "Leyline Focus",
+      "ru": "Фокус лучей",
+      "family": "regular"
+    },
+    {
+      "id": "sacred-focus",
+      "name": "Sacred Focus",
+      "ru": "Священный фокус",
+      "family": "regular"
+    },
+    {
+      "id": "tasalian-focus",
+      "name": "Tasalian Focus",
+      "ru": "Фокус Тасалио",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-twig-focus",
+      "name": "Runeforged Twig Focus",
+      "ru": "Руннокованый фокус из веток",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-woven-focus",
+      "name": "Runeforged Woven Focus",
+      "ru": "Руннокованый плетёный фокус",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-antler-focus",
+      "name": "Runeforged Antler Focus",
+      "ru": "Руннокованый фокус из рогов",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-engraved-focus",
+      "name": "Runeforged Engraved Focus",
+      "ru": "Руннокованый резной фокус",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-tonal-focus",
+      "name": "Runeforged Tonal Focus",
+      "ru": "Руннокованый мелодичный фокус",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-crystal-focus",
+      "name": "Runeforged Crystal Focus",
+      "ru": "Руннокованый кристальный фокус",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-voodoo-focus",
+      "name": "Runeforged Voodoo Focus",
+      "ru": "Руннокованый фокус вуду",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-plumed-focus",
+      "name": "Runeforged Plumed Focus",
+      "ru": "Руннокованый павлиний фокус",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-runed-focus",
+      "name": "Runeforged Runed Focus",
+      "ru": "Руннокованый рунический фокус",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-whorl-focus",
+      "name": "Runeforged Whorl Focus",
+      "ru": "Руннокованый витой фокус",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-elegant-focus",
+      "name": "Runeforged Elegant Focus",
+      "ru": "Руннокованый изящный фокус",
+      "family": "regular",
+      "armour": {
+        "EnergyShield": 49,
+        "Ward": 42
+      }
+    },
+    {
+      "id": "runeforged-attuned-focus",
+      "name": "Runeforged Attuned Focus",
+      "ru": "Руннокованый гармоничный фокус",
+      "family": "regular",
+      "armour": {
+        "EnergyShield": 46,
+        "Ward": 63
+      }
+    },
+    {
+      "id": "runeforged-magus-focus",
+      "name": "Runeforged Magus Focus",
+      "ru": "Руннокованый фокус волшебника",
+      "family": "regular",
+      "armour": {
+        "EnergyShield": 43,
+        "Ward": 83
+      }
+    },
+    {
+      "id": "runeforged-arrayed-focus",
+      "name": "Runeforged Arrayed Focus",
+      "ru": "Руннокованый узорный фокус",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-cultist-focus",
+      "name": "Runeforged Cultist Focus",
+      "ru": "Руннокованый фокус культиста",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-hallowed-focus",
+      "name": "Runeforged Hallowed Focus",
+      "ru": "Руннокованый освящённый фокус",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-druidic-focus",
+      "name": "Runeforged Druidic Focus",
+      "ru": "Руннокованый друидский фокус",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-leyline-focus",
+      "name": "Runeforged Leyline Focus",
+      "ru": "Руннокованый фокус лучей",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-sacred-focus",
+      "name": "Runeforged Sacred Focus",
+      "ru": "Руннокованый священный фокус",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-tasalian-focus",
+      "name": "Runeforged Tasalian Focus",
+      "ru": "Руннокованый фокус Тасалио",
+      "family": "regular"
+    }
+  ],
+  "tiered": true,
+  "tabs": {
+    "all": "Все источники",
+    "base": "Базовые",
+    "D": "Desecrated",
+    "Bloodmark": "Bloodmark",
+    "E": "Corrupted",
+    "essence": "Сущности",
+    "alloy": "Сплавы"
+  },
+  "sources": [
+    {
+      "file": "ModItem",
+      "kind": "explicit",
+      "rareCrafts": {
+        "EssenceAbyssPrefix": "essence",
+        "EssenceAbyssSuffix": "essence",
+        "EssenceManaCostReduction": "essence",
+        "AlloyExposureEffect1": "alloy",
+        "AlloyCastSpeedDamageAsExtraColdHybridOneHand1": "alloy",
+        "AlloyTotemPlacementSpeed1": "alloy",
+        "AlloyLocalWardIncreasePercent1": "alloy"
+      },
+      "groups": {
+        "IncreaseSocketedGemLevel": ["GlobalIncreaseSpellSkillGemLevel"],
+        "IncreasedCastSpeed": ["CastSpeedDamageAsExtraColdHybrid"]
+      }
+    },
+    {
+      "file": "ModBloodmarked",
+      "kind": "explicit",
+      "exclusive": "Bloodmark",
+      "label": "Bloodmark"
+    },
+    {
+      "file": "ModVeiled",
+      "kind": "desecrated",
+      "exclusive": "Lightless",
+      "rareOnly": true,
+      "groups": {
+        "IncreaseSocketedGemLevel": ["GlobalIncreaseMinionSpellSkillGemLevel"]
+      }
+    },
+    {
+      "file": "ModCorrupted",
+      "upgradeFile": "ModItemExclusive",
+      "kind": "enchant",
+      "exclusive": "Vaal",
+      "corrupted": true
+    }
+  ]
+}

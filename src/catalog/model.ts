@@ -3,6 +3,12 @@ export const attributes = ['str', 'dex', 'int'] as const;
 export type Attribute = (typeof attributes)[number];
 export type Slot = 'P' | 'S' | 'E' | 'I' | 'R';
 export type Limits = { P: number; S: number };
+export type DefenceStat = 'armour' | 'evasion' | 'energyShield' | 'ward' | 'blockChance';
+export interface TradeFamily {
+  category: string;
+  defenceStats?: DefenceStat[];
+  shortcutIcon?: string;
+}
 export interface Base {
   id: string;
   name: string;
@@ -53,6 +59,8 @@ export interface Category {
   defaultRarity: string;
   limits: Record<string, Limits>;
   families: Record<string, string>;
+  // With Trade subcategories "regular" is the entire pool, including every family.
+  tradeFamilies?: Record<string, TradeFamily>;
   bases: Base[];
   tabs: Record<string, string>;
   showAffix?: boolean;
@@ -63,6 +71,7 @@ export interface Category {
   baseFile?: string;
   groupByRequirements?: boolean;
   equipment?: 'defence' | 'damage' | 'caster';
+  defenceStats?: DefenceStat[];
   weaponHands?: 1 | 2;
   offHand?: boolean;
   // Trade filter sections outside stat groups, e.g. weapon or armour properties.
