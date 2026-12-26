@@ -11,7 +11,11 @@ export function analysis(catalog: Catalog, s: State) {
   const { stats, config } = catalog;
   const invalidProperties = new Set<string>();
   const cap = levelCap(s);
-  const bases = calculationBases(catalog, s);
+  const bases = calculationBases(
+    catalog,
+    s,
+    rows.some((r) => stats[r.id]?.slot === 'I'),
+  );
   if (!bases.length) errors.push('Проверьте категорию и базу предмета.');
   if (!supportsRarity(catalog, s)) errors.push('Недоступная редкость предмета.');
   if (s.itemLevel !== undefined && (!Number.isInteger(s.itemLevel) || s.itemLevel < 1))
@@ -90,7 +94,9 @@ export function analysis(catalog: Catalog, s: State) {
         errors.push(key + 'Неизвестный фильтр ' + r.id);
         continue;
       }
-      if (!available(catalog, m, s)) errors.push(key + m.en + ' недоступно на этой базе.');
+      if (m.rareOnly && s.rarity === 'magic')
+        errors.push(key + m.en + ' доступно только на редких предметах.');
+      else if (!available(catalog, m, s)) errors.push(key + m.en + ' недоступно на этой базе.');
       if (!valid(r.lo) || !valid(r.hi) || (r.lo !== '' && r.hi !== '' && num(r.lo)! > num(r.hi)!))
         errors.push(key + m.en + ' — проверьте границы.');
       if (g.type === 'weight' && (m.min === null || !valid(r.w) || !num(r.w)))

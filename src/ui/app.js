@@ -5,7 +5,13 @@ import { isTotal } from '../catalog/equipment';
 import { renderProperties, setTotalsOpen, updateTotals } from './properties';
 import { groupLabel, renderGroups } from './editor';
 import { $, esc, options } from './dom';
-import { category, available as supports, blank, exactRequirements } from '../catalog/availability';
+import {
+  category,
+  available as supports,
+  blank,
+  candidates,
+  commonRequirements,
+} from '../catalog/availability';
 import { allRows, group, modes, statuses, currencies, leagues, num } from '../engine/model';
 import { rollBounds, balancedWeights } from '../engine/variants';
 import { analysis } from '../engine/analysis';
@@ -31,6 +37,8 @@ export function mount(db) {
     chronomancyExample,
     helmetExample,
     berserkingExample,
+    bodyExample,
+    soulExample,
   } = examples(categories);
   const store = storage(() => localStorage),
     { get, put } = store;
@@ -106,7 +114,15 @@ export function mount(db) {
   $('corrupt').innerHTML = options({ '': 'Любое', true: 'Да', false: 'Нет' });
   const controls = ['league', 'price', 'status', 'currency', 'rarity', 'corrupt'];
   function resetView() {
-    tab = 'all';
+    const c = currentCatalog();
+    const base = c.config.bases.find((b) => b.id === s.base);
+    const source = base?.implicitMods?.map((key) => c.config.implicitTagSources?.[key]).find(Boolean);
+    tab =
+      source ||
+      allRows(s)
+        .map((r) => c.stats[r.id]?.baseHint)
+        .find(Boolean) ||
+      'all';
     $('search').value = '';
     $('tag').value = '';
     $('catalog').scrollTop = 0;
@@ -459,8 +475,7 @@ export function mount(db) {
     const option = e.target.closest('[data-attribute]');
     if (option) {
       const { attribute, rule } = option.dataset;
-      const selected = config().bases.find((b) => b.id === s.base);
-      const rules = selected ? exactRequirements(selected.requirements) : { ...s.requirements };
+      const rules = s.base ? commonRequirements(candidates(currentCatalog(), s)) : { ...s.requirements };
       if ((rules[attribute] ?? 'any') === rule) return;
       if (rule === 'any') delete rules[attribute];
       else rules[attribute] = rule;
@@ -487,11 +502,15 @@ export function mount(db) {
     },
     true,
   );
-  $('tabs').onchange = (e) => {
-    if (e.target.id !== 'modSource') return;
-    tab = e.target.value;
+  function showSource(key) {
+    tab = key;
     catalog();
     $('modSource').focus({ preventScroll: true });
+  }
+  $('tabs').onchange = (e) => {
+    if (e.target.id !== 'modSource') return;
+    if (tab === 'all' && e.target.value === 'all') $('search').value = '';
+    showSource(e.target.value);
   };
   $('tabs').onclick = (e) => {
     if (e.target.closest('[data-fold-sources]')) {
@@ -519,6 +538,8 @@ export function mount(db) {
     }
   });
   $('catalog').onclick = (e) => {
+    const shortcut = e.target.closest('[data-show-source]');
+    if (shortcut) return showSource(shortcut.dataset.showSource);
     if (e.target.closest('[data-clear]')) {
       $('search').value = '';
       $('tag').value = '';
@@ -701,6 +722,8 @@ export function mount(db) {
         name: 'Пример · Шлем с +10 к максимуму свирепости и свирепостью при получении удара',
         state: berserkingExample(),
       },
+      { name: 'Пример · Доспех с бронёй от 1000, здоровьем и духом', state: bodyExample() },
+      { name: 'Пример · Наряд призывателя с духом от базы, префикса и руны', state: soulExample() },
     ];
     modal(
       'Пресеты',
@@ -820,12 +843,14 @@ export function mount(db) {
 <p><strong>Кольца.</strong> Выберите базу или оставьте «Все кольца». По умолчанию поиск охватывает все блоки. Нажмите на заголовок, чтобы свернуть блок, или выберите нужный источник в списке «Все источники». В блоке Implicit можно задать собственное свойство базы, в том числе пару сопротивлений для Two-Stone Ring. Это свойство не занимает места префикса или суффикса.</p>
 <p><strong>Амулеты.</strong> Для поиска по духу, здоровью или уровню чар откройте «Базовые». В блоке «Умения» можно выбрать умение амулета и задать его уровень. У амулетов горести, предвестия и отсутствия бывает по одному такому умению. Чтобы искать любое из нескольких, добавьте их в группу COUNT с минимумом 1.</p>
 <p><strong>Пояса.</strong> В блоке Implicit можно одновременно выбрать бонус базы и число ячеек для оберегов. Для двух ячеек укажите минимум 2. Вторая доступна с iLvl 30. У Forking, Invoking, Sinew и Stalking Belt всегда одна собственная ячейка. Дополнительная ячейка Bloodmark задаётся отдельно. Варианты «Наследия волшебника» ищутся по названию.</p>
-<p><strong>Перчатки, сапоги и шлемы.</strong> У каждой характеристики три кнопки. × исключает требование, – оставляет его на ваше усмотрение, ✓ делает обязательным. Например, выберите × для STR, – для DEX и ✓ для INT, чтобы искать базы INT или INT/DEX. Круговая стрелка сбрасывает только требования. Рядом показаны диапазоны базовой защиты без качества и модификаторов. Ссылка с конкретной базой сохраняет её до изменения требований.</p>
+<p><strong>Перчатки, сапоги, шлемы и броня.</strong> У каждой характеристики три кнопки. × исключает требование, – оставляет его на ваше усмотрение, ✓ делает обязательным. Например, выберите × для STR, – для DEX и ✓ для INT, чтобы искать базы INT или INT/DEX. Круговая стрелка сбрасывает только требования. Рядом показаны диапазоны базовой защиты без качества и модификаторов. Ссылка с конкретной базой сохраняет её до изменения требований.</p>
 <p><strong>Руны перчаток.</strong> «Охота Колра» открывает свойства Меткого стрелка, «Мрачность Катлы» — Разложения. Выберите источник или найдите свойство по названию руны. Для +2 к уровню умений снарядов добавьте суффикс из «Охоты Колра» и задайте минимум 2.</p>
 <p><strong>Скорость сапог.</strong> Базовый префикс даёт до 35% скорости передвижения. «Сидерий Утреда» открывает альтернативный префикс Хрономантии со скоростью до 32% и защитой от замедления. У обоих префиксов один фильтр скорости. Для поиска именно Хрономантии добавьте в AND ослабление замедления из блока руны. Бонус от осквернения выбирается отдельно в Corrupted.</p>
 <p><strong>Итоговые характеристики.</strong> Укажите минимум, максимум или обе границы в панели «Ваш запрос». Например, для перчаток можно задать уклонение от 180 и энергетический щит от 50, а в группе AND выбрать здоровье. Trade проверит все три условия. Расчёт весов учитывает только аффиксы. Нажмите на заголовок, чтобы свернуть поля и увидеть заданные границы. Круговая стрелка в заголовке очищает только этот блок.</p>
 <p><strong>Шлемы.</strong> Для +2 к уровню всех умений приспешников выберите базовый суффикс и задайте минимум 2. Бонус от осквернения задаётся отдельно в Corrupted. Чтобы найти свойства Неистовства, выберите «Резня Вораны» в списке источников или введите название руны в поиск.</p>
-<p>У колец, амулетов, поясов, перчаток, сапог и шлемов iLvl показывает уровень предмета для верхнего доступного тира. Поле «Уровень предмета до» в дополнительных фильтрах ограничивает доступные тиры. Средний урон указан отдельно для каждого тира. Например, урон от 1 до 30 даёт 15,5.</p>
+<p><strong>Броня.</strong> В блоке Implicit можно искать собственные свойства доспехов по названию базы. Например, у наряда призывателя есть свой бонус к духу. Его можно совместить с обычным префиксом на дух и процентным бонусом от руны «Присмотр Медведя».</p>
+<p><strong>Цепкая кольчуга.</strong> Выберите её в списке источников в разделе «Особые базы» или введите название в поиск. Для поиска всех её вариантов добавьте «Может иметь свойства колец» из Implicit в группу AND. Чтобы добавить здоровье или другие обычные свойства, вернитесь к «Общим свойствам». Выбор источника меняет только список, все условия запроса сохраняются.</p>
+<p>У экипировки iLvl показывает уровень предмета для верхнего доступного тира. Поле «Уровень предмета до» в дополнительных фильтрах ограничивает доступные тиры. Средний урон указан отдельно для каждого тира. Например, урон от 1 до 30 даёт 15,5.</p>
 <p>Для редких колец и амулетов расчёт учитывает лимиты выбранной базы, для магических принимает по одному префиксу и суффиксу. При поиске по всем базам берётся лучший результат. Свойства Genesis Tree и Bloodmark отмечены в списке. Допускается по одному свойству Bloodmark, Desecrated и Corrupted. Условия их получения и усиление катализаторами в расчёт не входят.</p>
 <p><strong>Расчёт для самоцветов</strong> допускает до двух префиксов и двух суффиксов (по одному для магических), одно зачарование Corrupted и один аффикс Desecrated, в том числе парный. Цветные точки отражают доступность, не вероятность. При выборе всех баз расчёт берёт лучший из трёх вариантов. Trade получает категорию Jewel без ограничения разновидности.</p>
 <p>Оценка не учитывает необычные результаты крафта, изменение силы свойств, взаимодействия радиуса и дополнительные аффиксы. При прямом поиске предупреждения не мешают открыть Trade. Если выбран Time-Lost, «Малые» и «Значимые» относятся к пассивным умениям в радиусе.</p>
@@ -837,5 +862,6 @@ export function mount(db) {
     $('mobile').classList.toggle('show', !es[0].isIntersecting && es[0].boundingClientRect.top > 0),
   ).observe(document.querySelector('aside'));
   bindGroupDrag();
+  resetView();
   full();
 }

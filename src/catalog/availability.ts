@@ -31,6 +31,15 @@ export function exactRequirements(required: Attribute[]): Requirements {
   return Object.fromEntries(attributes.map((k) => [k, required.includes(k) ? 'required' : 'excluded']));
 }
 
+// A Trade type can cover several variants with different attribute requirements.
+export function commonRequirements(bases: Base[]): Requirements {
+  const rules = exactRequirements(bases[0]?.requirements ?? []);
+  for (const key of attributes) {
+    if (bases.some((b) => b.requirements?.includes(key) !== (rules[key] === 'required'))) delete rules[key];
+  }
+  return rules;
+}
+
 export function matchesRequirements(base: Base, rules: Requirements) {
   return attributes.every((k) => !rules[k] || base.requirements?.includes(k) === (rules[k] === 'required'));
 }
@@ -48,16 +57,18 @@ export function candidates({ config }: Catalog, s: Selection) {
       ))
   )
     return [];
+  const type = config.groupByRequirements && s.base && config.bases.find((b) => b.id === s.base)?.name;
   return config.bases.filter(
     (b) =>
       s.category === config.id &&
       b.family === s.family &&
-      (!s.base || s.base === b.id) &&
+      (!s.base || b.id === s.base || b.name === type) &&
       (!rules || matchesRequirements(b, rules)) &&
       (!s.rarity || s.rarity === 'nonunique' || Object.hasOwn(b.limits ?? config.limits, s.rarity)),
   );
 }
 export function available(c: Catalog, m: DisplayRow, s: Selection) {
+  if (m.rareOnly && s.rarity === 'magic') return false;
   return candidates(c, s).some((b) => m.baseIds.includes(b.id));
 }
 export function tierApplies(tier: Tier, baseId: string, rarity: string) {
@@ -70,15 +81,20 @@ export function limitsFor(c: Catalog, base: Base, rarity: string) {
 // Base defence values are sent to Trade separately. Only the available tiers and
 // affix limits affect the local optimiser, so evaluate identical pools once.
 const pools = new WeakMap<Catalog, Map<Base, number>>();
-export function calculationBases(c: Catalog, s: Selection) {
+const poolsWithoutImplicits = new WeakMap<Catalog, Map<Base, number>>();
+export function calculationBases(c: Catalog, s: Selection, includeImplicits = true) {
   const bases = candidates(c, s);
   if (bases.length < 2) return bases;
-  let ids = pools.get(c);
+  // Distinct innate bonuses do not consume affix slots. They only distinguish
+  // two otherwise equivalent bases when the search uses an implicit filter.
+  const cache = includeImplicits ? pools : poolsWithoutImplicits;
+  let ids = cache.get(c);
   if (!ids) {
     ids = new Map<Base, number>();
     const signatures = new Map<string, number>();
+    const modifiers = includeImplicits ? c.modifiers : c.modifiers.filter((m) => m.slot !== 'I');
     for (const base of c.config.bases) {
-      const signature = c.modifiers
+      const signature = modifiers
         .map((m) =>
           m.bases.includes(base.id)
             ? m.tiers.map((t) => (t.excludeBases?.includes(base.id) ? '0' : '1')).join('')
@@ -88,7 +104,7 @@ export function calculationBases(c: Catalog, s: Selection) {
       if (!signatures.has(signature)) signatures.set(signature, signatures.size);
       ids.set(base, signatures.get(signature)!);
     }
-    pools.set(c, ids);
+    cache.set(c, ids);
   }
   const seen = new Set<string>();
   return bases.filter((b) => {

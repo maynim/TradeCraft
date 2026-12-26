@@ -59,21 +59,38 @@ export function renderSections(
   empty: string,
 ) {
   const box = $('catalog')!;
+  // Keep the entire extra pool together, including implicits and corruptions.
+  // The source selector only changes the catalog, never the active Trade query.
+  const specials = new Set(Object.values(config.implicitTagSources ?? {}));
+  const dedicated = specials.has(filter);
+  const filters: Record<string, string> = {};
+  const extraFilters: Record<string, string> = {};
   const groups = new Map<string, DisplayRow[]>();
+  const counts = new Map<string, number>();
+  let general = 0;
   for (const key of Object.keys(config.tabs)) if (key !== 'all') groups.set(key, []);
   for (const m of pool) {
     const key = source(m);
+    if (m.baseHint) {
+      counts.set(m.baseHint, (counts.get(m.baseHint) ?? 0) + 1);
+      if (filter !== m.baseHint) continue;
+    } else {
+      general++;
+      counts.set(key, (counts.get(key) ?? 0) + 1);
+      if (filter !== 'all' && filter !== key) continue;
+    }
     if (!groups.has(key)) groups.set(key, []);
     groups.get(key)!.push(m);
   }
-  const filters: Record<string, string> = { all: config.tabs.all + ' · ' + pool.length };
+  filters.all = config.tabs.all + ' · ' + general;
   const pairs = new Map<string, string[]>();
   const sides = new Set<'left' | 'right'>();
   for (const [key, items] of groups) {
     const title = config.tabs[key] ?? key;
     const runeSource = config.sources.some((src) => src.runes?.[key]);
-    filters[key] = (runeSource ? 'Руна · ' : '') + title + ' · ' + items.length;
-    if (filter !== 'all' && filter !== key) continue;
+    const menu = specials.has(key) ? extraFilters : filters;
+    menu[key] = (runeSource ? 'Руна · ' : '') + title + ' · ' + (counts.get(key) ?? 0);
+    if (!items.length) continue;
     for (const slot of ['P', 'S', 'I', 'E'] as const) {
       const rows = items.filter((m) => m.slot === slot);
       if (!rows.length) continue;
@@ -87,17 +104,33 @@ export function renderSections(
     }
   }
   $('tabs')!.innerHTML =
-    '<select id="modSource" aria-label="Источник свойств">' +
+    '<select id="modSource" aria-label="Источник свойств"' +
+    (dedicated ? ' class="specialSource"' : '') +
+    '>' +
     options(filters, filter) +
+    (specials.size ? '<optgroup label="Особые базы">' + options(extraFilters, filter) + '</optgroup>' : '') +
     '</select>' +
     '<button type="button" class="foldSources" data-fold-sources>' +
     icon('down') +
     icon('down') +
     '</button>';
   box.classList.toggle('single', sides.size < 2);
-  box.innerHTML =
-    Array.from(pairs.values(), (panels) => '<div class="sourceRow">' + panels.join('') + '</div>').join('') ||
-    empty;
+  const panels = Array.from(
+    pairs.values(),
+    (items) => '<div class="sourceRow">' + items.join('') + '</div>',
+  ).join('');
+  const links =
+    filter === 'all'
+      ? [...specials]
+          .filter((key) => counts.get(key))
+          .map(
+            (key) =>
+              `<button class="specialLink" data-show-source="${esc(key)}">${icon('ring')}<strong>${esc(config.tabs[key])}</strong>
+       <span>${counts.get(key)}</span>${icon('down')}</button>`,
+          )
+          .join('')
+      : '';
+  box.innerHTML = panels + links || empty;
   updateFoldButton();
 }
 

@@ -294,9 +294,9 @@ footer{flex-wrap:wrap}#bottom .square{width:40px}
 .coin .tabs button{padding:0 8px}
 .coin .empty button{display:inline}
 @media(min-width:1051px) and (max-height:875px){#coinArt{width:46px;height:46px}}
-@media(max-width:1800px){#categories{margin-left:0}.league{margin-left:0}#categories button{font-size:12px;padding:0 8px}.brandnote{display:none}}
-@media(max-width:1610px){.actions button:not(.square) .icon{display:none}nav{gap:6px}}
-@media(max-width:1439px){#categories .icon{display:none}}
+@media(max-width:1880px){#categories{margin-left:0}.league{margin-left:0}#categories button{font-size:12px;padding:0 8px}.brandnote{display:none}}
+@media(max-width:1690px){.actions button:not(.square) .icon{display:none}nav{gap:6px}}
+@media(max-width:1519px){#categories .icon{display:none}}
 @media(max-width:1050px){
 nav{height:auto;flex-wrap:wrap;padding-top:9px;padding-bottom:9px;gap:7px}
 .league{order:5;flex:1 0 100%}.league input{width:100%;height:30px}.league span{display:flex}
@@ -458,6 +458,12 @@ span.tierMetrics{cursor:default}
 .tierLine.excluded{opacity:.52}
 .tiered .tabs{gap:7px}
 .tiered .tabs select{flex:1;height:100%;font-size:13px}
+.tiered .tabs .specialSource{color:var(--gold);border-color:#826745}
+.specialLink{grid-column:1/-1;justify-content:start;gap:7px;height:var(--head-height);padding:0 10px;background:#1e1c20;border-color:#494037;color:var(--accent);font-size:13px}
+.specialLink:hover{background:#292329;border-color:#826745}
+.specialLink strong{font-weight:600}
+.specialLink span{color:var(--muted);font-size:12px}
+.specialLink .icon:last-child{margin-left:auto;transform:rotate(-90deg);width:14px}
 .tiered .tabs .foldSources{flex:none;display:grid;justify-items:center;align-content:center;gap:0;width:36px;background:#191c25;border-color:#373b49}
 .foldSources .icon{width:15px;height:15px;margin:-3px}
 .foldSources .icon:first-child,.foldSources.unfold .icon:last-child{transform:rotate(0)}
@@ -484,13 +490,17 @@ span.tierMetrics{cursor:default}
 }
 @container(max-width:330px){.tierDamage{flex-direction:column}}
 
-@media(1050px < width <= 1610px){nav{padding:0 15px}.league span{display:none}.brand{font-size:24px}}
-@media(min-width:951px) and (max-width:1230px){#categories button{padding-inline:4px}}
-@media(1050px < width <= 1150px){
+@media(1050px < width <= 1690px){nav{padding:0 15px}.league span{display:none}.brand{font-size:24px}}
+@media(min-width:951px) and (max-width:1290px){#categories button{padding-inline:4px}}
+@media(1050px < width <= 1210px){
   .brand,.actions{gap:5px}
   .brand{font-size:21px}.brand svg{height:25px}
   .league input{padding:0 6px;font-size:12px}
   .actions button:not(.square){padding-inline:7px;font-size:12px}
+}
+@media(1050px < width <= 1110px){
+  .actions #import{font-size:0;gap:0;width:36px}
+  .actions #import .icon{display:block}
 }
 @media(max-width:810px){
   .tiered #bases{flex:1 0 100%;gap:8px 12px;flex-wrap:wrap}
@@ -502,11 +512,12 @@ span.tierMetrics{cursor:default}
   .baseInfo{font-size:12px;line-height:1.25}
   .tiered #bases{gap:8px}
 }
-@media(max-width:575px){
+@media(max-width:650px){
   #categories{flex-wrap:wrap}
-  #categories button{flex:1 0 23%;height:30px;gap:4px;padding-inline:1px}
+  #categories button{flex:1 0 18%;height:30px;gap:4px;padding-inline:1px}
 }
-@media(min-width:420px) and (max-width:575px){#categories .icon{display:block;width:14px}}
+@media(max-width:460px){#categories button{flex-basis:30%}}
+@media(max-width:460px),(min-width:520px) and (max-width:650px){#categories .icon{display:block;width:14px}}
 @media(max-width:369px){#categories button{font-size:11px}}
 
 /* Attribute requirements share the same bar height as the other equipment categories. */

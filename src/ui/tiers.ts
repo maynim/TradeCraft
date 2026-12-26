@@ -12,7 +12,7 @@ import { levelCap } from '../engine/model';
 import { meanDamage } from '../engine/variants';
 import {
   candidates,
-  exactRequirements,
+  commonRequirements,
   limitsFor,
   matchesRequirements,
   tierApplies,
@@ -99,9 +99,21 @@ function baseSelect(c: Catalog, s: State, lang: Language, list: Base[]) {
 // Hybrid defence affixes can share the same primary line.
 function pairedDefence(c: Catalog, m: DisplayRow, tier: Tier, lang: Language) {
   if (!m.extra || !c.config.bases[0].armour) return '';
+  if (tier.effects.length === 3) {
+    // A hybrid can grant two flat defences and a percentage bonus to both.
+    return tier.effects
+      .filter((e) => e.statId !== m.id)
+      .map(({ statId }) => {
+        const stat = c.stats[statId];
+        const keys = defenceKeys.filter((k) => stat.en.includes(defences[k].en));
+        return (stat.percent ? '% ' : '+') + keys.map((k) => shortDefence[k]).join('/');
+      })
+      .join(', ');
+  }
   const other = tier.effects.find((e) => e.statId !== m.id);
   if (!other) return '';
   const text = c.stats[other.statId].en;
+  if (text.includes('to Spirit')) return lang === 'ru' ? 'Дух' : 'Spirit';
   if (text.includes('maximum Life')) return lang === 'ru' ? 'Здоровье' : 'Life';
   if (text.includes('maximum Mana')) return lang === 'ru' ? 'Мана' : 'Mana';
   if (text.includes('Light Radius')) return lang === 'ru' ? 'Обзор' : 'Light Radius';
@@ -153,7 +165,7 @@ function requirementSelector(
   slots: string,
   allBases = 'Все базы',
 ) {
-  const rules = selected?.requirements ? exactRequirements(selected.requirements) : (s.requirements ?? {});
+  const rules = selected ? commonRequirements(bases) : (s.requirements ?? {});
   const combinations = [
     ...new Set(bases.map((b) => combinationLabel(b.requirements ?? []) || 'Без требований')),
   ].sort((a, b) => a.length - b.length);
@@ -164,7 +176,7 @@ function requirementSelector(
       : combinations.length <= 2
         ? combinations.join(' или ')
         : requirementLabel(rules);
-  const count = baseCount(bases.length);
+  const count = baseCount(new Set(bases.map((b) => b.name)).size);
   const summary = defenceSummary(bases, lang);
   const title = [count, ...combinations].join(' · ');
   return (
@@ -182,7 +194,7 @@ function requirementSelector(
 
 export function baseSelector(c: Catalog, s: State, lang: Language, list: Base[]) {
   const selected = list.find((b) => b.id === s.base);
-  const matching = selected ? [selected] : s.requirements ? candidates(c, s) : list;
+  const matching = selected || s.requirements ? candidates(c, s) : list;
   const innate = c.rows.filter((m) => m.slot === 'I');
   const common = innate.filter((m) => list.length > 1 && m.baseIds.length === c.config.bases.length);
   const implicit = innate.filter((m) => selected && !common.includes(m) && m.baseIds.includes(selected.id));
@@ -252,17 +264,24 @@ export function tierView(c: Catalog, s: State, m: DisplayRow, lang: Language) {
   const allowed = tiers.filter((t) => t.itemLevel <= cap);
   const active = allowed.length ? allowed : tiers;
   const line = tierRange(active, m.id, m[lang], true);
-  const baseNames =
+  const names =
     m.slot === 'I' && m.baseIds.length < c.config.bases.length
-      ? c.config.bases
-          .filter((b) => m.baseIds.includes(b.id))
-          .map((b) => name(b, lang))
-          .join(', ')
-      : '';
-  const prefix = baseNames || pairedDefence(c, m, active[0], lang);
+      ? [
+          ...new Set(
+            candidates(c, s)
+              .filter((b) => m.baseIds.includes(b.id))
+              .map((b) => name(b, lang)),
+          ),
+        ]
+      : [];
+  const baseNames = names.join(', ');
+  const shortName =
+    c.config.groupByRequirements && names.length > 1 ? names[0] + ' и ещё ' + (names.length - 1) : baseNames;
+  const prefix = shortName || pairedDefence(c, m, active[0], lang);
   const description = [prefix, tierRange(active, m.id, m[lang])].filter(Boolean).join(' · ');
   const label = prefix ? '<span class="tierHint">' + esc(prefix) + '</span> ' : '';
   const annotations: string[] = [];
+  if (baseNames !== shortName) annotations.push(baseNames);
   if (m.extra) {
     for (const { statId } of active[0].effects) {
       if (statId !== m.id) annotations.push('В паре с ' + tierRange(active, statId, c.stats[statId][lang]));

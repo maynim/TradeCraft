@@ -27,6 +27,8 @@ export interface Source {
   kind: string;
   label?: string;
   tagLabels?: Record<string, string>;
+  groups?: Record<string, string[]>;
+  implicitTagsOnUpgradeOnly?: boolean;
   runes?: Record<string, { name: string; filter: string }>;
   sharedImplicits?: Record<string, { itemLevel: number; excludeBases?: string[] }>;
   optionMods?: string[];
@@ -52,6 +54,7 @@ export interface Category {
   tiered?: boolean;
   averageRolls?: string[];
   sources: Source[];
+  implicitTagSources?: Record<string, string>;
   baseFile?: string;
   groupByRequirements?: boolean;
   equipment?: 'defence' | 'damage';
@@ -105,6 +108,8 @@ export interface DisplayRow {
   variants?: DisplayVariant[];
   modifierIndex?: number;
   sourceLabel?: string;
+  baseHint?: string;
+  rareOnly?: boolean;
   average?: boolean;
   blocked?: boolean;
   caveat?: string;

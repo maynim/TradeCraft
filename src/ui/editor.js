@@ -46,6 +46,7 @@ export function renderGroups(s, catalog, lang, balanceControls) {
       '">' +
       badge(m) +
       '<span>' +
+      (m.baseHint ? esc(catalog.config.tabs[m.baseHint]) + ' · ' : '') +
       special(m) +
       groupName(m) +
       (m.average ? 'Средний урон · ' : '') +

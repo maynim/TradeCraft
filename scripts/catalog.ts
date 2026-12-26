@@ -37,6 +37,7 @@ interface RawMod {
   affix: string;
   level: number;
   modTags: string[];
+  tags?: string[];
   tradeHashes: Record<string, string[]>;
 }
 type RawFile = Record<string, RawMod>;
@@ -139,6 +140,8 @@ function combine(a: DisplayRow, b: DisplayRow) {
   const source = /\([\d.]+[-–][\d.]+\)/.test(a.full) ? a : b;
   a.extra ||= b.extra;
   a.extraRu ||= b.extraRu;
+  if (a.baseHint !== b.baseHint) delete a.baseHint;
+  if (!b.rareOnly) delete a.rareOnly;
   a.ilvl = Math.min(a.ilvl, b.ilvl);
   a.modTags = Array.from(new Set([...a.modTags, ...b.modTags]));
   a.baseIds = Array.from(new Set([...a.baseIds, ...b.baseIds]));
@@ -171,7 +174,7 @@ export function compile(
     bases: config.bases.map((b) => {
       const { armour, req } = rawBase(b) ?? {};
       if (!b.armour && armour && !Array.isArray(armour)) b = { ...b, armour };
-      if (!config.groupByRequirements) return b;
+      if (!config.groupByRequirements || b.requirements) return b;
       if (!req) throw Error('Missing attribute requirements for ' + b.name);
       const requirements = attributes.filter((k) => !Array.isArray(req) && (req[k] ?? 0) > 0);
       return { ...b, requirements };
@@ -192,7 +195,30 @@ export function compile(
     )
       throw Error('Invalid affix limits ' + config.id);
   }
+  // Grasping Mail grants extra spawn tags to the item. These tags must still
+  // respect the weight order, including any earlier body armour exclusions.
+  const granted = new Map<Base, Set<string>>();
+  const specialBases = new Map<string, Set<string>>();
+  for (const [key, section] of Object.entries(config.implicitTagSources ?? {})) {
+    const implicit = config.sources.find((s) => s.kind === 'implicit' && files[s.file][key]);
+    const tags = implicit && files[implicit.file][key].tags;
+    if (!tags?.length || !config.tabs[section]) throw Error('Invalid implicit tag source ' + key);
+    for (const b of config.bases) {
+      if (!b.implicitMods?.includes(key)) continue;
+      if (!specialBases.has(section)) specialBases.set(section, new Set());
+      specialBases.get(section)!.add(b.id);
+      if (!granted.has(b)) granted.set(b, new Set());
+      for (const tag of tags) granted.get(b)!.add(tag);
+    }
+  }
   for (const src of config.sources) {
+    const families = new Map<string, string>();
+    for (const [family, groups] of Object.entries(src.groups ?? {})) {
+      for (const group of groups) {
+        if (families.has(group)) throw Error('Duplicate modifier family for ' + group);
+        families.set(group, family);
+      }
+    }
     const implicit = src.kind === 'implicit';
     const source = expandOptions(files[src.file], src);
     const file = src.upgradeFile ? withUpgrades(source, files[src.upgradeFile]) : source;
@@ -216,12 +242,14 @@ export function compile(
       // Only a configured rune supplies a conditional spawn tag. Preserve earlier base exclusions.
       const runeTag = m.weightKey.find((tag) => src.runes && Object.hasOwn(src.runes, tag));
       const matched = new Set<string>();
+      const upgraded = !!src.upgradeFile && m.modTags.includes('upgraded_corruption_mod');
       const bases = config.bases
         .filter((b) => {
           if (implicit) return !!shared || b.implicitMods?.includes(key);
           const baseTags = b.tags ?? rawBase(b)?.tags;
           if (!baseTags) throw Error('Missing base tags for ' + b.name);
-          const index = m.weightKey.findIndex((t) => baseTags[t] || t === runeTag);
+          const extra = !src.implicitTagsOnUpgradeOnly || upgraded ? granted.get(b) : undefined;
+          const index = m.weightKey.findIndex((t) => baseTags[t] || t === runeTag || extra?.has(t));
           if (!(m.weightVal[index] > 0)) return false;
           matched.add(m.weightKey[index]);
           return true;
@@ -239,8 +267,14 @@ export function compile(
       const affix = m.affix.replace(/^-\s*/, '');
       const ilvl = implicit ? (shared?.itemLevel ?? 1) : Math.max(1, m.level);
       const sourceLabels = new Set([...matched].map((tag) => src.tagLabels?.[tag]));
+      // Include the base's own implicits as well as affixes granted by its tags.
+      // Classify individual rows before merging shared Trade stats such as mana.
+      const addedSource = [...specialBases].find(([, ids]) => bases.every((id) => ids.has(id)))?.[0];
       const sourceLabel =
-        runeTag ?? src.label ?? (sourceLabels.size === 1 ? [...sourceLabels][0] : undefined);
+        runeTag ??
+        src.label ??
+        (src.kind === 'explicit' ? addedSource : undefined) ??
+        (sourceLabels.size === 1 ? [...sourceLabels][0] : undefined);
       const tierRows: DisplayRow[] = [];
       const entries: { item: DisplayRow; arity: number; full: string }[] = [];
       const effects = [];
@@ -331,6 +365,8 @@ export function compile(
           modTags: m.modTags.filter((t) => !t.endsWith('_mod')),
           ilvl,
           sourceLabel,
+          ...(addedSource && { baseHint: addedSource }),
+          ...(upgraded && { rareOnly: true }),
           ...(average && { average }),
           legacy: src.legacy,
           ...(caveat && { caveat }),
@@ -369,7 +405,7 @@ export function compile(
         }
       }
       if (!effects.length) continue;
-      const natural = lookup(overrides.groups, key) || m.group;
+      const natural = lookup(overrides.groups, key) || families.get(m.group) || m.group;
       const group = shared ? natural : (src.exclusive ?? natural);
       const affixGroup = config.tiered && (slot === 'P' || slot === 'S') ? natural : undefined;
       const modKey = JSON.stringify([
@@ -400,7 +436,7 @@ export function compile(
         itemLevel: ilvl,
         affix,
         effects,
-        ...(src.upgradeFile && m.modTags.includes('upgraded_corruption_mod') && { rareOnly: true }),
+        ...(upgraded && { rareOnly: true }),
         excludeBases: shared?.excludeBases,
       });
       for (const r of tierRows) r.modifierIndex = index;

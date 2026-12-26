@@ -41,6 +41,8 @@ const tagNames = {
   warcry: 'Боевые кличи',
   glory: 'Слава',
   power_charge: 'Заряды энергии',
+  spirit: 'Дух',
+  thorns: 'Шипы',
   resource: 'Ресурсы',
   small: 'Малые умения',
   notable: 'Значимые умения',
@@ -65,6 +67,8 @@ const palettes = {
   warcry: '#eeb673',
   glory: '#edd584',
   power_charge: '#91bfff',
+  spirit: '#c7adff',
+  thorns: '#b7d774',
   minion: '#dea0fa',
   chaos: '#c397ff',
   poison: '#8ed76b',
@@ -129,9 +133,11 @@ export function prepareSearch(catalog) {
       m.ru,
       m.affix,
       m.sourceLabel,
+      catalog.config.tabs[m.sourceLabel],
+      catalog.config.tabs[m.baseHint],
       ...(rune ? [rune.en, rune.ru, 'rune руна руны'] : []),
       ...tiers.map((t) => t.affix),
-      ...(m.slot === 'I'
+      ...(m.slot === 'I' || m.baseHint
         ? catalog.config.bases.filter((b) => m.baseIds.includes(b.id)).flatMap((b) => [b.name, b.ru])
         : []),
       m.group,
@@ -150,6 +156,8 @@ export function prepareSearch(catalog) {
     if (/\brage\b/i.test(m.en)) m.tags.push('rage');
     if (/\bwarcr(y|ies)\b/i.test(m.en)) m.tags.push('warcry');
     if (/\bglory\b/i.test(m.en)) m.tags.push('glory');
+    if (/\bspirit\b/i.test(m.en) && !m.tags.includes('spirit')) m.tags.push('spirit');
+    if (/\bthorns\b/i.test(m.en) && !m.tags.includes('thorns')) m.tags.push('thorns');
     if (!m.tags.length) m.tags = ['other'];
     m.text +=
       ' ' +
@@ -356,7 +364,17 @@ export function renderCatalog(c, s, tab, lang, preserve) {
         '<div class="empty">' +
         (noImplicit ? 'Лимиты этой базы учтены в расчёте автоматически.' : 'Нет совпадений') +
         '<button class="bare" data-clear="1">Сбросить фильтры</button></div>';
-      renderSections(c.config, pool, tab, selected, render, closed, empty);
+      // Typing the base name is a temporary shortcut. Clearing the search
+      // restores the general catalog without changing the saved selection.
+      const named =
+        tab === 'all' &&
+        Object.values(c.config.implicitTagSources ?? {}).find((key) =>
+          words.some(
+            (word) =>
+              word.length >= 4 && (key.startsWith(word) || c.config.tabs[key].toLowerCase().startsWith(word)),
+          ),
+        );
+      renderSections(c.config, pool, named || tab, selected, render, closed, empty);
     } else {
       renderTabs(pool, selected, render, closed, !!words[0] || !!tag);
     }

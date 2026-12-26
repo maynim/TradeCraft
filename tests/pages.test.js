@@ -464,6 +464,130 @@ it('shows helmet tiers, filters by rune and keeps the helmet draft separate from
   }
 });
 
+it('filters chest armour by requirements, Soul, named implicits and Grasping Mail', () => {
+  const { window, find, input, click, stored, errors } = openApp();
+  const spirit = '[data-add="implicit.stat_3981240776"]';
+  const spells = '[data-add="explicit.stat_124131830"]';
+  const damage = '[data-add="enchant.stat_2154246560"]';
+  try {
+    click('#body');
+    click('[data-lang="ru"]');
+    expect(find('#bases select')).toBeNull();
+    expect(find('#bases').querySelectorAll('[data-rule="any"][aria-pressed="true"]')).toHaveLength(3);
+    expect(find('.requirementMatch').textContent).toContain('218 баз');
+    expect(find('#modSource option[value="soul"]').textContent).toBe('Руна · Присмотр Медведя · 34');
+    expect(find('[data-section="soul-P"]').parentNode).toBe(find('[data-section="soul-S"]').parentNode);
+    expect(find('[data-section="grasping-P"]')).toBeNull();
+    expect(find('[data-section="I-I"] .nmods').textContent).toBe('44');
+    expect(find('#modSource option[value="all"]').textContent).toBe('Общие свойства · 174');
+    expect(find('#modSource optgroup option[value="grasping"]').textContent).toBe('Цепкая кольчуга · 71');
+    expect(find('[data-add^="rune."]')).toBeNull();
+    input('#search', 'Присмотр Медведя');
+    expect(find('#catalog').querySelectorAll('[data-add]')).toHaveLength(34);
+    input('[data-property="itemLevel"][data-bound="max"]', '64');
+    expect(find('#catalog [data-add]')).toBeNull();
+    input('[data-property="itemLevel"][data-bound="max"]', '');
+    input('#search', '+61 к духу');
+    expect(find('[data-add="explicit.stat_3981240776"]').textContent).toContain('+30–61');
+    input('#search', 'Цепкая кольчуга');
+    expect(find('#modSource').value).toBe('grasping');
+    expect(find('[data-section="grasping-P"]').parentNode).toBe(
+      find('[data-section="grasping-S"]').parentNode,
+    );
+    expect(find(spells)).toBeTruthy();
+    expect(find(damage)).toBeTruthy();
+    input('#rarity', 'magic');
+    expect(find(damage)).toBeNull();
+    input('#rarity', 'rare');
+    click('[data-attribute="dex"][data-rule="excluded"]');
+    click('[data-attribute="int"][data-rule="excluded"]');
+    expect(find(spells)).toBeNull();
+    click('[data-clear-rules]');
+    input('#search', 'Наряд призывателя');
+    expect(find(spirit).textContent).toContain('Наряд призывателя');
+    click(spirit);
+    input('#selection [data-field="lo"]', '25');
+    input('[data-property="armour"][data-bound="min"]', '500');
+    click('#helmets');
+    expect(find('#amount').textContent).toBe('0');
+    click('#body');
+    expect(find('#open').disabled).toBe(false);
+    expect(stored('draft:body').groups[0].rows).toMatchObject([{ id: 'implicit.stat_3981240776', lo: '25' }]);
+    expect(find('[data-property="armour"][data-bound="min"]').value).toBe('500');
+    expect(errors).toEqual([]);
+  } finally {
+    window.close();
+  }
+});
+
+it('isolates special base rows across sources without changing the chest search', async () => {
+  const { window, find, input, click, stored, errors } = openApp();
+  const source = (key) => {
+    const menu = find('#modSource');
+    menu.value = key;
+    menu.dispatchEvent(new window.Event('change', { bubbles: true }));
+  };
+  const ids = () => [...find('#catalog').querySelectorAll('[data-add]')].map((b) => b.dataset.add);
+  const life = '[data-add="explicit.stat_3299347043"]';
+  const ringMods = '[data-add="implicit.stat_129891052"]';
+  const spells = '[data-add="explicit.stat_124131830"]';
+  try {
+    click('#body');
+    const general = ids();
+    expect(general).toHaveLength(174);
+    expect(find(spells)).toBeNull();
+    expect(find(ringMods)).toBeNull();
+    click(life);
+    input('#selection [data-field="lo"]', '120');
+    const before = stored('draft:body');
+    click('[data-show-source="grasping"]');
+    expect(find('#modSource').value).toBe('grasping');
+    expect(stored('draft:body')).toEqual(before);
+    const extra = ids();
+    expect(extra).toHaveLength(71);
+    expect(extra.filter((id) => general.includes(id))).toEqual(['explicit.stat_1050105434']);
+    expect(find(life)).toBeNull();
+    expect(find('[data-section="I-I"] .nmods').textContent).toBe('2');
+    expect(find('[data-section="Bloodmark-S"] .nmods').textContent).toBe('5');
+    expect(find('[data-section="E-E"] .nmods').textContent).toBe('11');
+    click(ringMods);
+    click(spells);
+    const chosen = stored('draft:body');
+    expect(chosen.groups[0].rows).toMatchObject([
+      { id: 'explicit.stat_3299347043', lo: '120' },
+      { id: 'implicit.stat_129891052' },
+      { id: 'explicit.stat_124131830' },
+    ]);
+    for (const key of ['D', 'Bloodmark', 'I', 'E', 'all']) {
+      source(key);
+      expect(ids().length).toBeGreaterThan(0);
+      expect(ids().every((id) => general.includes(id))).toBe(true);
+    }
+    expect(stored('draft:body')).toEqual(chosen);
+    expect(find('#open').disabled).toBe(false);
+    expect(find('#selection').textContent).toContain('Цепкая кольчуга');
+    await find('#copy').onclick();
+    const url = find('#url').value;
+    click('#close');
+    click('#helmets');
+    click('#import');
+    find('#field').value = url;
+    await find('#form').onsubmit({ preventDefault() {} });
+    expect(find('#modSource').value).toBe('grasping');
+    expect(find(spells).getAttribute('aria-pressed')).toBe('true');
+    source('all');
+    expect(find(life).getAttribute('aria-pressed')).toBe('true');
+    click('#reset');
+    input('#search', 'Grasping Mail');
+    expect(ids()).toHaveLength(71);
+    input('#search', '');
+    expect(ids()).toEqual(general);
+    expect(errors).toEqual([]);
+  } finally {
+    window.close();
+  }
+});
+
 it('keeps an imported exact glove base until a requirement group is chosen', async () => {
   const { window, find, click, stored, errors } = openApp();
   try {

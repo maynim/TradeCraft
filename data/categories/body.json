@@ -1,0 +1,1840 @@
+{
+  "id": "body",
+  "title": "Броня",
+  "icon": "bodyArmour",
+  "tradeCategory": "armour.chest",
+  "defaultBase": "",
+  "allBases": "Все доспехи",
+  "defaultRarity": "rare",
+  "limits": {
+    "rare": {
+      "P": 3,
+      "S": 3
+    },
+    "magic": {
+      "P": 1,
+      "S": 1
+    }
+  },
+  "families": {
+    "regular": "Нательные доспехи"
+  },
+  "baseFile": "Bases_body",
+  "groupByRequirements": true,
+  "equipment": "defence",
+  "bases": [
+    {
+      "id": "abyssal-cuirass",
+      "name": "Abyssal Cuirass",
+      "ru": "Доспех кромешной тьмы",
+      "family": "regular",
+      "armour": {
+        "Armour": 570
+      }
+    },
+    {
+      "id": "adorned-coat",
+      "name": "Adorned Coat",
+      "ru": "Украшенная куртка",
+      "family": "regular",
+      "sourceName": "Armoured Vest",
+      "implicitMods": ["BodyArmourImplicitImmuneToBleed1"]
+    },
+    {
+      "id": "altar-robe",
+      "name": "Altar Robe",
+      "ru": "Алтарное одеяние",
+      "family": "regular"
+    },
+    {
+      "id": "ancestral-mail",
+      "name": "Ancestral Mail",
+      "ru": "Фамильный доспех",
+      "family": "regular"
+    },
+    {
+      "id": "anchorite-garb",
+      "name": "Anchorite Garb",
+      "ru": "Одеяние анахорета",
+      "family": "regular"
+    },
+    {
+      "id": "arcane-raiment",
+      "name": "Arcane Raiment",
+      "ru": "Колдовские одежды",
+      "family": "regular",
+      "implicitMods": ["BodyArmourImplicitMaximumInfusions1"]
+    },
+    {
+      "id": "ascetic-garb",
+      "name": "Ascetic Garb",
+      "ru": "Одеяние аскета",
+      "family": "regular",
+      "alternateArmour": {
+        "Evasion": 197,
+        "EnergyShield": 63
+      }
+    },
+    {
+      "id": "assassin-garb",
+      "name": "Assassin Garb",
+      "ru": "Облачение убийцы",
+      "family": "regular",
+      "armour": {
+        "Evasion": 285,
+        "EnergyShield": 87
+      }
+    },
+    {
+      "id": "austere-garb",
+      "name": "Austere Garb",
+      "ru": "Одеяние отшельника",
+      "family": "regular",
+      "implicitMods": ["BodyArmourImplicitSelfStatusAilmentDuration1"]
+    },
+    {
+      "id": "belted-coat",
+      "name": "Belted Coat",
+      "ru": "Куртка с ремнями",
+      "family": "regular",
+      "sourceName": "Mail Coat",
+      "implicitMods": ["BodyArmourImplicitCharmEffect1"]
+    },
+    {
+      "id": "bone-raiment",
+      "name": "Bone Raiment",
+      "ru": "Костяное облачение",
+      "family": "regular"
+    },
+    {
+      "id": "chain-mail",
+      "name": "Chain Mail",
+      "ru": "Кольчуга",
+      "family": "regular"
+    },
+    {
+      "id": "champion-cuirass",
+      "name": "Champion Cuirass",
+      "ru": "Доспех чемпиона",
+      "family": "regular",
+      "implicitMods": ["BodyArmourImplicitInspiring1"]
+    },
+    {
+      "id": "chieftain-cuirass",
+      "name": "Chieftain Cuirass",
+      "ru": "Доспех вождя",
+      "family": "regular"
+    },
+    {
+      "id": "clandestine-jacket",
+      "name": "Clandestine Jacket",
+      "ru": "Плащ подпольщика",
+      "family": "regular",
+      "armour": {
+        "Evasion": 208,
+        "EnergyShield": 65
+      }
+    },
+    {
+      "id": "cleric-vestments",
+      "name": "Cleric Vestments",
+      "ru": "Одеяние клирика",
+      "family": "regular"
+    },
+    {
+      "id": "cloaked-mail",
+      "name": "Cloaked Mail",
+      "ru": "Доспех с кольцами",
+      "family": "regular"
+    },
+    {
+      "id": "colosseum-plate",
+      "name": "Colosseum Plate",
+      "ru": "Доспех поединщика",
+      "family": "regular",
+      "armour": {
+        "Armour": 418
+      },
+      "implicitMods": ["BodyArmourImplicitCannotBeLightStunned1"]
+    },
+    {
+      "id": "conjurer-mantle",
+      "name": "Conjurer Mantle",
+      "ru": "Наряд призывателя",
+      "family": "regular",
+      "implicitMods": ["BodyArmourImplicitIncreasedSpirit1"]
+    },
+    {
+      "id": "conqueror-plate",
+      "name": "Conqueror Plate",
+      "ru": "Доспех завоевателя",
+      "family": "regular",
+      "implicitMods": ["BodyArmourImplicitIntimidateWhenHit1"]
+    },
+    {
+      "id": "corsair-coat",
+      "name": "Corsair Coat",
+      "ru": "Плащ корсара",
+      "family": "regular",
+      "implicitMods": ["BodyArmourImplicitMovementVelocity1"]
+    },
+    {
+      "id": "corsair-vest",
+      "name": "Corsair Vest",
+      "ru": "Жилет корсара",
+      "family": "regular"
+    },
+    {
+      "id": "corvus-mantle",
+      "name": "Corvus Mantle",
+      "ru": "Вороново облачение",
+      "family": "regular",
+      "implicitMods": ["BodyArmourImplicitTemporaryMinionLimit1"]
+    },
+    {
+      "id": "dastard-armour",
+      "name": "Dastard Armour",
+      "ru": "Доспех лиходея",
+      "family": "regular",
+      "implicitMods": ["BodyArmourImplicitIncreasedLife1"]
+    },
+    {
+      "id": "death-mail",
+      "name": "Death Mail",
+      "ru": "Доспех смерти",
+      "family": "regular"
+    },
+    {
+      "id": "death-mantle",
+      "name": "Death Mantle",
+      "ru": "Мантия смерти",
+      "family": "regular",
+      "implicitMods": ["BodyArmourImplicitMaximumElementalResistance1"]
+    },
+    {
+      "id": "elementalist-robe",
+      "name": "Elementalist Robe",
+      "ru": "Камзол мага стихий",
+      "family": "regular"
+    },
+    {
+      "id": "enlightened-robe",
+      "name": "Enlightened Robe",
+      "ru": "Наряд просвещённого",
+      "family": "regular",
+      "implicitMods": ["BodyArmourImplicitArcaneSurgeEffect1"]
+    },
+    {
+      "id": "explorer-armour",
+      "name": "Explorer Armour",
+      "ru": "Броня исследователя",
+      "family": "regular"
+    },
+    {
+      "id": "exquisite-vest",
+      "name": "Exquisite Vest",
+      "ru": "Изысканный нагрудник",
+      "family": "regular",
+      "armour": {
+        "Evasion": 425
+      },
+      "implicitMods": ["BodyArmourImplicitIgnorePenalty1"]
+    },
+    {
+      "id": "falconers-jacket",
+      "name": "Falconer's Jacket",
+      "ru": "Накидка сокольничего",
+      "family": "regular",
+      "implicitMods": ["BodyArmourImplicitMovementVelocity1"]
+    },
+    {
+      "id": "feathered-raiment",
+      "name": "Feathered Raiment",
+      "ru": "Оперённое одеяние",
+      "family": "regular",
+      "implicitMods": ["BodyArmourImplicitDamageRemovedFromManaBeforeLife1"]
+    },
+    {
+      "id": "feathered-robe",
+      "name": "Feathered Robe",
+      "ru": "Наряд из перьев",
+      "family": "regular"
+    },
+    {
+      "id": "flowing-raiment",
+      "name": "Flowing Raiment",
+      "ru": "Струящееся одеяние",
+      "family": "regular",
+      "implicitMods": ["BodyArmourImplicitManaRegeneration1"]
+    },
+    {
+      "id": "full-plate",
+      "name": "Full Plate",
+      "ru": "Полные латы",
+      "family": "regular"
+    },
+    {
+      "id": "fur-plate",
+      "name": "Fur Plate",
+      "ru": "Меховой доспех",
+      "family": "regular"
+    },
+    {
+      "id": "gilded-vestments",
+      "name": "Gilded Vestments",
+      "ru": "Золочёное облачение",
+      "family": "regular",
+      "armour": {
+        "Armour": 230,
+        "EnergyShield": 65
+      }
+    },
+    {
+      "id": "gladiator-armour",
+      "name": "Gladiator Armour",
+      "ru": "Броня гладиатора",
+      "family": "regular",
+      "implicitMods": ["BodyArmourImplicitGloryWhenHit1"]
+    },
+    {
+      "id": "glorious-plate",
+      "name": "Glorious Plate",
+      "ru": "Великолепные латы",
+      "family": "regular",
+      "armour": {
+        "Armour": 467
+      },
+      "implicitMods": ["BodyArmourImplicitGloryOnWarcry1"]
+    },
+    {
+      "id": "grasping-mail",
+      "name": "Grasping Mail",
+      "ru": "Цепкая кольчуга",
+      "family": "regular",
+      "implicitMods": ["ItemCanAlsoRollRingMods", "ItemCanHaveBaseAndCatalystQuality"]
+    },
+    {
+      "id": "hardleather-coat",
+      "name": "Hardleather Coat",
+      "ru": "Куртка из грубой кожи",
+      "family": "regular",
+      "armour": {
+        "Evasion": 405
+      },
+      "implicitMods": ["BodyArmourImplicitDeflection1"]
+    },
+    {
+      "id": "havoc-raiment",
+      "name": "Havoc Raiment",
+      "ru": "Одежды хаоса",
+      "family": "regular",
+      "armour": {
+        "EnergyShield": 131
+      },
+      "implicitMods": ["BodyArmourImplicitOfferingEffect1"]
+    },
+    {
+      "id": "hermit-garb",
+      "name": "Hermit Garb",
+      "ru": "Наряд отшельника",
+      "family": "regular"
+    },
+    {
+      "id": "heroic-armour",
+      "name": "Heroic Armour",
+      "ru": "Доспех героя",
+      "family": "regular",
+      "armour": {
+        "Armour": 257,
+        "Evasion": 234
+      },
+      "implicitMods": ["BodyArmourImplicitBannerEffect1"]
+    },
+    {
+      "id": "hexers-robe",
+      "name": "Hexer's Robe",
+      "ru": "Ведьмино облачение",
+      "family": "regular"
+    },
+    {
+      "id": "imperial-robe",
+      "name": "Imperial Robe",
+      "ru": "Имперское одеяние",
+      "family": "regular",
+      "armour": {
+        "EnergyShield": 119
+      }
+    },
+    {
+      "id": "iron-cuirass",
+      "name": "Iron Cuirass",
+      "ru": "Железная кираса",
+      "family": "regular"
+    },
+    {
+      "id": "ironclad-vestments",
+      "name": "Ironclad Vestments",
+      "ru": "Ратное облачение",
+      "family": "regular"
+    },
+    {
+      "id": "juggernaut-plate",
+      "name": "Juggernaut Plate",
+      "ru": "Доспех покорителя",
+      "family": "regular"
+    },
+    {
+      "id": "keth-raiment",
+      "name": "Keth Raiment",
+      "ru": "Кетское одеяние",
+      "family": "regular"
+    },
+    {
+      "id": "knight-armour",
+      "name": "Knight Armour",
+      "ru": "Рыцарский доспех",
+      "family": "regular"
+    },
+    {
+      "id": "lamellar-mail",
+      "name": "Lamellar Mail",
+      "ru": "Ламеллярный доспех",
+      "family": "regular",
+      "armour": {
+        "Armour": 230,
+        "Evasion": 208
+      },
+      "implicitMods": ["BodyArmourImplicitCooldownRecovery1"]
+    },
+    {
+      "id": "leather-vest",
+      "name": "Leather Vest",
+      "ru": "Кожаный жилет",
+      "family": "regular"
+    },
+    {
+      "id": "mail-vestments",
+      "name": "Mail Vestments",
+      "ru": "Кольчатое одеяние",
+      "family": "regular"
+    },
+    {
+      "id": "marabout-garb",
+      "name": "Marabout Garb",
+      "ru": "Костюм марабута",
+      "family": "regular"
+    },
+    {
+      "id": "maraketh-cuirass",
+      "name": "Maraketh Cuirass",
+      "ru": "Маракетская кираса",
+      "family": "regular"
+    },
+    {
+      "id": "monastic-garb",
+      "name": "Monastic Garb",
+      "ru": "Монастырское одеяние",
+      "family": "regular",
+      "armour": {
+        "Evasion": 223,
+        "EnergyShield": 69
+      }
+    },
+    {
+      "id": "mystic-raiment",
+      "name": "Mystic Raiment",
+      "ru": "Наряд мистика",
+      "family": "regular"
+    },
+    {
+      "id": "ornate-plate",
+      "name": "Ornate Plate",
+      "ru": "Украшенный доспех",
+      "family": "regular",
+      "implicitMods": ["BodyArmourImplicitLifeRegenerationPercent1"]
+    },
+    {
+      "id": "overclad-armour",
+      "name": "Overclad Armour",
+      "ru": "Доспех рубаки",
+      "family": "regular",
+      "sourceName": "Slayer Armour",
+      "implicitMods": ["BodyArmourImplicitArmourBasedOnEvasion1"]
+    },
+    {
+      "id": "pathfinder-coat",
+      "name": "Pathfinder Coat",
+      "ru": "Куртка следопыта",
+      "family": "regular"
+    },
+    {
+      "id": "pelt-mantle",
+      "name": "Pelt Mantle",
+      "ru": "Покров из шкур",
+      "family": "regular"
+    },
+    {
+      "id": "pilgrim-vestments",
+      "name": "Pilgrim Vestments",
+      "ru": "Облачение пилигрима",
+      "family": "regular"
+    },
+    {
+      "id": "quilted-vest",
+      "name": "Quilted Vest",
+      "ru": "Стёганый жилет",
+      "family": "regular"
+    },
+    {
+      "id": "raider-plate",
+      "name": "Raider Plate",
+      "ru": "Рейдерский нагрудник",
+      "family": "regular"
+    },
+    {
+      "id": "rambler-jacket",
+      "name": "Rambler Jacket",
+      "ru": "Плащ скитальца",
+      "family": "regular",
+      "implicitMods": ["BodyArmourImplicitChaosResistance1"]
+    },
+    {
+      "id": "reckoner-jacket",
+      "name": "Reckoner Jacket",
+      "ru": "Плащ сводящего счёты",
+      "family": "regular",
+      "sourceName": "Torment Jacket",
+      "armour": {
+        "Evasion": 234,
+        "EnergyShield": 72
+      },
+      "implicitMods": ["BodyArmourImplictTailwindOnStealth1"]
+    },
+    {
+      "id": "revered-vestments",
+      "name": "Revered Vestments",
+      "ru": "Одеяние досточтимого",
+      "family": "regular",
+      "armour": {
+        "Armour": 257,
+        "EnergyShield": 72
+      },
+      "implicitMods": ["BodyArmourImplicitUnaffectedByCurses1"]
+    },
+    {
+      "id": "rhoahide-coat",
+      "name": "Rhoahide Coat",
+      "ru": "Доспех из шкур роа",
+      "family": "regular"
+    },
+    {
+      "id": "rogue-armour",
+      "name": "Rogue Armour",
+      "ru": "Доспех изгоя",
+      "family": "regular"
+    },
+    {
+      "id": "runefathers-grasping-mail",
+      "name": "Runefather's Grasping Mail",
+      "ru": "Цепкая кольчуга Рунного отца",
+      "family": "regular",
+      "implicitMods": ["ItemCanAlsoRollRingMods", "ItemCanHaveBaseAndCatalystQuality"]
+    },
+    {
+      "id": "runeforged-abyssal-cuirass",
+      "name": "Runeforged Abyssal Cuirass",
+      "ru": "Руннокованый доспех кромешной тьмы",
+      "family": "regular",
+      "armour": {
+        "Armour": 248,
+        "Ward": 301
+      }
+    },
+    {
+      "id": "runeforged-adorned-coat",
+      "name": "Runeforged Adorned Coat",
+      "ru": "Руннокованая украшенная куртка",
+      "family": "regular",
+      "sourceName": "Runeforged Armoured Vest",
+      "armour": {
+        "Evasion": 203,
+        "Ward": 344
+      },
+      "implicitMods": ["BodyArmourImplicitImmuneToBleed1"]
+    },
+    {
+      "id": "runeforged-altar-robe",
+      "name": "Runeforged Altar Robe",
+      "ru": "Руннокованое алтарное одеяние",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-ancestral-mail",
+      "name": "Runeforged Ancestral Mail",
+      "ru": "Руннокованый фамильный доспех",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-anchorite-garb",
+      "name": "Runeforged Anchorite Garb",
+      "ru": "Руннокованое одеяние анахорета",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-arcane-raiment",
+      "name": "Runeforged Arcane Raiment",
+      "ru": "Руннокованые колдовские одежды",
+      "family": "regular",
+      "armour": {
+        "EnergyShield": 113,
+        "Ward": 181
+      },
+      "implicitMods": ["BodyArmourImplicitMaximumInfusions1"]
+    },
+    {
+      "id": "runeforged-ascetic-garb",
+      "name": "Runeforged Ascetic Garb",
+      "ru": "Руннокованое одеяние аскета",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-assassin-garb",
+      "name": "Runeforged Assassin Garb",
+      "ru": "Руннокованое облачение убийцы",
+      "family": "regular",
+      "armour": {
+        "Evasion": 124,
+        "EnergyShield": 38,
+        "Ward": 301
+      }
+    },
+    {
+      "id": "runeforged-austere-garb",
+      "name": "Runeforged Austere Garb",
+      "ru": "Руннокованое одеяние отшельника",
+      "family": "regular",
+      "implicitMods": ["BodyArmourImplicitSelfStatusAilmentDuration1"]
+    },
+    {
+      "id": "runeforged-belted-coat",
+      "name": "Runeforged Belted Coat",
+      "ru": "Руннокованая куртка с ремнями",
+      "family": "regular",
+      "sourceName": "Runeforged Mail Coat",
+      "armour": {
+        "Evasion": 316,
+        "Ward": 215
+      },
+      "implicitMods": ["BodyArmourImplicitCharmEffect1"]
+    },
+    {
+      "id": "runeforged-bone-raiment",
+      "name": "Runeforged Bone Raiment",
+      "ru": "Руннокованое костяное облачение",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-chain-mail",
+      "name": "Runeforged Chain Mail",
+      "ru": "Руннокованая кольчуга",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-champion-cuirass",
+      "name": "Runeforged Champion Cuirass",
+      "ru": "Руннокованый доспех чемпиона",
+      "family": "regular",
+      "armour": {
+        "Armour": 402,
+        "Ward": 117
+      },
+      "implicitMods": ["BodyArmourImplicitInspiring1"]
+    },
+    {
+      "id": "runeforged-chieftain-cuirass",
+      "name": "Runeforged Chieftain Cuirass",
+      "ru": "Руннокованый доспех вождя",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-clandestine-jacket",
+      "name": "Runeforged Clandestine Jacket",
+      "ru": "Руннокованый плащ подпольщика",
+      "family": "regular",
+      "armour": {
+        "Evasion": 208,
+        "EnergyShield": 65,
+        "Ward": 92
+      }
+    },
+    {
+      "id": "runeforged-cleric-vestments",
+      "name": "Runeforged Cleric Vestments",
+      "ru": "Руннокованое одеяние клирика",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-cloaked-mail",
+      "name": "Runeforged Cloaked Mail",
+      "ru": "Руннокованый доспех с кольцами",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-colosseum-plate",
+      "name": "Runeforged Colosseum Plate",
+      "ru": "Руннокованый доспех поединщика",
+      "family": "regular",
+      "armour": {
+        "Armour": 418,
+        "Ward": 66
+      },
+      "implicitMods": ["BodyArmourImplicitCannotBeLightStunned1"]
+    },
+    {
+      "id": "runeforged-conjurer-mantle",
+      "name": "Runeforged Conjurer Mantle",
+      "ru": "Руннокованый наряд призывателя",
+      "family": "regular",
+      "implicitMods": ["BodyArmourImplicitIncreasedSpirit1"]
+    },
+    {
+      "id": "runeforged-conqueror-plate",
+      "name": "Runeforged Conqueror Plate",
+      "ru": "Руннокованый доспех завоевателя",
+      "family": "regular",
+      "armour": {
+        "Armour": 496,
+        "Ward": 129
+      },
+      "implicitMods": ["BodyArmourImplicitIntimidateWhenHit1"]
+    },
+    {
+      "id": "runeforged-corsair-coat",
+      "name": "Runeforged Corsair Coat",
+      "ru": "Руннокованый плащ корсара",
+      "family": "regular",
+      "implicitMods": ["BodyArmourImplicitMovementVelocity1"]
+    },
+    {
+      "id": "runeforged-corsair-vest",
+      "name": "Runeforged Corsair Vest",
+      "ru": "Руннокованый жилет корсара",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-corvus-mantle",
+      "name": "Runeforged Corvus Mantle",
+      "ru": "Руннокованое вороново облачение",
+      "family": "regular",
+      "armour": {
+        "Armour": 223,
+        "EnergyShield": 62,
+        "Ward": 172
+      },
+      "implicitMods": ["BodyArmourImplicitTemporaryMinionLimit1"]
+    },
+    {
+      "id": "runeforged-dastard-armour",
+      "name": "Runeforged Dastard Armour",
+      "ru": "Руннокованый доспех лиходея",
+      "family": "regular",
+      "implicitMods": ["BodyArmourImplicitIncreasedLife1"]
+    },
+    {
+      "id": "runeforged-death-mail",
+      "name": "Runeforged Death Mail",
+      "ru": "Руннокованый доспех смерти",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-death-mantle",
+      "name": "Runeforged Death Mantle",
+      "ru": "Руннокованая мантия смерти",
+      "family": "regular",
+      "implicitMods": ["BodyArmourImplicitMaximumElementalResistance1"]
+    },
+    {
+      "id": "runeforged-elementalist-robe",
+      "name": "Runeforged Elementalist Robe",
+      "ru": "Руннокованый камзол мага стихий",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-enlightened-robe",
+      "name": "Runeforged Enlightened Robe",
+      "ru": "Руннокованый наряд просвещённого",
+      "family": "regular",
+      "armour": {
+        "EnergyShield": 62,
+        "Ward": 387
+      },
+      "implicitMods": ["BodyArmourImplicitArcaneSurgeEffect1"]
+    },
+    {
+      "id": "runeforged-explorer-armour",
+      "name": "Runeforged Explorer Armour",
+      "ru": "Руннокованая броня исследователя",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-exquisite-vest",
+      "name": "Runeforged Exquisite Vest",
+      "ru": "Руннокованый изысканный нагрудник",
+      "family": "regular",
+      "requirements": ["dex"],
+      "armour": {
+        "Evasion": 340,
+        "Ward": 142
+      },
+      "implicitMods": ["BodyArmourImplicitIgnorePenalty1"]
+    },
+    {
+      "id": "runeforged-falconers-jacket",
+      "name": "Runeforged Falconer's Jacket",
+      "ru": "Руннокованая накидка сокольничего",
+      "family": "regular",
+      "implicitMods": ["BodyArmourImplicitMovementVelocity1"]
+    },
+    {
+      "id": "runeforged-feathered-raiment",
+      "name": "Runeforged Feathered Raiment",
+      "ru": "Руннокованое оперённое одеяние",
+      "family": "regular",
+      "implicitMods": ["BodyArmourImplicitDamageRemovedFromManaBeforeLife1"]
+    },
+    {
+      "id": "runeforged-feathered-robe",
+      "name": "Runeforged Feathered Robe",
+      "ru": "Руннокованый наряд из перьев",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-flowing-raiment",
+      "name": "Runeforged Flowing Raiment",
+      "ru": "Руннокованое струящееся одеяние",
+      "family": "regular",
+      "implicitMods": ["BodyArmourImplicitWardRegen1"]
+    },
+    {
+      "id": "runeforged-full-plate",
+      "name": "Runeforged Full Plate",
+      "ru": "Руннокованые полные латы",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-fur-plate",
+      "name": "Runeforged Fur Plate",
+      "ru": "Руннокованый меховой доспех",
+      "family": "regular",
+      "armour": {
+        "Armour": 66,
+        "Ward": 33
+      }
+    },
+    {
+      "id": "runeforged-gilded-vestments",
+      "name": "Runeforged Gilded Vestments",
+      "ru": "Руннокованое золочёное облачение",
+      "family": "regular",
+      "armour": {
+        "Armour": 230,
+        "EnergyShield": 65,
+        "Ward": 95
+      }
+    },
+    {
+      "id": "runeforged-gladiator-armour",
+      "name": "Runeforged Gladiator Armour",
+      "ru": "Руннокованая броня гладиатора",
+      "family": "regular",
+      "armour": {
+        "Armour": 221,
+        "Evasion": 201,
+        "Ward": 129
+      },
+      "implicitMods": ["BodyArmourImplicitGloryWhenHit1"]
+    },
+    {
+      "id": "runeforged-glorious-plate",
+      "name": "Runeforged Glorious Plate",
+      "ru": "Руннокованые великолепные латы",
+      "family": "regular",
+      "armour": {
+        "Armour": 351,
+        "Ward": 203
+      },
+      "implicitMods": ["BodyArmourImplicitGloryOnWarcry1"]
+    },
+    {
+      "id": "runeforged-grasping-mail",
+      "name": "Runeforged Grasping Mail",
+      "ru": "Руннокованая цепкая кольчуга",
+      "family": "regular",
+      "implicitMods": ["ItemCanAlsoRollRingMods", "ItemCanHaveBaseAndCatalystQuality"]
+    },
+    {
+      "id": "runeforged-grasping-mail-str-dex",
+      "name": "Runeforged Grasping Mail",
+      "ru": "Руннокованая цепкая кольчуга",
+      "family": "regular",
+      "requirements": ["str", "dex"],
+      "armour": {
+        "Armour": 232,
+        "Evasion": 211,
+        "Ward": 107
+      },
+      "implicitMods": ["ItemCanAlsoRollRingMods", "ItemCanHaveBaseAndCatalystQuality"]
+    },
+    {
+      "id": "runeforged-grasping-mail-dex-int",
+      "name": "Runeforged Grasping Mail",
+      "ru": "Руннокованая цепкая кольчуга",
+      "family": "regular",
+      "requirements": ["dex", "int"],
+      "armour": {
+        "Evasion": 211,
+        "EnergyShield": 64,
+        "Ward": 107
+      },
+      "implicitMods": ["ItemCanAlsoRollRingMods", "ItemCanHaveBaseAndCatalystQuality"]
+    },
+    {
+      "id": "runeforged-grasping-mail-str-int",
+      "name": "Runeforged Grasping Mail",
+      "ru": "Руннокованая цепкая кольчуга",
+      "family": "regular",
+      "requirements": ["str", "int"],
+      "armour": {
+        "Armour": 232,
+        "EnergyShield": 64,
+        "Ward": 107
+      },
+      "implicitMods": ["ItemCanAlsoRollRingMods", "ItemCanHaveBaseAndCatalystQuality"]
+    },
+    {
+      "id": "runeforged-hardleather-coat",
+      "name": "Runeforged Hardleather Coat",
+      "ru": "Руннокованая куртка из грубой кожи",
+      "family": "regular",
+      "armour": {
+        "Evasion": 365,
+        "Ward": 117
+      },
+      "implicitMods": ["BodyArmourImplicitDeflection1"]
+    },
+    {
+      "id": "runeforged-havoc-raiment",
+      "name": "Runeforged Havoc Raiment",
+      "ru": "Руннокованые одежды хаоса",
+      "family": "regular",
+      "armour": {
+        "EnergyShield": 88,
+        "Ward": 277
+      },
+      "implicitMods": ["BodyArmourImplicitOfferingEffect1"]
+    },
+    {
+      "id": "runeforged-hermit-garb",
+      "name": "Runeforged Hermit Garb",
+      "ru": "Руннокованый наряд отшельника",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-heroic-armour",
+      "name": "Runeforged Heroic Armour",
+      "ru": "Руннокованый доспех героя",
+      "family": "regular",
+      "armour": {
+        "Armour": 193,
+        "Evasion": 175,
+        "Ward": 203
+      },
+      "implicitMods": ["BodyArmourImplicitBannerEffect1"]
+    },
+    {
+      "id": "runeforged-hexers-robe",
+      "name": "Runeforged Hexer's Robe",
+      "ru": "Руннокованое ведьмино облачение",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-imperial-robe",
+      "name": "Runeforged Imperial Robe",
+      "ru": "Руннокованое имперское одеяние",
+      "family": "regular",
+      "armour": {
+        "EnergyShield": 119,
+        "Ward": 73
+      }
+    },
+    {
+      "id": "runeforged-iron-cuirass",
+      "name": "Runeforged Iron Cuirass",
+      "ru": "Руннокованая железная кираса",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-ironclad-vestments",
+      "name": "Runeforged Ironclad Vestments",
+      "ru": "Руннокованое ратное облачение",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-juggernaut-plate",
+      "name": "Runeforged Juggernaut Plate",
+      "ru": "Руннокованый доспех покорителя",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-keth-raiment",
+      "name": "Runeforged Keth Raiment",
+      "ru": "Руннокованое кетское одеяние",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-knight-armour",
+      "name": "Runeforged Knight Armour",
+      "ru": "Руннокованый рыцарский доспех",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-lamellar-mail",
+      "name": "Runeforged Lamellar Mail",
+      "ru": "Руннокованый ламеллярный доспех",
+      "family": "regular",
+      "armour": {
+        "Armour": 230,
+        "Evasion": 208,
+        "Ward": 95
+      },
+      "implicitMods": ["BodyArmourImplicitCooldownRecovery1"]
+    },
+    {
+      "id": "runeforged-leather-vest",
+      "name": "Runeforged Leather Vest",
+      "ru": "Руннокованый кожаный жилет",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-mail-vestments",
+      "name": "Runeforged Mail Vestments",
+      "ru": "Руннокованое кольчатое одеяние",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-marabout-garb",
+      "name": "Runeforged Marabout Garb",
+      "ru": "Руннокованый костюм марабута",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-maraketh-cuirass",
+      "name": "Runeforged Maraketh Cuirass",
+      "ru": "Руннокованая маракетская кираса",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-monastic-garb",
+      "name": "Runeforged Monastic Garb",
+      "ru": "Руннокованое монастырское одеяние",
+      "family": "regular",
+      "armour": {
+        "Evasion": 201,
+        "EnergyShield": 62,
+        "Ward": 156
+      }
+    },
+    {
+      "id": "runeforged-mystic-raiment",
+      "name": "Runeforged Mystic Raiment",
+      "ru": "Руннокованый наряд мистика",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-ornate-plate",
+      "name": "Runeforged Ornate Plate",
+      "ru": "Руннокованый украшенный доспех",
+      "family": "regular",
+      "implicitMods": ["BodyArmourImplicitLifeRegenerationPercent1"]
+    },
+    {
+      "id": "runeforged-pathfinder-coat",
+      "name": "Runeforged Pathfinder Coat",
+      "ru": "Руннокованая куртка следопыта",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-pelt-mantle",
+      "name": "Runeforged Pelt Mantle",
+      "ru": "Руннокованый покров из шкур",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-pilgrim-vestments",
+      "name": "Runeforged Pilgrim Vestments",
+      "ru": "Руннокованое облачение пилигрима",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-quilted-vest",
+      "name": "Runeforged Quilted Vest",
+      "ru": "Руннокованый стёганый жилет",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-raider-plate",
+      "name": "Runeforged Raider Plate",
+      "ru": "Руннокованый рейдерский нагрудник",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-rambler-jacket",
+      "name": "Runeforged Rambler Jacket",
+      "ru": "Руннокованый плащ скитальца",
+      "family": "regular",
+      "implicitMods": ["BodyArmourImplicitChaosResistance1"]
+    },
+    {
+      "id": "runeforged-reckoner-jacket",
+      "name": "Runeforged Reckoner Jacket",
+      "ru": "Руннокованый плащ сводящего счёты",
+      "family": "regular",
+      "sourceName": "Runeforged Torment Jacket",
+      "armour": {
+        "Evasion": 199,
+        "EnergyShield": 61,
+        "Ward": 163
+      },
+      "implicitMods": ["BodyArmourImplictTailwindOnStealth1"]
+    },
+    {
+      "id": "runeforged-revered-vestments",
+      "name": "Runeforged Revered Vestments",
+      "ru": "Руннокованое одеяние досточтимого",
+      "family": "regular",
+      "armour": {
+        "Armour": 193,
+        "EnergyShield": 54,
+        "Ward": 203
+      },
+      "implicitMods": ["BodyArmourImplicitUnaffectedByCurses1"]
+    },
+    {
+      "id": "runeforged-rhoahide-coat",
+      "name": "Runeforged Rhoahide Coat",
+      "ru": "Руннокованый доспех из шкур роа",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-rogue-armour",
+      "name": "Runeforged Rogue Armour",
+      "ru": "Руннокованый доспех изгоя",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-rusted-cuirass",
+      "name": "Runeforged Rusted Cuirass",
+      "ru": "Руннокованая ржавая кираса",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-sacramental-robe",
+      "name": "Runeforged Sacramental Robe",
+      "ru": "Руннокованое одеяние причастия",
+      "family": "regular",
+      "implicitMods": ["BodyArmourImplicitEnergyShieldRate1"]
+    },
+    {
+      "id": "runeforged-sacrificial-mantle",
+      "name": "Runeforged Sacrificial Mantle",
+      "ru": "Руннокованая жертвенная мантия",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-sacrificial-regalia",
+      "name": "Runeforged Sacrificial Regalia",
+      "ru": "Руннокованое жертвенное облачение",
+      "family": "regular",
+      "requirements": ["str", "dex", "int"],
+      "armour": {
+        "Armour": 200,
+        "Evasion": 182,
+        "EnergyShield": 56,
+        "Ward": 301
+      },
+      "implicitMods": ["BodyArmourImplicitLevelOfAllCorruptedSkillGems1"]
+    },
+    {
+      "id": "runeforged-sacrificial-regalia-str-dex",
+      "name": "Runeforged Sacrificial Regalia",
+      "ru": "Руннокованое жертвенное облачение",
+      "family": "regular",
+      "requirements": ["str", "dex"],
+      "armour": {
+        "Armour": 273,
+        "Evasion": 248,
+        "Ward": 129
+      },
+      "implicitMods": [
+        "BodyArmourImplicitLevelOfAllCorruptedSkillGems1",
+        "VerisiumSacrificialGarbImplicitLifePerCorruptedItem1"
+      ]
+    },
+    {
+      "id": "runeforged-sacrificial-regalia-dex-int",
+      "name": "Runeforged Sacrificial Regalia",
+      "ru": "Руннокованое жертвенное облачение",
+      "family": "regular",
+      "requirements": ["dex", "int"],
+      "armour": {
+        "Evasion": 248,
+        "EnergyShield": 76,
+        "Ward": 129
+      },
+      "implicitMods": [
+        "BodyArmourImplicitLevelOfAllCorruptedSkillGems1",
+        "VerisiumSacrificialGarbImplicitAllResistancePerCorruptedItem1"
+      ]
+    },
+    {
+      "id": "runeforged-sacrificial-regalia-str-int",
+      "name": "Runeforged Sacrificial Regalia",
+      "ru": "Руннокованое жертвенное облачение",
+      "family": "regular",
+      "implicitMods": [
+        "BodyArmourImplicitLevelOfAllCorruptedSkillGems1",
+        "VerisiumSacrificialGarbImplicitChaosDamagePerCorruptedItem1"
+      ]
+    },
+    {
+      "id": "runeforged-scale-mail",
+      "name": "Runeforged Scale Mail",
+      "ru": "Руннокованый чешуйчатый доспех",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-scalpers-jacket",
+      "name": "Runeforged Scalper's Jacket",
+      "ru": "Руннокованая накидка спекулянта",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-scholars-raiment",
+      "name": "Runeforged Scholar's Raiment",
+      "ru": "Руннокованое одеяние учёного",
+      "family": "regular",
+      "sourceName": "Runeforged Plated Raiment",
+      "armour": {
+        "EnergyShield": 113,
+        "Ward": 117
+      }
+    },
+    {
+      "id": "runeforged-scoundrel-jacket",
+      "name": "Runeforged Scoundrel Jacket",
+      "ru": "Руннокованый плащ пройдохи",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-scouts-vest",
+      "name": "Runeforged Scout's Vest",
+      "ru": "Руннокованая безрукавка разведчика",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-seastorm-mantle",
+      "name": "Runeforged Seastorm Mantle",
+      "ru": "Руннокованая мантия шторма",
+      "family": "regular",
+      "implicitMods": ["BodyArmourImplicitLifeRecoupForJewel1"]
+    },
+    {
+      "id": "runeforged-serpentscale-coat",
+      "name": "Runeforged Serpentscale Coat",
+      "ru": "Руннокованый доспех из змеиной чешуи",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-shaman-mantle",
+      "name": "Runeforged Shaman Mantle",
+      "ru": "Руннокованый наряд шамана",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-shrouded-vest",
+      "name": "Runeforged Shrouded Vest",
+      "ru": "Руннокованая плотная кожанка",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-silk-robe",
+      "name": "Runeforged Silk Robe",
+      "ru": "Руннокованое шёлковое платье",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-sleek-jacket",
+      "name": "Runeforged Sleek Jacket",
+      "ru": "Руннокованый дублёный плащ",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-slipstrike-vest",
+      "name": "Runeforged Slipstrike Vest",
+      "ru": "Руннокованый нагрудник ловкача",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-smuggler-coat",
+      "name": "Runeforged Smuggler Coat",
+      "ru": "Руннокованая куртка контрабандиста",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-soldier-cuirass",
+      "name": "Runeforged Soldier Cuirass",
+      "ru": "Руннокованая солдатская кираса",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-steel-plate",
+      "name": "Runeforged Steel Plate",
+      "ru": "Руннокованый стальной доспех",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-strider-vest",
+      "name": "Runeforged Strider Vest",
+      "ru": "Руннокованый жилет наездника",
+      "family": "regular",
+      "armour": {
+        "Evasion": 379,
+        "Ward": 81
+      },
+      "implicitMods": ["BodyArmourImplicitMarkEffect1"]
+    },
+    {
+      "id": "runeforged-studded-vest",
+      "name": "Runeforged Studded Vest",
+      "ru": "Руннокованый клёпаный нагрудник",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-swiftstalker-coat",
+      "name": "Runeforged Swiftstalker Coat",
+      "ru": "Руннокованая куртка ловчего",
+      "family": "regular",
+      "implicitMods": ["BodyArmourImplicitSlowPotency1"]
+    },
+    {
+      "id": "runeforged-tattered-robe",
+      "name": "Runeforged Tattered Robe",
+      "ru": "Руннокованое рваное платье",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-thane-mail",
+      "name": "Runeforged Thane Mail",
+      "ru": "Руннокованая кольчуга тана",
+      "family": "regular",
+      "implicitMods": ["BodyArmourImplicitReducedCriticalStrikeDamageTaken1"]
+    },
+    {
+      "id": "runeforged-tideseer-mantle",
+      "name": "Runeforged Tideseer Mantle",
+      "ru": "Руннокованый наряд провидца волн",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-tournament-mail",
+      "name": "Runeforged Tournament Mail",
+      "ru": "Руннокованый турнирный доспех",
+      "family": "regular",
+      "armour": {
+        "Armour": 232,
+        "Evasion": 211,
+        "Ward": 129
+      },
+      "implicitMods": [
+        "BodyArmourImplicitFireResistance1",
+        "BodyArmourImplicitColdResistance1",
+        "BodyArmourImplicitLightningResistance1"
+      ]
+    },
+    {
+      "id": "runeforged-umbral-garb",
+      "name": "Runeforged Umbral Garb",
+      "ru": "Руннокованое облачение теней",
+      "family": "regular",
+      "sourceName": "Runeforged Devout Garb",
+      "armour": {
+        "Evasion": 236,
+        "EnergyShield": 72,
+        "Ward": 64
+      },
+      "implicitMods": ["BodyArmourImplicitAccuracyEqualToIntelligence"]
+    },
+    {
+      "id": "runeforged-utzaal-cuirass",
+      "name": "Runeforged Utzaal Cuirass",
+      "ru": "Руннокованый нагрудник из Утцааля",
+      "family": "regular",
+      "implicitMods": ["BodyArmourImplicitIncreasedStunThreshold1"]
+    },
+    {
+      "id": "runeforged-vaal-cuirass",
+      "name": "Runeforged Vaal Cuirass",
+      "ru": "Руннокованый нагрудник ваал",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-vagabond-armour",
+      "name": "Runeforged Vagabond Armour",
+      "ru": "Руннокованый доспех бродяги",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-venerated-mantle",
+      "name": "Runeforged Venerated Mantle",
+      "ru": "Руннокованая мантия почёта",
+      "family": "regular",
+      "armour": {
+        "Armour": 221,
+        "EnergyShield": 62,
+        "Ward": 125
+      }
+    },
+    {
+      "id": "runeforged-vile-robe",
+      "name": "Runeforged Vile Robe",
+      "ru": "Руннокованое нечестивое облачение",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-votive-raiment",
+      "name": "Runeforged Votive Raiment",
+      "ru": "Руннокованое обетное одеяние",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-warlord-cuirass",
+      "name": "Runeforged Warlord Cuirass",
+      "ru": "Руннокованая кираса вождя",
+      "family": "regular",
+      "implicitMods": ["BodyArmourImplicitArmourAppliesToElementalDamage1"]
+    },
+    {
+      "id": "runeforged-waxed-jacket",
+      "name": "Runeforged Waxed Jacket",
+      "ru": "Руннокованый вощёный плащ",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-wayfarer-jacket",
+      "name": "Runeforged Wayfarer Jacket",
+      "ru": "Руннокованый плащ путника",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-wolfskin-mantle",
+      "name": "Runeforged Wolfskin Mantle",
+      "ru": "Руннокованый покров из волчьих шкур",
+      "family": "regular"
+    },
+    {
+      "id": "runeforged-wyrmscale-coat",
+      "name": "Runeforged Wyrmscale Coat",
+      "ru": "Руннокованый доспех из чешуи гивра",
+      "family": "regular",
+      "implicitMods": ["BodyArmourImplicitIncreasedAilmentThreshold1"]
+    },
+    {
+      "id": "runeforged-zenith-vestments",
+      "name": "Runeforged Zenith Vestments",
+      "ru": "Руннокованое одеяние зенита",
+      "family": "regular",
+      "armour": {
+        "Armour": 82,
+        "EnergyShield": 23,
+        "Ward": 408
+      }
+    },
+    {
+      "id": "rusted-cuirass",
+      "name": "Rusted Cuirass",
+      "ru": "Ржавая кираса",
+      "family": "regular"
+    },
+    {
+      "id": "sacramental-robe",
+      "name": "Sacramental Robe",
+      "ru": "Одеяние причастия",
+      "family": "regular",
+      "implicitMods": ["BodyArmourImplicitEnergyShieldRate1"]
+    },
+    {
+      "id": "sacrificial-mantle",
+      "name": "Sacrificial Mantle",
+      "ru": "Жертвенная мантия",
+      "family": "regular"
+    },
+    {
+      "id": "sacrificial-regalia",
+      "name": "Sacrificial Regalia",
+      "ru": "Жертвенное облачение",
+      "family": "regular",
+      "implicitMods": ["BodyArmourImplicitLevelOfAllCorruptedSkillGems1"]
+    },
+    {
+      "id": "scale-mail",
+      "name": "Scale Mail",
+      "ru": "Чешуйчатый доспех",
+      "family": "regular"
+    },
+    {
+      "id": "scalpers-jacket",
+      "name": "Scalper's Jacket",
+      "ru": "Накидка спекулянта",
+      "family": "regular"
+    },
+    {
+      "id": "scholars-raiment",
+      "name": "Scholar's Raiment",
+      "ru": "Одеяние учёного",
+      "family": "regular",
+      "sourceName": "Plated Raiment"
+    },
+    {
+      "id": "scoundrel-jacket",
+      "name": "Scoundrel Jacket",
+      "ru": "Плащ пройдохи",
+      "family": "regular"
+    },
+    {
+      "id": "scouts-vest",
+      "name": "Scout's Vest",
+      "ru": "Безрукавка разведчика",
+      "family": "regular"
+    },
+    {
+      "id": "seastorm-mantle",
+      "name": "Seastorm Mantle",
+      "ru": "Мантия шторма",
+      "family": "regular",
+      "implicitMods": ["BodyArmourImplicitLifeRecoupForJewel1"]
+    },
+    {
+      "id": "serpentscale-coat",
+      "name": "Serpentscale Coat",
+      "ru": "Доспех из змеиной чешуи",
+      "family": "regular"
+    },
+    {
+      "id": "shaman-mantle",
+      "name": "Shaman Mantle",
+      "ru": "Наряд шамана",
+      "family": "regular"
+    },
+    {
+      "id": "shrouded-vest",
+      "name": "Shrouded Vest",
+      "ru": "Плотная кожанка",
+      "family": "regular"
+    },
+    {
+      "id": "silk-robe",
+      "name": "Silk Robe",
+      "ru": "Шёлковое платье",
+      "family": "regular"
+    },
+    {
+      "id": "sleek-jacket",
+      "name": "Sleek Jacket",
+      "ru": "Дублёный плащ",
+      "family": "regular",
+      "armour": {
+        "Evasion": 248,
+        "EnergyShield": 76
+      }
+    },
+    {
+      "id": "slipstrike-vest",
+      "name": "Slipstrike Vest",
+      "ru": "Нагрудник ловкача",
+      "family": "regular"
+    },
+    {
+      "id": "smuggler-coat",
+      "name": "Smuggler Coat",
+      "ru": "Куртка контрабандиста",
+      "family": "regular"
+    },
+    {
+      "id": "soldier-cuirass",
+      "name": "Soldier Cuirass",
+      "ru": "Солдатская кираса",
+      "family": "regular",
+      "armour": {
+        "Armour": 496
+      }
+    },
+    {
+      "id": "steel-plate",
+      "name": "Steel Plate",
+      "ru": "Стальной доспех",
+      "family": "regular"
+    },
+    {
+      "id": "strider-vest",
+      "name": "Strider Vest",
+      "ru": "Жилет наездника",
+      "family": "regular",
+      "armour": {
+        "Evasion": 379
+      },
+      "implicitMods": ["BodyArmourImplicitMarkEffect1"]
+    },
+    {
+      "id": "studded-vest",
+      "name": "Studded Vest",
+      "ru": "Клёпаный нагрудник",
+      "family": "regular"
+    },
+    {
+      "id": "swiftstalker-coat",
+      "name": "Swiftstalker Coat",
+      "ru": "Куртка ловчего",
+      "family": "regular",
+      "implicitMods": ["BodyArmourImplicitSlowPotency1"]
+    },
+    {
+      "id": "tattered-robe",
+      "name": "Tattered Robe",
+      "ru": "Рваное платье",
+      "family": "regular"
+    },
+    {
+      "id": "thane-mail",
+      "name": "Thane Mail",
+      "ru": "Кольчуга тана",
+      "family": "regular",
+      "implicitMods": ["BodyArmourImplicitReducedCriticalStrikeDamageTaken1"]
+    },
+    {
+      "id": "tideseer-mantle",
+      "name": "Tideseer Mantle",
+      "ru": "Наряд провидца волн",
+      "family": "regular"
+    },
+    {
+      "id": "tournament-mail",
+      "name": "Tournament Mail",
+      "ru": "Турнирный доспех",
+      "family": "regular",
+      "implicitMods": [
+        "BodyArmourImplicitFireResistance1",
+        "BodyArmourImplicitColdResistance1",
+        "BodyArmourImplicitLightningResistance1"
+      ]
+    },
+    {
+      "id": "umbral-garb",
+      "name": "Umbral Garb",
+      "ru": "Облачение теней",
+      "family": "regular",
+      "sourceName": "Devout Garb",
+      "implicitMods": ["BodyArmourImplicitAccuracyEqualToIntelligence"]
+    },
+    {
+      "id": "utzaal-cuirass",
+      "name": "Utzaal Cuirass",
+      "ru": "Нагрудник из Утцааля",
+      "family": "regular",
+      "implicitMods": ["BodyArmourImplicitIncreasedStunThreshold1"]
+    },
+    {
+      "id": "vaal-cuirass",
+      "name": "Vaal Cuirass",
+      "ru": "Нагрудник ваал",
+      "family": "regular"
+    },
+    {
+      "id": "vagabond-armour",
+      "name": "Vagabond Armour",
+      "ru": "Доспех бродяги",
+      "family": "regular"
+    },
+    {
+      "id": "venerated-mantle",
+      "name": "Venerated Mantle",
+      "ru": "Мантия почёта",
+      "family": "regular",
+      "armour": {
+        "Armour": 242,
+        "EnergyShield": 68
+      }
+    },
+    {
+      "id": "vile-robe",
+      "name": "Vile Robe",
+      "ru": "Нечестивое облачение",
+      "family": "regular"
+    },
+    {
+      "id": "votive-raiment",
+      "name": "Votive Raiment",
+      "ru": "Обетное одеяние",
+      "family": "regular"
+    },
+    {
+      "id": "warlord-cuirass",
+      "name": "Warlord Cuirass",
+      "ru": "Кираса вождя",
+      "family": "regular",
+      "implicitMods": ["BodyArmourImplicitArmourAppliesToElementalDamage1"]
+    },
+    {
+      "id": "waxed-jacket",
+      "name": "Waxed Jacket",
+      "ru": "Вощёный плащ",
+      "family": "regular"
+    },
+    {
+      "id": "wayfarer-jacket",
+      "name": "Wayfarer Jacket",
+      "ru": "Плащ путника",
+      "family": "regular"
+    },
+    {
+      "id": "wolfskin-mantle",
+      "name": "Wolfskin Mantle",
+      "ru": "Покров из волчьих шкур",
+      "family": "regular",
+      "armour": {
+        "Armour": 273,
+        "EnergyShield": 76
+      }
+    },
+    {
+      "id": "wyrmscale-coat",
+      "name": "Wyrmscale Coat",
+      "ru": "Доспех из чешуи гивра",
+      "family": "regular",
+      "implicitMods": ["BodyArmourImplicitIncreasedAilmentThreshold1"]
+    },
+    {
+      "id": "zenith-vestments",
+      "name": "Zenith Vestments",
+      "ru": "Одеяние зенита",
+      "family": "regular",
+      "armour": {
+        "Armour": 313,
+        "EnergyShield": 87
+      }
+    }
+  ],
+  "tiered": true,
+  "averageRolls": [
+    "explicit.stat_2881298780",
+    "explicit.stat_4067062424",
+    "explicit.stat_1573130764",
+    "explicit.stat_1754445556",
+    "explicit.stat_3032590688"
+  ],
+  "tabs": {
+    "all": "Общие свойства",
+    "base": "Базовые",
+    "soul": "Присмотр Медведя",
+    "grasping": "Цепкая кольчуга",
+    "D": "Desecrated",
+    "Bloodmark": "Bloodmark",
+    "I": "Implicit",
+    "E": "Corrupted"
+  },
+  "implicitTagSources": {
+    "ItemCanAlsoRollRingMods": "grasping"
+  },
+  "sources": [
+    {
+      "file": "ModItem",
+      "kind": "explicit",
+      "runes": {
+        "soul": {
+          "name": "Medved's Tending",
+          "filter": "rune.stat_1927467683"
+        }
+      },
+      "groups": {
+        "BaseLocalDefences": [
+          "LocalPhysicalDamageReductionRating",
+          "LocalEvasionRating",
+          "LocalEnergyShield",
+          "LocalBaseArmourAndEvasionRating",
+          "LocalBaseArmourAndEnergyShield",
+          "LocalBaseEvasionRatingAndEnergyShield"
+        ],
+        "BaseLocalDefencesAndLife": [
+          "LocalIncreasedArmourAndEnergyShieldAndLife",
+          "LocalIncreasedArmourAndEvasionAndLife",
+          "LocalIncreasedArmourAndLife",
+          "LocalIncreasedEnergyShieldAndLife",
+          "LocalIncreasedEvasionAndEnergyShieldAndLife",
+          "LocalIncreasedEvasionAndLife",
+          "LocalIncreasedArmourAndManaNoLife",
+          "LocalIncreasedArmourAndEnergyShieldAndManaNoLife",
+          "LocalIncreasedArmourAndEvasionAndManaNoLife",
+          "LocalIncreasedEnergyShieldAndManaNoLife",
+          "LocalIncreasedEvasionAndManaNoLife",
+          "LocalIncreasedEvasionAndEnergyShieldAndManaNoLife",
+          "LocalIncreasedArmourAndSpiritNoLife",
+          "LocalIncreasedArmourAndEnergyShieldAndSpiritNoLife",
+          "LocalIncreasedArmourAndEvasionAndSpiritNoLife",
+          "LocalIncreasedEnergyShieldAndSpiritNoLife",
+          "LocalIncreasedEvasionAndSpiritNoLife",
+          "LocalIncreasedEvasionAndEnergyShieldAndSpiritNoLife"
+        ],
+        "IncreasedLife": ["BaseLifeAndMana"],
+        "ReducedAilmentDuration": [
+          "ReducedBleedDuration",
+          "ReducedBurnDuration",
+          "ReducedPoisonDuration",
+          "AilmentDurationOnYou"
+        ],
+        "IncreaseSocketedGemLevel": ["GlobalIncreaseSpellSkillGemLevel"],
+        "LifeLeech": ["LifeLeechPermyriad"]
+      }
+    },
+    {
+      "file": "ModBloodmarked",
+      "kind": "explicit",
+      "exclusive": "Bloodmark",
+      "label": "Bloodmark",
+      "groups": {
+        "IncreaseSocketedGemLevel": ["GlobalIncreaseWindSkillGemLevel"]
+      }
+    },
+    {
+      "file": "ModVeiled",
+      "kind": "desecrated",
+      "exclusive": "Lightless",
+      "groups": {
+        "LifeLeech": ["LifeLeechAmount"]
+      }
+    },
+    {
+      "file": "ModItemExclusive",
+      "kind": "implicit",
+      "groups": {
+        "TournamentResistance": ["FireResistance", "ColdResistance", "LightningResistance"]
+      }
+    },
+    {
+      "file": "ModCorrupted",
+      "upgradeFile": "ModItemExclusive",
+      "kind": "enchant",
+      "exclusive": "Vaal",
+      "corrupted": true,
+      "implicitTagsOnUpgradeOnly": true
+    }
+  ]
+}

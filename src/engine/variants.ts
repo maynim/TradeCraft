@@ -111,7 +111,7 @@ export function rollBounds(c: Catalog, s: Selection, r: Row): Span | null {
   if (!m || m.min === null || !(min <= max)) return null;
   let lo = Infinity,
     hi = -Infinity;
-  for (const base of calculationBases(c, s)) {
+  for (const base of calculationBases(c, s, m.slot === 'I')) {
     const blocks = components(c, s, base, new Set([r.id]), { left: 400000 });
     if (!blocks) return null;
     for (const { options } of blocks)

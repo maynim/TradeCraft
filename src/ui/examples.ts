@@ -138,5 +138,31 @@ export function examples(catalogs: Catalog[]) {
         },
       ],
     }),
+    bodyExample: () => ({
+      ...blank(category(catalogs, 'body').config),
+      properties: { armour: { min: 1000 } },
+      groups: [
+        {
+          ...group('and'),
+          rows: [
+            { ...stat(3299347043), lo: 180 },
+            { ...stat(3981240776), lo: 50 },
+          ],
+        },
+      ],
+    }),
+    soulExample: () => ({
+      ...blank(category(catalogs, 'body').config),
+      groups: [
+        {
+          ...group('and'),
+          rows: [
+            { ...row('implicit.stat_3981240776'), lo: 25 },
+            { ...stat(3981240776), lo: 55 },
+            { ...stat(1416406066), lo: 10 },
+          ],
+        },
+      ],
+    }),
   };
 }
