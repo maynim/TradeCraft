@@ -20,6 +20,7 @@ import { storage, migrate } from '../storage/state';
 import { examples } from './examples';
 import { icon } from '../gems';
 import { groupControls, scoreNumber } from './groups';
+import { itemPicker } from './itemPicker';
 
 export function mount(db) {
   const { categories } = db;
@@ -95,17 +96,7 @@ export function mount(db) {
   }
   const last = get('lastCategory', 'coins');
   s = draft(categories.some((c) => c.config.id === last) ? last : categories[0].config.id);
-  $('categories').innerHTML = categories
-    .map(
-      ({ config: c }) =>
-        '<button id="' +
-        esc(c.id) +
-        '">' +
-        (c.icon && c.icon !== 'coin' ? icon(c.icon) : '') +
-        esc(c.title) +
-        '</button>',
-    )
-    .join('');
+  const selectItem = itemPicker(categories, categoryChange);
   for (let e of document.querySelectorAll('[data-icon]'))
     e.insertAdjacentHTML('afterbegin', icon(e.dataset.icon));
   $('leagues').innerHTML = leagues.map((l) => '<option value="' + l + '"></option>').join('');
@@ -131,20 +122,11 @@ export function mount(db) {
   const coinArt =
     '<svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="golden" x2=".85" y2="1"><stop stop-color="#f8dfa1"/><stop offset=".23" stop-color="#b7792d"/><stop offset=".45" stop-color="#ffe6aa"/><stop offset=".73" stop-color="#99591d"/><stop offset="1" stop-color="#ecc273"/></linearGradient><radialGradient id="face" cx=".28" cy=".2" r=".92"><stop stop-color="#98632c"/><stop offset="1" stop-color="#392113"/></radialGradient></defs><g transform="rotate(13 32 32)"><circle cx="32" cy="33" r="30" fill="#844918"/><circle cx="32" cy="31" r="29" fill="url(#golden)" stroke="#ffda91"/><circle cx="32" cy="31" r="25" fill="url(#face)" stroke="#482807"/><circle cx="32" cy="31" r="22.6" fill="none" stroke="#f4c578" stroke-width="1.5" stroke-dasharray="1.2 2.2"/><path fill="url(#golden)" stroke="#5a3310" stroke-width=".6" d="M32 11l5 5-2 2v5l9 1-3 5-5-2v12l-4 12-4-12V27l-5 2-3-5 9-1v-5l-2-2Z"/><path stroke="#ffdb92" fill="none" d="M32 27v18M24 42q-10-6-7-17M40 42q10-6 7-17M17 33l4-4M47 33l-4-4M21 39l1-5M43 39l-1-5"/></g></svg>';
   $('coinArt').innerHTML = coinArt;
-  $('coins')?.insertAdjacentHTML(
-    'afterbegin',
-    '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="7" stroke-dasharray="1.6 1.5"/><path d="M12 7v10M9 10h6"/></svg>',
-  );
   function categoryUI() {
     const c = config();
     document.body.classList.toggle('coin', c.icon === 'coin');
     document.body.classList.toggle('tiered', !!c.tiered);
-    for (const {
-      config: { id },
-    } of categories) {
-      $(id).classList.toggle('on', s.category === id);
-      $(id).setAttribute('aria-pressed', s.category === id);
-    }
+    selectItem(c);
     $('search').placeholder = c.showAffix ? 'Свойство или суффикс' : 'Поиск свойств';
     const rarities = { nonunique: 'Не уникальные', rare: 'Редкие', magic: 'Магические', '': 'Любая' };
     $('rarity').innerHTML = options(
@@ -176,7 +158,6 @@ export function mount(db) {
     resetView();
     full();
   }
-  for (const { config: c } of categories) $(c.id).onclick = () => categoryChange(c.id);
   function full() {
     categoryUI();
     for (let k of controls) $(k).value = s[k];
@@ -832,6 +813,7 @@ export function mount(db) {
     modal(
       'Как пользоваться TradeCraft',
       `
+<p>Нажмите на название предмета вверху, чтобы сменить тип. В меню можно искать по русскому или английскому названию. Для каждого типа сохраняется свой черновик запроса.</p>
 <p>Нажмите на строку, чтобы выбрать свойство или убрать его. Нажатие на цветной тег фильтрует оба списка. Повторное нажатие снимает фильтр. Переключатель EN / RU меняет язык названий. В режиме «Все базы» цветные точки показывают доступные базы. <strong>P</strong> — префикс, <strong>S</strong> — суффикс. Точное описание на английском доступно при наведении. Русские подписи — краткий перевод. Клавиша <strong>/</strong> переводит фокус в поиск.</p>
 <p>Нажмите на заголовок, чтобы свернуть список. В столбце Tier указано число тиров или вариантов свойства. Если их несколько, нажмите на число со стрелкой, чтобы увидеть названия аффиксов и точные диапазоны. У самоцветов и монет iLvl показывает минимальный уровень предмета. Цепочка отмечает свойства с парным эффектом. На вкладке «Парные» показаны только варианты монет с таким эффектом.</p>
 <p><strong>Группы.</strong> Нажмите + AND, + COUNT или + Weighted Sum, чтобы добавить блок. Нажмите номер нужного блока, чтобы сделать его активным. Клик по свойству в каталоге меняет только активную группу. Галочка отмечает свойства в ней, номер показывает первую из других групп, где есть свойство.</p>

@@ -58,6 +58,7 @@ export interface Category {
   baseFile?: string;
   groupByRequirements?: boolean;
   equipment?: 'defence' | 'damage';
+  weaponHands?: 1 | 2;
   // Trade filter sections outside stat groups, e.g. weapon or armour properties.
   properties?: Record<string, Property>;
 }

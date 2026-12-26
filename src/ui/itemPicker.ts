@@ -1,0 +1,144 @@
+import type { Catalog, Category } from '../catalog/model';
+import { icon } from '../gems';
+import { $, esc } from './dom';
+
+const groups = {
+  gear: { title: 'Экипировка', icon: 'ar' },
+  tree: { title: 'Дерево пассивок', icon: 'tree' },
+  weapons: { title: 'Оружие', icon: 'dps' },
+};
+
+function groupOf(c: Category) {
+  if (c.tradeCategory === 'jewel' || c.tradeCategory === 'coin') return 'tree';
+  if (c.equipment === 'damage' || c.weaponHands || c.tradeCategory.startsWith('weapon.')) return 'weapons';
+  return 'gear';
+}
+
+const itemIcon = (c: Category) => icon(c.icon ?? groups[groupOf(c)].icon);
+const hands = { 1: 'Одноручное', 2: 'Двуручное' };
+const synonyms: Record<string, string> = {
+  rings: 'кольцо',
+  gloves: 'перчатка',
+  boots: 'ботинки',
+  body: 'нательная броня доспехи нагрудник body armour body armor',
+  coins: 'монета просперо prospero',
+  jewels: 'gem',
+};
+const normalize = (s: string) => s.toLowerCase().replaceAll('ё', 'е').trim();
+
+function itemSet(items: Category[], label = '') {
+  if (!items.length) return '';
+  return `<div class="itemSet">${label ? `<strong>${label}</strong>` : ''}
+    ${items.map((c) => `<button id="${esc(c.id)}">${itemIcon(c)}<span>${esc(c.title)}</span>${icon('check')}</button>`).join('')}
+  </div>`;
+}
+
+function itemGroup(key: keyof typeof groups, items: Category[]) {
+  if (!items.length && key !== 'weapons') return '';
+  const { title, icon: symbol } = groups[key];
+  const sets =
+    key === 'weapons'
+      ? itemSet(items.filter((c) => !c.weaponHands)) +
+        itemSet(
+          items.filter((c) => c.weaponHands === 1),
+          hands[1],
+        ) +
+        itemSet(
+          items.filter((c) => c.weaponHands === 2),
+          hands[2],
+        )
+      : itemSet(items);
+  return `<div class="itemGroup ${key}" role="group" aria-label="${title}">
+    <h3>${icon(symbol)}${title}</h3>
+    ${sets || '<span class="unavailable">Пока недоступно</span>'}
+  </div>`;
+}
+
+export function itemPicker(categories: Catalog[], change: (id: string) => void) {
+  const root = $('categories')!;
+  const trigger = $('itemPicker') as HTMLButtonElement;
+  const menu = $('itemMenu')!;
+  const search = $('itemSearch') as HTMLInputElement;
+  const list = $('itemGroups')!;
+  const configs = categories.map((c) => c.config);
+  const items = (key: keyof typeof groups) => configs.filter((c) => groupOf(c) === key);
+  const gear = items('gear');
+  const armour = (c: Category) => c.tradeCategory.startsWith('armour.');
+  list.innerHTML =
+    itemGroup('gear', [...gear.filter(armour), ...gear.filter((c) => !armour(c))]) +
+    itemGroup('tree', items('tree')) +
+    itemGroup('weapons', items('weapons'));
+
+  const buttons = configs.map((c) => {
+    const button = $(c.id) as HTMLButtonElement;
+    const terms = [c.title, c.id, c.tradeCategory, groups[groupOf(c)].title, synonyms[c.id]];
+    if (c.weaponHands) terms.push(hands[c.weaponHands]);
+    button.onclick = () => {
+      close();
+      change(c.id);
+    };
+    return { button, text: normalize(terms.join(' ')) };
+  });
+  const visible = 'button:not([hidden])';
+  function filter() {
+    const value = normalize(search.value);
+    for (const { button, text } of buttons) button.hidden = !text.includes(value);
+    for (const section of list.querySelectorAll<HTMLElement>('.itemSet, .itemGroup')) {
+      section.hidden = !!value && !section.querySelector(visible);
+    }
+    $('noItems')!.hidden = !!list.querySelector(visible);
+  }
+  function close(restoreFocus = true) {
+    if (menu.hidden) return;
+    menu.hidden = true;
+    trigger.setAttribute('aria-expanded', 'false');
+    if (restoreFocus) trigger.focus({ preventScroll: true });
+  }
+  trigger.onclick = (event) => {
+    if (!menu.hidden) return close();
+    search.value = '';
+    filter();
+    menu.hidden = false;
+    menu.scrollTop = 0;
+    trigger.setAttribute('aria-expanded', 'true');
+    // Keep the on-screen keyboard out of the way until a touch user taps search.
+    if (!event.detail || window.matchMedia?.('(pointer:fine)').matches) search.focus({ preventScroll: true });
+  };
+  $('closeItems')!.onclick = () => close();
+  search.oninput = filter;
+  search.onkeydown = (event) => {
+    if (event.isComposing) return;
+    if (event.key === 'Enter') {
+      event.preventDefault();
+      if (normalize(search.value)) list.querySelector<HTMLButtonElement>(visible)?.click();
+    }
+  };
+  root.addEventListener('keydown', (event) => {
+    if (menu.hidden || event.isComposing) return;
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      close();
+    } else if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+      event.preventDefault();
+      const options = [search, ...list.querySelectorAll<HTMLButtonElement>(visible)];
+      const index = Math.max(
+        0,
+        options.findIndex((el) => el === document.activeElement),
+      );
+      const step = event.key === 'ArrowDown' ? 1 : -1;
+      options[(index + step + options.length) % options.length].focus();
+    }
+  });
+  function dismiss(event: Event) {
+    if (!menu.hidden && !root.contains(event.target as Node)) close(false);
+  }
+  document.addEventListener('click', dismiss);
+  document.addEventListener('focusin', dismiss);
+
+  return (selected: Category) => {
+    const heading = groups[groupOf(selected)].title;
+    trigger.innerHTML = `${itemIcon(selected)}<span><small>${heading}</small><b>${esc(selected.title)}</b></span>${icon('down')}`;
+    trigger.setAttribute('aria-label', `Выбрать предмет, ${heading}, ${selected.title}`);
+    for (const { button } of buttons) button.setAttribute('aria-pressed', String(button.id === selected.id));
+  };
+}

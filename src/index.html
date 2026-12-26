@@ -13,7 +13,17 @@
 <header><nav>
 <div class="brand"><svg viewBox="0 0 42 46" fill="none" stroke="currentColor" stroke-width="1.45" aria-hidden="true"><path d="M21 1 39 13v19L21 45 3 32V13ZM3 13l18 11 18-11M21 45V24M3 32l10-13 8-18 8 18 10 13M13 19l8 26 8-26"/><path d="m21 10 5 9-5 4-5-4Z" fill="currentColor"/></svg>TradeCraft</div>
 <span class="brandnote">POE 2</span>
-<div class="switch" id="categories" aria-label="Категория"></div>
+<div id="categories">
+  <button id="itemPicker" aria-expanded="false" aria-controls="itemMenu" title="Выбрать тип предмета"></button>
+  <div id="itemMenu" role="region" aria-label="Выбор предмета" hidden>
+    <div class="itemTools">
+      <div class="search"><span data-icon="search"></span><input id="itemSearch" type="search" aria-label="Поиск по типу предмета" placeholder="Найти тип предмета" autocomplete="off"></div>
+      <button id="closeItems" class="bare square" aria-label="Закрыть выбор предмета" title="Закрыть (Esc)" data-icon="x"></button>
+    </div>
+    <div id="itemGroups"></div>
+    <p id="noItems" role="status" hidden>Такого типа предмета нет</p>
+  </div>
+</div>
 <label class="league"><span data-icon="flag">Лига</span><input id="league" aria-label="Лига" list="leagues" maxlength="100" autocomplete="off"><datalist id="leagues"></datalist></label>
 <div class="actions"><button id="import" data-icon="link" title="Импорт ссылки">Импорт ссылки</button><button id="saved" data-icon="book">Пресеты</button><button id="help" class="square" title="Инструкция и данные" aria-label="Инструкция и данные" data-icon="help"></button></div>
 </nav></header>

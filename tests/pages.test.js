@@ -61,6 +61,63 @@ function openApp(seed = {}, source = html) {
   const stored = (key) => JSON.parse(window.localStorage.getItem('tradecraft.v2.' + key));
   return { window, find, click, input, stored, errors };
 }
+it('chooses a type by group or search and leaves the active query alone on dismissal', () => {
+  const { window, find, click, input, stored, errors } = openApp();
+  const key = (key) =>
+    window.document.activeElement.dispatchEvent(
+      new window.KeyboardEvent('keydown', { key, bubbles: true, cancelable: true }),
+    );
+  const visible = () => Array.from(find('#itemGroups').querySelectorAll('button:not([hidden])'), (b) => b.id);
+  try {
+    expect(find('#itemMenu').hidden).toBe(true);
+    expect(find('#itemPicker b').textContent).toBe('Монеты');
+    input('#search', 'attack');
+    input('#price', '8');
+    const coin = stored('draft:coins');
+    click('#itemPicker');
+    expect(find('#itemPicker').getAttribute('aria-expanded')).toBe('true');
+    expect(find('#itemMenu').hidden).toBe(false);
+    expect(find('.tree #coins').getAttribute('aria-pressed')).toBe('true');
+    expect(find('.tree #jewels')).toBeTruthy();
+    expect(find('.gear').querySelectorAll('button')).toHaveLength(7);
+    expect(find('.weapons button')).toBeNull();
+    expect(find('.weapons .unavailable')).toBeTruthy();
+    input('#itemSearch', 'нет совпадений');
+    expect(find('#noItems').hidden).toBe(false);
+    key('Enter');
+    expect(find('#itemMenu').hidden).toBe(false);
+    key('Escape');
+    expect(window.document.activeElement).toBe(find('#itemPicker'));
+    expect(find('#search').value).toBe('attack');
+    expect(stored('draft:coins')).toEqual(coin);
+    click('#itemPicker');
+    expect(find('#itemSearch').value).toBe('');
+    expect(visible()).toHaveLength(9);
+    input('#itemSearch', 'Кольцо');
+    expect(visible()).toEqual(['rings']);
+    expect(find('.tree').hidden).toBe(true);
+    expect(key('Enter')).toBe(false);
+    expect(find('#itemPicker').getAttribute('aria-expanded')).toBe('false');
+    expect(find('#itemPicker small').textContent).toBe('Экипировка');
+    expect(find('#itemPicker b').textContent).toBe('Кольца');
+    expect(stored('lastCategory')).toBe('rings');
+    click('#itemPicker');
+    input('#itemSearch', ' COIN ');
+    expect(visible()).toEqual(['coins']);
+    key('ArrowDown');
+    expect(window.document.activeElement).toBe(find('#coins'));
+    click('#coins');
+    expect(find('#itemPicker small').textContent).toBe('Дерево пассивок');
+    expect(find('#price').value).toBe('8');
+    click('#itemPicker');
+    click('#league');
+    expect(find('#itemMenu').hidden).toBe(true);
+    expect(errors).toEqual([]);
+  } finally {
+    window.close();
+  }
+});
+
 it('groups ring sources together, applies tier limits, and keeps drafts and imports independent', async () => {
   const { window, find, input, click, stored, errors } = openApp();
   const change = (selector, value) => {
@@ -192,6 +249,7 @@ it('filters granted skills by amulet base and restores their levels from a Trade
     find('#field').value = url;
     await find('#form').onsubmit({ preventDefault() {} });
     expect(find('#amulets').getAttribute('aria-pressed')).toBe('true');
+    expect(find('#itemPicker b').textContent).toBe('Амулеты');
     expect(find('#bases select').value).toBe('lament');
     expect(stored('draft:amulets').groups[0].rows[0]).toMatchObject({ id: 'skill.herald_of_ice', lo: 17 });
     expect(errors).toEqual([]);
@@ -812,6 +870,7 @@ it('loads the combined glove example and restores the totals and the affix from 
     );
     example.click();
     expect(find('#gloves').getAttribute('aria-pressed')).toBe('true');
+    expect(find('#itemPicker b').textContent).toBe('Перчатки');
     expect(find('#amount').textContent).toBe('3');
     expect(find('#totalCount').textContent).toBe('2');
     expect(find('#open').disabled).toBe(false);
@@ -832,12 +891,41 @@ it('loads the combined glove example and restores the totals and the affix from 
   }
 });
 
+it('groups weapons by handedness when available without adding them to the published catalog', () => {
+  const { catalog } = equipment('bow');
+  const weapons = [1, 2].map((weaponHands) => ({
+    ...catalog,
+    config: { ...catalog.config, id: 'weapon' + weaponHands, weaponHands },
+  }));
+  const source = html.replace(
+    '"categories":[',
+    () => '"categories":[' + weapons.map((w) => JSON.stringify(w)).join(',') + ',',
+  );
+  const { window, find, input, click, errors } = openApp({}, source);
+  try {
+    click('#itemPicker');
+    expect(find('.weapons .unavailable')).toBeNull();
+    expect(find('#weapon1').closest('.itemSet').querySelector('strong').textContent).toBe('Одноручное');
+    expect(find('#weapon2').closest('.itemSet').querySelector('strong').textContent).toBe('Двуручное');
+    input('#itemSearch', 'двуруч');
+    expect(find('#weapon1').closest('.itemSet').hidden).toBe(true);
+    expect(find('#weapon2').hidden).toBe(false);
+    click('#weapon2');
+    expect(find('#itemPicker small').textContent).toBe('Оружие');
+    expect(errors).toEqual([]);
+  } finally {
+    window.close();
+  }
+});
+
 it('renders an extra category directly from the registry and sends its separate DPS filter', async () => {
   const { catalog } = equipment('bow');
   const source = html.replace('"categories":[', () => '"categories":[' + JSON.stringify(catalog) + ',');
   const { window, find, input, click, stored, errors } = openApp({}, source);
   try {
-    click('#bow');
+    click('#itemPicker');
+    click('.weapons #bow');
+    expect(find('#itemPicker small').textContent).toBe('Оружие');
     expect(find('#bases').textContent).toContain('Shortbow');
     click('[data-add="explicit.stat_1509134228"]');
     input('[data-property="dps"][data-bound="min"]', '500');
