@@ -1,0 +1,394 @@
+{
+  "profile": "weapon",
+  "id": "daggers",
+  "title": "Кинжалы",
+  "icon": "dagger",
+  "tradeCategory": "weapon.dagger",
+  "weaponHands": 1,
+  "equipment": "damage",
+  "allBases": "Все кинжалы",
+  "baseFile": "Bases_dagger",
+  "bases": [
+    {
+      "id": "glass-shank",
+      "name": "Glass Shank",
+      "ru": "Осколок стекла",
+      "family": "regular",
+      "weapon": {
+        "PhysicalMin": 4,
+        "PhysicalMax": 7,
+        "AttackRateBase": 1.85,
+        "Range": 14
+      }
+    },
+    {
+      "id": "crone-knife",
+      "name": "Crone Knife",
+      "ru": "Старый нож",
+      "family": "regular",
+      "weapon": {
+        "PhysicalMax": 9,
+        "ColdMin": 1,
+        "ColdMax": 3,
+        "CritChanceBase": 17,
+        "AttackRateBase": 1.8,
+        "Range": 14
+      }
+    },
+    {
+      "id": "simple-dagger",
+      "name": "Simple Dagger",
+      "ru": "Простой кинжал",
+      "family": "regular",
+      "weapon": {
+        "PhysicalMin": 6,
+        "PhysicalMax": 14,
+        "AttackRateBase": 1.9,
+        "Range": 14
+      }
+    },
+    {
+      "id": "skinning-knife",
+      "name": "Skinning Knife",
+      "ru": "Нож скорняка",
+      "family": "regular",
+      "weapon": {
+        "PhysicalMax": 21,
+        "CritChanceBase": 14,
+        "AttackRateBase": 1.7,
+        "Range": 14
+      },
+      "implicitMods": ["DaggerImplicitLifeOnKill1"]
+    },
+    {
+      "id": "moon-dagger",
+      "name": "Moon Dagger",
+      "ru": "Лунный кинжал",
+      "family": "regular",
+      "weapon": {
+        "PhysicalMin": 9,
+        "PhysicalMax": 20,
+        "AttackRateBase": 1.8,
+        "Range": 14,
+        "ColdMin": 0,
+        "ColdMax": 0
+      },
+      "implicitMods": ["DaggerImplicitLunarisBoosted1"]
+    },
+    {
+      "id": "engraved-knife",
+      "name": "Engraved Knife",
+      "ru": "Нож с гравировкой",
+      "family": "regular",
+      "weapon": {
+        "PhysicalMin": 8,
+        "PhysicalMax": 33,
+        "CritChanceBase": 15,
+        "AttackRateBase": 1.6,
+        "Range": 14
+      },
+      "implicitMods": ["DaggerImplicitLuckyDamageFromStealth1"]
+    },
+    {
+      "id": "obsidian-dagger",
+      "name": "Obsidian Dagger",
+      "ru": "Обсидиановый кинжал",
+      "family": "regular",
+      "weapon": {
+        "PhysicalMin": 10,
+        "PhysicalMax": 29,
+        "CritChanceBase": 16,
+        "AttackRateBase": 1.8,
+        "Range": 14
+      },
+      "implicitMods": ["DaggerImplicitBleedFromStealth1"]
+    },
+    {
+      "id": "bloodletting-dagger",
+      "name": "Bloodletting Dagger",
+      "ru": "Кинжал кровопускателя",
+      "family": "regular",
+      "weapon": {
+        "PhysicalMin": 13,
+        "PhysicalMax": 34,
+        "AttackRateBase": 1.7,
+        "Range": 14
+      },
+      "implicitMods": ["DaggerImplicitCorruptedBloodFromStealth1"]
+    },
+    {
+      "id": "mail-breaker",
+      "name": "Mail Breaker",
+      "ru": "Пробиватель доспеха",
+      "family": "regular",
+      "weapon": {
+        "PhysicalMin": 17,
+        "PhysicalMax": 35,
+        "AttackRateBase": 1.8,
+        "Range": 14
+      },
+      "implicitMods": ["DaggerImplicitBreakArmour1"]
+    },
+    {
+      "id": "phantom-kris",
+      "name": "Phantom Kris",
+      "ru": "Фантомный крис",
+      "family": "regular",
+      "tags": {
+        "default": true,
+        "dagger": true,
+        "weapon": true,
+        "onehand": true,
+        "one_hand_weapon": true
+      },
+      "weapon": {
+        "PhysicalMin": 14,
+        "PhysicalMax": 43,
+        "CritChanceBase": 15,
+        "AttackRateBase": 1.75,
+        "Range": 14
+      },
+      "implicitMods": ["DaggerImplicitMaximumDarkness1"]
+    },
+    {
+      "id": "parrying-dagger",
+      "name": "Parrying Dagger",
+      "ru": "Дага",
+      "family": "regular",
+      "weapon": {
+        "PhysicalMin": 14,
+        "PhysicalMax": 49,
+        "AttackRateBase": 1.8,
+        "Range": 14
+      },
+      "grantedSkills": ["skill.parry"]
+    },
+    {
+      "id": "charged-dirk",
+      "name": "Charged Dirk",
+      "ru": "Заряженный кортик",
+      "family": "regular",
+      "tags": {
+        "default": true,
+        "dagger": true,
+        "weapon": true,
+        "onehand": true,
+        "one_hand_weapon": true
+      },
+      "weapon": {
+        "PhysicalMin": 9,
+        "PhysicalMax": 49,
+        "LightningMin": 3,
+        "LightningMax": 21,
+        "CritChanceBase": 15,
+        "AttackRateBase": 1.7,
+        "Range": 14
+      },
+      "implicitMods": ["DaggerImplicitLightningDamageAndElectricImpales1"]
+    },
+    {
+      "id": "cinquedea",
+      "name": "Cinquedea",
+      "ru": "Чинкуэда",
+      "family": "regular",
+      "weapon": {
+        "PhysicalMin": 15,
+        "PhysicalMax": 45,
+        "AttackRateBase": 1.75,
+        "Range": 14
+      },
+      "implicitMods": ["DaggerImplicitExtractAdditionalImpale1"]
+    },
+    {
+      "id": "hexed-blade",
+      "name": "Hexed Blade",
+      "ru": "Заговорённый клинок",
+      "family": "regular",
+      "tags": {
+        "default": true,
+        "dagger": true,
+        "weapon": true,
+        "onehand": true,
+        "one_hand_weapon": true
+      },
+      "weapon": {
+        "PhysicalMin": 20,
+        "PhysicalMax": 42,
+        "ColdMin": 6,
+        "ColdMax": 14,
+        "CritChanceBase": 17.5,
+        "AttackRateBase": 1.8,
+        "Range": 14
+      }
+    },
+    {
+      "id": "honed-dagger",
+      "name": "Honed Dagger",
+      "ru": "Заточенный кинжал",
+      "family": "regular",
+      "tags": {
+        "default": true,
+        "dagger": true,
+        "weapon": true,
+        "onehand": true,
+        "one_hand_weapon": true
+      },
+      "weapon": {
+        "PhysicalMin": 22,
+        "PhysicalMax": 51,
+        "CritChanceBase": 15,
+        "AttackRateBase": 1.9,
+        "Range": 14
+      }
+    },
+    {
+      "id": "crescent-dagger",
+      "name": "Crescent Dagger",
+      "ru": "Серповидный кинжал",
+      "family": "regular",
+      "tags": {
+        "default": true,
+        "dagger": true,
+        "weapon": true,
+        "onehand": true,
+        "one_hand_weapon": true
+      },
+      "weapon": {
+        "PhysicalMin": 22,
+        "PhysicalMax": 50,
+        "CritChanceBase": 15,
+        "AttackRateBase": 1.8,
+        "Range": 14
+      },
+      "implicitMods": ["DaggerImplicitLunarisBoosted1"]
+    },
+    {
+      "id": "ornate-knife",
+      "name": "Ornate Knife",
+      "ru": "Украшенный нож",
+      "family": "regular",
+      "tags": {
+        "default": true,
+        "dagger": true,
+        "weapon": true,
+        "onehand": true,
+        "one_hand_weapon": true
+      },
+      "weapon": {
+        "PhysicalMin": 17,
+        "PhysicalMax": 68,
+        "CritChanceBase": 15,
+        "AttackRateBase": 1.6,
+        "Range": 14
+      },
+      "implicitMods": ["DaggerImplicitLuckyDamageFromStealth1"]
+    },
+    {
+      "id": "midnight-dirk",
+      "name": "Midnight Dirk",
+      "ru": "Полуночный кортик",
+      "family": "regular",
+      "tags": {
+        "default": true,
+        "dagger": true,
+        "weapon": true,
+        "onehand": true,
+        "one_hand_weapon": true
+      },
+      "weapon": {
+        "PhysicalMin": 16,
+        "PhysicalMax": 49,
+        "CritChanceBase": 17,
+        "AttackRateBase": 1.8,
+        "Range": 14
+      },
+      "implicitMods": ["DaggerImplicitBleedFromStealth1"]
+    },
+    {
+      "id": "ritual-dagger",
+      "name": "Ritual Dagger",
+      "ru": "Ритуальный кинжал",
+      "family": "regular",
+      "tags": {
+        "default": true,
+        "dagger": true,
+        "weapon": true,
+        "onehand": true,
+        "one_hand_weapon": true
+      },
+      "weapon": {
+        "PhysicalMin": 20,
+        "PhysicalMax": 53,
+        "CritChanceBase": 16,
+        "AttackRateBase": 1.7,
+        "Range": 14
+      },
+      "implicitMods": ["DaggerImplicitCorruptedBloodFromStealth1"]
+    },
+    {
+      "id": "plate-piercer",
+      "name": "Plate Piercer",
+      "ru": "Пронзатель доспеха",
+      "family": "regular",
+      "tags": {
+        "default": true,
+        "dagger": true,
+        "weapon": true,
+        "onehand": true,
+        "one_hand_weapon": true
+      },
+      "weapon": {
+        "PhysicalMin": 24,
+        "PhysicalMax": 50,
+        "CritChanceBase": 15,
+        "AttackRateBase": 1.8,
+        "Range": 14
+      },
+      "implicitMods": ["DaggerImplicitBreakArmour2"]
+    },
+    {
+      "id": "spectral-kris",
+      "name": "Spectral Kris",
+      "ru": "Призрачный крис",
+      "family": "regular",
+      "tags": {
+        "default": true,
+        "dagger": true,
+        "weapon": true,
+        "onehand": true,
+        "one_hand_weapon": true
+      },
+      "weapon": {
+        "PhysicalMin": 18,
+        "PhysicalMax": 55,
+        "CritChanceBase": 15,
+        "AttackRateBase": 1.75,
+        "Range": 14
+      },
+      "implicitMods": ["DaggerImplicitMaximumDarkness1"]
+    },
+    {
+      "id": "storm-dagger",
+      "name": "Storm Dagger",
+      "ru": "Кинжал бури",
+      "family": "regular",
+      "tags": {
+        "default": true,
+        "dagger": true,
+        "weapon": true,
+        "onehand": true,
+        "one_hand_weapon": true
+      },
+      "weapon": {
+        "PhysicalMin": 10,
+        "PhysicalMax": 60,
+        "LightningMin": 4,
+        "LightningMax": 25,
+        "CritChanceBase": 15,
+        "AttackRateBase": 1.7,
+        "Range": 14
+      },
+      "implicitMods": ["DaggerImplicitLightningDamageAndElectricImpales1"]
+    }
+  ]
+}

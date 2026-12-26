@@ -19,7 +19,7 @@ export function equipmentProperties(kind: NonNullable<Category['equipment']>): R
   return {
     itemLevel: { section: 'type_filters', key: 'ilvl', label: 'Уровень предмета' },
     quality: { section: 'type_filters', key: 'quality', label: 'Качество, %' },
-    ...(kind === 'defence' ? defence : damage),
+    ...(kind === 'defence' ? defence : kind === 'damage' ? damage : {}),
   };
 }
 

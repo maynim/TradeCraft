@@ -1,0 +1,238 @@
+{
+  "profile": "weapon",
+  "id": "oneHandMaces",
+  "title": "Одноручные булавы",
+  "icon": "mace",
+  "tradeCategory": "weapon.onemace",
+  "weaponHands": 1,
+  "equipment": "damage",
+  "allBases": "Все одноручные булавы",
+  "baseFile": "Bases_mace",
+  "bases": [
+    {
+      "id": "wooden-club",
+      "name": "Wooden Club",
+      "ru": "Деревянная дубинка",
+      "family": "regular"
+    },
+    {
+      "id": "smithing-hammer",
+      "name": "Smithing Hammer",
+      "ru": "Кузнечный молоток",
+      "family": "regular",
+      "weapon": {
+        "AttackRateBase": 1.4
+      }
+    },
+    {
+      "id": "slim-mace",
+      "name": "Slim Mace",
+      "ru": "Шестопёр",
+      "family": "regular",
+      "weapon": {
+        "PhysicalMin": 12,
+        "PhysicalMax": 18,
+        "AttackRateBase": 1.45
+      }
+    },
+    {
+      "id": "spiked-club",
+      "name": "Spiked Club",
+      "ru": "Шипастая дубинка",
+      "family": "regular",
+      "weapon": {
+        "PhysicalMax": 25,
+        "AttackRateBase": 1.4
+      },
+      "implicitMods": ["MaceImplicitWeaponRange1"]
+    },
+    {
+      "id": "warpick",
+      "name": "Warpick",
+      "ru": "Клевец",
+      "family": "regular",
+      "weapon": {
+        "PhysicalMin": 19,
+        "PhysicalMax": 25,
+        "AttackRateBase": 1.4
+      },
+      "implicitMods": ["MaceImplicitCriticalMultiplier1"]
+    },
+    {
+      "id": "plated-mace",
+      "name": "Plated Mace",
+      "ru": "Кованая булава",
+      "family": "regular",
+      "weapon": {
+        "PhysicalMin": 17,
+        "PhysicalMax": 36,
+        "AttackRateBase": 1.35
+      },
+      "implicitMods": ["MaceImplicitEmpoweredAttacksAftershockChance1"]
+    },
+    {
+      "id": "brigand-mace",
+      "name": "Brigand Mace",
+      "ru": "Булава грабителя",
+      "family": "regular",
+      "weapon": {
+        "PhysicalMin": 26,
+        "PhysicalMax": 35,
+        "AttackRateBase": 1.4
+      },
+      "implicitMods": ["MaceImplicitLocalArmourBreakOnHit1"]
+    },
+    {
+      "id": "construct-hammer",
+      "name": "Construct Hammer",
+      "ru": "Молот конструкта",
+      "family": "regular",
+      "weapon": {
+        "PhysicalMin": 37,
+        "PhysicalMax": 45,
+        "AttackRateBase": 1.3
+      },
+      "implicitMods": ["MaceImplicitSlamJaggedGroundChance1"]
+    },
+    {
+      "id": "morning-star",
+      "name": "Morning Star",
+      "ru": "Моргенштерн",
+      "family": "regular",
+      "weapon": {
+        "PhysicalMin": 34,
+        "PhysicalMax": 51,
+        "AttackRateBase": 1.35
+      },
+      "implicitMods": ["MaceImplicitSunderArmourChance1"]
+    },
+    {
+      "id": "jade-club",
+      "name": "Jade Club",
+      "ru": "Нефритовая дубинка",
+      "family": "regular",
+      "weapon": {
+        "PhysicalMin": 34,
+        "PhysicalMax": 56,
+        "AttackRateBase": 1.4
+      },
+      "implicitMods": ["MaceImplicitGloryOnKill1"]
+    },
+    {
+      "id": "lumen-mace",
+      "name": "Lumen Mace",
+      "ru": "Булава света",
+      "family": "regular",
+      "weapon": {
+        "PhysicalMin": 37,
+        "PhysicalMax": 62
+      },
+      "implicitMods": ["MaceImplicitHolyflameBoost1"]
+    },
+    {
+      "id": "execratus-hammer",
+      "name": "Execratus Hammer",
+      "ru": "Проклятый молот",
+      "family": "regular",
+      "weapon": {
+        "PhysicalMin": 41,
+        "PhysicalMax": 62
+      },
+      "implicitMods": ["MaceImplicitReckoning1"]
+    },
+    {
+      "id": "torment-club",
+      "name": "Torment Club",
+      "ru": "Булава мучений",
+      "family": "regular",
+      "weapon": {
+        "PhysicalMin": 41,
+        "PhysicalMax": 69
+      }
+    },
+    {
+      "id": "flanged-mace",
+      "name": "Flanged Mace",
+      "ru": "Оребрённый шестопёр",
+      "family": "regular",
+      "weapon": {
+        "PhysicalMin": 48,
+        "PhysicalMax": 72,
+        "AttackRateBase": 1.45
+      }
+    },
+    {
+      "id": "crown-mace",
+      "name": "Crown Mace",
+      "ru": "Увенчанная булава",
+      "family": "regular",
+      "weapon": {
+        "PhysicalMin": 41,
+        "PhysicalMax": 84,
+        "AttackRateBase": 1.35
+      },
+      "implicitMods": ["MaceImplicitEmpoweredAttacksAftershockChance1"]
+    },
+    {
+      "id": "molten-hammer",
+      "name": "Molten Hammer",
+      "ru": "Плавильный молоток",
+      "family": "regular",
+      "weapon": {
+        "PhysicalMin": 37,
+        "PhysicalMax": 61,
+        "FireMin": 37,
+        "FireMax": 61,
+        "AttackRateBase": 1.4
+      }
+    },
+    {
+      "id": "strife-pick",
+      "name": "Strife Pick",
+      "ru": "Кирка раздора",
+      "family": "regular",
+      "weapon": {
+        "PhysicalMin": 51,
+        "PhysicalMax": 69,
+        "AttackRateBase": 1.4
+      },
+      "implicitMods": ["MaceImplicitCriticalMultiplier1"]
+    },
+    {
+      "id": "fortified-hammer",
+      "name": "Fortified Hammer",
+      "ru": "Укреплённый молот",
+      "family": "regular",
+      "weapon": {
+        "PhysicalMin": 70,
+        "PhysicalMax": 86,
+        "AttackRateBase": 1.3
+      },
+      "implicitMods": ["MaceImplicitSlamJaggedGroundChance1"]
+    },
+    {
+      "id": "marauding-mace",
+      "name": "Marauding Mace",
+      "ru": "Булава мародёра",
+      "family": "regular",
+      "weapon": {
+        "PhysicalMin": 45,
+        "PhysicalMax": 74,
+        "AttackRateBase": 1.4
+      },
+      "implicitMods": ["MaceImplicitLocalArmourBreakOnHit2"]
+    },
+    {
+      "id": "akoyan-club",
+      "name": "Akoyan Club",
+      "ru": "Булава Акойи",
+      "family": "regular",
+      "weapon": {
+        "PhysicalMin": 50,
+        "PhysicalMax": 83,
+        "AttackRateBase": 1.4
+      },
+      "implicitMods": ["MaceImplicitGloryOnKill1"]
+    }
+  ]
+}

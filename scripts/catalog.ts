@@ -20,6 +20,7 @@ import { meanDamage, rollBounds } from '../src/engine/variants';
 import { row } from '../src/engine/model';
 import manifest from '../data/manifest.json';
 import overrides from '../data/overrides/filters.json';
+import { weaponCategory, type WeaponSpec } from './weapons';
 
 const read = <T>(path: string): T => JSON.parse(readFileSync(join('data', path + '.json'), 'utf8'));
 type Lookup = Record<string, string>;
@@ -28,6 +29,7 @@ interface RawBase {
   implicit?: string;
   armour?: Base['armour'];
   weapon?: Base['weapon'];
+  spirit?: number;
   req?: Partial<Record<Attribute | 'level', number>> | [];
 }
 interface RawMod {
@@ -53,6 +55,10 @@ const skillFilters = [...trade].filter(([id]) => id.startsWith('skill.'));
 // Each variant grants one skill. Its level is a Trade roll, independent of the item level.
 function grantedSkills(base: Base, implicit = '') {
   const skills = new Map<string, Span>();
+  if (base.grantedSkills) {
+    for (const id of base.grantedSkills) skills.set(id, [1, 20]);
+    return skills;
+  }
   for (const line of implicit.split('\n')) {
     if (!line.includes('Grants Skill: Level')) continue;
     const match = line.match(/Grants Skill: Level \((\d+)-(\d+)\) (.+)$/);
@@ -78,7 +84,13 @@ function grantedSkills(base: Base, implicit = '') {
 }
 
 const token = /\((-?[\d.]+)-([\d.]+)\)|(\d+(?:\.\d+)?)/g;
-function values(text: string, count: number) {
+function values(text: string, count: number, template = '') {
+  // A fixed number in the sentence can precede the actual roll, e.g. 1 Tailwind per 10 Combo.
+  if (count === 1 && /\d/.test(template)) {
+    const [before, after] = template.split('#');
+    if (text.startsWith(before) && text.endsWith(after))
+      text = text.slice(before.length, text.length - after.length);
+  }
   const matches = Array.from(text.matchAll(token));
   // Prefer variable rolls over fixed constants in descriptions (e.g. metres travelled).
   const variable = matches.filter((m) => m[1]);
@@ -118,12 +130,18 @@ function withUpgrades(file: RawFile, upgrades: RawFile, affix = 'Kopec'): RawFil
     const upgrade = upgrades[id];
     if (!upgrade || !upgrade.modTags.includes('upgraded_corruption_mod')) continue;
     if (
-      upgrade.group !== mod.group ||
       upgrade.weightKey.join() !== mod.weightKey.join() ||
-      upgrade.weightVal.join() !== mod.weightVal.join() ||
-      Object.keys(upgrade.tradeHashes).join() !== Object.keys(mod.tradeHashes).join()
+      upgrade.weightVal.join() !== mod.weightVal.join()
     )
       continue;
+    const same =
+      upgrade.group === mod.group &&
+      Object.keys(upgrade.tradeHashes).join() === Object.keys(mod.tradeHashes).join();
+    // On caster weapons Yaomac replaces chance/flammability with ailment magnitude.
+    const changed =
+      affix === 'Yaomac' &&
+      ['CorruptionIgniteChanceIncrease1', 'CorruptionShockChanceIncrease1'].includes(key);
+    if (!same && !changed) continue;
     expanded[key] = { ...mod, affix: 'Vaal' };
     expanded[id] = { ...upgrade, affix };
   }
@@ -173,7 +191,8 @@ export function compile(
       properties: { ...equipmentProperties(config.equipment), ...config.properties },
     }),
     bases: config.bases.map((b) => {
-      const { armour, weapon, req } = rawBase(b) ?? {};
+      const { armour, weapon, req, spirit } = rawBase(b) ?? {};
+      if (spirit && !b.spirit) b = { ...b, spirit };
       if (!b.armour && armour && !Array.isArray(armour)) b = { ...b, armour };
       if (weapon && !Array.isArray(weapon)) b = { ...b, weapon: { ...weapon, ...b.weapon } };
       if (!config.groupByRequirements || b.requirements) return b;
@@ -312,6 +331,7 @@ export function compile(
         const { rolls, number } = values(
           negativeRange ? full.replace(/-\(([\d.]+)-([\d.]+)\)/, '($2-$1)') : full,
           rollCount,
+          template,
         );
         // Some numeric Trade stats are worded as "an additional" or "always" in RePoE.
         const fixed = (overrides.fixedRolls as Record<string, number>)[binding];
@@ -326,6 +346,7 @@ export function compile(
         const signedSlower = runeTag && scalar && full.includes('slower') && template.includes('faster');
         if (signedSlower) rolls[0] = [-rolls[0][1], -rolls[0][0]];
         let reduced = full.includes('reduced') && template.includes('increased');
+        const less = full.includes('less') && template.includes('more');
         // A Bloodmark can shorten or extend curses. Express its signed roll as
         // increased duration, in the same direction as the Trade filter.
         if (reduced && scalar && rolls[0][0] < 0 && rolls[0][1] > 0) {
@@ -347,7 +368,9 @@ export function compile(
             ? template.replace('#', '−#')
             : reduced
               ? template.replace('increased', 'reduced')
-              : template
+              : less
+                ? template.replace('more', 'less')
+                : template
           : config.showAffix
             ? full
             : full
@@ -360,6 +383,7 @@ export function compile(
         const inv =
           !!negativeRange ||
           reduced ||
+          less ||
           (!signedSlower && full.includes('slower') && template.includes('faster'));
         const blocked = lookup(overrides.blocked, h);
         const caveat = [
@@ -405,7 +429,7 @@ export function compile(
           if (!config.tiered) item.extraRu = others.map((entry) => variantRu(config, entry.item)).join(' ');
         }
         const displayKey = config.tiered
-          ? JSON.stringify([id, slot, m.group, runeTag, bases])
+          ? JSON.stringify([id, slot, m.group, runeTag, craft, bases])
           : config.showAffix
             ? [id, slot, affix].join(':')
             : id;
@@ -420,7 +444,17 @@ export function compile(
         if (!stat) stats[id] = { ...item, tradeId: id, arity };
         else {
           if (stat.inverted !== inv) throw Error('Conflicting Trade direction ' + id);
-          if (stat.slot !== slot || (config.tiered ? stat.group !== m.group : stat.affix !== affix))
+          // A single Trade filter can have a different ceiling on a specific base
+          // even if its tiers have the same affix group (e.g. Trarthan Cannon).
+          const differentPool =
+            config.tiered &&
+            slot !== 'I' &&
+            (stat.baseIds.length !== bases.length || bases.some((base, i) => base !== stat.baseIds[i]));
+          if (
+            differentPool ||
+            stat.slot !== slot ||
+            (config.tiered ? stat.group !== m.group : stat.affix !== affix)
+          )
             stat.shared = true;
           if (stat.slot !== slot) stat.slot = 'PS';
           combine(stat, item);
@@ -436,6 +470,7 @@ export function compile(
         affixGroup,
         slot,
         runeTag,
+        craft,
         bases,
         effects.map((e) => e.statId),
       ]);
@@ -523,6 +558,14 @@ export function compile(
       )
         throw Error('Invalid granted skill ' + id + ' on ' + base.name);
       const group = 'BaseImplicit';
+      // Multiple weapons can grant the same skill at the same levels (e.g. Parry).
+      // Preserve separate rows for variants with different level ranges.
+      const rowKey = base.grantedSkills ? JSON.stringify([id, min, max]) : base.id + ':' + id;
+      const existing = rows.get(rowKey);
+      if (existing) {
+        existing.baseIds.push(base.id);
+        continue;
+      }
       const item: DisplayRow = {
         group,
         id,
@@ -548,7 +591,7 @@ export function compile(
         bases: item.baseIds,
         tiers: [{ id, itemLevel: 1, affix: '', effects: [{ statId: id, rolls: [[min, max]] }] }],
       });
-      rows.set(base.id + ':' + id, item);
+      rows.set(rowKey, item);
       if (stats[id]) combine(stats[id], item);
       else stats[id] = { ...item, tradeId: id, arity: 1 };
     }
@@ -581,8 +624,11 @@ export function compile(
 export function loadDatabase(): Database {
   const ids = read<string[]>('categories/index');
   if (!ids.length || new Set(ids).size !== ids.length) throw Error('Invalid category registry');
+  const cache: Record<string, RawFile> = {};
+  const source = (key: string) => (cache[key] ??= read<RawFile>(key));
   const categories = ids.map((id) => {
-    const config = read<Category>('categories/' + id);
+    const spec = read<Category | WeaponSpec>('categories/' + id);
+    const config = 'profile' in spec ? weaponCategory(spec) : spec;
     if (config.id !== id) throw Error('Unexpected category ID ' + config.id);
     const sources = config.sources
       .filter((src) => !src.legacy)
@@ -592,10 +638,16 @@ export function loadDatabase(): Database {
       if (!manifest.files.includes(file)) throw Error('Missing source in manifest ' + file);
     const files: Record<string, RawFile> = {};
     for (const src of config.sources) {
-      files[src.file] = read<RawFile>(src.legacy ? src.file : 'raw/' + src.file);
-      if (src.upgradeFile) files[src.upgradeFile] = read<RawFile>('raw/' + src.upgradeFile);
+      files[src.file] = source(src.legacy ? src.file : 'raw/' + src.file);
+      if (src.upgradeFile) files[src.upgradeFile] = source('raw/' + src.upgradeFile);
     }
-    return compile(config, files, read('translations/' + id));
+    if (id === 'sceptres') {
+      // The current RePoE snapshot omits the two natural Puppet Master tiers and Adaptive Alloy.
+      if (Object.values(files.ModItem).some((m) => Object.hasOwn(m.tradeHashes, '2840930496')))
+        throw Error('Review Puppet Master overrides in sceptres');
+      files.ModItem = { ...files.ModItem, ...source('overrides/sceptres') };
+    }
+    return compile(config, files, read('translations/' + ('profile' in spec ? 'weapons' : id)));
   });
   return { categories, patch: manifest.patch, date: manifest.date };
 }

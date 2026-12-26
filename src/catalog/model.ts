@@ -16,6 +16,8 @@ export interface Base {
   implicitMods?: string[];
   skillIds?: Record<string, string>;
   extraSkills?: string[];
+  grantedSkills?: string[];
+  spirit?: number;
   weapon?: Record<string, number>;
   armour?: Record<string, number>;
   // Two defence profiles can have the same Trade name and attribute requirements.
@@ -60,7 +62,7 @@ export interface Category {
   implicitTagSources?: Record<string, string>;
   baseFile?: string;
   groupByRequirements?: boolean;
-  equipment?: 'defence' | 'damage';
+  equipment?: 'defence' | 'damage' | 'caster';
   weaponHands?: 1 | 2;
   offHand?: boolean;
   // Trade filter sections outside stat groups, e.g. weapon or armour properties.

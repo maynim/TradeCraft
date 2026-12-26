@@ -1,0 +1,256 @@
+{
+  "profile": "weapon",
+  "id": "spears",
+  "title": "Копья",
+  "icon": "spear",
+  "tradeCategory": "weapon.spear",
+  "weaponHands": 1,
+  "equipment": "damage",
+  "allBases": "Все копья",
+  "baseFile": "Bases_spear",
+  "bases": [
+    {
+      "id": "hardwood-spear",
+      "name": "Hardwood Spear",
+      "ru": "Копьё из твёрдой древесины",
+      "family": "regular"
+    },
+    {
+      "id": "ironhead-spear",
+      "name": "Ironhead Spear",
+      "ru": "Копьё с железным наконечником",
+      "family": "regular"
+    },
+    {
+      "id": "hunting-spear",
+      "name": "Hunting Spear",
+      "ru": "Охотничье копьё",
+      "family": "regular",
+      "implicitMods": ["SpearImplicitLocalChanceToMaim1"]
+    },
+    {
+      "id": "winged-spear",
+      "name": "Winged Spear",
+      "ru": "Крылатое копьё",
+      "family": "regular",
+      "weapon": {
+        "PhysicalMax": 23,
+        "AttackRateBase": 1.6
+      }
+    },
+    {
+      "id": "war-spear",
+      "name": "War Spear",
+      "ru": "Воинское копьё",
+      "family": "regular",
+      "weapon": {
+        "AttackRateBase": 1.55
+      },
+      "implicitMods": ["SpearImplicitLocalProjectileSpeed1"]
+    },
+    {
+      "id": "forked-spear",
+      "name": "Forked Spear",
+      "ru": "Раздвоенное копьё",
+      "family": "regular",
+      "weapon": {
+        "PhysicalMin": 12,
+        "PhysicalMax": 35
+      },
+      "implicitMods": ["SpearImplicitFinalStrikesRepeat1"]
+    },
+    {
+      "id": "barbed-spear",
+      "name": "Barbed Spear",
+      "ru": "Копьё с зазубринами",
+      "family": "regular",
+      "implicitMods": ["SpearImplicitFasterBleed1"]
+    },
+    {
+      "id": "broad-spear",
+      "name": "Broad Spear",
+      "ru": "Широкое копьё",
+      "family": "regular",
+      "implicitMods": ["SpearImplicitWeaponRange1"]
+    },
+    {
+      "id": "crossblade-spear",
+      "name": "Crossblade Spear",
+      "ru": "Крестообразное копьё",
+      "family": "regular",
+      "weapon": {
+        "PhysicalMin": 26,
+        "PhysicalMax": 53,
+        "AttackRateBase": 1.55
+      },
+      "implicitMods": ["SpearImplicitDeflectDamagePrevented1"]
+    },
+    {
+      "id": "seaglass-spear",
+      "name": "Seaglass Spear",
+      "ru": "Копьё из морского стекла",
+      "family": "regular",
+      "weapon": {
+        "PhysicalMin": 26,
+        "PhysicalMax": 49,
+        "CritChanceBase": 7.5,
+        "AttackRateBase": 1.55
+      },
+      "implicitMods": ["SpearImplicitAncestralBoost1"]
+    },
+    {
+      "id": "bladed-spear",
+      "name": "Bladed Spear",
+      "ru": "Копьё-меч",
+      "family": "regular",
+      "tags": {
+        "default": true,
+        "spear": true,
+        "weapon": true,
+        "onehand": true,
+        "one_hand_weapon": true
+      },
+      "weapon": {
+        "PhysicalMin": 33,
+        "PhysicalMax": 62,
+        "CritChanceBase": 5,
+        "AttackRateBase": 1.5,
+        "Range": 15
+      },
+      "implicitMods": ["SpearImplicitLeechBloodLoss1"]
+    },
+    {
+      "id": "striking-spear",
+      "name": "Striking Spear",
+      "ru": "Ударное копьё",
+      "family": "regular",
+      "weapon": {
+        "PhysicalMin": 13,
+        "PhysicalMax": 53,
+        "LightningMin": 13,
+        "LightningMax": 53,
+        "AttackRateBase": 1.55
+      },
+      "implicitMods": ["SpearImplicitBaseSpirit1"]
+    },
+    {
+      "id": "helix-spear",
+      "name": "Helix Spear",
+      "ru": "Спиралевидное копьё",
+      "family": "regular",
+      "weapon": {
+        "PhysicalMin": 38,
+        "PhysicalMax": 71,
+        "AttackRateBase": 1.45
+      },
+      "implicitMods": ["SpearImplicitPhysicalDamageLucky1"]
+    },
+    {
+      "id": "orichalcum-spear",
+      "name": "Orichalcum Spear",
+      "ru": "Копьё из орихалка",
+      "family": "regular"
+    },
+    {
+      "id": "soaring-spear",
+      "name": "Soaring Spear",
+      "ru": "Парящее копьё",
+      "family": "regular",
+      "weapon": {
+        "PhysicalMin": 37,
+        "PhysicalMax": 69,
+        "AttackRateBase": 1.6
+      }
+    },
+    {
+      "id": "pronged-spear",
+      "name": "Pronged Spear",
+      "ru": "Двузубое копьё",
+      "family": "regular",
+      "weapon": {
+        "PhysicalMin": 24,
+        "PhysicalMax": 71
+      },
+      "implicitMods": ["SpearImplicitFinalStrikesRepeat1"]
+    },
+    {
+      "id": "stalking-spear",
+      "name": "Stalking Spear",
+      "ru": "Копьё погони",
+      "family": "regular",
+      "implicitMods": ["SpearImplicitLocalChanceToMaim1"]
+    },
+    {
+      "id": "flying-spear",
+      "name": "Flying Spear",
+      "ru": "Летящее копьё",
+      "family": "regular",
+      "weapon": {
+        "PhysicalMin": 47,
+        "PhysicalMax": 79,
+        "AttackRateBase": 1.55
+      },
+      "implicitMods": ["SpearImplicitLocalProjectileSpeed1"]
+    },
+    {
+      "id": "grand-spear",
+      "name": "Grand Spear",
+      "ru": "Величественное копьё",
+      "family": "regular",
+      "implicitMods": ["SpearImplicitWeaponRange1"]
+    },
+    {
+      "id": "spiked-spear",
+      "name": "Spiked Spear",
+      "ru": "Копьё с шипами",
+      "family": "regular",
+      "weapon": {
+        "PhysicalMax": 77
+      },
+      "implicitMods": ["SpearImplicitFasterBleed1"]
+    },
+    {
+      "id": "guardian-spear",
+      "name": "Guardian Spear",
+      "ru": "Копьё защитника",
+      "family": "regular",
+      "implicitMods": ["SpearImplicitDeflectDamagePrevented1"]
+    },
+    {
+      "id": "akoyan-spear",
+      "name": "Akoyan Spear",
+      "ru": "Копьё Акойи",
+      "family": "regular",
+      "weapon": {
+        "PhysicalMin": 37,
+        "PhysicalMax": 69,
+        "CritChanceBase": 7.5,
+        "AttackRateBase": 1.55
+      },
+      "implicitMods": ["SpearImplicitAncestralBoost1"]
+    },
+    {
+      "id": "temple-spear",
+      "name": "Temple Spear",
+      "ru": "Храмовое копьё",
+      "family": "regular",
+      "tags": {
+        "default": true,
+        "spear": true,
+        "weapon": true,
+        "onehand": true,
+        "one_hand_weapon": true
+      },
+      "weapon": {
+        "PhysicalMin": 17,
+        "PhysicalMax": 67,
+        "LightningMin": 17,
+        "LightningMax": 67,
+        "CritChanceBase": 5,
+        "AttackRateBase": 1.55,
+        "Range": 15
+      },
+      "implicitMods": ["SpearImplicitBaseSpirit1"]
+    }
+  ]
+}

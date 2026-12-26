@@ -1,0 +1,106 @@
+{
+  "profile": "weapon",
+  "id": "wands",
+  "title": "Жезлы",
+  "icon": "wand",
+  "tradeCategory": "weapon.wand",
+  "weaponHands": 1,
+  "equipment": "caster",
+  "allBases": "Все жезлы",
+  "baseFile": "Bases_wand",
+  "bases": [
+    {
+      "id": "withered-wand",
+      "name": "Withered Wand",
+      "ru": "Увядший жезл",
+      "family": "regular",
+      "tags": {
+        "default": true,
+        "no_cold_spell_mods": true,
+        "no_fire_spell_mods": true,
+        "no_lightning_spell_mods": true,
+        "no_physical_spell_mods": true,
+        "onehand": true,
+        "wand": true,
+        "chaos_implicit_skill": true
+      },
+      "grantedSkills": ["skill.chaosbolt"]
+    },
+    {
+      "id": "bone-wand",
+      "name": "Bone Wand",
+      "ru": "Костяной жезл",
+      "family": "regular",
+      "tags": {
+        "default": true,
+        "no_chaos_spell_mods": true,
+        "no_cold_spell_mods": true,
+        "no_fire_spell_mods": true,
+        "no_lightning_spell_mods": true,
+        "onehand": true,
+        "wand": true,
+        "physical_implicit_skill": true
+      },
+      "grantedSkills": ["skill.bone_blast"]
+    },
+    {
+      "id": "attuned-wand",
+      "name": "Attuned Wand",
+      "ru": "Вытягивающий жезл",
+      "family": "regular",
+      "grantedSkills": ["skill.mana_drain"]
+    },
+    {
+      "id": "siphoning-wand",
+      "name": "Siphoning Wand",
+      "ru": "Переливающий жезл",
+      "family": "regular",
+      "grantedSkills": ["skill.power_siphon"]
+    },
+    {
+      "id": "volatile-wand",
+      "name": "Volatile Wand",
+      "ru": "Нестабильный жезл",
+      "family": "regular",
+      "grantedSkills": ["skill.volatile_dead"]
+    },
+    {
+      "id": "galvanic-wand",
+      "name": "Galvanic Wand",
+      "ru": "Электризующий жезл",
+      "family": "regular",
+      "grantedSkills": ["skill.galvanic_field"]
+    },
+    {
+      "id": "frigid-wand",
+      "name": "Frigid Wand",
+      "ru": "Хладный жезл",
+      "family": "regular",
+      "grantedSkills": ["skill.shard_of_winter"]
+    },
+    {
+      "id": "searing-wand",
+      "name": "Searing Wand",
+      "ru": "Обжигающий жезл",
+      "family": "regular",
+      "tags": {
+        "default": true,
+        "wand": true,
+        "onehand": true,
+        "fire_implicit_skill": true,
+        "no_lightning_spell_mods": true,
+        "no_cold_spell_mods": true,
+        "no_physical_spell_mods": true,
+        "no_chaos_spell_mods": true
+      },
+      "grantedSkills": ["skill.flame_effigy"]
+    },
+    {
+      "id": "dueling-wand",
+      "name": "Dueling Wand",
+      "ru": "Дуэльный жезл",
+      "family": "regular",
+      "grantedSkills": ["skill.spellslinger_invocation"]
+    }
+  ]
+}

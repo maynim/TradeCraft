@@ -1,5 +1,9 @@
 {
-  "ignore": ["JewelRadiusLargeSize:1060572482", "ConquerorsBootsDecompose1:3371943724"],
+  "ignore": [
+    "JewelRadiusLargeSize:1060572482",
+    "ConquerorsBootsDecompose1:3371943724",
+    "AbyssModTrapKurgalSuffixTrapCooldownRecoveryRate:2001530951"
+  ],
   "groups": {
     "JewelRadiusLargeSize": "Radius",
     "JewelRadiusMediumSize": "Radius",
@@ -8,13 +12,25 @@
     "TimeInfluenceMovementSpeed3": "MovementVelocity",
     "AbyssModBootsKurgalSuffixManaCostEfficiencyDodgeRolledRecently": "DodgeRollDistance"
   },
-  "variants": { "JewelRadiusLargeSize:3891355829": "|2", "JewelRadiusMediumSize:3891355829": "|1" },
+  "variants": {
+    "JewelRadiusLargeSize:3891355829": "|2",
+    "JewelRadiusMediumSize:3891355829": "|1"
+  },
   "fixedRolls": {
+    "DaggerImplicitBleedFromStealth1:1811733220": 100,
+    "QuarterstaffImplicitCurseLimit1:30642521": 1,
+    "SwordImplicitIntimidateOnKill1:3645995347": 100,
     "CorruptionAdditionalArrows1:3885405204": 1,
     "ConquerorsBowPoisonOnHit1:3954735777": 100
   },
   "displayOnlyRolls": {
-    "explicit.stat_3987691524": "Inherent Rage loss starts # seconds later"
+    "explicit.stat_3987691524": "Inherent Rage loss starts # seconds later",
+    "explicit.stat_1027907703": "Empowered Spells inflict Corrupted Blood equal to #% of Damage Dealt",
+    "explicit.stat_2530234429": "Ambushing Hits inflict Corrupted Blood equal to #% of Damage",
+    "explicit.stat_3146310524": "#% chance to Daze on Hit",
+    "implicit.stat_2933846633": "#% chance to Daze on Hit",
+    "explicit.stat_3731939127": "Critical Hits with this weapon inflict Corrupted Blood equal to #% of Damage Dealt",
+    "implicit.stat_435806025": "Ambushing Hits with this Weapon inflict Corrupted Blood equal to #% of Damage dealt"
   },
   "blocked": {
     "266106022": "Противоречие в Trade. Фильтр Cannot cause Immobilisation buildup не соответствует свойству."
@@ -29,8 +45,8 @@
     "939568070"
   ],
   "warnings": {
+    "939568070": "В описании патча 1.0.1 указано 10%, в RePoE и PoE2DB — 12%. Значение требует проверки.",
     "3987691524": "Для задержки потери свирепости в справочнике Trade нет числового поля. Поиск проверяет только наличие свойства.",
-    "AbyssModRingAmuletKurgalSuffixRecoverPercentMaxManaOnKill:1604736568": "У восстановления маны при убийстве фильтр Trade помечен как Jewel. Проверьте выдачу для выбранной базы.",
-    "939568070": "В описании патча 1.0.1 указано 10%, в RePoE и PoE2DB — 12%. Значение требует проверки."
+    "AbyssModRingAmuletKurgalSuffixRecoverPercentMaxManaOnKill:1604736568": "У восстановления маны при убийстве фильтр Trade помечен как Jewel. Проверьте выдачу для выбранной базы."
   }
 }

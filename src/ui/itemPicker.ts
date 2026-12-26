@@ -25,13 +25,24 @@ const synonyms: Record<string, string> = {
   body: 'нательная броня доспехи нагрудник body armour body armor',
   coins: 'монета просперо prospero',
   jewels: 'gem',
+  crossbows: 'арбалет арбалеты crossbow',
+  oneHandSwords: 'одноручный меч one hand sword 1h sword',
+  twoHandSwords: 'двуручный меч two hand sword 2h sword',
+  oneHandMaces: 'одноручная булава молот one hand mace 1h mace',
+  twoHandMaces: 'двуручная булава молот two hand mace 2h mace',
+  quarterstaves: 'боевой посох quarterstaff',
+  staves: 'посох для чар staff',
+  spears: 'копье',
+  traps: 'ловушка',
 };
 const normalize = (s: string) => s.toLowerCase().replaceAll('ё', 'е').trim();
+const shortTitle = (c: Category) =>
+  c.title.replace(/^(Одноручные|Двуручные) (.)/, (_, __, letter) => letter.toUpperCase());
 
 function itemSet(items: Category[], label = '') {
   if (!items.length) return '';
-  return `<div class="itemSet">${label ? `<strong>${label}</strong>` : ''}
-    ${items.map((c) => `<button id="${esc(c.id)}">${itemIcon(c)}<span>${esc(c.title)}</span>${icon('check')}</button>`).join('')}
+  return `<div class="itemSet" data-hand="${items[0].weaponHands ?? ''}">${label ? `<strong>${label}</strong>` : ''}
+    ${items.map((c) => `<button id="${esc(c.id)}" aria-label="${esc(c.title)}">${itemIcon(c)}<span>${esc(shortTitle(c))}</span>${icon('check')}</button>`).join('')}
   </div>`;
 }
 
@@ -73,6 +84,7 @@ export function itemPicker(categories: Catalog[], change: (id: string) => void) 
   const buttons = configs.map((c) => {
     const button = $(c.id) as HTMLButtonElement;
     const terms = [c.title, c.id, c.tradeCategory, groups[groupOf(c)].title, synonyms[c.id], subgroup(c)];
+    if (c.weaponHands) terms.push(c.weaponHands + 'h');
     if (c.offHand) terms.push('offhand off-hand off hand вторая рука');
     button.onclick = () => {
       close();
@@ -83,7 +95,8 @@ export function itemPicker(categories: Catalog[], change: (id: string) => void) 
   const visible = 'button:not([hidden])';
   function filter() {
     const value = normalize(search.value);
-    for (const { button, text } of buttons) button.hidden = !text.includes(value);
+    const words = value.split(/\s+/);
+    for (const { button, text } of buttons) button.hidden = !words.every((word) => text.includes(word));
     for (const section of list.querySelectorAll<HTMLElement>('.itemSet, .itemGroup')) {
       section.hidden = !!value && !section.querySelector(visible);
     }
@@ -138,7 +151,9 @@ export function itemPicker(categories: Catalog[], change: (id: string) => void) 
 
   return (selected: Category) => {
     const heading = groups[groupOf(selected)].title;
-    trigger.innerHTML = `${itemIcon(selected)}<span><small>${heading}</small><b>${esc(selected.title)}</b></span>${icon('down')}`;
+    const title = shortTitle(selected);
+    trigger.classList.toggle('longTitle', title.length > 10);
+    trigger.innerHTML = `${itemIcon(selected)}<span><small>${title === selected.title ? heading : subgroup(selected)}</small><b>${esc(title)}</b></span>${icon('down')}`;
     trigger.setAttribute('aria-label', `Выбрать предмет, ${heading}, ${selected.title}`);
     for (const { button } of buttons) button.setAttribute('aria-pressed', String(button.id === selected.id));
   };

@@ -1,0 +1,513 @@
+{
+  "profile": "weapon",
+  "id": "twoHandSwords",
+  "title": "Двуручные мечи",
+  "icon": "greatsword",
+  "tradeCategory": "weapon.twosword",
+  "weaponHands": 2,
+  "equipment": "damage",
+  "allBases": "Все двуручные мечи",
+  "baseFile": "Bases_sword",
+  "bases": [
+    {
+      "id": "corroded-longsword",
+      "name": "Corroded Longsword",
+      "ru": "Ржавый длинный меч",
+      "family": "regular",
+      "weapon": {
+        "PhysicalMax": 14
+      }
+    },
+    {
+      "id": "bastard-sword",
+      "name": "Bastard Sword",
+      "ru": "Меч-бастард",
+      "family": "regular",
+      "tags": {
+        "default": true,
+        "sword": true,
+        "weapon": true,
+        "twohand": true,
+        "two_hand_weapon": true
+      },
+      "weapon": {
+        "PhysicalMin": 12,
+        "PhysicalMax": 22,
+        "CritChanceBase": 5,
+        "AttackRateBase": 1.25,
+        "Range": 16
+      }
+    },
+    {
+      "id": "vampiric-longsword",
+      "name": "Vampiric Longsword",
+      "ru": "Длинный меч-кровопийца",
+      "family": "regular",
+      "tags": {
+        "default": true,
+        "sword": true,
+        "weapon": true,
+        "twohand": true,
+        "two_hand_weapon": true
+      },
+      "weapon": {
+        "PhysicalMin": 15,
+        "PhysicalMax": 25,
+        "CritChanceBase": 5,
+        "AttackRateBase": 1.25,
+        "Range": 16
+      },
+      "implicitMods": ["SwordImplicitLocalLifeLeech1"]
+    },
+    {
+      "id": "rippled-longsword",
+      "name": "Rippled Longsword",
+      "ru": "Волнообразный длинный меч",
+      "family": "regular",
+      "tags": {
+        "default": true,
+        "sword": true,
+        "weapon": true,
+        "twohand": true,
+        "two_hand_weapon": true
+      },
+      "weapon": {
+        "PhysicalMin": 18,
+        "PhysicalMax": 38,
+        "CritChanceBase": 8,
+        "AttackRateBase": 1.25,
+        "Range": 16
+      },
+      "implicitMods": ["SwordImplcitRefreshBleedOnHitChance1"]
+    },
+    {
+      "id": "ritual-sword",
+      "name": "Ritual Sword",
+      "ru": "Ритуальный меч",
+      "family": "regular",
+      "tags": {
+        "default": true,
+        "sword": true,
+        "weapon": true,
+        "twohand": true,
+        "two_hand_weapon": true
+      },
+      "weapon": {
+        "PhysicalMin": 26,
+        "PhysicalMax": 49,
+        "CritChanceBase": 5,
+        "AttackRateBase": 1.2,
+        "Range": 16
+      },
+      "implicitMods": ["SwordImplicitLocalArmourBreakOnHit1"]
+    },
+    {
+      "id": "arced-blade",
+      "name": "Arced Blade",
+      "ru": "Изогнутый клинок",
+      "family": "regular",
+      "tags": {
+        "default": true,
+        "sword": true,
+        "weapon": true,
+        "twohand": true,
+        "two_hand_weapon": true
+      },
+      "weapon": {
+        "PhysicalMin": 30,
+        "PhysicalMax": 55,
+        "CritChanceBase": 5,
+        "AttackRateBase": 1.3,
+        "Range": 16
+      }
+    },
+    {
+      "id": "flourished-longsword",
+      "name": "Flourished Longsword",
+      "ru": "Расцвеченный длинный меч",
+      "family": "regular",
+      "tags": {
+        "default": true,
+        "sword": true,
+        "weapon": true,
+        "twohand": true,
+        "two_hand_weapon": true
+      },
+      "weapon": {
+        "PhysicalMin": 45,
+        "PhysicalMax": 60,
+        "CritChanceBase": 5,
+        "AttackRateBase": 1.2,
+        "Range": 16
+      },
+      "grantedSkills": ["skill.parry"]
+    },
+    {
+      "id": "saw-blade",
+      "name": "Saw Blade",
+      "ru": "Зазубренный клинок",
+      "family": "regular",
+      "tags": {
+        "default": true,
+        "sword": true,
+        "weapon": true,
+        "twohand": true,
+        "two_hand_weapon": true
+      },
+      "weapon": {
+        "PhysicalMin": 49,
+        "PhysicalMax": 73,
+        "CritChanceBase": 5,
+        "AttackRateBase": 1.15,
+        "Range": 16
+      },
+      "implicitMods": ["SwordImplicitReadiedAreaOfEffect1"]
+    },
+    {
+      "id": "arming-longsword",
+      "name": "Arming Longsword",
+      "ru": "Эспадон",
+      "family": "regular",
+      "tags": {
+        "default": true,
+        "sword": true,
+        "weapon": true,
+        "twohand": true,
+        "two_hand_weapon": true
+      },
+      "weapon": {
+        "PhysicalMin": 46,
+        "PhysicalMax": 96,
+        "CritChanceBase": 5,
+        "AttackRateBase": 1.2,
+        "Range": 16
+      }
+    },
+    {
+      "id": "chieftain-sword",
+      "name": "Chieftain Sword",
+      "ru": "Меч вождя",
+      "family": "regular",
+      "tags": {
+        "default": true,
+        "sword": true,
+        "weapon": true,
+        "twohand": true,
+        "two_hand_weapon": true
+      },
+      "weapon": {
+        "PhysicalMin": 39,
+        "PhysicalMax": 72,
+        "CritChanceBase": 5,
+        "AttackRateBase": 1.25,
+        "Range": 16
+      },
+      "implicitMods": ["SwordImplicitAncestralBoostedBuriedBlades1"]
+    },
+    {
+      "id": "claymore",
+      "name": "Claymore",
+      "ru": "Клеймор",
+      "family": "regular",
+      "tags": {
+        "default": true,
+        "sword": true,
+        "weapon": true,
+        "twohand": true,
+        "two_hand_weapon": true
+      },
+      "weapon": {
+        "PhysicalMin": 67,
+        "PhysicalMax": 91,
+        "CritChanceBase": 5,
+        "AttackRateBase": 1.2,
+        "Range": 16
+      },
+      "implicitMods": ["SwordImplicitCullingStrikeAgainstUnique1"]
+    },
+    {
+      "id": "twilight-longsword",
+      "name": "Twilight Longsword",
+      "ru": "Сумеречный длинный меч",
+      "family": "regular",
+      "tags": {
+        "default": true,
+        "sword": true,
+        "weapon": true,
+        "twohand": true,
+        "two_hand_weapon": true
+      },
+      "weapon": {
+        "PhysicalMin": 48,
+        "PhysicalMax": 101,
+        "CritChanceBase": 5,
+        "AttackRateBase": 1.25,
+        "Range": 16
+      },
+      "implicitMods": ["SwordImplicitBejewelledDummyStat1"]
+    },
+    {
+      "id": "montante",
+      "name": "Montante",
+      "ru": "Монтанте",
+      "family": "regular",
+      "tags": {
+        "default": true,
+        "sword": true,
+        "weapon": true,
+        "twohand": true,
+        "two_hand_weapon": true
+      },
+      "weapon": {
+        "PhysicalMin": 67,
+        "PhysicalMax": 100,
+        "CritChanceBase": 6.5,
+        "AttackRateBase": 1.15,
+        "Range": 16
+      },
+      "implicitMods": ["SwordImplicitAttackAreaOfEffect1"]
+    },
+    {
+      "id": "regalia-longsword",
+      "name": "Regalia Longsword",
+      "ru": "Богатый длинный меч",
+      "family": "regular",
+      "weapon": {
+        "PhysicalMin": 63,
+        "PhysicalMax": 104,
+        "AttackRateBase": 1.25
+      },
+      "implicitMods": ["SwordImplicitPurifyEnemyCorpses1"]
+    },
+    {
+      "id": "dread-longsword",
+      "name": "Dread Longsword",
+      "ru": "Жуткий длинный меч",
+      "family": "regular",
+      "tags": {
+        "default": true,
+        "sword": true,
+        "weapon": true,
+        "twohand": true,
+        "two_hand_weapon": true
+      },
+      "weapon": {
+        "PhysicalMin": 54,
+        "PhysicalMax": 112,
+        "CritChanceBase": 5,
+        "AttackRateBase": 1.2,
+        "Range": 16
+      },
+      "implicitMods": ["SwordImplicitIntimidateOnKill1"]
+    },
+    {
+      "id": "greatsword",
+      "name": "Greatsword",
+      "ru": "Большой меч",
+      "family": "regular",
+      "tags": {
+        "default": true,
+        "sword": true,
+        "weapon": true,
+        "twohand": true,
+        "two_hand_weapon": true
+      },
+      "weapon": {
+        "PhysicalMin": 81,
+        "PhysicalMax": 190,
+        "CritChanceBase": 7.5,
+        "AttackRateBase": 1,
+        "Range": 16
+      },
+      "implicitMods": ["SwordImplicitWeaponRange2"]
+    },
+    {
+      "id": "khanda",
+      "name": "Khanda",
+      "ru": "Кханда",
+      "family": "regular",
+      "tags": {
+        "default": true,
+        "sword": true,
+        "weapon": true,
+        "twohand": true,
+        "two_hand_weapon": true
+      },
+      "weapon": {
+        "PhysicalMin": 72,
+        "PhysicalMax": 133,
+        "CritChanceBase": 5,
+        "AttackRateBase": 1.2,
+        "Range": 16
+      },
+      "implicitMods": ["SwordImplicitLocalArmourBreakOnHit2"]
+    },
+    {
+      "id": "flamberge",
+      "name": "Flamberge",
+      "ru": "Фламберг",
+      "family": "regular",
+      "tags": {
+        "default": true,
+        "sword": true,
+        "weapon": true,
+        "twohand": true,
+        "two_hand_weapon": true
+      },
+      "weapon": {
+        "PhysicalMin": 57,
+        "PhysicalMax": 118,
+        "CritChanceBase": 8,
+        "AttackRateBase": 1.25,
+        "Range": 16
+      },
+      "implicitMods": ["SwordImplcitRefreshBleedOnHitChance1"]
+    },
+    {
+      "id": "hungering-longsword",
+      "name": "Hungering Longsword",
+      "ru": "Алчущий длинный меч",
+      "family": "regular",
+      "tags": {
+        "default": true,
+        "sword": true,
+        "weapon": true,
+        "twohand": true,
+        "two_hand_weapon": true
+      },
+      "weapon": {
+        "PhysicalMin": 64,
+        "PhysicalMax": 107,
+        "CritChanceBase": 5,
+        "AttackRateBase": 1.25,
+        "Range": 16
+      },
+      "implicitMods": ["SwordImplicitLocalLifeLeech2"]
+    },
+    {
+      "id": "lithe-blade",
+      "name": "Lithe Blade",
+      "ru": "Гибкий клинок",
+      "family": "regular",
+      "tags": {
+        "default": true,
+        "sword": true,
+        "weapon": true,
+        "twohand": true,
+        "two_hand_weapon": true
+      },
+      "weapon": {
+        "PhysicalMin": 64,
+        "PhysicalMax": 118,
+        "CritChanceBase": 5,
+        "AttackRateBase": 1.3,
+        "Range": 16
+      }
+    },
+    {
+      "id": "balanced-longsword",
+      "name": "Balanced Longsword",
+      "ru": "Сбалансированный длинный меч",
+      "family": "regular",
+      "tags": {
+        "default": true,
+        "sword": true,
+        "weapon": true,
+        "twohand": true,
+        "two_hand_weapon": true
+      },
+      "weapon": {
+        "PhysicalMin": 92,
+        "PhysicalMax": 124,
+        "CritChanceBase": 5,
+        "AttackRateBase": 1.2,
+        "Range": 16
+      },
+      "grantedSkills": ["skill.parry"]
+    },
+    {
+      "id": "ancestral-sword",
+      "name": "Ancestral Sword",
+      "ru": "Меч предков",
+      "family": "regular",
+      "tags": {
+        "default": true,
+        "sword": true,
+        "weapon": true,
+        "twohand": true,
+        "two_hand_weapon": true
+      },
+      "weapon": {
+        "PhysicalMin": 59,
+        "PhysicalMax": 110,
+        "CritChanceBase": 5,
+        "AttackRateBase": 1.25,
+        "Range": 16
+      },
+      "implicitMods": ["SwordImplicitAncestralBoostedBuriedBlades1"]
+    },
+    {
+      "id": "ornate-longsword",
+      "name": "Ornate Longsword",
+      "ru": "Украшенный длинный меч",
+      "family": "regular",
+      "tags": {
+        "default": true,
+        "sword": true,
+        "weapon": true,
+        "twohand": true,
+        "two_hand_weapon": true
+      },
+      "weapon": {
+        "PhysicalMin": 64,
+        "PhysicalMax": 133,
+        "CritChanceBase": 5,
+        "AttackRateBase": 1.25,
+        "Range": 16
+      },
+      "implicitMods": ["SwordImplicitBejewelledDummyStat1"]
+    },
+    {
+      "id": "holy-longsword",
+      "name": "Holy Longsword",
+      "ru": "Святой длинный меч",
+      "family": "regular",
+      "tags": {
+        "default": true,
+        "sword": true,
+        "weapon": true,
+        "twohand": true,
+        "two_hand_weapon": true
+      },
+      "weapon": {
+        "PhysicalMin": 79,
+        "PhysicalMax": 131,
+        "CritChanceBase": 5,
+        "AttackRateBase": 1.25,
+        "Range": 16
+      },
+      "implicitMods": ["SwordImplicitPurifyEnemyCorpses1"]
+    },
+    {
+      "id": "tyrant-blade",
+      "name": "Tyrant Blade",
+      "ru": "Клинок тирана",
+      "family": "regular",
+      "tags": {
+        "default": true,
+        "sword": true,
+        "weapon": true,
+        "twohand": true,
+        "two_hand_weapon": true
+      },
+      "weapon": {
+        "PhysicalMin": 66,
+        "PhysicalMax": 138,
+        "CritChanceBase": 5,
+        "AttackRateBase": 1.2,
+        "Range": 16
+      },
+      "implicitMods": ["SwordImplicitIntimidateOnKill1"]
+    }
+  ]
+}

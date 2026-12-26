@@ -1,1 +1,26 @@
-["jewels", "coins", "rings", "amulets", "belts", "gloves", "boots", "helmets", "body", "bows", "quivers"]
+[
+  "jewels",
+  "coins",
+  "rings",
+  "amulets",
+  "belts",
+  "gloves",
+  "boots",
+  "helmets",
+  "body",
+  "bows",
+  "daggers",
+  "spears",
+  "oneHandSwords",
+  "oneHandMaces",
+  "wands",
+  "sceptres",
+  "crossbows",
+  "twoHandSwords",
+  "twoHandMaces",
+  "quarterstaves",
+  "talismans",
+  "staves",
+  "traps",
+  "quivers"
+]

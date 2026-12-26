@@ -1,0 +1,478 @@
+{
+  "profile": "weapon",
+  "id": "traps",
+  "title": "Ловушки",
+  "icon": "trap",
+  "tradeCategory": "weapon.trap",
+  "weaponHands": 2,
+  "equipment": "damage",
+  "allBases": "Все ловушки",
+  "baseFile": "Bases_traptool",
+  "bases": [
+    {
+      "id": "basket-trap",
+      "name": "Basket Trap",
+      "ru": "Ловушка в корзине",
+      "family": "regular",
+      "tags": {
+        "default": true,
+        "trap": true,
+        "weapon": true,
+        "twohand": true,
+        "two_hand_weapon": true,
+        "ranged": true
+      },
+      "weapon": {
+        "PhysicalMin": 6,
+        "PhysicalMax": 9,
+        "CritChanceBase": 10,
+        "AttackRateBase": 1.8
+      }
+    },
+    {
+      "id": "clay-trap",
+      "name": "Clay Trap",
+      "ru": "Глиняная ловушка",
+      "family": "regular",
+      "tags": {
+        "default": true,
+        "trap": true,
+        "weapon": true,
+        "twohand": true,
+        "two_hand_weapon": true,
+        "ranged": true
+      },
+      "weapon": {
+        "PhysicalMin": 8,
+        "PhysicalMax": 14,
+        "CritChanceBase": 10,
+        "AttackRateBase": 1.75
+      }
+    },
+    {
+      "id": "clamping-trap",
+      "name": "Clamping Trap",
+      "ru": "Ловушка со шрапнелью",
+      "family": "regular",
+      "tags": {
+        "default": true,
+        "trap": true,
+        "weapon": true,
+        "twohand": true,
+        "two_hand_weapon": true,
+        "ranged": true
+      },
+      "weapon": {
+        "PhysicalMin": 11,
+        "PhysicalMax": 20,
+        "CritChanceBase": 10,
+        "AttackRateBase": 1.7
+      },
+      "implicitMods": ["TrapImplicitPhysicalDamagePins1"]
+    },
+    {
+      "id": "urn-trap",
+      "name": "Urn Trap",
+      "ru": "Ловушка в кувшине",
+      "family": "regular",
+      "tags": {
+        "default": true,
+        "trap": true,
+        "weapon": true,
+        "twohand": true,
+        "two_hand_weapon": true,
+        "ranged": true
+      },
+      "weapon": {
+        "PhysicalMin": 13,
+        "PhysicalMax": 20,
+        "CritChanceBase": 10,
+        "AttackRateBase": 1.75
+      },
+      "grantedSkills": ["skill.release_toxins"]
+    },
+    {
+      "id": "brazier-trap",
+      "name": "Brazier Trap",
+      "ru": "Ловушка-жаровня",
+      "family": "regular",
+      "tags": {
+        "default": true,
+        "trap": true,
+        "weapon": true,
+        "twohand": true,
+        "two_hand_weapon": true,
+        "ranged": true
+      },
+      "weapon": {
+        "PhysicalMin": 14,
+        "PhysicalMax": 24,
+        "FireMin": 7,
+        "FireMax": 12,
+        "CritChanceBase": 10,
+        "AttackRateBase": 1.65
+      },
+      "implicitMods": ["TrapImplicitFireDamageAndSpread1"]
+    },
+    {
+      "id": "bladed-trap",
+      "name": "Bladed Trap",
+      "ru": "Ловушка с лезвиями",
+      "family": "regular",
+      "tags": {
+        "default": true,
+        "trap": true,
+        "weapon": true,
+        "twohand": true,
+        "two_hand_weapon": true,
+        "ranged": true
+      },
+      "weapon": {
+        "PhysicalMin": 18,
+        "PhysicalMax": 33,
+        "CritChanceBase": 14,
+        "AttackRateBase": 1.75
+      }
+    },
+    {
+      "id": "spike-trap",
+      "name": "Spike Trap",
+      "ru": "Ловушка с шипами",
+      "family": "regular",
+      "tags": {
+        "default": true,
+        "trap": true,
+        "weapon": true,
+        "twohand": true,
+        "two_hand_weapon": true,
+        "ranged": true
+      },
+      "weapon": {
+        "PhysicalMin": 21,
+        "PhysicalMax": 43,
+        "CritChanceBase": 10,
+        "AttackRateBase": 1.7
+      },
+      "implicitMods": ["TrapImplicitApplyAdditionalImpale1"]
+    },
+    {
+      "id": "conduit-trap",
+      "name": "Conduit Trap",
+      "ru": "Проводящая ловушка",
+      "family": "regular",
+      "tags": {
+        "default": true,
+        "trap": true,
+        "weapon": true,
+        "twohand": true,
+        "two_hand_weapon": true,
+        "ranged": true
+      },
+      "weapon": {
+        "PhysicalMin": 15,
+        "PhysicalMax": 44,
+        "LightningMin": 5,
+        "LightningMax": 14,
+        "CritChanceBase": 10,
+        "AttackRateBase": 1.75
+      },
+      "grantedSkills": ["skill.trap_lightning_beam"]
+    },
+    {
+      "id": "snare-trap",
+      "name": "Snare Trap",
+      "ru": "Ловушка-силок",
+      "family": "regular",
+      "tags": {
+        "default": true,
+        "trap": true,
+        "weapon": true,
+        "twohand": true,
+        "two_hand_weapon": true,
+        "ranged": true
+      },
+      "weapon": {
+        "PhysicalMin": 28,
+        "PhysicalMax": 47,
+        "CritChanceBase": 10,
+        "AttackRateBase": 1.7
+      },
+      "implicitMods": ["TrapImplicitSnare1"]
+    },
+    {
+      "id": "lead-trap",
+      "name": "Lead Trap",
+      "ru": "Свинцовая ловушка",
+      "family": "regular",
+      "tags": {
+        "default": true,
+        "trap": true,
+        "weapon": true,
+        "twohand": true,
+        "two_hand_weapon": true,
+        "ranged": true
+      },
+      "weapon": {
+        "PhysicalMin": 40,
+        "PhysicalMax": 61,
+        "CritChanceBase": 10,
+        "AttackRateBase": 1.5
+      },
+      "implicitMods": ["TrapImplicitRearmAfterTime1"]
+    },
+    {
+      "id": "medallion-trap",
+      "name": "Medallion Trap",
+      "ru": "Розеточная ловушка",
+      "family": "regular",
+      "tags": {
+        "default": true,
+        "trap": true,
+        "weapon": true,
+        "twohand": true,
+        "two_hand_weapon": true,
+        "ranged": true
+      },
+      "weapon": {
+        "PhysicalMin": 34,
+        "PhysicalMax": 56,
+        "CritChanceBase": 12,
+        "AttackRateBase": 1.7
+      }
+    },
+    {
+      "id": "clockwork-trap",
+      "name": "Clockwork Trap",
+      "ru": "Заводная ловушка",
+      "family": "regular",
+      "tags": {
+        "default": true,
+        "trap": true,
+        "weapon": true,
+        "twohand": true,
+        "two_hand_weapon": true,
+        "ranged": true
+      },
+      "weapon": {
+        "PhysicalMin": 31,
+        "PhysicalMax": 58,
+        "CritChanceBase": 10,
+        "AttackRateBase": 1.8
+      },
+      "implicitMods": ["TrapImplicitAdditionalCooldown1"]
+    },
+    {
+      "id": "refined-trap",
+      "name": "Refined Trap",
+      "ru": "Утончённая ловушка",
+      "family": "regular",
+      "tags": {
+        "default": true,
+        "trap": true,
+        "weapon": true,
+        "twohand": true,
+        "two_hand_weapon": true,
+        "ranged": true
+      },
+      "weapon": {
+        "PhysicalMin": 36,
+        "PhysicalMax": 59,
+        "CritChanceBase": 10,
+        "AttackRateBase": 1.7
+      },
+      "implicitMods": ["TrapImplicitGlobalLimit1"]
+    },
+    {
+      "id": "jaw-trap",
+      "name": "Jaw Trap",
+      "ru": "Ловушка-капкан",
+      "family": "regular",
+      "tags": {
+        "default": true,
+        "trap": true,
+        "weapon": true,
+        "twohand": true,
+        "two_hand_weapon": true,
+        "ranged": true
+      },
+      "weapon": {
+        "PhysicalMin": 39,
+        "PhysicalMax": 73,
+        "CritChanceBase": 10,
+        "AttackRateBase": 1.7
+      },
+      "implicitMods": ["TrapImplicitPhysicalDamagePins1"]
+    },
+    {
+      "id": "amphora-trap",
+      "name": "Amphora Trap",
+      "ru": "Ловушка в амфоре",
+      "family": "regular",
+      "tags": {
+        "default": true,
+        "trap": true,
+        "weapon": true,
+        "twohand": true,
+        "two_hand_weapon": true,
+        "ranged": true
+      },
+      "weapon": {
+        "PhysicalMin": 46,
+        "PhysicalMax": 69,
+        "CritChanceBase": 10,
+        "AttackRateBase": 1.75
+      },
+      "grantedSkills": ["skill.release_toxins"]
+    },
+    {
+      "id": "arsonists-trap",
+      "name": "Arsonist's Trap",
+      "ru": "Ловушка поджигателя",
+      "family": "regular",
+      "tags": {
+        "default": true,
+        "trap": true,
+        "weapon": true,
+        "twohand": true,
+        "two_hand_weapon": true,
+        "ranged": true
+      },
+      "weapon": {
+        "PhysicalMin": 38,
+        "PhysicalMax": 63,
+        "FireMin": 20,
+        "FireMax": 34,
+        "CritChanceBase": 10,
+        "AttackRateBase": 1.65
+      },
+      "implicitMods": ["TrapImplicitFireDamageAndSpread1"]
+    },
+    {
+      "id": "lethal-trap",
+      "name": "Lethal Trap",
+      "ru": "Смертельная ловушка",
+      "family": "regular",
+      "tags": {
+        "default": true,
+        "trap": true,
+        "weapon": true,
+        "twohand": true,
+        "two_hand_weapon": true,
+        "ranged": true
+      },
+      "weapon": {
+        "PhysicalMin": 36,
+        "PhysicalMax": 67,
+        "CritChanceBase": 14,
+        "AttackRateBase": 1.75
+      }
+    },
+    {
+      "id": "voltaic-trap",
+      "name": "Voltaic Trap",
+      "ru": "Электрическая ловушка",
+      "family": "regular",
+      "tags": {
+        "default": true,
+        "trap": true,
+        "weapon": true,
+        "twohand": true,
+        "two_hand_weapon": true,
+        "ranged": true
+      },
+      "weapon": {
+        "PhysicalMin": 25,
+        "PhysicalMax": 76,
+        "LightningMin": 8,
+        "LightningMax": 25,
+        "CritChanceBase": 10,
+        "AttackRateBase": 1.75
+      },
+      "grantedSkills": ["skill.trap_lightning_beam"]
+    },
+    {
+      "id": "hook-trap",
+      "name": "Hook Trap",
+      "ru": "Ловушка с крючьями",
+      "family": "regular",
+      "tags": {
+        "default": true,
+        "trap": true,
+        "weapon": true,
+        "twohand": true,
+        "two_hand_weapon": true,
+        "ranged": true
+      },
+      "weapon": {
+        "PhysicalMin": 40,
+        "PhysicalMax": 67,
+        "CritChanceBase": 10,
+        "AttackRateBase": 1.7
+      },
+      "implicitMods": ["TrapImplicitSnare1"]
+    },
+    {
+      "id": "heavy-trap",
+      "name": "Heavy Trap",
+      "ru": "Тяжёлая ловушка",
+      "family": "regular",
+      "tags": {
+        "default": true,
+        "trap": true,
+        "weapon": true,
+        "twohand": true,
+        "two_hand_weapon": true,
+        "ranged": true
+      },
+      "weapon": {
+        "PhysicalMin": 59,
+        "PhysicalMax": 88,
+        "CritChanceBase": 10,
+        "AttackRateBase": 1.5
+      },
+      "implicitMods": ["TrapImplicitRearmAfterTime1"]
+    },
+    {
+      "id": "mechanised-trap",
+      "name": "Mechanised Trap",
+      "ru": "Механизированная ловушка",
+      "family": "regular",
+      "tags": {
+        "default": true,
+        "trap": true,
+        "weapon": true,
+        "twohand": true,
+        "two_hand_weapon": true,
+        "ranged": true
+      },
+      "weapon": {
+        "PhysicalMin": 41,
+        "PhysicalMax": 75,
+        "CritChanceBase": 10,
+        "AttackRateBase": 1.75
+      },
+      "implicitMods": ["TrapImplicitAdditionalCooldown1"]
+    },
+    {
+      "id": "masterwork-trap",
+      "name": "Masterwork Trap",
+      "ru": "Мастерская ловушка",
+      "family": "regular",
+      "tags": {
+        "default": true,
+        "trap": true,
+        "weapon": true,
+        "twohand": true,
+        "two_hand_weapon": true,
+        "ranged": true
+      },
+      "weapon": {
+        "PhysicalMin": 43,
+        "PhysicalMax": 71,
+        "CritChanceBase": 10,
+        "AttackRateBase": 1.7
+      },
+      "implicitMods": ["TrapImplicitGlobalLimit1"]
+    }
+  ]
+}

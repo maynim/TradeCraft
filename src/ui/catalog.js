@@ -36,6 +36,11 @@ const tagNames = {
   aura: 'Ауры',
   skill: 'Умения',
   projectile: 'Снаряды',
+  melee: 'Ближний бой',
+  trap: 'Ловушки',
+  grenade: 'Гранаты',
+  totem: 'Тотемы',
+  shapeshift: 'Смена формы',
   mark: 'Метки',
   rage: 'Свирепость',
   warcry: 'Боевые кличи',
@@ -63,6 +68,11 @@ const palettes = {
   caster: '#ac9aff',
   skill: '#a4c6ff',
   projectile: '#80d9ac',
+  melee: '#eeba92',
+  trap: '#dfad78',
+  grenade: '#e5bb6e',
+  totem: '#d8a780',
+  shapeshift: '#c4dd9e',
   mark: '#e6bd77',
   rage: '#ff9575',
   warcry: '#eeb673',
@@ -94,6 +104,13 @@ const enTag = (t) =>
   })[t] || t[0].toUpperCase() + t.slice(1);
 tagNames.other = 'Без тега';
 tagNames.gem = 'Камни';
+const weaponTopics = {
+  trap: /\btraps?\b/i,
+  grenade: /\bgrenades?\b/i,
+  totem: /\btotems?\b/i,
+  melee: /\b(melee|slams?|strikes)\b/i,
+  shapeshift: /shapeshift|werewolf|wyvern/i,
+};
 const topics = {
   projectile: /projectile/i,
   mark: /\bmark skills/i,
@@ -140,7 +157,7 @@ export function prepareSearch(catalog) {
       catalog.config.tabs[m.baseHint],
       ...(rune ? [rune.en, rune.ru, 'rune руна руны'] : []),
       ...tiers.map((t) => t.affix),
-      ...(m.slot === 'I' || m.baseHint
+      ...(m.slot === 'I' || m.baseHint || (catalog.config.weaponHands && m.baseIds.length === 1)
         ? catalog.config.bases.filter((b) => m.baseIds.includes(b.id)).flatMap((b) => [b.name, b.ru])
         : []),
       m.group,
@@ -161,6 +178,11 @@ export function prepareSearch(catalog) {
     if (/\bglory\b/i.test(m.en)) m.tags.push('glory');
     if (/\bspirit\b/i.test(m.en) && !m.tags.includes('spirit')) m.tags.push('spirit');
     if (/\bfrenzy charge\b/i.test(m.en) && !m.tags.includes('frenzy_charge')) m.tags.push('frenzy_charge');
+    if (catalog.config.weaponHands) {
+      for (const [key, pattern] of Object.entries(weaponTopics)) {
+        if (pattern.test(m.en) && !m.tags.includes(key)) m.tags.push(key);
+      }
+    }
     if (
       (catalog.config.equipment === 'damage' || catalog.config.offHand) &&
       /projectile|arrow|pierce a target/i.test(m.en) &&

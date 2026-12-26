@@ -1,0 +1,120 @@
+{
+  "profile": "weapon",
+  "id": "staves",
+  "title": "Посохи",
+  "icon": "staff",
+  "tradeCategory": "weapon.staff",
+  "weaponHands": 2,
+  "equipment": "caster",
+  "allBases": "Все посохи",
+  "baseFile": "Bases_staff",
+  "bases": [
+    {
+      "id": "ashen-staff",
+      "name": "Ashen Staff",
+      "ru": "Пепельный посох",
+      "family": "regular",
+      "grantedSkills": ["skill.firebolt"]
+    },
+    {
+      "id": "gelid-staff",
+      "name": "Gelid Staff",
+      "ru": "Студёный посох",
+      "family": "regular",
+      "grantedSkills": ["skill.freezing_shards"]
+    },
+    {
+      "id": "voltaic-staff",
+      "name": "Voltaic Staff",
+      "ru": "Гальванический посох",
+      "family": "regular",
+      "grantedSkills": ["skill.lightning_bolt"]
+    },
+    {
+      "id": "druidic-staff",
+      "name": "Druidic Staff",
+      "ru": "Посох друида",
+      "family": "regular",
+      "tags": {
+        "default": true,
+        "staff": true,
+        "twohand": true,
+        "physical_implicit_skill": true,
+        "no_fire_spell_mods": true,
+        "no_lightning_spell_mods": true,
+        "no_cold_spell_mods": true,
+        "no_chaos_spell_mods": true
+      },
+      "grantedSkills": ["skill.crushing_earth"]
+    },
+    {
+      "id": "pyrophyte-staff",
+      "name": "Pyrophyte Staff",
+      "ru": "Пирофитовый посох",
+      "family": "regular",
+      "grantedSkills": ["skill.solar_orb"]
+    },
+    {
+      "id": "chiming-staff",
+      "name": "Chiming Staff",
+      "ru": "Звенящий посох",
+      "family": "regular",
+      "grantedSkills": ["skill.sigil_of_power"]
+    },
+    {
+      "id": "rending-staff",
+      "name": "Rending Staff",
+      "ru": "Раздирающий посох",
+      "family": "regular",
+      "tags": {
+        "default": true,
+        "no_cold_spell_mods": true,
+        "no_fire_spell_mods": true,
+        "no_lightning_spell_mods": true,
+        "no_physical_spell_mods": true,
+        "staff": true,
+        "twohand": true,
+        "chaos_implicit_skill": true
+      },
+      "grantedSkills": ["skill.soulrend"]
+    },
+    {
+      "id": "reaping-staff",
+      "name": "Reaping Staff",
+      "ru": "Пожинающий посох",
+      "family": "regular",
+      "tags": {
+        "default": true,
+        "no_chaos_spell_mods": true,
+        "no_cold_spell_mods": true,
+        "no_fire_spell_mods": true,
+        "no_lightning_spell_mods": true,
+        "staff": true,
+        "twohand": true,
+        "physical_implicit_skill": true
+      },
+      "grantedSkills": ["skill.reap"]
+    },
+    {
+      "id": "roaring-staff",
+      "name": "Roaring Staff",
+      "ru": "Ревущий посох",
+      "family": "regular",
+      "grantedSkills": ["skill.unleash"]
+    },
+    {
+      "id": "paralysing-staff",
+      "name": "Paralysing Staff",
+      "ru": "Парализующий посох",
+      "family": "regular",
+      "grantedSkills": ["skill.enervating_nova"]
+    },
+    {
+      "id": "sanctified-staff",
+      "name": "Sanctified Staff",
+      "ru": "Освящённый посох",
+      "family": "regular",
+      "grantedSkills": ["skill.consecrate"]
+    }
+  ]
+}

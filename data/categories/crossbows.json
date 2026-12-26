@@ -1,0 +1,324 @@
+{
+  "profile": "weapon",
+  "id": "crossbows",
+  "title": "Самострелы",
+  "icon": "crossbow",
+  "tradeCategory": "weapon.crossbow",
+  "weaponHands": 2,
+  "equipment": "damage",
+  "allBases": "Все самострелы",
+  "baseFile": "Bases_crossbow",
+  "bases": [
+    {
+      "id": "makeshift-crossbow",
+      "name": "Makeshift Crossbow",
+      "ru": "Самодельный самострел",
+      "family": "regular",
+      "weapon": {
+        "PhysicalMin": 6,
+        "PhysicalMax": 11
+      }
+    },
+    {
+      "id": "tense-crossbow",
+      "name": "Tense Crossbow",
+      "ru": "Тугой самострел",
+      "family": "regular",
+      "weapon": {
+        "PhysicalMin": 9,
+        "PhysicalMax": 16
+      },
+      "implicitMods": ["CrossbowImplicitBoltSpeed1"]
+    },
+    {
+      "id": "sturdy-crossbow",
+      "name": "Sturdy Crossbow",
+      "ru": "Прочный самострел",
+      "family": "regular",
+      "weapon": {
+        "PhysicalMax": 25,
+        "AttackRateBase": 1.45
+      }
+    },
+    {
+      "id": "varnished-crossbow",
+      "name": "Varnished Crossbow",
+      "ru": "Лакированный самострел",
+      "family": "regular",
+      "weapon": {
+        "PhysicalMin": 9,
+        "PhysicalMax": 28,
+        "ReloadTimeBase": 0.6
+      },
+      "implicitMods": ["CrossbowImplicitAdditionalAmmo1"]
+    },
+    {
+      "id": "dyad-crossbow",
+      "name": "Dyad Crossbow",
+      "ru": "Парный самострел",
+      "family": "regular",
+      "weapon": {
+        "PhysicalMin": 10,
+        "PhysicalMax": 39,
+        "AttackRateBase": 1.55,
+        "ReloadTimeBase": 0.8
+      },
+      "implicitMods": ["CrossbowImplicitRainSkillAdditionalProjectile1"]
+    },
+    {
+      "id": "alloy-crossbow",
+      "name": "Alloy Crossbow",
+      "ru": "Металлический самострел",
+      "family": "regular",
+      "weapon": {
+        "PhysicalMin": 13,
+        "PhysicalMax": 45,
+        "AttackRateBase": 1.65
+      },
+      "implicitMods": ["CrossbowImplicitMovementSpeedPenalty1"]
+    },
+    {
+      "id": "bombard-crossbow",
+      "name": "Bombard Crossbow",
+      "ru": "Самострел бомбардира",
+      "family": "regular",
+      "weapon": {
+        "PhysicalMin": 12,
+        "PhysicalMax": 55,
+        "AttackRateBase": 1.55
+      },
+      "implicitMods": ["CrossbowImplicitGrenadeProjectiles1"]
+    },
+    {
+      "id": "construct-crossbow",
+      "name": "Construct Crossbow",
+      "ru": "Самострел конструкта",
+      "family": "regular",
+      "weapon": {
+        "PhysicalMin": 16,
+        "PhysicalMax": 63,
+        "AttackRateBase": 1.55,
+        "ReloadTimeBase": 1
+      },
+      "implicitMods": ["CrossbowImplicitCooldownRecovery1"]
+    },
+    {
+      "id": "blackfire-crossbow",
+      "name": "Blackfire Crossbow",
+      "ru": "Самострел чёрного пламени",
+      "family": "regular",
+      "weapon": {
+        "PhysicalMin": 11,
+        "PhysicalMax": 66,
+        "FireMin": 6,
+        "FireMax": 36,
+        "CritChanceBase": 5,
+        "AttackRateBase": 1.5
+      },
+      "implicitMods": ["CrossbowImplicitFireDamageAndIgniteDuration1"]
+    },
+    {
+      "id": "piercing-crossbow",
+      "name": "Piercing Crossbow",
+      "ru": "Пронзающий самострел",
+      "family": "regular",
+      "weapon": {
+        "PhysicalMin": 17,
+        "PhysicalMax": 78,
+        "CritChanceBase": 8.5,
+        "AttackRateBase": 1.55
+      },
+      "implicitMods": ["CrossbowImplicitAdditionalPierce1"]
+    },
+    {
+      "id": "cumbrous-crossbow",
+      "name": "Cumbrous Crossbow",
+      "ru": "Тяжёлый самострел",
+      "family": "regular",
+      "weapon": {
+        "PhysicalMin": 23,
+        "PhysicalMax": 90,
+        "AttackRateBase": 1.5
+      },
+      "implicitMods": ["CrossbowImplicitAdditionalBallistaTotem1"]
+    },
+    {
+      "id": "dedalian-crossbow",
+      "name": "Dedalian Crossbow",
+      "ru": "Хитроумный самострел",
+      "family": "regular",
+      "weapon": {
+        "PhysicalMin": 23,
+        "PhysicalMax": 93,
+        "AttackRateBase": 1.3
+      },
+      "implicitMods": ["CrossbowImplicitAimedShot1"]
+    },
+    {
+      "id": "esoteric-crossbow",
+      "name": "Esoteric Crossbow",
+      "ru": "Тайный самострел",
+      "family": "regular",
+      "weapon": {
+        "PhysicalMin": 29,
+        "PhysicalMax": 87,
+        "AttackRateBase": 1.45,
+        "ReloadTimeBase": 0.95
+      },
+      "implicitMods": ["CrossbowImplicitMergingDoubleProjectiles1"]
+    },
+    {
+      "id": "engraved-crossbow",
+      "name": "Engraved Crossbow",
+      "ru": "Резной самострел",
+      "family": "regular",
+      "weapon": {
+        "PhysicalMin": 30,
+        "PhysicalMax": 90,
+        "ReloadTimeBase": 0.6
+      },
+      "implicitMods": ["CrossbowImplicitAdditionalAmmo1"]
+    },
+    {
+      "id": "flexed-crossbow",
+      "name": "Flexed Crossbow",
+      "ru": "Гибкий самострел",
+      "family": "regular",
+      "weapon": {
+        "PhysicalMin": 24,
+        "PhysicalMax": 111
+      },
+      "implicitMods": ["CrossbowImplicitBoltSpeed1"]
+    },
+    {
+      "id": "gemini-crossbow",
+      "name": "Gemini Crossbow",
+      "ru": "Двойной самострел",
+      "family": "regular",
+      "weapon": {
+        "PhysicalMin": 29,
+        "PhysicalMax": 118,
+        "AttackRateBase": 1.55,
+        "ReloadTimeBase": 0.8
+      },
+      "implicitMods": ["CrossbowImplicitRainSkillAdditionalProjectile1"]
+    },
+    {
+      "id": "intricate-crossbow",
+      "name": "Intricate Crossbow",
+      "ru": "Замысловатый самострел",
+      "family": "regular",
+      "tags": {
+        "default": true,
+        "crossbow": true,
+        "weapon": true,
+        "twohand": true,
+        "two_hand_weapon": true,
+        "ranged": true
+      },
+      "weapon": {
+        "PhysicalMin": 29,
+        "PhysicalMax": 101,
+        "CritChanceBase": 5,
+        "AttackRateBase": 1.65,
+        "ReloadTimeBase": 0.7
+      },
+      "implicitMods": ["CrossbowImplicitMovementSpeedPenalty1"]
+    },
+    {
+      "id": "siege-crossbow",
+      "name": "Siege Crossbow",
+      "ru": "Осадный самострел",
+      "family": "regular",
+      "weapon": {
+        "PhysicalMin": 24,
+        "PhysicalMax": 114,
+        "AttackRateBase": 1.55
+      },
+      "implicitMods": ["CrossbowImplicitGrenadeProjectiles1"]
+    },
+    {
+      "id": "desolate-crossbow",
+      "name": "Desolate Crossbow",
+      "ru": "Самострел опустошения",
+      "family": "regular",
+      "weapon": {
+        "PhysicalMin": 28,
+        "PhysicalMax": 113,
+        "AttackRateBase": 1.55,
+        "ReloadTimeBase": 1
+      },
+      "implicitMods": ["CrossbowImplicitCooldownRecovery1"]
+    },
+    {
+      "id": "infernal-crossbow",
+      "name": "Infernal Crossbow",
+      "ru": "Адский самострел",
+      "family": "regular",
+      "tags": {
+        "default": true,
+        "crossbow": true,
+        "weapon": true,
+        "twohand": true,
+        "two_hand_weapon": true,
+        "ranged": true
+      },
+      "weapon": {
+        "PhysicalMin": 18,
+        "PhysicalMax": 106,
+        "FireMin": 10,
+        "FireMax": 57,
+        "CritChanceBase": 5,
+        "AttackRateBase": 1.5,
+        "ReloadTimeBase": 0.85
+      },
+      "implicitMods": ["CrossbowImplicitFireDamageAndIgniteDuration1"]
+    },
+    {
+      "id": "elegant-crossbow",
+      "name": "Elegant Crossbow",
+      "ru": "Изящный самострел",
+      "family": "regular",
+      "weapon": {
+        "PhysicalMin": 24,
+        "PhysicalMax": 111,
+        "CritChanceBase": 8.5,
+        "AttackRateBase": 1.55
+      },
+      "implicitMods": ["CrossbowImplicitAdditionalPierce1"]
+    },
+    {
+      "id": "extravagant-crossbow",
+      "name": "Extravagant Crossbow",
+      "ru": "Экстравагантный самострел",
+      "family": "regular",
+      "tags": {
+        "default": true,
+        "crossbow": true,
+        "weapon": true,
+        "twohand": true,
+        "two_hand_weapon": true,
+        "ranged": true
+      },
+      "weapon": {
+        "PhysicalMin": 37,
+        "PhysicalMax": 111,
+        "CritChanceBase": 5,
+        "AttackRateBase": 1.4,
+        "ReloadTimeBase": 0.95
+      },
+      "implicitMods": ["CrossbowImplicitMergingDoubleProjectiles1"]
+    },
+    {
+      "id": "trarthan-cannon",
+      "name": "Trarthan Cannon",
+      "ru": "Тератновская пушка",
+      "family": "regular",
+      "weapon": {
+        "PhysicalMin": 53,
+        "PhysicalMax": 123
+      },
+      "implicitMods": ["CannonBowImplicitCannotUseAmmoSkills1", "CannonBowImplicitGrenadeCooldownRecovery1"]
+    }
+  ]
+}

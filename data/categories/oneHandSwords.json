@@ -1,0 +1,394 @@
+{
+  "profile": "weapon",
+  "id": "oneHandSwords",
+  "title": "Одноручные мечи",
+  "icon": "sword",
+  "tradeCategory": "weapon.onesword",
+  "weaponHands": 1,
+  "equipment": "damage",
+  "allBases": "Все одноручные мечи",
+  "baseFile": "Bases_sword",
+  "bases": [
+    {
+      "id": "shortsword",
+      "name": "Shortsword",
+      "ru": "Короткий меч",
+      "family": "regular",
+      "grantedSkills": ["skill.parry"]
+    },
+    {
+      "id": "broadsword",
+      "name": "Broadsword",
+      "ru": "Широкий меч",
+      "family": "regular",
+      "weapon": {
+        "PhysicalMin": 9,
+        "PhysicalMax": 12,
+        "AttackRateBase": 1.5
+      },
+      "grantedSkills": ["skill.parry"]
+    },
+    {
+      "id": "sanctuary-sword",
+      "name": "Sanctuary Sword",
+      "ru": "Алтарный меч",
+      "family": "regular",
+      "tags": {
+        "default": true,
+        "sword": true,
+        "weapon": true,
+        "onehand": true,
+        "one_hand_weapon": true
+      },
+      "weapon": {
+        "PhysicalMin": 10,
+        "PhysicalMax": 17,
+        "CritChanceBase": 5,
+        "AttackRateBase": 1.45,
+        "Range": 13
+      },
+      "implicitMods": ["SwordImplicitBaseParryDuration1"],
+      "grantedSkills": ["skill.parry"]
+    },
+    {
+      "id": "scimitar",
+      "name": "Scimitar",
+      "ru": "Скимитар",
+      "family": "regular",
+      "grantedSkills": ["skill.parry"]
+    },
+    {
+      "id": "charred-shortsword",
+      "name": "Charred Shortsword",
+      "ru": "Обугленный короткий меч",
+      "family": "regular",
+      "weapon": {
+        "PhysicalMin": 15,
+        "PhysicalMax": 28,
+        "FireMin": 6,
+        "FireMax": 12,
+        "AttackRateBase": 1.45
+      },
+      "implicitMods": ["SwordImplicitFireDamageAndIgniteSpeed1"],
+      "grantedSkills": ["skill.parry"]
+    },
+    {
+      "id": "sickle-sword",
+      "name": "Sickle Sword",
+      "ru": "Хопеш",
+      "family": "regular",
+      "weapon": {
+        "PhysicalMin": 17,
+        "PhysicalMax": 36,
+        "CritChanceBase": 7,
+        "AttackRateBase": 1.4
+      },
+      "implicitMods": ["SwordImplicitWeaponRange1"],
+      "grantedSkills": ["skill.parry"]
+    },
+    {
+      "id": "slaughter-blade",
+      "name": "Slaughter Blade",
+      "ru": "Клинок бойни",
+      "family": "regular",
+      "tags": {
+        "default": true,
+        "sword": true,
+        "weapon": true,
+        "onehand": true,
+        "one_hand_weapon": true
+      },
+      "weapon": {
+        "PhysicalMin": 29,
+        "PhysicalMax": 43,
+        "CritChanceBase": 5,
+        "AttackRateBase": 1.35,
+        "Range": 13
+      },
+      "grantedSkills": ["skill.parry"]
+    },
+    {
+      "id": "treasured-blade",
+      "name": "Treasured Blade",
+      "ru": "Драгоценный клинок",
+      "family": "regular",
+      "weapon": {
+        "PhysicalMin": 29,
+        "PhysicalMax": 39,
+        "AttackRateBase": 1.45
+      },
+      "implicitMods": ["SwordImplicitItemFoundRarity1"],
+      "grantedSkills": ["skill.parry"]
+    },
+    {
+      "id": "cutlass",
+      "name": "Cutlass",
+      "ru": "Абордажная сабля",
+      "family": "regular",
+      "implicitMods": ["SwordImplicitReadiedMovementSpeedPenalty1"],
+      "grantedSkills": ["skill.parry"]
+    },
+    {
+      "id": "runic-shortsword",
+      "name": "Runic Shortsword",
+      "ru": "Рунический короткий меч",
+      "family": "regular",
+      "weapon": {
+        "PhysicalMin": 25,
+        "PhysicalMax": 51,
+        "CritChanceBase": 6,
+        "AttackRateBase": 1.5
+      },
+      "implicitMods": ["SwordImplicitMaximumSockets1"],
+      "grantedSkills": ["skill.parry"]
+    },
+    {
+      "id": "kopis",
+      "name": "Kopis",
+      "ru": "Копис",
+      "family": "regular",
+      "tags": {
+        "default": true,
+        "sword": true,
+        "weapon": true,
+        "onehand": true,
+        "one_hand_weapon": true
+      },
+      "weapon": {
+        "PhysicalMin": 30,
+        "PhysicalMax": 56,
+        "CritChanceBase": 8,
+        "AttackRateBase": 1.4,
+        "Range": 13
+      },
+      "grantedSkills": ["skill.parry"]
+    },
+    {
+      "id": "commander-sword",
+      "name": "Commander Sword",
+      "ru": "Меч командира",
+      "family": "regular",
+      "weapon": {
+        "PhysicalMin": 40,
+        "PhysicalMax": 54,
+        "AttackRateBase": 1.45
+      },
+      "implicitMods": ["SwordImplictRallyAura1"],
+      "grantedSkills": ["skill.parry"]
+    },
+    {
+      "id": "falchion",
+      "name": "Falchion",
+      "ru": "Фальшион",
+      "family": "regular",
+      "weapon": {
+        "PhysicalMin": 40,
+        "PhysicalMax": 67,
+        "AttackRateBase": 1.4
+      },
+      "grantedSkills": ["skill.parry"]
+    },
+    {
+      "id": "gothic-sword",
+      "name": "Gothic Sword",
+      "ru": "Готический меч",
+      "family": "regular",
+      "tags": {
+        "default": true,
+        "sword": true,
+        "weapon": true,
+        "onehand": true,
+        "one_hand_weapon": true
+      },
+      "weapon": {
+        "PhysicalMin": 35,
+        "PhysicalMax": 53,
+        "CritChanceBase": 5,
+        "AttackRateBase": 1.45,
+        "Range": 13
+      },
+      "implicitMods": ["SwordImplicitVampiricBoost1"],
+      "grantedSkills": ["skill.parry"]
+    },
+    {
+      "id": "dark-blade",
+      "name": "Dark Blade",
+      "ru": "Тёмный клинок",
+      "family": "regular",
+      "weapon": {
+        "PhysicalMin": 33,
+        "PhysicalMax": 69,
+        "AttackRateBase": 1.45
+      },
+      "implicitMods": ["SwordImplicitRageOnHit1", "SwordImplicitChaosDamagePerRage1"],
+      "grantedSkills": ["skill.parry"]
+    },
+    {
+      "id": "mortuary-sword",
+      "name": "Mortuary Sword",
+      "ru": "Погребальный меч",
+      "family": "regular",
+      "tags": {
+        "default": true,
+        "sword": true,
+        "weapon": true,
+        "onehand": true,
+        "one_hand_weapon": true
+      },
+      "weapon": {
+        "PhysicalMin": 40,
+        "PhysicalMax": 67,
+        "CritChanceBase": 5,
+        "AttackRateBase": 1.45,
+        "Range": 13
+      },
+      "implicitMods": ["SwordImplicitBaseParryDuration1"],
+      "grantedSkills": ["skill.parry"]
+    },
+    {
+      "id": "sabre",
+      "name": "Sabre",
+      "ru": "Сабля",
+      "family": "regular",
+      "tags": {
+        "default": true,
+        "sword": true,
+        "weapon": true,
+        "onehand": true,
+        "one_hand_weapon": true
+      },
+      "weapon": {
+        "PhysicalMin": 42,
+        "PhysicalMax": 70,
+        "CritChanceBase": 5,
+        "AttackRateBase": 1.55,
+        "Range": 13
+      },
+      "grantedSkills": ["skill.parry"]
+    },
+    {
+      "id": "molten-shortsword",
+      "name": "Molten Shortsword",
+      "ru": "Оплавленный короткий меч",
+      "family": "regular",
+      "tags": {
+        "default": true,
+        "sword": true,
+        "weapon": true,
+        "onehand": true,
+        "one_hand_weapon": true
+      },
+      "weapon": {
+        "PhysicalMin": 43,
+        "PhysicalMax": 79,
+        "FireMin": 18,
+        "FireMax": 34,
+        "CritChanceBase": 5,
+        "AttackRateBase": 1.45,
+        "Range": 13
+      },
+      "implicitMods": ["SwordImplicitFireDamageAndIgniteSpeed1"],
+      "grantedSkills": ["skill.parry"]
+    },
+    {
+      "id": "messer",
+      "name": "Messer",
+      "ru": "Мессер",
+      "family": "regular",
+      "weapon": {
+        "PhysicalMin": 52,
+        "PhysicalMax": 78,
+        "AttackRateBase": 1.5
+      },
+      "implicitMods": ["SwordImplicitReadiedMovementSpeedPenalty1"],
+      "grantedSkills": ["skill.parry"]
+    },
+    {
+      "id": "machete",
+      "name": "Machete",
+      "ru": "Мачете",
+      "family": "regular",
+      "tags": {
+        "default": true,
+        "sword": true,
+        "weapon": true,
+        "onehand": true,
+        "one_hand_weapon": true
+      },
+      "weapon": {
+        "PhysicalMin": 58,
+        "PhysicalMax": 87,
+        "CritChanceBase": 5,
+        "AttackRateBase": 1.35,
+        "Range": 13
+      },
+      "grantedSkills": ["skill.parry"]
+    },
+    {
+      "id": "kalguuran-shortsword",
+      "name": "Kalguuran Shortsword",
+      "ru": "Калгууранский короткий меч",
+      "family": "regular",
+      "tags": {
+        "default": true,
+        "sword": true,
+        "weapon": true,
+        "onehand": true,
+        "one_hand_weapon": true
+      },
+      "weapon": {
+        "PhysicalMin": 35,
+        "PhysicalMax": 74,
+        "CritChanceBase": 6,
+        "AttackRateBase": 1.5,
+        "Range": 13
+      },
+      "implicitMods": ["SwordImplicitMaximumSockets1"],
+      "grantedSkills": ["skill.parry"]
+    },
+    {
+      "id": "imperial-sword",
+      "name": "Imperial Sword",
+      "ru": "Имперский меч",
+      "family": "regular",
+      "tags": {
+        "default": true,
+        "sword": true,
+        "weapon": true,
+        "onehand": true,
+        "one_hand_weapon": true
+      },
+      "weapon": {
+        "PhysicalMin": 55,
+        "PhysicalMax": 74,
+        "CritChanceBase": 5,
+        "AttackRateBase": 1.45,
+        "Range": 13
+      },
+      "implicitMods": ["SwordImplictRallyAura1"],
+      "grantedSkills": ["skill.parry"]
+    },
+    {
+      "id": "vampiric-sword",
+      "name": "Vampiric Sword",
+      "ru": "Меч-кровопийца",
+      "family": "regular",
+      "tags": {
+        "default": true,
+        "sword": true,
+        "weapon": true,
+        "onehand": true,
+        "one_hand_weapon": true
+      },
+      "weapon": {
+        "PhysicalMin": 43,
+        "PhysicalMax": 64,
+        "CritChanceBase": 5,
+        "AttackRateBase": 1.45,
+        "Range": 13
+      },
+      "implicitMods": ["SwordImplicitVampiricBoost1"],
+      "grantedSkills": ["skill.parry"]
+    }
+  ]
+}

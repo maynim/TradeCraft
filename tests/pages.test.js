@@ -3,7 +3,6 @@ import { build } from 'vite';
 import { readFileSync, existsSync } from 'node:fs';
 import { JSDOM, VirtualConsole } from 'jsdom';
 import v1 from './fixtures/v1.json';
-import { equipment } from './fixtures/equipment';
 
 const html = readFileSync('docs/index.html', 'utf8').replace(/\r\n/g, '\n');
 
@@ -91,11 +90,18 @@ it('chooses a type by group or search and leaves the active query alone on dismi
     expect(stored('draft:coins')).toEqual(coin);
     click('#itemPicker');
     expect(find('#itemSearch').value).toBe('');
-    expect(visible()).toHaveLength(11);
+    expect(visible()).toHaveLength(24);
     input('#itemSearch', 'bow');
-    expect(visible()).toEqual(['bows']);
+    expect(visible()).toEqual(['bows', 'crossbows']);
+    input('#itemSearch', 'арбалет');
+    expect(visible()).toEqual(['crossbows']);
+    input('#itemSearch', 'меч');
+    expect(visible()).toEqual(['oneHandSwords', 'twoHandSwords']);
+    input('#itemSearch', 'меч 2h');
+    expect(visible()).toEqual(['twoHandSwords']);
     input('#itemSearch', 'Оружие');
-    expect(visible()).toEqual(['bows', 'quivers']);
+    expect(visible()).toHaveLength(15);
+    expect(visible()).toContain('quivers');
     for (const term of ['колчан', 'quiver', 'Левая рука', 'offhand']) {
       input('#itemSearch', term);
       expect(visible()).toEqual(['quivers']);
@@ -898,28 +904,67 @@ it('loads the combined glove example and restores the totals and the affix from 
   }
 });
 
-it('groups additional weapons by handedness alongside bows', () => {
-  const { catalog } = equipment('bow');
-  const weapons = [1, 2].map((weaponHands) => ({
-    ...catalog,
-    config: { ...catalog.config, id: 'weapon' + weaponHands, weaponHands },
-  }));
-  const source = html.replace(
-    '"categories":[',
-    () => '"categories":[' + weapons.map((w) => JSON.stringify(w)).join(',') + ',',
-  );
-  const { window, find, input, click, errors } = openApp({}, source);
+it('groups weapons by handedness and preserves separate drafts for the same weapon family', () => {
+  const { window, find, input, click, errors } = openApp();
   try {
     click('#itemPicker');
-    expect(find('#weapon1').closest('.itemSet').querySelector('strong').textContent).toBe('Одноручное');
-    expect(find('#weapon2').closest('.itemSet').querySelector('strong').textContent).toBe('Двуручное');
-    expect(find('#weapon2').closest('.itemSet')).toBe(find('#bows').closest('.itemSet'));
+    expect(find('#oneHandMaces').closest('.itemSet').querySelector('strong').textContent).toBe('Одноручное');
+    expect(find('#twoHandMaces').closest('.itemSet').querySelector('strong').textContent).toBe('Двуручное');
+    expect(find('#twoHandMaces').closest('.itemSet')).toBe(find('#bows').closest('.itemSet'));
     input('#itemSearch', 'двуруч');
-    expect(find('#weapon1').closest('.itemSet').hidden).toBe(true);
+    expect(find('#oneHandMaces').closest('.itemSet').hidden).toBe(true);
     expect(find('#quivers').closest('.itemSet').hidden).toBe(true);
-    expect(find('#weapon2').hidden).toBe(false);
-    click('#weapon2');
-    expect(find('#itemPicker small').textContent).toBe('Оружие');
+    expect(find('#twoHandMaces').hidden).toBe(false);
+    click('#twoHandMaces');
+    expect(find('#itemPicker small').textContent).toBe('Двуручное');
+    expect(find('#itemPicker b').textContent).toBe('Булавы');
+    const dps = '[data-property="physicalDps"][data-bound="min"]';
+    input(dps, '420');
+    click('#oneHandMaces');
+    expect(find('#itemPicker small').textContent).toBe('Одноручное');
+    expect(find(dps).value).toBe('');
+    click('#twoHandMaces');
+    expect(find(dps).value).toBe('420');
+    expect(errors).toEqual([]);
+  } finally {
+    window.close();
+  }
+});
+
+it('switches between attack weapons and casters, keeping base skills and relevant properties', () => {
+  const { window, find, input, click, errors } = openApp();
+  const base = (value) => {
+    const select = find('#bases select');
+    select.value = value;
+    select.dispatchEvent(new window.Event('change', { bubbles: true }));
+  };
+  try {
+    click('#quarterstaves');
+    click('[data-lang="ru"]');
+    base('smooth-quarterstaff');
+    expect(find('.weaponStats').textContent).toContain('Крит 0%');
+    expect(find('#totals').hidden).toBe(false);
+    click('#wands');
+    expect(find('#totals').hidden).toBe(true);
+    base('frigid-wand');
+    expect(find('.baseSummary').textContent).toContain('Осколок зимы');
+    expect(find('[data-section="skills-I"] .nmods').textContent).toBe('1');
+    expect(find('[data-add="explicit.stat_591105508"]')).toBeNull();
+    expect(find('[data-add="explicit.stat_2254480358"]')).toBeTruthy();
+    click('#sceptres');
+    base('shrine-sceptre');
+    expect(find('.baseSummary').textContent).toContain('Дух 100');
+    expect(find('[data-section="skills-I"] .nmods').textContent).toBe('4');
+    expect(find('[data-add="skill.impurity"]').textContent).toContain('Спасение от хаоса');
+    click('#crossbows');
+    input('#search', 'Тератновская пушка');
+    expect(find('[data-add="explicit.stat_1980802737"] .tierHint').textContent).toBe('Тератновская пушка');
+    input('#search', '');
+    base('trarthan-cannon');
+    expect(find('[data-add="explicit.stat_1967051901"]')).toBeNull();
+    expect(find('.innate').textContent).toContain('боеприпасы');
+    click('#wands');
+    expect(find('#bases select').value).toBe('frigid-wand');
     expect(errors).toEqual([]);
   } finally {
     window.close();

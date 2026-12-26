@@ -1,0 +1,73 @@
+{
+  "profile": "weapon",
+  "id": "sceptres",
+  "title": "Скипетры",
+  "icon": "sceptre",
+  "tradeCategory": "weapon.sceptre",
+  "weaponHands": 1,
+  "equipment": "caster",
+  "allBases": "Все скипетры",
+  "baseFile": "Bases_sceptre",
+  "bases": [
+    {
+      "id": "rattling-sceptre",
+      "name": "Rattling Sceptre",
+      "ru": "Гремящий скипетр",
+      "family": "regular",
+      "grantedSkills": ["skill.summon_skeleton_warrior"]
+    },
+    {
+      "id": "stoic-sceptre",
+      "name": "Stoic Sceptre",
+      "ru": "Скипетр стоика",
+      "family": "regular",
+      "grantedSkills": ["skill.discipline"]
+    },
+    {
+      "id": "omen-sceptre",
+      "name": "Omen Sceptre",
+      "ru": "Скипетр предвестия",
+      "family": "regular",
+      "grantedSkills": ["skill.malice"]
+    },
+    {
+      "id": "shrine-sceptre",
+      "name": "Shrine Sceptre",
+      "ru": "Храмовый скипетр",
+      "family": "regular",
+      "grantedSkills": [
+        "skill.purity_of_fire",
+        "skill.purity_of_ice",
+        "skill.purity_of_lightning",
+        "skill.impurity"
+      ]
+    },
+    {
+      "id": "clasped-sceptre",
+      "name": "Clasped Sceptre",
+      "ru": "Скипетр хватки",
+      "family": "regular",
+      "grantedSkills": ["skill.heart_of_ice"]
+    },
+    {
+      "id": "wrath-sceptre",
+      "name": "Wrath Sceptre",
+      "ru": "Скипетр гнева",
+      "family": "regular",
+      "grantedSkills": ["skill.fulmination"]
+    },
+    {
+      "id": "chronal-sceptre",
+      "name": "Chronal Sceptre",
+      "ru": "Скипетр времени",
+      "family": "regular",
+      "tags": {
+        "default": true,
+        "sceptre": true,
+        "onehand": true
+      },
+      "grantedSkills": ["skill.transience"],
+      "spirit": 100
+    }
+  ]
+}

@@ -110,8 +110,16 @@ function weaponSummary(weapon: NonNullable<Base['weapon']>, lang: Language) {
   }
   if (weapon.AttackRateBase)
     parts.push(`<span><b>${format(weapon.AttackRateBase)}</b> ${lang === 'ru' ? 'атак/с' : 'APS'}</span>`);
-  if (weapon.CritChanceBase)
+  if (weapon.CritChanceBase !== undefined)
     parts.push(`<span>${lang === 'ru' ? 'Крит' : 'Crit'} <b>${format(weapon.CritChanceBase)}%</b></span>`);
+  if (weapon.ReloadTimeBase)
+    parts.push(
+      `<span>${lang === 'ru' ? 'Перезарядка' : 'Reload'} <b>${format(weapon.ReloadTimeBase)} ${lang === 'ru' ? 'с' : 's'}</b></span>`,
+    );
+  if (weapon.Range && weapon.Range < 100)
+    parts.push(
+      `<span>${lang === 'ru' ? 'Дальность' : 'Range'} <b>${format(weapon.Range / 10)} ${lang === 'ru' ? 'м' : 'm'}</b></span>`,
+    );
   return `<span class="weaponStats" title="Базовые характеристики без качества и модификаторов">${parts.join('')}</span>`;
 }
 
@@ -132,11 +140,19 @@ function pairedEffect(c: Catalog, m: DisplayRow, tier: Tier, lang: Language) {
   const other = tier.effects.find((e) => e.statId !== m.id);
   if (!other) return '';
   const text = c.stats[other.statId].en;
+  if (text.includes('all Attributes')) return lang === 'ru' ? 'Характеристики' : 'Attributes';
+  if (text.includes('Spell Damage')) return lang === 'ru' ? 'Урон чар' : 'Spell damage';
+  if (text.includes('Spell Skills')) return lang === 'ru' ? 'Уровень чар' : 'Spell level';
+  if (text.includes('Minions')) return lang === 'ru' ? 'Приспешники' : 'Minions';
+  if (text.includes('Cast Speed')) return lang === 'ru' ? 'Скорость чар' : 'Cast speed';
+  if (text.includes('Extra Cold Damage')) return lang === 'ru' ? 'Доп. холод' : 'Extra cold';
+  if (text.includes('Critical Hit Chance')) return lang === 'ru' ? 'Шанс крита' : 'Crit chance';
+  if (text.includes('Mana Regeneration')) return lang === 'ru' ? 'Реген. маны' : 'Mana regen';
   if (text.includes('increased Physical Damage')) return lang === 'ru' ? 'Физ. урон' : 'Phys. damage';
   if (text.includes('Companions')) return lang === 'ru' ? 'Спутники' : 'Companions';
   if (text.includes('while your Companion')) return lang === 'ru' ? 'Рядом со спутником' : 'With companion';
   if (text.includes('Attack Speed (Local)')) return lang === 'ru' ? 'Скорость атаки' : 'Attack speed';
-  if (text.includes('to Spirit')) return lang === 'ru' ? 'Дух' : 'Spirit';
+  if (text.includes('Spirit')) return lang === 'ru' ? 'Дух' : 'Spirit';
   if (text.includes('maximum Life')) return lang === 'ru' ? 'Здоровье' : 'Life';
   if (text.includes('maximum Mana')) return lang === 'ru' ? 'Мана' : 'Mana';
   if (text.includes('Light Radius')) return lang === 'ru' ? 'Обзор' : 'Light Radius';
@@ -235,7 +251,7 @@ export function baseSelector(c: Catalog, s: State, lang: Language, list: Base[])
     return requirementSelector(matching, list, s, lang, selected, slots, c.config.allBases);
   const choice = baseSelect(c, s, lang, list);
   if (selected?.weapon) {
-    const bonuses = implicit.map((m) => tierView(c, s, m, lang).line).join(' · ');
+    const bonuses = [...common, ...implicit].map((m) => tierView(c, s, m, lang).line).join(' · ');
     return (
       choice +
       `<div class="baseInfo">${slots}<div class="baseSummary">
@@ -262,7 +278,13 @@ export function baseSelector(c: Catalog, s: State, lang: Language, list: Base[])
     '<span class="baseSummary"' +
     (selected?.armour ? ' title="Базовая защита без качества и модификаторов"' : '') +
     '>' +
-    [summary, ...common.map((m) => tierView(c, s, m, lang).line)].join(' · ') +
+    [
+      selected?.spirit && (lang === 'ru' ? 'Дух ' : 'Spirit ') + selected.spirit,
+      summary,
+      ...common.map((m) => tierView(c, s, m, lang).line),
+    ]
+      .filter(Boolean)
+      .join(' · ') +
     '</span></div>'
   );
 }
@@ -299,7 +321,8 @@ export function tierView(c: Catalog, s: State, m: DisplayRow, lang: Language) {
   const active = allowed.length ? allowed : tiers;
   const line = tierRange(active, m.id, m[lang], true);
   const names =
-    m.slot === 'I' && m.baseIds.length < c.config.bases.length
+    (m.slot === 'I' || (c.config.weaponHands && !s.base && m.baseIds.length === 1)) &&
+    m.baseIds.length < c.config.bases.length
       ? [
           ...new Set(
             candidates(c, s)
@@ -310,7 +333,9 @@ export function tierView(c: Catalog, s: State, m: DisplayRow, lang: Language) {
       : [];
   const baseNames = names.join(', ');
   const shortName =
-    c.config.groupByRequirements && names.length > 1 ? names[0] + ' и ещё ' + (names.length - 1) : baseNames;
+    (c.config.groupByRequirements || names.length > 2) && names.length > 1
+      ? names[0] + ' и ещё ' + (names.length - 1)
+      : baseNames;
   const prefix = shortName || pairedEffect(c, m, active[0], lang);
   const description = [prefix, tierRange(active, m.id, m[lang])].filter(Boolean).join(' · ');
   const label = prefix ? '<span class="tierHint">' + esc(prefix) + '</span> ' : '';
@@ -322,7 +347,8 @@ export function tierView(c: Catalog, s: State, m: DisplayRow, lang: Language) {
     }
   }
   if (m.shared) annotations.push('Общий фильтр Trade');
-  if (!m.average && c.stats[m.id].arity > 1) annotations.push('Только наличие');
+  if (!m.average && (c.stats[m.id].arity > 1 || (!c.stats[m.id].arity && m.en.includes('#'))))
+    annotations.push('Только наличие');
   const hint = [m.en, ...annotations].join(' · ');
   const level = active[active.length - 1].itemLevel;
   if (tiers.length === 1) {

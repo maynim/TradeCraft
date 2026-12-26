@@ -1,0 +1,44 @@
+{
+  "SceptrePuppetMasterOnCommand1": {
+    "affix": "of Manipulation",
+    "group": "MinionGainPuppetMasterOnCommand",
+    "level": 55,
+    "modTags": ["minion"],
+    "tradeHashes": {
+      "2840930496": [
+        "(20-35)% Surpassing Chance to gain a Puppet Master stack whenever you use a Command Skill"
+      ]
+    },
+    "type": "Suffix",
+    "weightKey": ["sceptre", "default"],
+    "weightVal": [1, 0]
+  },
+  "SceptrePuppetMasterOnCommand2": {
+    "affix": "of the Master",
+    "group": "MinionGainPuppetMasterOnCommand",
+    "level": 75,
+    "modTags": ["minion"],
+    "tradeHashes": {
+      "2840930496": [
+        "(36-50)% Surpassing Chance to gain a Puppet Master stack whenever you use a Command Skill"
+      ]
+    },
+    "type": "Suffix",
+    "weightKey": ["sceptre", "default"],
+    "weightVal": [1, 0]
+  },
+  "AlloyPuppetMasterOnCommand": {
+    "affix": "Adaptive Alloy",
+    "group": "MinionGainPuppetMasterOnCommand",
+    "level": 25,
+    "modTags": ["minion"],
+    "tradeHashes": {
+      "2840930496": [
+        "(30-50)% Surpassing Chance to gain a Puppet Master stack whenever you use a Command Skill"
+      ]
+    },
+    "type": "Prefix",
+    "weightKey": ["sceptre", "default"],
+    "weightVal": [0, 0]
+  }
+}

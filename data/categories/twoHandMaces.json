@@ -1,0 +1,232 @@
+{
+  "profile": "weapon",
+  "id": "twoHandMaces",
+  "title": "Двуручные булавы",
+  "icon": "maul",
+  "tradeCategory": "weapon.twomace",
+  "weaponHands": 2,
+  "equipment": "damage",
+  "allBases": "Все двуручные булавы",
+  "baseFile": "Bases_mace",
+  "bases": [
+    {
+      "id": "felled-greatclub",
+      "name": "Felled Greatclub",
+      "ru": "Дубина из пня",
+      "family": "regular",
+      "weapon": {
+        "PhysicalMin": 11,
+        "PhysicalMax": 15,
+        "AttackRateBase": 1.2
+      }
+    },
+    {
+      "id": "oak-greathammer",
+      "name": "Oak Greathammer",
+      "ru": "Дубовая кувалда",
+      "family": "regular",
+      "weapon": {
+        "PhysicalMin": 14,
+        "PhysicalMax": 25,
+        "AttackRateBase": 1.05
+      },
+      "implicitMods": ["MaceImplicitStunDamageIncrease1"]
+    },
+    {
+      "id": "forge-maul",
+      "name": "Forge Maul",
+      "ru": "Кузнечный молот",
+      "family": "regular",
+      "weapon": {
+        "PhysicalMin": 22,
+        "PhysicalMax": 30,
+        "AttackRateBase": 1.1
+      },
+      "implicitMods": ["MaceImplicitLocalCrushOnHit1"]
+    },
+    {
+      "id": "studded-greatclub",
+      "name": "Studded Greatclub",
+      "ru": "Шипастая палица",
+      "family": "regular",
+      "weapon": {
+        "PhysicalMin": 28,
+        "PhysicalMax": 42,
+        "AttackRateBase": 1.15
+      }
+    },
+    {
+      "id": "cultist-greathammer",
+      "name": "Cultist Greathammer",
+      "ru": "Культовый молот",
+      "family": "regular",
+      "weapon": {
+        "PhysicalMin": 35,
+        "PhysicalMax": 48
+      },
+      "implicitMods": ["MaceImplicitSplashDamage1"]
+    },
+    {
+      "id": "temple-maul",
+      "name": "Temple Maul",
+      "ru": "Храмовая дубина",
+      "family": "regular",
+      "weapon": {
+        "PhysicalMin": 32,
+        "PhysicalMax": 66
+      }
+    },
+    {
+      "id": "leaden-greathammer",
+      "name": "Leaden Greathammer",
+      "ru": "Освинцованный молот",
+      "family": "regular",
+      "weapon": {
+        "PhysicalMin": 53,
+        "PhysicalMax": 72
+      }
+    },
+    {
+      "id": "crumbling-maul",
+      "name": "Crumbling Maul",
+      "ru": "Крошащий молот",
+      "family": "regular",
+      "weapon": {
+        "PhysicalMin": 56,
+        "PhysicalMax": 69
+      },
+      "implicitMods": ["MaceImplicitEnemiesExplodeOnCrit1"]
+    },
+    {
+      "id": "pointed-maul",
+      "name": "Pointed Maul",
+      "ru": "Остроконечная дубина",
+      "family": "regular",
+      "weapon": {
+        "PhysicalMin": 62,
+        "PhysicalMax": 93
+      }
+    },
+    {
+      "id": "totemic-greatclub",
+      "name": "Totemic Greatclub",
+      "ru": "Тотемная палица",
+      "family": "regular",
+      "weapon": {
+        "PhysicalMin": 71,
+        "PhysicalMax": 96
+      },
+      "implicitMods": ["MaceImplicitWarcryExert1"]
+    },
+    {
+      "id": "greatmace",
+      "name": "Greatmace",
+      "ru": "Большая булава",
+      "family": "regular",
+      "weapon": {
+        "PhysicalMin": 70,
+        "PhysicalMax": 117
+      }
+    },
+    {
+      "id": "precise-greathammer",
+      "name": "Precise Greathammer",
+      "ru": "Тяжёлый чекан",
+      "family": "regular",
+      "weapon": {
+        "PhysicalMin": 74,
+        "PhysicalMax": 101,
+        "CritChanceBase": 8,
+        "AttackRateBase": 1.15
+      }
+    },
+    {
+      "id": "giant-maul",
+      "name": "Giant Maul",
+      "ru": "Огромный молот",
+      "family": "regular",
+      "weapon": {
+        "PhysicalMin": 104,
+        "PhysicalMax": 156,
+        "AttackRateBase": 1
+      }
+    },
+    {
+      "id": "anvil-maul",
+      "name": "Anvil Maul",
+      "ru": "Кузнечная кувалда",
+      "family": "regular",
+      "weapon": {
+        "PhysicalMin": 86,
+        "PhysicalMax": 117,
+        "AttackRateBase": 1.1
+      },
+      "implicitMods": ["MaceImplicitLocalCrushOnHit1"]
+    },
+    {
+      "id": "sacred-maul",
+      "name": "Sacred Maul",
+      "ru": "Освящённая дубина",
+      "family": "regular",
+      "weapon": {
+        "PhysicalMin": 69,
+        "PhysicalMax": 144
+      }
+    },
+    {
+      "id": "ironwood-greathammer",
+      "name": "Ironwood Greathammer",
+      "ru": "Кувалда из железного дерева",
+      "family": "regular",
+      "weapon": {
+        "PhysicalMin": 90,
+        "PhysicalMax": 168,
+        "AttackRateBase": 1.05
+      },
+      "implicitMods": ["MaceImplicitStunDamageIncrease2"]
+    },
+    {
+      "id": "fanatic-greathammer",
+      "name": "Fanatic Greathammer",
+      "ru": "Молот фанатика",
+      "family": "regular",
+      "weapon": {
+        "PhysicalMin": 92,
+        "PhysicalMax": 125
+      },
+      "implicitMods": ["MaceImplicitSplashDamage1"]
+    },
+    {
+      "id": "ruination-maul",
+      "name": "Ruination Maul",
+      "ru": "Разрушительный молот",
+      "family": "regular",
+      "weapon": {
+        "PhysicalMin": 95,
+        "PhysicalMax": 116
+      },
+      "implicitMods": ["MaceImplicitEnemiesExplodeOnCrit1"]
+    },
+    {
+      "id": "massive-greathammer",
+      "name": "Massive Greathammer",
+      "ru": "Массивный молот",
+      "family": "regular",
+      "weapon": {
+        "PhysicalMin": 109,
+        "PhysicalMax": 147
+      }
+    },
+    {
+      "id": "tawhoan-greatclub",
+      "name": "Tawhoan Greatclub",
+      "ru": "Дубина Тахоа",
+      "family": "regular",
+      "weapon": {
+        "PhysicalMin": 103,
+        "PhysicalMax": 140
+      },
+      "implicitMods": ["MaceImplicitWarcryExert1"]
+    }
+  ]
+}

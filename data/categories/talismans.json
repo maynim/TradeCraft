@@ -1,0 +1,257 @@
+{
+  "profile": "weapon",
+  "id": "talismans",
+  "title": "Талисманы",
+  "icon": "talisman",
+  "tradeCategory": "weapon.talisman",
+  "weaponHands": 2,
+  "equipment": "damage",
+  "allBases": "Все талисманы",
+  "baseFile": "Bases_talisman",
+  "bases": [
+    {
+      "id": "changeling-talisman",
+      "name": "Changeling Talisman",
+      "ru": "Талисман-перевёртыш",
+      "family": "regular",
+      "weapon": {
+        "PhysicalMin": 8,
+        "PhysicalMax": 13
+      }
+    },
+    {
+      "id": "nettle-talisman",
+      "name": "Nettle Talisman",
+      "ru": "Талисман из крапивы",
+      "family": "regular"
+    },
+    {
+      "id": "cinderbark-talisman",
+      "name": "Cinderbark Talisman",
+      "ru": "Талисман из угольной коры",
+      "family": "regular",
+      "weapon": {
+        "FireMax": 11
+      },
+      "implicitMods": ["TalismanImplicitFireDamageAndFlammability1"]
+    },
+    {
+      "id": "familial-talisman",
+      "name": "Familial Talisman",
+      "ru": "Наследственный талисман",
+      "family": "regular",
+      "weapon": {
+        "PhysicalMin": 22,
+        "PhysicalMax": 37,
+        "AttackRateBase": 1.2
+      },
+      "implicitMods": ["TalismanImplicitMinionDamage1"]
+    },
+    {
+      "id": "frenzied-talisman",
+      "name": "Frenzied Talisman",
+      "ru": "Буйный талисман",
+      "family": "regular",
+      "weapon": {
+        "PhysicalMin": 26,
+        "PhysicalMax": 44,
+        "AttackRateBase": 1.3
+      }
+    },
+    {
+      "id": "primal-talisman",
+      "name": "Primal Talisman",
+      "ru": "Первобытный талисман",
+      "family": "regular",
+      "weapon": {
+        "PhysicalMin": 33,
+        "PhysicalMax": 49,
+        "AttackRateBase": 1.25
+      },
+      "implicitMods": ["TalismanImplicitAdditionalBlock1"]
+    },
+    {
+      "id": "rabid-talisman",
+      "name": "Rabid Talisman",
+      "ru": "Бешеный талисман",
+      "family": "regular",
+      "weapon": {
+        "PhysicalMin": 32,
+        "PhysicalMax": 59,
+        "AttackRateBase": 1.2
+      },
+      "implicitMods": ["TalismanImplicitMaximumRage1"]
+    },
+    {
+      "id": "vicious-talisman",
+      "name": "Vicious Talisman",
+      "ru": "Злобный талисман",
+      "family": "regular",
+      "weapon": {
+        "PhysicalMax": 72
+      }
+    },
+    {
+      "id": "voltfang-talisman",
+      "name": "Voltfang Talisman",
+      "ru": "Талисман грозового когтя",
+      "family": "regular",
+      "weapon": {
+        "PhysicalMin": 17,
+        "PhysicalMax": 99,
+        "LightningMin": 7,
+        "LightningMax": 42,
+        "AttackRateBase": 1.2
+      },
+      "implicitMods": ["TalismanImplicitLightningDamageAndShockMagnitude1"]
+    },
+    {
+      "id": "lumbering-talisman",
+      "name": "Lumbering Talisman",
+      "ru": "Талисман увальня",
+      "family": "regular",
+      "weapon": {
+        "PhysicalMin": 65,
+        "PhysicalMax": 98
+      }
+    },
+    {
+      "id": "roaring-talisman",
+      "name": "Roaring Talisman",
+      "ru": "Ревущий талисман",
+      "family": "regular",
+      "weapon": {
+        "PhysicalMin": 55,
+        "PhysicalMax": 92,
+        "AttackRateBase": 1.2
+      },
+      "implicitMods": ["TalismanImplicitRageOnWarcry1"]
+    },
+    {
+      "id": "wingbeat-talisman",
+      "name": "Wingbeat Talisman",
+      "ru": "Крылатый талисман",
+      "family": "regular",
+      "weapon": {
+        "PhysicalMin": 50,
+        "PhysicalMax": 93,
+        "AttackRateBase": 1.25
+      }
+    },
+    {
+      "id": "condemned-talisman",
+      "name": "Condemned Talisman",
+      "ru": "Талисман осуждённого",
+      "family": "regular",
+      "weapon": {
+        "PhysicalMin": 63,
+        "PhysicalMax": 106,
+        "AttackRateBase": 1.15
+      },
+      "implicitMods": ["TalismanImplicitMarkEffect1"]
+    },
+    {
+      "id": "spiny-talisman",
+      "name": "Spiny Talisman",
+      "ru": "Колючий талисман",
+      "family": "regular",
+      "weapon": {
+        "PhysicalMin": 61,
+        "PhysicalMax": 101
+      }
+    },
+    {
+      "id": "ashbark-talisman",
+      "name": "Ashbark Talisman",
+      "ru": "Талисман из пепельной коры",
+      "family": "regular",
+      "weapon": {
+        "PhysicalMin": 51,
+        "PhysicalMax": 107,
+        "FireMin": 22
+      },
+      "implicitMods": ["TalismanImplicitFireDamageAndFlammability1"]
+    },
+    {
+      "id": "fang-talisman",
+      "name": "Fang Talisman",
+      "ru": "Талисман из клыка",
+      "family": "regular",
+      "weapon": {
+        "PhysicalMin": 74,
+        "PhysicalMax": 124,
+        "AttackRateBase": 1.2
+      },
+      "implicitMods": ["TalismanImplicitMinionDamage1"]
+    },
+    {
+      "id": "fungal-talisman",
+      "name": "Fungal Talisman",
+      "ru": "Грибной талисман",
+      "family": "regular",
+      "weapon": {
+        "PhysicalMin": 70,
+        "PhysicalMax": 117,
+        "AttackRateBase": 1.3
+      }
+    },
+    {
+      "id": "alpha-talisman",
+      "name": "Alpha Talisman",
+      "ru": "Талисман вожака",
+      "family": "regular",
+      "weapon": {
+        "PhysicalMin": 71,
+        "PhysicalMax": 107,
+        "AttackRateBase": 1.25
+      },
+      "implicitMods": ["TalismanImplicitAdditionalBlock1"]
+    },
+    {
+      "id": "maji-talisman",
+      "name": "Maji Talisman",
+      "ru": "Талисман Маджи",
+      "family": "regular",
+      "weapon": {
+        "PhysicalMin": 62,
+        "PhysicalMax": 115,
+        "AttackRateBase": 1.2
+      },
+      "implicitMods": ["TalismanImplicitMaximumRage1"]
+    },
+    {
+      "id": "wildwood-talisman",
+      "name": "Wildwood Talisman",
+      "ru": "Талисман Диколесья",
+      "family": "regular",
+      "weapon": {
+        "PhysicalMin": 68,
+        "PhysicalMax": 114
+      }
+    },
+    {
+      "id": "thunder-talisman",
+      "name": "Thunder Talisman",
+      "ru": "Талисман грома",
+      "family": "regular",
+      "weapon": {
+        "PhysicalMin": 27,
+        "PhysicalMax": 155,
+        "LightningMin": 11,
+        "LightningMax": 66,
+        "AttackRateBase": 1.2
+      },
+      "implicitMods": ["TalismanImplicitLightningDamageAndShockMagnitude1"]
+    },
+    {
+      "id": "jade-talisman",
+      "name": "Jade Talisman",
+      "ru": "Нефритовый талисман",
+      "family": "regular",
+      "weapon": {
+        "PhysicalMin": 92,
+        "PhysicalMax": 138
+      }
+    }
+  ]
+}
