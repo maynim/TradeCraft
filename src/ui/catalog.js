@@ -41,6 +41,7 @@ const tagNames = {
   warcry: 'Боевые кличи',
   glory: 'Слава',
   power_charge: 'Заряды энергии',
+  frenzy_charge: 'Заряды ярости',
   spirit: 'Дух',
   thorns: 'Шипы',
   resource: 'Ресурсы',
@@ -67,6 +68,7 @@ const palettes = {
   warcry: '#eeb673',
   glory: '#edd584',
   power_charge: '#91bfff',
+  frenzy_charge: '#9bda86',
   spirit: '#c7adff',
   thorns: '#b7d774',
   minion: '#dea0fa',
@@ -85,6 +87,7 @@ const enTag = (t) =>
   ({
     energy_shield: 'Energy Shield',
     power_charge: 'Power Charges',
+    frenzy_charge: 'Frenzy Charges',
     small: 'Small',
     notable: 'Notable',
     other: 'Untagged',
@@ -157,6 +160,13 @@ export function prepareSearch(catalog) {
     if (/\bwarcr(y|ies)\b/i.test(m.en)) m.tags.push('warcry');
     if (/\bglory\b/i.test(m.en)) m.tags.push('glory');
     if (/\bspirit\b/i.test(m.en) && !m.tags.includes('spirit')) m.tags.push('spirit');
+    if (/\bfrenzy charge\b/i.test(m.en) && !m.tags.includes('frenzy_charge')) m.tags.push('frenzy_charge');
+    if (
+      catalog.config.equipment === 'damage' &&
+      /projectile|arrow/i.test(m.en) &&
+      !m.tags.includes('projectile')
+    )
+      m.tags.push('projectile');
     if (/\bthorns\b/i.test(m.en) && !m.tags.includes('thorns')) m.tags.push('thorns');
     if (!m.tags.length) m.tags = ['other'];
     m.text +=

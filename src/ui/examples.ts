@@ -164,5 +164,21 @@ export function examples(catalogs: Catalog[]) {
         },
       ],
     }),
+    physicalBowExample: () => ({
+      ...blank(category(catalogs, 'bows').config),
+      properties: { physicalDps: { min: 400 }, attackSpeed: { min: 1.3 } },
+    }),
+    projectileBowExample: () => ({
+      ...blank(category(catalogs, 'bows').config),
+      groups: [
+        {
+          ...group('and'),
+          rows: [
+            { ...stat(1202301673), lo: 3 },
+            { ...stat(2463230181), lo: 100 },
+          ],
+        },
+      ],
+    }),
   };
 }

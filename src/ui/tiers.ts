@@ -96,9 +96,28 @@ function baseSelect(c: Catalog, s: State, lang: Language, list: Base[]) {
     <select aria-label="База предмета" title="${esc(items[s.base])}">${options(items, s.base)}</select></div>`;
 }
 
-// Hybrid defence affixes can share the same primary line.
-function pairedDefence(c: Catalog, m: DisplayRow, tier: Tier, lang: Language) {
-  if (!m.extra || !c.config.bases[0].armour) return '';
+function weaponSummary(weapon: NonNullable<Base['weapon']>, lang: Language) {
+  const damage = { Physical: 'Физ.', Fire: 'Огонь', Cold: 'Холод', Lightning: 'Молния', Chaos: 'Хаос' };
+  const parts: string[] = [];
+  const format = (n: number) => n.toLocaleString(lang);
+  for (const [type, ru] of Object.entries(damage)) {
+    const min = weapon[type + 'Min'],
+      max = weapon[type + 'Max'];
+    if (max > 0)
+      parts.push(
+        `<span class="${type.toLowerCase()}">${lang === 'ru' ? ru : type} <b>${spanValue([min, max])}</b></span>`,
+      );
+  }
+  if (weapon.AttackRateBase)
+    parts.push(`<span><b>${format(weapon.AttackRateBase)}</b> ${lang === 'ru' ? 'атак/с' : 'APS'}</span>`);
+  if (weapon.CritChanceBase)
+    parts.push(`<span>${lang === 'ru' ? 'Крит' : 'Crit'} <b>${format(weapon.CritChanceBase)}%</b></span>`);
+  return `<span class="weaponStats" title="Базовые характеристики без качества и модификаторов">${parts.join('')}</span>`;
+}
+
+// Hybrid affixes can share the same primary line.
+function pairedEffect(c: Catalog, m: DisplayRow, tier: Tier, lang: Language) {
+  if (!m.extra || !c.config.equipment) return '';
   if (tier.effects.length === 3) {
     // A hybrid can grant two flat defences and a percentage bonus to both.
     return tier.effects
@@ -113,6 +132,10 @@ function pairedDefence(c: Catalog, m: DisplayRow, tier: Tier, lang: Language) {
   const other = tier.effects.find((e) => e.statId !== m.id);
   if (!other) return '';
   const text = c.stats[other.statId].en;
+  if (text.includes('increased Physical Damage')) return lang === 'ru' ? 'Физ. урон' : 'Phys. damage';
+  if (text.includes('Companions')) return lang === 'ru' ? 'Спутники' : 'Companions';
+  if (text.includes('while your Companion')) return lang === 'ru' ? 'Рядом со спутником' : 'With companion';
+  if (text.includes('Attack Speed (Local)')) return lang === 'ru' ? 'Скорость атаки' : 'Attack speed';
   if (text.includes('to Spirit')) return lang === 'ru' ? 'Дух' : 'Spirit';
   if (text.includes('maximum Life')) return lang === 'ru' ? 'Здоровье' : 'Life';
   if (text.includes('maximum Mana')) return lang === 'ru' ? 'Мана' : 'Mana';
@@ -210,6 +233,17 @@ export function baseSelector(c: Catalog, s: State, lang: Language, list: Base[])
   const slots = `<span class="slotLimits">${varies ? 'Обычно ' : ''}<span class="badge P">P</span>${caps.P}<span class="badge S">S</span>${caps.S}</span>`;
   if (c.config.groupByRequirements)
     return requirementSelector(matching, list, s, lang, selected, slots, c.config.allBases);
+  const choice = baseSelect(c, s, lang, list);
+  if (selected?.weapon) {
+    const bonuses = implicit.map((m) => tierView(c, s, m, lang).line).join(' · ');
+    return (
+      choice +
+      `<div class="baseInfo">${slots}<div class="baseSummary">
+      ${weaponSummary(selected.weapon, lang)}
+      ${bonuses ? `<span class="innate">${bonuses}</span>` : ''}
+    </div></div>`
+    );
+  }
   const summary = !selected
     ? 'Поиск по всем базам · ' + list.length
     : implicit.length === 1
@@ -222,7 +256,7 @@ export function baseSelector(c: Catalog, s: State, lang: Language, list: Base[])
           ? defenceSummary([selected], lang)
           : 'Особые лимиты аффиксов';
   return (
-    baseSelect(c, s, lang, list) +
+    choice +
     '<div class="baseInfo">' +
     slots +
     '<span class="baseSummary"' +
@@ -277,7 +311,7 @@ export function tierView(c: Catalog, s: State, m: DisplayRow, lang: Language) {
   const baseNames = names.join(', ');
   const shortName =
     c.config.groupByRequirements && names.length > 1 ? names[0] + ' и ещё ' + (names.length - 1) : baseNames;
-  const prefix = shortName || pairedDefence(c, m, active[0], lang);
+  const prefix = shortName || pairedEffect(c, m, active[0], lang);
   const description = [prefix, tierRange(active, m.id, m[lang])].filter(Boolean).join(' · ');
   const label = prefix ? '<span class="tierHint">' + esc(prefix) + '</span> ' : '';
   const annotations: string[] = [];

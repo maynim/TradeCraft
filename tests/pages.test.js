@@ -4,7 +4,6 @@ import { readFileSync, existsSync } from 'node:fs';
 import { JSDOM, VirtualConsole } from 'jsdom';
 import v1 from './fixtures/v1.json';
 import { equipment } from './fixtures/equipment';
-import { decode } from '../src/trade/codec';
 
 const html = readFileSync('docs/index.html', 'utf8').replace(/\r\n/g, '\n');
 
@@ -80,8 +79,8 @@ it('chooses a type by group or search and leaves the active query alone on dismi
     expect(find('.tree #coins').getAttribute('aria-pressed')).toBe('true');
     expect(find('.tree #jewels')).toBeTruthy();
     expect(find('.gear').querySelectorAll('button')).toHaveLength(7);
-    expect(find('.weapons button')).toBeNull();
-    expect(find('.weapons .unavailable')).toBeTruthy();
+    expect(find('.weapons #bows').textContent).toBe('Луки');
+    expect(find('#bows').closest('.itemSet').querySelector('strong').textContent).toBe('Двуручное');
     input('#itemSearch', 'нет совпадений');
     expect(find('#noItems').hidden).toBe(false);
     key('Enter');
@@ -92,7 +91,9 @@ it('chooses a type by group or search and leaves the active query alone on dismi
     expect(stored('draft:coins')).toEqual(coin);
     click('#itemPicker');
     expect(find('#itemSearch').value).toBe('');
-    expect(visible()).toHaveLength(9);
+    expect(visible()).toHaveLength(10);
+    input('#itemSearch', 'bow');
+    expect(visible()).toEqual(['bows']);
     input('#itemSearch', 'Кольцо');
     expect(visible()).toEqual(['rings']);
     expect(find('.tree').hidden).toBe(true);
@@ -891,7 +892,7 @@ it('loads the combined glove example and restores the totals and the affix from 
   }
 });
 
-it('groups weapons by handedness when available without adding them to the published catalog', () => {
+it('groups additional weapons by handedness alongside bows', () => {
   const { catalog } = equipment('bow');
   const weapons = [1, 2].map((weaponHands) => ({
     ...catalog,
@@ -904,9 +905,9 @@ it('groups weapons by handedness when available without adding them to the publi
   const { window, find, input, click, errors } = openApp({}, source);
   try {
     click('#itemPicker');
-    expect(find('.weapons .unavailable')).toBeNull();
     expect(find('#weapon1').closest('.itemSet').querySelector('strong').textContent).toBe('Одноручное');
     expect(find('#weapon2').closest('.itemSet').querySelector('strong').textContent).toBe('Двуручное');
+    expect(find('#weapon2').closest('.itemSet')).toBe(find('#bows').closest('.itemSet'));
     input('#itemSearch', 'двуруч');
     expect(find('#weapon1').closest('.itemSet').hidden).toBe(true);
     expect(find('#weapon2').hidden).toBe(false);
@@ -918,26 +919,63 @@ it('groups weapons by handedness when available without adding them to the publi
   }
 });
 
-it('renders an extra category directly from the registry and sends its separate DPS filter', async () => {
-  const { catalog } = equipment('bow');
-  const source = html.replace('"categories":[', () => '"categories":[' + JSON.stringify(catalog) + ',');
-  const { window, find, input, click, stored, errors } = openApp({}, source);
+it('shows bow bases, hybrid prefixes, damage tiers and independent equipment filters', async () => {
+  const { window, find, input, click, stored, errors } = openApp();
+  const base = (value) => {
+    const list = find('#bases select');
+    list.value = value;
+    list.dispatchEvent(new window.Event('change', { bubbles: true }));
+  };
   try {
     click('#itemPicker');
-    click('.weapons #bow');
+    click('.weapons #bows');
     expect(find('#itemPicker small').textContent).toBe('Оружие');
     expect(find('#bases').textContent).toContain('Shortbow');
-    click('[data-add="explicit.stat_1509134228"]');
+    expect(find('#bases select').value).toBe('');
+    expect(find('#totalFields').querySelectorAll('[data-property]')).toHaveLength(10);
+    click('[data-lang="ru"]');
+    base('fanatic-bow');
+    expect(find('.weaponStats').textContent).toContain('Хаос 28–64');
+    expect(find('.weaponStats').textContent).toContain('Крит 6,5%');
+    expect(find('[data-section="I-I"]')).toBeNull();
+    base('greatbow');
+    expect(find('.innate').textContent).toContain('+20%');
+    expect(find('.innate').textContent).toContain('50%');
+    expect(find('[data-section="I-I"] .nmods').textContent).toBe('2');
+    input('#search', 'Сила Трада');
+    expect(find('#catalog').querySelectorAll('[data-add]')).toHaveLength(7);
+    expect(find('[data-add^="rune."]')).toBeNull();
+    input('#search', '+4 к уровню');
+    expect(find('[data-add="explicit.stat_1202301673"]')).toBeTruthy();
+    input('[data-property="itemLevel"][data-bound="max"]', '80');
+    expect(find('#catalog [data-add]')).toBeNull();
+    input('[data-property="itemLevel"][data-bound="max"]', '');
+    input('#search', '');
+    const flat = find('[data-add="explicit.stat_1940865751"]').closest('.modrow');
+    expect(flat.querySelectorAll('.tierAverage')).toHaveLength(9);
+    expect(flat.querySelector('.tierAverage').textContent).toContain('35–52,5');
+    const phys = find('#catalog').querySelectorAll('[data-add="explicit.stat_1509134228"]');
+    expect(phys).toHaveLength(2);
+    expect(phys[1].querySelector('.tierHint').textContent).toBe('Меткость');
+    phys[1].click();
+    expect(find('[data-add="explicit.stat_1509134228"]').getAttribute('aria-pressed')).toBe('true');
     input('[data-property="dps"][data-bound="min"]', '500');
-    expect(stored('draft:bow').properties.dps.min).toBe('500');
+    input('[data-property="attackSpeed"][data-bound="min"]', '1,3');
+    expect(stored('draft:bows').properties.dps.min).toBe('500');
     await find('#copy').onclick();
-    const restored = await decode([catalog], find('#url').value);
-    expect(restored.properties).toEqual({ dps: { min: 500 } });
-    expect(restored.groups[0].rows[0].id).toBe('explicit.stat_1509134228');
+    const url = find('#url').value;
+    click('#close');
     click('#jewels');
     expect(find('#properties').hidden).toBe(true);
-    click('#bow');
+    click('#bows');
     expect(find('[data-property="dps"][data-bound="min"]').value).toBe('500');
+    expect(find('#bases select').value).toBe('greatbow');
+    click('#clearTotals');
+    click('#import');
+    find('#field').value = url;
+    await find('#form').onsubmit({ preventDefault() {} });
+    expect(stored('draft:bows').properties).toEqual({ dps: { min: 500 }, attackSpeed: { min: 1.3 } });
+    expect(stored('draft:bows').groups[0].rows).toMatchObject([{ id: 'explicit.stat_1509134228' }]);
     expect(errors).toEqual([]);
   } finally {
     window.close();

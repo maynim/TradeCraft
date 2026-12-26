@@ -288,10 +288,7 @@ footer{flex-wrap:wrap}#bottom .square{width:40px}
 .itemGroup h3{display:flex;gap:7px;align-items:center;margin:0 0 10px 2px;font-size:13px;font-weight:600;color:var(--gold)}
 .itemGroup.tree h3{color:#8edbc0}
 .itemGroup.weapons h3{color:#b9c9ed}
-.itemGroup.weapons:has(.itemSet){grid-column:1/-1}
-.itemGroup.weapons:not(:has(.itemSet)){padding-top:13px;border-top:1px solid #353945}
-.itemGroup.weapons:not(:has(.itemSet)) h3{margin-bottom:3px;color:#aab1c1}
-.unavailable{margin-left:27px;font-size:12px;color:var(--muted)}
+.itemGroup.weapons:has(.itemSet+.itemSet,button+button){grid-column:1/-1}
 .itemSet{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(135px,100%),1fr));gap:6px}
 .itemSet+.itemSet{margin-top:12px}
 .itemSet strong{grid-column:1/-1;color:var(--muted);font-size:12px;font-weight:500}
@@ -330,8 +327,6 @@ footer{flex-wrap:wrap}#bottom .square{width:40px}
   #itemGroups{display:flex;flex-direction:column;padding:12px;gap:14px}
   .itemSet{grid-template-columns:repeat(2,minmax(0,1fr))}
   .itemGroup h3{margin-bottom:7px}
-  .itemGroup.weapons:not(:has(.itemSet)){display:flex;align-items:center;gap:10px;padding-top:10px}
-  .itemGroup.weapons:not(:has(.itemSet)) h3,.unavailable{margin:0}
   .itemTools{padding:9px 6px 9px 12px;gap:4px}
   .league span{display:none}.league input{padding:0 7px}
   #itemPicker{gap:6px;padding:0 7px}
@@ -468,6 +463,10 @@ footer{flex-wrap:wrap}#bottom .square{width:40px}
 .slotLimits .S{margin-left:4px}
 .baseSummary{padding-left:14px;border-left:1px solid #414454;color:#c3ceff}
 .baseSummary b{color:#fafbff}
+.weaponStats{display:flex;flex-wrap:wrap;gap:2px 13px;color:#c5cad7;font-variant-numeric:tabular-nums}
+.weaponStats span{white-space:nowrap}
+.weaponStats .chaos b{color:#ceacff}
+.weaponStats+.innate{display:block;font-size:12px;margin-top:3px}
 .badge.I{background:#1c403c;color:#79e0be}
 
 /* Keep matching prefixes and suffixes in one row even if a panel is closed or missing. */
@@ -478,6 +477,7 @@ footer{flex-wrap:wrap}#bottom .square{width:40px}
 .badge.R{color:#f3cb8a;background:#493829}
 [data-source="marksman"] .sectionName strong{color:#86dcb7}
 [data-source="decay"] .sectionName strong{color:#c6a4ed}
+[data-source="destruction"] .sectionName strong{color:#f4ae8a}
 .modhead{position:sticky;top:0;z-index:4;margin:0;padding:0 0 0 8px;justify-content:start;gap:6px;min-height:var(--head-height);height:auto;font-size:12px;border:0;border-radius:6px;color:#b9c1d7}
 .modhead:hover{filter:brightness(1.13)}
 .modhead>.icon{width:13px;height:13px;transform:rotate(-90deg)}

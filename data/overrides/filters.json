@@ -9,6 +9,10 @@
     "AbyssModBootsKurgalSuffixManaCostEfficiencyDodgeRolledRecently": "DodgeRollDistance"
   },
   "variants": { "JewelRadiusLargeSize:3891355829": "|2", "JewelRadiusMediumSize:3891355829": "|1" },
+  "fixedRolls": {
+    "CorruptionAdditionalArrows1:3885405204": 1,
+    "ConquerorsBowPoisonOnHit1:3954735777": 100
+  },
   "displayOnlyRolls": {
     "explicit.stat_3987691524": "Inherent Rage loss starts # seconds later"
   },

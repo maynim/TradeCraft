@@ -27,6 +27,7 @@ interface RawBase {
   tags: Record<string, boolean>;
   implicit?: string;
   armour?: Base['armour'];
+  weapon?: Base['weapon'];
   req?: Partial<Record<Attribute | 'level', number>> | [];
 }
 interface RawMod {
@@ -110,7 +111,7 @@ function expandOptions(file: RawFile, src: Source): RawFile {
 
 // Only pair an upgraded enchantment with its ordinary counterpart. The exclusive
 // file also contains unrelated mods (including jewel upgrades with a default weight).
-function withUpgrades(file: RawFile, upgrades: RawFile): RawFile {
+function withUpgrades(file: RawFile, upgrades: RawFile, affix = 'Kopec'): RawFile {
   const expanded = { ...file };
   for (const [key, mod] of Object.entries(file)) {
     const id = key.replace(/^Corruption/, 'CorruptionUpgrade');
@@ -124,7 +125,7 @@ function withUpgrades(file: RawFile, upgrades: RawFile): RawFile {
     )
       continue;
     expanded[key] = { ...mod, affix: 'Vaal' };
-    expanded[id] = { ...upgrade, affix: 'Kopec' };
+    expanded[id] = { ...upgrade, affix };
   }
   return expanded;
 }
@@ -172,8 +173,9 @@ export function compile(
       properties: { ...equipmentProperties(config.equipment), ...config.properties },
     }),
     bases: config.bases.map((b) => {
-      const { armour, req } = rawBase(b) ?? {};
+      const { armour, weapon, req } = rawBase(b) ?? {};
       if (!b.armour && armour && !Array.isArray(armour)) b = { ...b, armour };
+      if (weapon && !Array.isArray(weapon)) b = { ...b, weapon: { ...weapon, ...b.weapon } };
       if (!config.groupByRequirements || b.requirements) return b;
       if (!req) throw Error('Missing attribute requirements for ' + b.name);
       const requirements = attributes.filter((k) => !Array.isArray(req) && (req[k] ?? 0) > 0);
@@ -221,7 +223,7 @@ export function compile(
     }
     const implicit = src.kind === 'implicit';
     const source = expandOptions(files[src.file], src);
-    const file = src.upgradeFile ? withUpgrades(source, files[src.upgradeFile]) : source;
+    const file = src.upgradeFile ? withUpgrades(source, files[src.upgradeFile], src.upgradeAffix) : source;
     if (implicit) {
       for (const base of config.bases)
         for (const id of base.implicitMods ?? [])
@@ -297,6 +299,12 @@ export function compile(
           negativeRange ? full.replace(/-\(([\d.]+)-([\d.]+)\)/, '($2-$1)') : full,
           rollCount,
         );
+        // Some numeric Trade stats are worded as "an additional" or "always" in RePoE.
+        const fixed = (overrides.fixedRolls as Record<string, number>)[binding];
+        if (fixed !== undefined) {
+          if (rolls.length || arity !== 1) throw Error('Review fixed roll for ' + binding);
+          rolls.push([fixed, fixed]);
+        }
         if (rolls.length !== rollCount && !overrides.mismatch.includes(h) && !lookup(overrides.blocked, h))
           throw Error('Unexpected number of values in ' + binding);
         const scalar = arity === 1 && rolls.length === 1;

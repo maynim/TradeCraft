@@ -1,0 +1,293 @@
+{
+  "id": "bows",
+  "title": "Луки",
+  "icon": "bow",
+  "tradeCategory": "weapon.bow",
+  "defaultBase": "",
+  "allBases": "Все луки",
+  "defaultRarity": "rare",
+  "limits": {
+    "rare": {
+      "P": 3,
+      "S": 3
+    },
+    "magic": {
+      "P": 1,
+      "S": 1
+    }
+  },
+  "families": {
+    "regular": "Луки"
+  },
+  "baseFile": "Bases_bow",
+  "equipment": "damage",
+  "weaponHands": 2,
+  "bases": [
+    {
+      "id": "crude-bow",
+      "name": "Crude Bow",
+      "ru": "Грубый лук",
+      "family": "regular"
+    },
+    {
+      "id": "shortbow",
+      "name": "Shortbow",
+      "ru": "Короткий лук",
+      "family": "regular"
+    },
+    {
+      "id": "warden-bow",
+      "name": "Warden Bow",
+      "ru": "Лук часового",
+      "family": "regular",
+      "implicitMods": ["BowImplicitLocalChanceToChain1"]
+    },
+    {
+      "id": "recurve-bow",
+      "name": "Recurve Bow",
+      "ru": "Загнутый лук",
+      "family": "regular"
+    },
+    {
+      "id": "composite-bow",
+      "name": "Composite Bow",
+      "ru": "Составной лук",
+      "family": "regular"
+    },
+    {
+      "id": "dualstring-bow",
+      "name": "Dualstring Bow",
+      "ru": "Спаренный лук",
+      "family": "regular",
+      "implicitMods": ["BowImplicitAdditionalArrows1"]
+    },
+    {
+      "id": "cultist-bow",
+      "name": "Cultist Bow",
+      "ru": "Лук культиста",
+      "family": "regular",
+      "weapon": {
+        "PhysicalMax": 37,
+        "CritChanceBase": 6.5
+      }
+    },
+    {
+      "id": "zealot-bow",
+      "name": "Zealot Bow",
+      "ru": "Лук подвижника",
+      "family": "regular"
+    },
+    {
+      "id": "artillery-bow",
+      "name": "Artillery Bow",
+      "ru": "Артиллерийский лук",
+      "family": "regular",
+      "weapon": {
+        "PhysicalMin": 31,
+        "PhysicalMax": 57,
+        "AttackRateBase": 1.15
+      },
+      "implicitMods": ["BowImplicitRainSkillArrows1"]
+    },
+    {
+      "id": "tribal-bow",
+      "name": "Tribal Bow",
+      "ru": "Племенной лук",
+      "family": "regular",
+      "weapon": {
+        "PhysicalMin": 37,
+        "PhysicalMax": 55,
+        "AttackRateBase": 1.15
+      },
+      "implicitMods": ["BowImplicitMaximumPoisonStacks1"]
+    },
+    {
+      "id": "double-limb-bow",
+      "name": "Double Limb Bow",
+      "ru": "Лук с двойными плечами",
+      "family": "regular",
+      "weapon": {
+        "PhysicalMin": 37,
+        "PhysicalMax": 55,
+        "AttackRateBase": 1.15
+      },
+      "implicitMods": ["BowImplicitRepeatChance1"]
+    },
+    {
+      "id": "greatbow",
+      "name": "Greatbow",
+      "ru": "Большой лук",
+      "family": "regular",
+      "weapon": {
+        "PhysicalMin": 33,
+        "PhysicalMax": 68,
+        "AttackRateBase": 1.1
+      },
+      "implicitMods": ["BowImplicitMaximumQualityReducedRange1"]
+    },
+    {
+      "id": "heavy-bow",
+      "name": "Heavy Bow",
+      "ru": "Тяжёлый лук",
+      "family": "regular",
+      "weapon": {
+        "AttackRateBase": 1.15
+      },
+      "implicitMods": ["BowImplicitMarkLimit1"]
+    },
+    {
+      "id": "ironwood-shortbow",
+      "name": "Ironwood Shortbow",
+      "ru": "Короткий лук из железного дерева",
+      "family": "regular"
+    },
+    {
+      "id": "cavalry-bow",
+      "name": "Cavalry Bow",
+      "ru": "Кавалерийский лук",
+      "family": "regular"
+    },
+    {
+      "id": "warbow",
+      "name": "Warbow",
+      "ru": "Военный лук",
+      "family": "regular",
+      "tags": {
+        "bow": true,
+        "default": true,
+        "ranged": true,
+        "two_hand_weapon": true,
+        "twohand": true,
+        "weapon": true,
+        "oriath_basetype": true
+      },
+      "weapon": {
+        "PhysicalMin": 46,
+        "PhysicalMax": 77,
+        "AttackRateBase": 1.1,
+        "CritChanceBase": 5
+      },
+      "implicitMods": ["BowImplicitMaximumQualityReducedRange1"]
+    },
+    {
+      "id": "chieftain-bow",
+      "name": "Chieftain Bow",
+      "ru": "Лук вождя",
+      "family": "regular",
+      "tags": {
+        "bow": true,
+        "default": true,
+        "ranged": true,
+        "two_hand_weapon": true,
+        "twohand": true,
+        "weapon": true,
+        "karui_basetype": true
+      },
+      "weapon": {
+        "PhysicalMin": 38,
+        "PhysicalMax": 79,
+        "AttackRateBase": 1.15,
+        "CritChanceBase": 5
+      },
+      "implicitMods": ["BowImplicitMaximumPoisonStacks1"]
+    },
+    {
+      "id": "guardian-bow",
+      "name": "Guardian Bow",
+      "ru": "Лук стража",
+      "family": "regular",
+      "implicitMods": ["BowImplicitLocalChanceToChain1"]
+    },
+    {
+      "id": "warmonger-bow",
+      "name": "Warmonger Bow",
+      "ru": "Лук зачинщика",
+      "family": "regular"
+    },
+    {
+      "id": "gemini-bow",
+      "name": "Gemini Bow",
+      "ru": "Двойной лук",
+      "family": "regular",
+      "implicitMods": ["BowImplicitAdditionalArrows1"]
+    },
+    {
+      "id": "obliterator-bow",
+      "name": "Obliterator Bow",
+      "ru": "Лук изничтожителя",
+      "family": "regular",
+      "weapon": {
+        "PhysicalMin": 49,
+        "PhysicalMax": 91,
+        "AttackRateBase": 1.15
+      },
+      "implicitMods": ["BowImplicitRainSkillArrows1"]
+    },
+    {
+      "id": "fanatic-bow",
+      "name": "Fanatic Bow",
+      "ru": "Лук фанатика",
+      "family": "regular",
+      "weapon": {
+        "PhysicalMin": 45,
+        "PhysicalMax": 75,
+        "CritChanceBase": 6.5
+      }
+    }
+  ],
+  "tiered": true,
+  "averageRolls": [
+    "explicit.stat_1940865751",
+    "explicit.stat_1037193709",
+    "explicit.stat_709508406",
+    "explicit.stat_3336890334",
+    "enchant.stat_2223678961",
+    "enchant.stat_1037193709",
+    "enchant.stat_709508406",
+    "enchant.stat_3336890334"
+  ],
+  "tabs": {
+    "all": "Все источники",
+    "base": "Базовые",
+    "destruction": "Сила Трада",
+    "D": "Desecrated",
+    "Bloodmark": "Bloodmark",
+    "I": "Implicit",
+    "E": "Corrupted"
+  },
+  "sources": [
+    {
+      "file": "ModItem",
+      "kind": "explicit",
+      "runes": {
+        "destruction": {
+          "name": "Thrud's Might",
+          "filter": "rune.stat_1676950499"
+        }
+      }
+    },
+    {
+      "file": "ModBloodmarked",
+      "kind": "explicit",
+      "exclusive": "Bloodmark",
+      "label": "Bloodmark"
+    },
+    {
+      "file": "ModVeiled",
+      "kind": "desecrated",
+      "exclusive": "Lightless"
+    },
+    {
+      "file": "ModItemExclusive",
+      "kind": "implicit"
+    },
+    {
+      "file": "ModCorrupted",
+      "upgradeFile": "ModItemExclusive",
+      "upgradeAffix": "Yaomac",
+      "kind": "enchant",
+      "exclusive": "Vaal",
+      "corrupted": true
+    }
+  ]
+}

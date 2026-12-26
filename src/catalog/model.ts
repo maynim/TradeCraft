@@ -24,6 +24,7 @@ export interface Base {
 export interface Source {
   file: string;
   upgradeFile?: string;
+  upgradeAffix?: string;
   kind: string;
   label?: string;
   tagLabels?: Record<string, string>;

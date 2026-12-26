@@ -34,7 +34,7 @@ function itemSet(items: Category[], label = '') {
 }
 
 function itemGroup(key: keyof typeof groups, items: Category[]) {
-  if (!items.length && key !== 'weapons') return '';
+  if (!items.length) return '';
   const { title, icon: symbol } = groups[key];
   const sets =
     key === 'weapons'
@@ -50,7 +50,7 @@ function itemGroup(key: keyof typeof groups, items: Category[]) {
       : itemSet(items);
   return `<div class="itemGroup ${key}" role="group" aria-label="${title}">
     <h3>${icon(symbol)}${title}</h3>
-    ${sets || '<span class="unavailable">Пока недоступно</span>'}
+    ${sets}
   </div>`;
 }
 
