@@ -27,6 +27,20 @@ export function blank(config: Category): State {
     groups: [group('and')],
   };
 }
+export function currentStatId(config: Category, id: string) {
+  const aliases = config.statAliases;
+  return aliases && Object.hasOwn(aliases, id) ? aliases[id] : id;
+}
+
+// Keep an obsolete condition removable in saved drafts. It must not be sent
+// to Trade or silently discarded from a COUNT, AND or weighted group.
+export function retiredStat(config: Category, id: string) {
+  if (config.tradeCategory === 'map.waystone' && /^desecrated\.stat_\d+$/.test(id))
+    return 'Desecrated на путевых камнях';
+  if (config.tradeCategory === 'armour.gloves' && id === 'explicit.stat_3523867985')
+    return 'Броня, уклонение и энергетический щит на перчатках';
+  return '';
+}
 export function exactRequirements(required: Attribute[]): Requirements {
   return Object.fromEntries(attributes.map((k) => [k, required.includes(k) ? 'required' : 'excluded']));
 }

@@ -6,6 +6,8 @@ import { group, row } from '../src/engine/model';
 import { rollBounds } from '../src/engine/variants';
 import { decode, encode, query } from '../src/trade/codec';
 import { examples } from '../src/ui/examples';
+import { migrate } from '../src/storage/state';
+import { atlasSources } from '../scripts/atlas.mjs';
 
 const { categories } = loadDatabase();
 const maps = category(categories, 'waystones'),
@@ -94,21 +96,58 @@ it('preserves penalty directions, shared groups and secondary bonuses', async ()
   ]);
   expect((await decode(categories, await encode(maps, s))).groups[0].rows).toEqual(s.groups[0].rows);
   expect(maps.stats['explicit.stat_92381065'].rewards).toEqual({ map_bonus: 15, map_monster_potency: 16 });
-  s.groups = [
-    { ...group('count'), rows: [stat(349586058), stat(3477720557), row('desecrated.stat_3190283174')] },
-  ];
+  s.groups = [{ ...group('count'), rows: [stat(349586058), stat(3477720557), stat(133340941)] }];
   expect(analysis(maps, s).maxCount).toBe(1);
-  s.groups = [
-    {
-      ...group('count'),
-      rows: [
-        row('desecrated.stat_3490187949'),
-        row('desecrated.stat_2741291867'),
-        row('desecrated.stat_243380454'),
-      ],
-    },
-  ];
-  expect(analysis(maps, s).maxCount).toBe(3);
+});
+
+it('excludes the discontinued Waystone source even when the game export still gives it a weight', () => {
+  const sample = atlasSources(
+    { map: { item_class: 'Map', name: 'Waystone (Tier 1)', tags: ['map'] } },
+    { old: { domain: 'desecrated', generation_type: 'prefix', spawn_weights: [{ tag: 'map', weight: 1 }] } },
+    {},
+  );
+  expect(Object.keys(sample.files)).toEqual(['AtlasWaystones', 'AtlasTablets']);
+  expect(maps.config.tabs).not.toHaveProperty('D');
+  expect(maps.rows).toHaveLength(34);
+  expect(maps.rows.every((r) => r.id.startsWith('explicit.'))).toBe(true);
+  expect(Object.keys(maps.stats).some((id) => id.startsWith('desecrated.'))).toBe(false);
+  expect(maps.modifiers.some((m) => m.group === 'Desecrated')).toBe(false);
+  for (const id of ['rings', 'gloves', 'jewels', 'bows', 'quivers', 'shields', 'foci']) {
+    expect(
+      category(categories, id).rows.some((r) => r.id.startsWith('desecrated.')),
+      id,
+    ).toBe(true);
+  }
+});
+
+it('rejects retired map links but lets a user repair an old draft without losing other filters', async () => {
+  const id = 'desecrated.stat_3490187949';
+  const s = waystoneExample();
+  s.groups[0].rows.push(row(id));
+  const draft = migrate(categories, s);
+  expect(draft).toEqual(s);
+  expect(() => query(maps, draft)).toThrow('Desecrated');
+  await expect(
+    decode(categories, link({ type: 'Waystone (Tier 15)', stats: [{ type: 'and', filters: [{ id }] }] })),
+  ).rejects.toThrow('Desecrated');
+  draft.groups[0].rows.pop();
+  expect(query(maps, draft)).toEqual(query(maps, waystoneExample()));
+});
+
+it('migrates the obsolete fog delay ID to the current tablet filter, retaining bounds and weights', async () => {
+  const s = blank(tablets.config);
+  s.base = 'delirium';
+  const old = stat(1174954559),
+    current = stat(3226351972);
+  s.groups = [{ ...group('weight'), rows: [{ ...old, lo: 7, hi: 11, w: 3 }] }];
+  const q = query(tablets, migrate(categories, s));
+  expect(s.groups[0].rows[0].id).toBe(old.id);
+  expect(q.stats[0].filters[0]).toMatchObject({ id: current.id, value: { min: 7, max: 11, weight: 3 } });
+  const previous = structuredClone(q);
+  previous.stats[0].filters[0].id = old.id;
+  expect(query(tablets, await decode(categories, link(previous)))).toEqual(q);
+  previous.stats[0].filters.push(q.stats[0].filters[0]);
+  await expect(decode(categories, link(previous))).rejects.toThrow('повторный');
 });
 
 it('pairs each tablet with the shared pool and its own suffixes', async () => {

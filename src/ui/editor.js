@@ -1,5 +1,5 @@
 import { icon } from '../gems';
-import { range } from '../catalog/availability';
+import { range, retiredStat } from '../catalog/availability';
 import { modes, row } from '../engine/model';
 import { rollBounds } from '../engine/variants';
 import { badge, groupName, special } from './labels';
@@ -7,6 +7,10 @@ import { esc, options } from './dom';
 export const groupLabel = (g, i) => '№' + (i + 1) + ' · ' + modes[g.type];
 export function renderGroups(s, catalog, lang, balanceControls) {
   function groupRow(g, i, r, j) {
+    if (!catalog.stats[r.id]) {
+      return `<div class="rule" data-j="${j}"><span class="error" title="${esc(r.id)}">${esc(retiredStat(catalog.config, r.id))} · недоступно</span>
+        <button class="bare remove" data-op="remove" aria-label="Убрать недоступное свойство">${icon('x')}</button></div>`;
+    }
     const m = catalog.stats[r.id],
       weight = g.type === 'weight',
       bounds = catalog.config.tiered && m.min !== null && rollBounds(catalog, s, row(m.id)),

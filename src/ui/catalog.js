@@ -10,8 +10,6 @@ const tagNames = {
   map_monster_rarity: 'Редкость монстров',
   map_monster_potency: 'Эффективность',
   map_pack_size: 'Размер групп',
-  map_rare: 'Редкие монстры',
-  map_magic: 'Волшебные монстры',
   map_bonus: 'Выпадение камней',
   abyss: 'Бездна',
   breach: 'Разлом',
@@ -77,8 +75,6 @@ const palettes = {
   map_monster_rarity: '#ceacff',
   map_monster_potency: '#ff9c89',
   map_pack_size: '#81dbb4',
-  map_magic: '#89baff',
-  map_rare: '#f5cb83',
   damage: '#ff8888',
   block: '#f0ce84',
   parry: '#a1debe',
@@ -127,8 +123,6 @@ const enTag = (t) =>
     map_monster_rarity: 'Monster rarity',
     map_monster_potency: 'Effectiveness',
     map_pack_size: 'Pack size',
-    map_rare: 'Rare monsters',
-    map_magic: 'Magic monsters',
     map_bonus: 'Waystone drop',
     energy_shield: 'Energy Shield',
     runic_ward: 'Runic Ward',
@@ -270,8 +264,6 @@ const rewardIcons = {
   map_monster_rarity: 'map_rare_monsters',
   map_item_rarity: 'map_iir',
   map_pack_size: 'map_packsize',
-  map_magic: 'map_packsize',
-  map_rare: 'map_packsize',
 };
 function rewardColumns(rewards, lang, tag) {
   const bonuses = Object.entries(rewards)

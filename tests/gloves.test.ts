@@ -34,7 +34,6 @@ it('matches only the requested attributes and round trips all glove groups witho
     ['str-dex', 24, yes, yes, no],
     ['str-int', 24, yes, no, yes],
     ['dex-int', 24, no, yes, yes],
-    ['str-dex-int', 2, yes, yes, yes],
     ['none', 6, no, no, no],
   ] as const;
   const ids = new Set<string>();
@@ -64,7 +63,7 @@ it('matches only the requested attributes and round trips all glove groups witho
   ).toEqual([9, 85]);
 });
 
-it('round trips all 27 combinations and omits optional attributes from Trade', async () => {
+it('round trips all supported combinations and rejects triple attribute gloves', async () => {
   const choices = ['required', 'excluded', 'any'] as const;
   for (const str of choices)
     for (const dex of choices)
@@ -76,6 +75,11 @@ it('round trips all 27 combinations and omits optional attributes from Trade', a
           if (rule === 'any') continue;
           (state.requirements ??= {})[k] = rule;
           filters[k] = rule === 'required' ? { min: 1 } : { max: 0 };
+        }
+        if (str === 'required' && dex === 'required' && int === 'required') {
+          expect(candidates(c, state)).toHaveLength(0);
+          expect(() => query(c, state)).toThrow('Нет доступных баз');
+          continue;
         }
         const q = query(c, state);
         expect(q.filters.req_filters?.filters ?? {}).toEqual(filters);
@@ -131,8 +135,8 @@ it('round trips the gloves preset and selects the exact Trade name of every base
   expect(q.stats[0].filters.map((f) => f.value.min)).toEqual([100, 12, 15]);
   expect(analysis(c, preset).max).not.toBeNull();
   expect(query(c, await decode(categories, await encode(c, preset)))).toEqual(q);
-  expect(c.config.bases).toHaveLength(164);
-  expect(c.config.bases.filter((b) => b.armour?.Ward)).toHaveLength(76);
+  expect(c.config.bases).toHaveLength(162);
+  expect(c.config.bases.filter((b) => b.armour?.Ward)).toHaveLength(75);
   for (const base of c.config.bases) {
     const state = { ...preset, base: base.id };
     expect(base.ru).toMatch(/[а-яё]/i);
@@ -151,7 +155,7 @@ it('uses current armour values and preserves separate final defence filters', as
   const b = c.config.bases.find((b) => b.id === 'runeforged-destroyer-mitts')!;
   expect(b.armour).toEqual({ Armour: 141, Ward: 48 });
   expect(query(c, gloves(b.id)).type).toBe('Runeforged Destroyer Mitts');
-  const state = gloves('runeforged-grand-manchettes');
+  const state = gloves('runeforged-adherent-cuffs');
   state.properties = {
     itemLevel: { min: 65, max: 82 },
     quality: { min: 10 },
@@ -178,13 +182,14 @@ it('uses current armour values and preserves separate final defence filters', as
 
 it('matches affixes to defence tags and never combines benefits from incompatible bases', () => {
   const supports = (base: string, id: string) => available(c, c.stats[id], gloves(base));
-  expect(calculationBases(c, gloves())).toHaveLength(7);
+  expect(calculationBases(c, gloves())).toHaveLength(6);
   expect(supports('stocky-mitts', armour.id)).toBe(true);
   expect(supports('stocky-mitts', es.id)).toBe(false);
   expect(supports('runeforged-torn-gloves', es.id)).toBe(true);
   expect(supports('suede-bracers', stat(124859000).id)).toBe(true);
   expect(supports('adherent-cuffs', stat(3321629045).id)).toBe(true);
-  expect(supports('grand-manchettes', stat(3523867985).id)).toBe(true);
+  expect(c.stats[stat(3523867985).id]).toBeUndefined();
+  expect(category(categories, 'body').stats[stat(3523867985).id]).toBeDefined();
   const state = gloves();
   state.groups = [{ ...group('count'), rows: [armour, es, stat(124859000)] }];
   expect(analysis(c, state).maxCount).toBe(1);
@@ -211,8 +216,7 @@ it('limits the same flat armour filter to the prefixes of each base', () => {
   const flat = stat(3484657501);
   expect(rollBounds(c, gloves('stocky-mitts'), flat)).toEqual([16, 190]);
   expect(rollBounds(c, gloves('adherent-cuffs'), flat)).toEqual([9, 85]);
-  expect(rollBounds(c, gloves('grand-manchettes'), flat)).toEqual([9, 360]);
-  expect(rollBounds(c, gloves(), flat)).toEqual([9, 360]);
+  expect(rollBounds(c, gloves(), flat)).toEqual([9, 190]);
 });
 
 it('exports the projectile suffix alone while preserving explicit rune requirements from old links', async () => {
@@ -265,7 +269,7 @@ it('keeps separate rune sources and keeps both signed Decay variants in one suff
 });
 
 it('round trips every glove stat, including average attack damage and inverted requirements', async () => {
-  expect(Object.keys(c.stats)).toHaveLength(94);
+  expect(Object.keys(c.stats)).toHaveLength(93);
   expect(c.stats[stat(3556824919).id]).toBeUndefined();
   expect(rollBounds(c, gloves(), stat(587431675))).toEqual([10, 34]);
   expect(rollBounds(c, gloves(), stat(3032590688))).toEqual([2, 25.5]);

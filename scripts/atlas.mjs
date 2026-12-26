@@ -7,30 +7,29 @@ const rewards = {
     'map_monster_rarity',
   'map_item_drop_rarity_+%_final_from_map': 'map_item_rarity',
   'map_pack_size_+%_final_from_map': 'map_pack_size',
-  'map_number_of_magic_packs_+%': 'map_magic',
-  'map_number_of_rare_packs_+%': 'map_rare',
 };
 export function atlasSources(bases, mods, bindings) {
   const values = Object.values(bases);
   const stones = values.filter((b) => b.item_class === 'Map' && /^Waystone \(Tier \d+\)$/.test(b.name));
   const tablets = values.filter((b) => b.item_class === 'TowerAugmentation');
-  const files = { AtlasWaystones: {}, AtlasDesecrated: {}, AtlasTablets: {} };
+  const files = { AtlasWaystones: {}, AtlasTablets: {} };
   const names = [...stones, ...tablets].map((b) => b.name);
   const seen = new Set();
   for (const [id, mod] of Object.entries(mods)) {
     const tablet = mod.domain === 'tablet';
-    if (!tablet && mod.domain !== 'area' && mod.domain !== 'desecrated') continue;
+    // Preserved Vertebrae stopped dropping in 0.4.0. Their old Waystone
+    // affixes still have positive spawn weights in the desecrated domain.
+    if (!tablet && mod.domain !== 'area') continue;
     if (!['prefix', 'suffix'].includes(mod.generation_type)) continue;
     const pool = tablet ? tablets : stones;
     const matches = pool.filter((b) => mod.spawn_weights.find((w) => b.tags.includes(w.tag))?.weight > 0);
     if (!matches.length) continue;
-    const natural = mod.domain === 'area';
-    const key = natural ? id.replace(/\d+$/, '') : id;
+    const key = tablet ? id : id.replace(/\d+$/, '');
     const hashes = bindings[key];
     const text = mod.text.replace(/\[(?:[^\]|]+\|)?([^\]]+)\]/g, '$1');
-    const lines = id === 'MapAbyssMarkedForDeath' ? [text.replace(/\s+/g, ' ')] : text.split('\n');
+    const lines = text.split('\n');
     // Trade indexes the difficulty lines separately. The rest contribute to map totals.
-    if (natural) {
+    if (!tablet) {
       const start = lines.findIndex((s) => s.includes('more Waystones found in Area'));
       if (start < 1) throw Error('Review Waystone bonuses on ' + id);
       lines.splice(start);
@@ -54,7 +53,7 @@ export function atlasSources(bases, mods, bindings) {
       throw Error('Discontinuous Waystone tiers for ' + id);
     const weightKey =
       tablet && matches.length !== tablets.length ? matches.map((b) => b.name) : [tablet ? 'tablet' : 'map'];
-    const file = tablet ? files.AtlasTablets : natural ? files.AtlasWaystones : files.AtlasDesecrated;
+    const file = tablet ? files.AtlasTablets : files.AtlasWaystones;
     file[id] = {
       group: mod.groups[0],
       type: mod.generation_type === 'prefix' ? 'Prefix' : 'Suffix',

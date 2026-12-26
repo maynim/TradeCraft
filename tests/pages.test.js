@@ -347,8 +347,9 @@ it('filters gloves with independent attribute buttons and keeps partial requirem
     expect(find('#bases select')).toBeNull();
     expect(window.document.querySelectorAll('#bases [data-attribute]')).toHaveLength(9);
     expect(['str', 'dex', 'int'].map(active)).toEqual(['any', 'any', 'any']);
-    expect(find('.requirementMatch').textContent).toContain('164 базы');
-    expect(find('[data-section="base-P"] .nmods').textContent).toBe('35');
+    expect(find('.requirementMatch').textContent).toContain('162 базы');
+    expect(find('[data-section="base-P"] .nmods').textContent).toBe('34');
+    expect(find('[data-add="explicit.stat_3523867985"]')).toBeNull();
     expect(find('[data-section="D-S"] .nmods').textContent).toBe('13');
     expect(find('[data-section="Bloodmark-S"] .nmods').textContent).toBe('4');
     expect(find('[data-section="E-E"] .nmods').textContent).toBe('14');
@@ -1114,6 +1115,9 @@ it('filters Atlas rewards, narrows tiers and keeps independent tablet and Waysto
   try {
     click('#waystones');
     expect(find('#itemPicker small').textContent).toBe('Атлас');
+    expect(find('#modSource').textContent).not.toContain('Desecrated');
+    expect(find('#catalog [data-add^="desecrated."]')).toBeNull();
+    expect(find('#catalog [data-source="D"]')).toBeNull();
     click('#saved');
     expect(find('#modalContent').textContent).toContain('Путевые камни · T15–16');
     click('#close');
@@ -1151,6 +1155,94 @@ it('filters Atlas rewards, narrows tiers and keeps independent tablet and Waysto
     click('#waystones');
     expect(find(field('mapTier')).value).toBe('16');
     expect(stored('draft:tablets').properties.uses.min).toBe('10');
+    expect(errors).toEqual([]);
+  } finally {
+    window.close();
+  }
+});
+
+it('keeps the active Waystone draft editable when it contains a discontinued filter', () => {
+  const removed = 'desecrated.stat_3490187949';
+  const draft = {
+    category: 'waystones',
+    family: 'regular',
+    base: '',
+    rarity: 'nonunique',
+    league: 'Conquerors of Wraeclast',
+    status: 'any',
+    price: '',
+    currency: 'divine',
+    corrupt: '',
+    active: 0,
+    properties: { mapTier: { min: 15 } },
+    groups: [
+      {
+        type: 'weight',
+        auto: false,
+        min: '',
+        max: '',
+        rows: [removed, 'explicit.stat_92381065'].map((id) => ({ id, w: 1, hi: '', lo: '' })),
+      },
+    ],
+  };
+  const { window, find, click, stored, errors } = openApp({
+    'tradecraft.v2.lastCategory': 'waystones',
+    'tradecraft.v2.draft:waystones': draft,
+  });
+  try {
+    expect(find('#open').disabled).toBe(true);
+    expect(find('#messages').textContent).toContain('Desecrated');
+    expect(find('.contribution').textContent).toContain('24');
+    click('[aria-label="Убрать недоступное свойство"]');
+    expect(find('#open').disabled).toBe(false);
+    const saved = stored('draft:waystones');
+    expect(saved.groups[0].rows).toEqual(draft.groups[0].rows.slice(1));
+    expect(saved.properties).toEqual(draft.properties);
+    expect(errors).toEqual([]);
+  } finally {
+    window.close();
+  }
+});
+
+it('keeps old Grand Manchettes filters for review until requirements are corrected', () => {
+  const draft = {
+    category: 'gloves',
+    family: 'regular',
+    base: 'grand-manchettes',
+    rarity: 'rare',
+    league: 'Conquerors of Wraeclast',
+    status: 'any',
+    price: '',
+    currency: 'divine',
+    corrupt: '',
+    active: 0,
+    properties: { armour: { min: 30 } },
+    groups: [
+      {
+        type: 'and',
+        rows: ['explicit.stat_3523867985', 'explicit.stat_3299347043'].map((id) => ({
+          id,
+          w: 1,
+          hi: '',
+          lo: '',
+        })),
+      },
+    ],
+  };
+  const { window, find, click, stored, errors } = openApp({
+    'tradecraft.v2.lastCategory': 'gloves',
+    'tradecraft.v2.draft:gloves': draft,
+  });
+  try {
+    expect(find('#open').disabled).toBe(true);
+    expect(find('#messages').textContent).toContain('Нет доступных баз');
+    expect(find('[aria-label="Убрать недоступное свойство"]')).toBeTruthy();
+    click('[data-clear-rules]');
+    click('#yes');
+    expect(find('#open').disabled).toBe(false);
+    const saved = stored('draft:gloves');
+    expect(saved.groups[0].rows).toEqual(draft.groups[0].rows.slice(1));
+    expect(saved.properties).toEqual(draft.properties);
     expect(errors).toEqual([]);
   } finally {
     window.close();

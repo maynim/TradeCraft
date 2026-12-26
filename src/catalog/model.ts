@@ -54,6 +54,8 @@ export interface Category {
   title: string;
   icon?: string;
   tradeCategory: string;
+  // Superseded identifiers in saved searches with the same meaning and bounds.
+  statAliases?: Record<string, string>;
   aliases?: string[];
   defaultBase: string;
   allBases?: string;

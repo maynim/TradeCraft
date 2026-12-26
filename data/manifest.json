@@ -4,7 +4,7 @@
   "source": "https://repoe-fork.github.io/pob-data/poe2/",
   "atlas": {
     "source": "https://repoe-fork.github.io/poe2/",
-    "files": ["AtlasWaystones", "AtlasDesecrated", "AtlasTablets"]
+    "files": ["AtlasWaystones", "AtlasTablets"]
   },
   "files": [
     "Bases_jewel",

@@ -227,7 +227,7 @@ function requirementSelector(
     ? name(selected, lang)
     : !s.requirements
       ? allBases
-      : combinations.length <= 2
+      : combinations.length > 0 && combinations.length <= 2
         ? combinations.join(' или ')
         : requirementLabel(rules);
   const count = baseCount(new Set(bases.map((b) => b.name)).size);

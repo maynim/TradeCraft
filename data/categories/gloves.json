@@ -267,12 +267,6 @@
       "family": "regular"
     },
     {
-      "id": "grand-manchettes",
-      "name": "Grand Manchettes",
-      "ru": "Великолепные манжеты",
-      "family": "regular"
-    },
-    {
       "id": "grim-gloves",
       "name": "Grim Gloves",
       "ru": "Мрачные перчатки",
@@ -656,12 +650,6 @@
       "id": "runeforged-grand-bracers",
       "name": "Runeforged Grand Bracers",
       "ru": "Руннокованые великолепные наручи",
-      "family": "regular"
-    },
-    {
-      "id": "runeforged-grand-manchettes",
-      "name": "Runeforged Grand Manchettes",
-      "ru": "Руннокованые великолепные манжеты",
       "family": "regular"
     },
     {

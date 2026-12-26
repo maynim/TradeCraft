@@ -1,5 +1,12 @@
 import { attributes, type Catalog } from '../catalog/model';
-import { blank, candidates, category, exactRequirements } from '../catalog/availability';
+import {
+  blank,
+  candidates,
+  category,
+  currentStatId,
+  exactRequirements,
+  retiredStat,
+} from '../catalog/availability';
 import { allRows, group, modes, type State, type Mode, type Row, type Input } from '../engine/model';
 interface OldQuery {
   mode?: Mode;
@@ -61,11 +68,26 @@ export function migrate(catalogs: Catalog[], input: Legacy | SavedState): State 
     if (saved !== (required.join('-') || 'none')) throw Error('Неизвестная группа требований.');
     s.requirements = exactRequirements(required);
   }
-  if (!candidates(c, s).length || !s.groups?.length || !s.groups[s.active])
+  // Preserve discontinued three-attribute gloves as a repairable, invalid
+  // selection. Never silently replace an exact search with all gloves.
+  if (s.category === 'gloves' && ['grand-manchettes', 'runeforged-grand-manchettes'].includes(s.base)) {
+    s.base = '';
+    s.requirements = exactRequirements([...attributes]);
+  }
+  const retiredGloves =
+    s.category === 'gloves' &&
+    !s.base &&
+    s.family === 'regular' &&
+    attributes.every((k) => s.requirements?.[k] === 'required');
+  if ((!retiredGloves && !candidates(c, s).length) || !s.groups?.length || !s.groups[s.active])
     throw Error('Неизвестная база или группа.');
   for (const g of s.groups) {
     if (!Object.hasOwn(modes, g.type) || !Array.isArray(g.rows)) throw Error('Неизвестная группа.');
-    for (const r of g.rows) if (!Object.hasOwn(c.stats, r.id)) throw Error('Неизвестный фильтр ' + r.id);
+    for (const r of g.rows) {
+      r.id = currentStatId(c.config, r.id);
+      if (!Object.hasOwn(c.stats, r.id) && !retiredStat(c.config, r.id))
+        throw Error('Неизвестный фильтр ' + r.id);
+    }
   }
   return s;
 }

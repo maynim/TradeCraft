@@ -225,19 +225,13 @@
   },
   "tabs": {
     "all": "Все источники",
-    "base": "Базовые",
-    "D": "Desecrated"
+    "base": "Базовые"
   },
   "tiered": true,
   "sources": [
     {
       "file": "AtlasWaystones",
       "kind": "explicit"
-    },
-    {
-      "file": "AtlasDesecrated",
-      "kind": "desecrated",
-      "exclusive": "Desecrated"
     }
   ]
 }

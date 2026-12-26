@@ -1,6 +1,13 @@
 import type { Catalog } from '../catalog/model';
 import { isTotal } from '../catalog/equipment';
-import { available, calculationBases, range, supportsRarity, validMapBounds } from '../catalog/availability';
+import {
+  available,
+  calculationBases,
+  range,
+  supportsRarity,
+  validMapBounds,
+  retiredStat,
+} from '../catalog/availability';
 import { best } from './optimizer';
 import { levelCap, num, round, allRows, type Input, type Mode, type State } from './model';
 import { rollBounds } from './variants';
@@ -16,7 +23,12 @@ export function analysis(catalog: Catalog, s: State) {
     s,
     rows.some((r) => stats[r.id]?.slot === 'I'),
   );
-  if (!bases.length) errors.push('Проверьте категорию и базу предмета.');
+  if (!bases.length)
+    errors.push(
+      config.groupByRequirements && s.requirements
+        ? 'Нет доступных баз. Измените требования к характеристикам.'
+        : 'Проверьте категорию и базу предмета.',
+    );
   if (!supportsRarity(catalog, s)) errors.push('Недоступная редкость предмета.');
   if (s.itemLevel !== undefined && (!Number.isInteger(s.itemLevel) || s.itemLevel < 1))
     errors.push('Проверьте уровень предмета.');
@@ -96,7 +108,10 @@ export function analysis(catalog: Catalog, s: State) {
     for (const r of g.rows) {
       const m = stats[r.id];
       if (!m) {
-        errors.push(key + 'Неизвестный фильтр ' + r.id);
+        const retired = retiredStat(config, r.id);
+        errors.push(
+          key + (retired ? 'Уберите недоступное свойство «' + retired + '».' : 'Неизвестный фильтр ' + r.id),
+        );
         continue;
       }
       if (m.rareOnly && s.rarity === 'magic')

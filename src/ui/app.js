@@ -302,8 +302,8 @@ export function mount(db) {
         cap = el.querySelector('[data-cap]');
       if (cap) cap.textContent = info.max === null ? '' : '· макс. ' + info.max;
       if (g.type === 'weight')
-        el.querySelectorAll('.contribution').forEach((cell, j) => {
-          const r = g.rows[j],
+        el.querySelectorAll('.contribution').forEach((cell) => {
+          const r = g.rows[Number(cell.closest('[data-j]').dataset.j)],
             bounds = rollBounds(currentCatalog(), s, r),
             w = num(r.w);
           if (!bounds || !Number.isFinite(w) || w === 0) {
@@ -436,7 +436,7 @@ export function mount(db) {
     if (!e.target.matches('[data-type]')) return;
     const i = +e.target.closest('[data-g]').dataset.g,
       g = s.groups[i];
-    if (e.target.value === 'weight' && g.rows.some((r) => byId.get(r.id).min === null)) {
+    if (e.target.value === 'weight' && g.rows.some((r) => byId.get(r.id)?.min == null)) {
       e.target.value = g.type;
       notify('В группе есть свойства без числа. Для них нужен AND или COUNT');
       return;
@@ -447,7 +447,7 @@ export function mount(db) {
   };
   function changeBase(base, family, requirements, focus) {
     const next = { ...s, base, family, requirements },
-      keep = allRows(s).filter((r) => available(byId.get(r.id), next));
+      keep = allRows(s).filter((r) => byId.get(r.id) && available(byId.get(r.id), next));
     const allowed = familyDefences(config(), next);
     const lostTotals = Object.keys(s.properties ?? {}).filter(
       (id) => allowed && isTotal(config().properties[id]) && !allowed.includes(id),

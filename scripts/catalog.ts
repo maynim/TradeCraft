@@ -648,6 +648,10 @@ export function compile(
       stat.baseIds = [...new Set(catalog.rows.filter((r) => r.id === stat.id).flatMap((r) => r.baseIds))];
   }
   if (!catalog.rows.length) throw Error('Empty catalog ' + config.id);
+  for (const [old, current] of Object.entries(config.statAliases ?? {})) {
+    if (stats[old] || !stats[current] || trade.get(old) !== trade.get(current))
+      throw Error('Review Trade alias ' + old + ' on ' + config.id);
+  }
   for (const m of catalog.rows) if (stats[m.id].shared) m.shared = true;
   for (const m of Object.values(stats))
     if (m.shared && m.min !== null) {

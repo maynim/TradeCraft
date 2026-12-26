@@ -3,6 +3,7 @@
   "title": "Таблички",
   "icon": "tablet",
   "tradeCategory": "map.tablet",
+  "statAliases": { "explicit.stat_1174954559": "explicit.stat_3226351972" },
   "allBases": "Все таблички",
   "defaultBase": "",
   "defaultRarity": "nonunique",

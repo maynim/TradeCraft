@@ -26,13 +26,40 @@ export function changes(previous, latest) {
   return changes;
 }
 
+// The PoB export can keep a base or a modifier after its game record changes.
+// Check the independent game export too. Guaranteed crafts, implicits and
+// other zero-weight effects are intentionally outside the natural pool.
+export function unavailableRecords(configs, pools, bases, mods) {
+  const released = new Set(
+    Object.values(bases)
+      .filter((b) => b.release_state === 'released')
+      .map((b) => b.name),
+  );
+  const issues = new Set();
+  for (const config of configs) {
+    for (const base of config.bases) {
+      if (!released.has(base.name)) issues.add(config.id + ' · нет доступной базы ' + base.name);
+    }
+  }
+  for (const [file, pool] of Object.entries(pools)) {
+    for (const [id, mod] of Object.entries(pool)) {
+      if (mod.weightVal.some((w) => w > 0) && !mods[id]?.spawn_weights.some((w) => w.weight > 0))
+        issues.add(file + ' · нет положительного веса ' + id);
+    }
+  }
+  return [...issues];
+}
+
 async function check() {
   let count = 0;
+  const pools = {};
   for (const file of manifest.files) {
     const path = file.replace(/^Bases_/, 'Bases/') + '.json';
     const response = await fetch(new URL(path, manifest.source), { signal: AbortSignal.timeout(30000) });
     if (!response.ok) throw Error(path + ' HTTP ' + response.status);
-    const diff = changes(read('raw/' + file), await response.json());
+    const snapshot = read('raw/' + file);
+    if (file.startsWith('Mod')) pools[file] = snapshot;
+    const diff = changes(snapshot, await response.json());
     console.log(file + ' · ' + diff.length);
     for (const entry of diff) console.log('  ' + entry);
     count += diff.length;
@@ -44,12 +71,17 @@ async function check() {
     if (!response.ok) throw Error(name + ' HTTP ' + response.status);
     return response.json();
   };
-  const { files, names } = atlasSources(
-    await gameData('base_items'),
-    await gameData('mods'),
-    read('overrides/atlas'),
-  );
-  const known = ['waystones', 'tablets'].flatMap((id) => read('categories/' + id).bases.map((b) => b.name));
+  const bases = await gameData('base_items');
+  const mods = await gameData('mods');
+  const configs = read('categories/index').map((id) => read('categories/' + id));
+  const unavailable = unavailableRecords(configs, pools, bases, mods);
+  console.log('Доступность баз и свойств · ' + unavailable.length);
+  for (const issue of unavailable) console.log('  ' + issue);
+  count += unavailable.length;
+  const { files, names } = atlasSources(bases, mods, read('overrides/atlas'));
+  const known = configs
+    .filter((c) => ['waystones', 'tablets'].includes(c.id))
+    .flatMap((c) => c.bases.map((b) => b.name));
   if (!isDeepStrictEqual(known.sort(), names.sort())) throw Error('Изменились базы Атласа.');
   for (const file of manifest.atlas.files) {
     const diff = changes(read('raw/' + file), files[file]);

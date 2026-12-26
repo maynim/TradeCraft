@@ -1,6 +1,6 @@
 import { it, expect } from 'vitest';
 import { compile, loadDatabase } from '../scripts/catalog';
-import { changes } from '../scripts/check-data.mjs';
+import { changes, unavailableRecords } from '../scripts/check-data.mjs';
 import inputs from './fixtures/equipment.json';
 import { equipment } from './fixtures/equipment';
 import { blank } from '../src/catalog/availability';
@@ -21,6 +21,23 @@ it('reports new, missing and changed records by ID, ignoring input order', () =>
   ];
   expect(changes([{ entries }], [{ entries: [...entries].reverse() }])).toEqual([]);
 });
+it('flags retired bases and disabled natural rolls, allowing variants and guaranteed crafts', () => {
+  const issues = unavailableRecords(
+    [{ id: 'test', bases: [{ name: 'Ring' }, { name: 'Old Ring' }] }],
+    { ModItem: { natural: { weightVal: [1] }, disabled: { weightVal: [1] }, craft: { weightVal: [0] } } },
+    [
+      { name: 'Ring', release_state: 'legacy' },
+      { name: 'Ring', release_state: 'released' },
+      { name: 'Old Ring', release_state: 'legacy' },
+    ],
+    { natural: { spawn_weights: [{ weight: 1 }] }, disabled: { spawn_weights: [{ weight: 0 }] } },
+  );
+  expect(issues).toEqual([
+    'test · нет доступной базы Old Ring',
+    'ModItem · нет положительного веса disabled',
+  ]);
+});
+
 it('fails the build on missing translations, broken IDs and inverted roll ranges', () => {
   const { config } = equipment('ring').catalog;
   const fixture = inputs.ring.mods.AddedColdDamage2;

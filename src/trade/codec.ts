@@ -1,5 +1,5 @@
 import { attributes, type Catalog } from '../catalog/model';
-import { blank, candidates, available } from '../catalog/availability';
+import { blank, candidates, available, currentStatId, retiredStat } from '../catalog/availability';
 import { analysis } from '../engine/analysis';
 import {
   group,
@@ -272,12 +272,15 @@ export async function decode(catalogs: Catalog[], url: string) {
         (s.properties ??= {})[id] = { ...(min !== '' && { min }), ...(max !== '' && { max }) };
         continue;
       }
-      const m = Object.hasOwn(catalog.stats, x.id) ? catalog.stats[x.id] : undefined;
+      const retired = retiredStat(config, x.id);
+      check(!retired, 'свойство «' + retired + '»');
+      const id = currentStatId(config, x.id);
+      const m = Object.hasOwn(catalog.stats, id) ? catalog.stats[id] : undefined;
       check(
-        m && !m.blocked && !x.disabled && !used.has(x.id),
+        m && !m.blocked && !x.disabled && !used.has(id),
         'отключённый, повторный или неизвестный фильтр ' + String(x.id),
       );
-      used.add(x.id);
+      used.add(id);
       let v = x.value || {};
       keys(v, ['min', 'max', 'weight']);
       check(g.type !== 'weight' || m.min !== null, 'вес для свойства без числа');
