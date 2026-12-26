@@ -162,8 +162,8 @@ export function prepareSearch(catalog) {
     if (/\bspirit\b/i.test(m.en) && !m.tags.includes('spirit')) m.tags.push('spirit');
     if (/\bfrenzy charge\b/i.test(m.en) && !m.tags.includes('frenzy_charge')) m.tags.push('frenzy_charge');
     if (
-      catalog.config.equipment === 'damage' &&
-      /projectile|arrow/i.test(m.en) &&
+      (catalog.config.equipment === 'damage' || catalog.config.offHand) &&
+      /projectile|arrow|pierce a target/i.test(m.en) &&
       !m.tags.includes('projectile')
     )
       m.tags.push('projectile');

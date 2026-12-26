@@ -91,9 +91,15 @@ it('chooses a type by group or search and leaves the active query alone on dismi
     expect(stored('draft:coins')).toEqual(coin);
     click('#itemPicker');
     expect(find('#itemSearch').value).toBe('');
-    expect(visible()).toHaveLength(10);
+    expect(visible()).toHaveLength(11);
     input('#itemSearch', 'bow');
     expect(visible()).toEqual(['bows']);
+    input('#itemSearch', 'Оружие');
+    expect(visible()).toEqual(['bows', 'quivers']);
+    for (const term of ['колчан', 'quiver', 'Левая рука', 'offhand']) {
+      input('#itemSearch', term);
+      expect(visible()).toEqual(['quivers']);
+    }
     input('#itemSearch', 'Кольцо');
     expect(visible()).toEqual(['rings']);
     expect(find('.tree').hidden).toBe(true);
@@ -910,6 +916,7 @@ it('groups additional weapons by handedness alongside bows', () => {
     expect(find('#weapon2').closest('.itemSet')).toBe(find('#bows').closest('.itemSet'));
     input('#itemSearch', 'двуруч');
     expect(find('#weapon1').closest('.itemSet').hidden).toBe(true);
+    expect(find('#quivers').closest('.itemSet').hidden).toBe(true);
     expect(find('#weapon2').hidden).toBe(false);
     click('#weapon2');
     expect(find('#itemPicker small').textContent).toBe('Оружие');
@@ -976,6 +983,61 @@ it('shows bow bases, hybrid prefixes, damage tiers and independent equipment fil
     await find('#form').onsubmit({ preventDefault() {} });
     expect(stored('draft:bows').properties).toEqual({ dps: { min: 500 }, attackSpeed: { min: 1.3 } });
     expect(stored('draft:bows').groups[0].rows).toMatchObject([{ id: 'explicit.stat_1509134228' }]);
+    expect(errors).toEqual([]);
+  } finally {
+    window.close();
+  }
+});
+it('keeps quivers next to bows with independent drafts, tiers and sources', async () => {
+  const { window, find, input, click, stored, errors } = openApp();
+  try {
+    click('#bows');
+    input('[data-property="dps"][data-bound="min"]', '450');
+    click('#itemPicker');
+    expect(find('.weapons #quivers').closest('.itemSet').querySelector('strong').textContent).toBe(
+      'Левая рука',
+    );
+    click('#quivers');
+    expect(find('#itemPicker small').textContent).toBe('Оружие');
+    expect(find('#totals').hidden).toBe(true);
+    expect(find('#bases select').options).toHaveLength(12);
+    expect(find('[data-section="I-I"] .nmods').textContent).toBe('11');
+    expect(find('[data-section="D-P"] .nmods').textContent).toBe('3');
+    expect(find('[data-section="D-S"] .nmods').textContent).toBe('5');
+    expect(find('[data-section="E-E"] .nmods').textContent).toBe('9');
+    expect(
+      find('[data-add="explicit.stat_3032590688"]').closest('.modrow').querySelectorAll('.tierAverage'),
+    ).toHaveLength(9);
+    expect(
+      find('[data-add="explicit.stat_1202301673"]').closest('.modrow').querySelector('details'),
+    ).toBeNull();
+    input('#search', 'Mystic Alloy');
+    expect(find('#catalog').querySelectorAll('[data-add]')).toHaveLength(1);
+    expect(find('[data-add="explicit.stat_1028592286"]')).toBeTruthy();
+    input('#search', '');
+    click('[data-lang="ru"]');
+    const bases = find('#bases select');
+    bases.value = 'primed-quiver';
+    bases.dispatchEvent(new window.Event('change', { bubbles: true }));
+    expect(find('.baseSummary').textContent).toContain('7–10% повышения скорости атаки');
+    expect(find('[data-section="I-I"] .nmods').textContent).toBe('1');
+    click('[data-add="implicit.stat_681332047"]');
+    click('[data-add="explicit.stat_681332047"]');
+    await find('#copy').onclick();
+    const url = find('#url').value;
+    click('#close');
+    click('#bows');
+    expect(find('[data-property="dps"][data-bound="min"]').value).toBe('450');
+    click('#import');
+    find('#field').value = url;
+    await find('#form').onsubmit({ preventDefault() {} });
+    expect(find('#itemPicker b').textContent).toBe('Колчаны');
+    expect(find('#bases select').value).toBe('primed-quiver');
+    expect(stored('draft:quivers').groups[0].rows.map((r) => r.id)).toEqual([
+      'implicit.stat_681332047',
+      'explicit.stat_681332047',
+    ]);
+    expect(stored('draft:bows').properties.dps.min).toBe('450');
     expect(errors).toEqual([]);
   } finally {
     window.close();

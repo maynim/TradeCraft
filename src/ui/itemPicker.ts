@@ -10,12 +10,14 @@ const groups = {
 
 function groupOf(c: Category) {
   if (c.tradeCategory === 'jewel' || c.tradeCategory === 'coin') return 'tree';
-  if (c.equipment === 'damage' || c.weaponHands || c.tradeCategory.startsWith('weapon.')) return 'weapons';
+  if (c.equipment === 'damage' || c.weaponHands || c.offHand || c.tradeCategory.startsWith('weapon.'))
+    return 'weapons';
   return 'gear';
 }
 
 const itemIcon = (c: Category) => icon(c.icon ?? groups[groupOf(c)].icon);
-const hands = { 1: 'Одноручное', 2: 'Двуручное' };
+const hands = { 1: 'Одноручное', 2: 'Двуручное', offHand: 'Левая рука' };
+const subgroup = (c: Category) => (c.offHand ? hands.offHand : c.weaponHands ? hands[c.weaponHands] : '');
 const synonyms: Record<string, string> = {
   rings: 'кольцо',
   gloves: 'перчатка',
@@ -38,15 +40,14 @@ function itemGroup(key: keyof typeof groups, items: Category[]) {
   const { title, icon: symbol } = groups[key];
   const sets =
     key === 'weapons'
-      ? itemSet(items.filter((c) => !c.weaponHands)) +
-        itemSet(
-          items.filter((c) => c.weaponHands === 1),
-          hands[1],
-        ) +
-        itemSet(
-          items.filter((c) => c.weaponHands === 2),
-          hands[2],
-        )
+      ? ['', ...Object.values(hands)]
+          .map((label) =>
+            itemSet(
+              items.filter((c) => subgroup(c) === label),
+              label,
+            ),
+          )
+          .join('')
       : itemSet(items);
   return `<div class="itemGroup ${key}" role="group" aria-label="${title}">
     <h3>${icon(symbol)}${title}</h3>
@@ -71,8 +72,8 @@ export function itemPicker(categories: Catalog[], change: (id: string) => void) 
 
   const buttons = configs.map((c) => {
     const button = $(c.id) as HTMLButtonElement;
-    const terms = [c.title, c.id, c.tradeCategory, groups[groupOf(c)].title, synonyms[c.id]];
-    if (c.weaponHands) terms.push(hands[c.weaponHands]);
+    const terms = [c.title, c.id, c.tradeCategory, groups[groupOf(c)].title, synonyms[c.id], subgroup(c)];
+    if (c.offHand) terms.push('offhand off-hand off hand вторая рука');
     button.onclick = () => {
       close();
       change(c.id);

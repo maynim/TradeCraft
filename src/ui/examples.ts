@@ -180,5 +180,18 @@ export function examples(catalogs: Catalog[]) {
         },
       ],
     }),
+    quiverExample: () => ({
+      ...blank(category(catalogs, 'quivers').config),
+      groups: [
+        {
+          ...group('and'),
+          rows: [
+            { ...stat(1202301673), lo: 1 },
+            { ...stat(1241625305), lo: 30 },
+            { ...stat(681332047), lo: 10 },
+          ],
+        },
+      ],
+    }),
   };
 }

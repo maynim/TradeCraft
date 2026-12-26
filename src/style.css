@@ -284,13 +284,12 @@ footer{flex-wrap:wrap}#bottom .square{width:40px}
 #closeItems:hover{background:#292c38}
 #itemGroups{display:grid;grid-template-columns:1.75fr 1fr;gap:16px;padding:15px}
 .itemGroup{min-width:0}
-.itemGroup.gear{grid-row:span 2}
 .itemGroup h3{display:flex;gap:7px;align-items:center;margin:0 0 10px 2px;font-size:13px;font-weight:600;color:var(--gold)}
 .itemGroup.tree h3{color:#8edbc0}
-.itemGroup.weapons h3{color:#b9c9ed}
-.itemGroup.weapons:has(.itemSet+.itemSet,button+button){grid-column:1/-1}
+.itemGroup.weapons{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px 12px;align-items:start}
+.itemGroup.weapons h3{width:100%;margin-bottom:0;color:#b9c9ed}
 .itemSet{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(135px,100%),1fr));gap:6px}
-.itemSet+.itemSet{margin-top:12px}
+.weapons .itemSet{flex:1 1 130px;min-width:0;grid-template-columns:minmax(0,1fr)}
 .itemSet strong{grid-column:1/-1;color:var(--muted);font-size:12px;font-weight:500}
 .itemSet button{padding:4px 9px;justify-content:start;gap:8px;height:auto;min-height:39px;text-align:left;white-space:normal;overflow-wrap:anywhere;font-size:13px;font-weight:500;background:#202430;border-color:#333846}
 .itemSet button:hover{background:#2b303e;border-color:#646c80}
@@ -325,6 +324,8 @@ footer{flex-wrap:wrap}#bottom .square{width:40px}
 }
 @media(max-width:580px){
   #itemGroups{display:flex;flex-direction:column;padding:12px;gap:14px}
+  .itemGroup.weapons{gap:7px 6px}
+  .weapons .itemSet{flex-basis:calc(50% - 3px)}
   .itemSet{grid-template-columns:repeat(2,minmax(0,1fr))}
   .itemGroup h3{margin-bottom:7px}
   .itemTools{padding:9px 6px 9px 12px;gap:4px}

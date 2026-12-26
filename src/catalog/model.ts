@@ -27,6 +27,8 @@ export interface Source {
   upgradeAffix?: string;
   kind: string;
   label?: string;
+  rareCrafts?: Record<string, string>;
+  rareOnly?: boolean;
   tagLabels?: Record<string, string>;
   groups?: Record<string, string[]>;
   implicitTagsOnUpgradeOnly?: boolean;
@@ -60,6 +62,7 @@ export interface Category {
   groupByRequirements?: boolean;
   equipment?: 'defence' | 'damage';
   weaponHands?: 1 | 2;
+  offHand?: boolean;
   // Trade filter sections outside stat groups, e.g. weapon or armour properties.
   properties?: Record<string, Property>;
 }

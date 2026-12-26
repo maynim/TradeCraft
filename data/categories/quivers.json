@@ -1,0 +1,158 @@
+{
+  "id": "quivers",
+  "title": "Колчаны",
+  "icon": "quiver",
+  "tradeCategory": "armour.quiver",
+  "offHand": true,
+  "defaultBase": "",
+  "allBases": "Все колчаны",
+  "defaultRarity": "rare",
+  "limits": {
+    "rare": {
+      "P": 3,
+      "S": 3
+    },
+    "magic": {
+      "P": 1,
+      "S": 1
+    }
+  },
+  "families": {
+    "regular": "Колчаны"
+  },
+  "baseFile": "Bases_quiver",
+  "bases": [
+    {
+      "id": "broadhead-quiver",
+      "name": "Broadhead Quiver",
+      "ru": "Колчан охотничьих стрел",
+      "family": "regular",
+      "implicitMods": ["QuiverImplicitPhysicalDamage1"]
+    },
+    {
+      "id": "fire-quiver",
+      "name": "Fire Quiver",
+      "ru": "Колчан огненных стрел",
+      "family": "regular",
+      "implicitMods": ["QuiverImplicitFireDamage1"]
+    },
+    {
+      "id": "sacral-quiver",
+      "name": "Sacral Quiver",
+      "ru": "Колчан освящённых стрел",
+      "family": "regular",
+      "implicitMods": ["QuiverImplicitLifeGainPerTarget1"]
+    },
+    {
+      "id": "two-point-quiver",
+      "name": "Two-Point Quiver",
+      "ru": "Колчан двуглавых стрел",
+      "family": "regular",
+      "implicitMods": ["QuiverImplicitIncreasedAccuracy1"]
+    },
+    {
+      "id": "blunt-quiver",
+      "name": "Blunt Quiver",
+      "ru": "Колчан затупленных стрел",
+      "family": "regular",
+      "implicitMods": ["QuiverImplicitStunThresholdReduction1"]
+    },
+    {
+      "id": "toxic-quiver",
+      "name": "Toxic Quiver",
+      "ru": "Колчан отравленных стрел",
+      "family": "regular",
+      "implicitMods": ["QuiverImplicitPoisonMagnitude1"]
+    },
+    {
+      "id": "serrated-quiver",
+      "name": "Serrated Quiver",
+      "ru": "Колчан зазубренных стрел",
+      "family": "regular",
+      "implicitMods": ["QuiverImplicitChanceToMaim1"]
+    },
+    {
+      "id": "primed-quiver",
+      "name": "Primed Quiver",
+      "ru": "Колчан боевых стрел",
+      "family": "regular",
+      "implicitMods": ["QuiverImplicitIncreasedAttackSpeed1"]
+    },
+    {
+      "id": "penetrating-quiver",
+      "name": "Penetrating Quiver",
+      "ru": "Колчан пронзающих стрел",
+      "family": "regular",
+      "implicitMods": ["QuiverImplicitArrowAdditionalPierce1"]
+    },
+    {
+      "id": "volant-quiver",
+      "name": "Volant Quiver",
+      "ru": "Колчан крылатых стрел",
+      "family": "regular",
+      "implicitMods": ["QuiverImplicitArrowSpeed1"]
+    },
+    {
+      "id": "visceral-quiver",
+      "name": "Visceral Quiver",
+      "ru": "Колчан жестоких стрел",
+      "family": "regular",
+      "implicitMods": ["QuiverImplicitCriticalStrikeChance1"]
+    }
+  ],
+  "tiered": true,
+  "averageRolls": [
+    "explicit.stat_3032590688",
+    "explicit.stat_1573130764",
+    "explicit.stat_4067062424",
+    "explicit.stat_1754445556",
+    "implicit.stat_3032590688",
+    "implicit.stat_1573130764"
+  ],
+  "tabs": {
+    "all": "Все источники",
+    "base": "Базовые",
+    "D": "Desecrated",
+    "I": "Implicit",
+    "E": "Corrupted",
+    "Mystic Alloy": "Мистический сплав",
+    "Essence of the Abyss": "Сущность Бездны"
+  },
+  "sources": [
+    {
+      "file": "ModItem",
+      "kind": "explicit",
+      "rareCrafts": {
+        "AlloyChanceToChain1": "Mystic Alloy",
+        "EssenceAbyssPrefix": "Essence of the Abyss",
+        "EssenceAbyssSuffix": "Essence of the Abyss"
+      }
+    },
+    {
+      "file": "ModVeiled",
+      "kind": "desecrated",
+      "exclusive": "Lightless",
+      "rareOnly": true
+    },
+    {
+      "file": "ModItemExclusive",
+      "kind": "implicit",
+      "exclusive": "BaseImplicit"
+    },
+    {
+      "file": "ModCorrupted",
+      "upgradeFile": "ModItemExclusive",
+      "upgradeAffix": "Yaomac",
+      "kind": "enchant",
+      "exclusive": "Vaal",
+      "corrupted": true
+    }
+  ],
+  "properties": {
+    "itemLevel": {
+      "section": "type_filters",
+      "key": "ilvl",
+      "label": "Уровень предмета"
+    }
+  }
+}

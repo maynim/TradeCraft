@@ -224,6 +224,16 @@ export function compile(
     const implicit = src.kind === 'implicit';
     const source = expandOptions(files[src.file], src);
     const file = src.upgradeFile ? withUpgrades(source, files[src.upgradeFile], src.upgradeAffix) : source;
+    // Guaranteed crafts have no natural spawn weight. Opt in by exact ID per item class.
+    for (const [id, label] of Object.entries(src.rareCrafts ?? {})) {
+      if (
+        src.kind !== 'explicit' ||
+        !config.tabs[label] ||
+        !Object.hasOwn(file, id) ||
+        file[id].weightVal.some((weight) => weight > 0)
+      )
+        throw Error('Review guaranteed craft ' + id + ' on ' + config.id);
+    }
     if (implicit) {
       for (const base of config.bases)
         for (const id of base.implicitMods ?? [])
@@ -245,8 +255,11 @@ export function compile(
       const runeTag = m.weightKey.find((tag) => src.runes && Object.hasOwn(src.runes, tag));
       const matched = new Set<string>();
       const upgraded = !!src.upgradeFile && m.modTags.includes('upgraded_corruption_mod');
+      const craft = src.rareCrafts?.[key];
+      const rareOnly = upgraded || !!craft || src.rareOnly;
       const bases = config.bases
         .filter((b) => {
+          if (craft) return true;
           if (implicit) return !!shared || b.implicitMods?.includes(key);
           const baseTags = b.tags ?? rawBase(b)?.tags;
           if (!baseTags) throw Error('Missing base tags for ' + b.name);
@@ -274,6 +287,7 @@ export function compile(
       const addedSource = [...specialBases].find(([, ids]) => bases.every((id) => ids.has(id)))?.[0];
       const sourceLabel =
         runeTag ??
+        craft ??
         src.label ??
         (src.kind === 'explicit' ? addedSource : undefined) ??
         (sourceLabels.size === 1 ? [...sourceLabels][0] : undefined);
@@ -374,7 +388,7 @@ export function compile(
           ilvl,
           sourceLabel,
           ...(addedSource && { baseHint: addedSource }),
-          ...(upgraded && { rareOnly: true }),
+          ...(rareOnly && { rareOnly: true }),
           ...(average && { average }),
           legacy: src.legacy,
           ...(caveat && { caveat }),
@@ -444,7 +458,7 @@ export function compile(
         itemLevel: ilvl,
         affix,
         effects,
-        ...(upgraded && { rareOnly: true }),
+        ...(rareOnly && { rareOnly: true }),
         excludeBases: shared?.excludeBases,
       });
       for (const r of tierRows) r.modifierIndex = index;
